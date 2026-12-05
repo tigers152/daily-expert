@@ -1,0 +1,3177 @@
+{
+ "id": "history",
+ "name": "History",
+ "icon": "building.columns.fill",
+ "units": [
+  {
+   "id": "first-records",
+   "title": "The world's first records",
+   "blurb": "Clay, crowns, courts and seals",
+   "lessons": [
+    {
+     "id": "h1",
+     "title": "Who got the barley?",
+     "icon": "list.bullet.rectangle",
+     "hook": "Imagine grain leaving a storehouse. In southern Mesopotamia, some of the earliest writing helped people remember transactions like that. What could a piece of clay remember better than a person?",
+     "outro": "The barley is long gone. The account is still doing its job.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Begin in Uruk",
+       "body": "Late in the fourth millennium BCE, Uruk grew into a large city in southern Mesopotamia. Administrators used signs on clay to keep track of goods.",
+       "source": {
+        "label": "The Met, Uruk: the first city",
+        "url": "https://www.metmuseum.org/essays/uruk-the-first-city"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which discovery would fit the work of a storehouse administrator most closely?",
+       "options": [
+        "A royal portrait with a crown",
+        "A clay record of grain quantities",
+        "A hymn naming a god",
+        "A drawing of a city wall"
+       ],
+       "answer": 1,
+       "explain": "An account could record goods moving through the storehouse.",
+       "objectiveId": "history.uruk.accounts",
+       "questionId": "h1.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Read the kind of record",
+       "body": "One early tablet in the Met records the distribution of barley and emmer, two grains. That tells us the subject of this account, even though it does not give a recipient's full story.",
+       "source": {
+        "label": "The Met, barley and emmer account tablet",
+        "url": "https://www.metmuseum.org/art/collection/search/327384"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Sort the evidence",
+       "pairs": [
+        [
+         "Clay",
+         "Material of the record"
+        ],
+        [
+         "Barley",
+         "A commodity recorded"
+        ],
+        [
+         "Distribution account",
+         "The document's job"
+        ]
+       ],
+       "explain": "Material, subject and purpose are three different clues.",
+       "objectiveId": "history.uruk.accounts",
+       "questionId": "h1.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "An administrative grain record is evidence that early writing could serve a practical bookkeeping purpose.",
+       "answer": true,
+       "explain": "The recorded distribution is a concrete example of accounting.",
+       "objectiveId": "history.uruk.accounts",
+       "questionId": "h1.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which caption asks the artifact to tell us too much?",
+       "options": [
+        "An early administrative record",
+        "A clay document about grain",
+        "Evidence for recording distribution",
+        "Proof that every household received an equal ration"
+       ],
+       "answer": 3,
+       "explain": "One account cannot establish equal distribution to every household.",
+       "objectiveId": "history.uruk.accounts",
+       "questionId": "h1.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A museum displays a tablet beside a royal statue. Which question is the grain tablet better suited to answer?",
+       "options": [
+        "Which crown a king wore",
+        "How artists represented a ruler",
+        "What kinds of goods administrators counted",
+        "Which ruler commissioned the statue"
+       ],
+       "answer": 2,
+       "explain": "The tablet records commodities while the statue provides different evidence.",
+       "objectiveId": "history.uruk.accounts",
+       "questionId": "h1.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "The survival of an account gives historians direct access to the opinions of everyone whose grain it recorded.",
+       "answer": false,
+       "explain": "A transaction record can survive without preserving the participants' views.",
+       "objectiveId": "history.uruk.accounts",
+       "questionId": "h1.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which pairing locates the city in this story?",
+       "options": [
+        "Caral and the Andes",
+        "Uruk and southern Mesopotamia",
+        "Harappa and the Nile",
+        "Hierakonpolis and the Indus"
+       ],
+       "answer": 1,
+       "explain": "Uruk developed in southern Mesopotamia.",
+       "objectiveId": "history.uruk.setting",
+       "questionId": "h1.r3"
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "title": "A king wears two crowns",
+     "icon": "crown",
+     "hook": "Turn the Narmer Palette over. The Egyptian ruler changes crowns between its two faces. That change is part of the message.",
+     "outro": "A crown can make a claim. Dating the events behind it takes more evidence.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The ruler on the stone",
+       "body": "The ceremonial palette was found at Hierakonpolis in Egypt. It depicts Narmer and is usually dated to around 3100 BCE.",
+       "source": {
+        "label": "Egypt Ministry of Antiquities, Narmer Palette",
+        "url": "https://egymonuments.gov.eg/en/collections/narmer-palette-1/"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "Two crowns to read",
+       "body": "On one side Narmer wears the white crown associated with Upper Egypt. On the other he wears the red crown associated with Lower Egypt.",
+       "source": {
+        "label": "Egypt Ministry of Antiquities, Narmer Palette",
+        "url": "https://egymonuments.gov.eg/en/collections/narmer-palette-1/"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each detail to its identification",
+       "pairs": [
+        [
+         "White crown",
+         "Upper Egypt"
+        ],
+        [
+         "Red crown",
+         "Lower Egypt"
+        ],
+        [
+         "Hierakonpolis",
+         "Findspot of the palette"
+        ]
+       ],
+       "explain": "The crowns identify regions while the place name identifies the archaeological setting.",
+       "objectiveId": "history.narmer.crowns",
+       "questionId": "h2.q1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A curator says the artist connected Narmer to two regions. Which feature best supports that reading?",
+       "options": [
+        "The ruler's scale relative to his attendants",
+        "The weapon in the ruler's raised hand",
+        "The ruler's different crowns on the two faces",
+        "The animals carved into the design"
+       ],
+       "answer": 2,
+       "explain": "The crowns link the same ruler with two regional symbols.",
+       "objectiveId": "history.narmer.crowns",
+       "questionId": "h2.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "The palette alone gives the precise date on which a single battle unified Egypt.",
+       "answer": false,
+       "explain": "Royal imagery can express a political claim without documenting the date or sequence of a single event.",
+       "objectiveId": "history.narmer.inference",
+       "questionId": "h2.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which exhibit label stays closest to what you can see?",
+       "options": [
+        "A treaty text signed by two kings",
+        "One ruler shown with symbols associated with two regions",
+        "Two successive rulers each shown governing a separate kingdom",
+        "A written agreement defining the border between the regions"
+       ],
+       "answer": 1,
+       "explain": "The image displays crowns and a ruler but does not supply those other records.",
+       "objectiveId": "history.narmer.inference",
+       "questionId": "h2.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "If only the white-crown face survived, which claim would lose its most direct support?",
+       "options": [
+        "That the work is carved",
+        "That a ruler appears",
+        "That the figure wears a crown",
+        "That Narmer wears both regional crowns across the object"
+       ],
+       "answer": 3,
+       "explain": "The two-crown comparison depends on evidence from both faces.",
+       "objectiveId": "history.narmer.crowns",
+       "questionId": "h2.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A ceremonial object's political purpose is relevant when interpreting its scenes.",
+       "answer": true,
+       "explain": "The chosen images may present an intended view of royal power.",
+       "objectiveId": "history.narmer.inference",
+       "questionId": "h2.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which new find would best help date a particular historical event pictured on the palette?",
+       "options": [
+        "Another photograph of its white crown",
+        "An independently dated contemporary account of that event",
+        "A modern drawing of the artist's tools",
+        "A second measurement of the palette's width"
+       ],
+       "answer": 1,
+       "explain": "Independent dated evidence could connect the representation to a chronology.",
+       "objectiveId": "history.narmer.inference",
+       "questionId": "h2.r3"
+      }
+     ]
+    },
+    {
+     "id": "h3",
+     "title": "A city before the pottery shelf",
+     "icon": "mountain.2",
+     "hook": "An excavator in Peru's Supe Valley can stand in a sunken circular court and look up toward great platforms. The builders left monumental architecture from a time before pottery was in use at Caral.",
+     "outro": "Start with what the builders left in place. A city can make its case in stone.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Find Caral",
+       "body": "Caral stands above the Supe River in present-day Peru. Its monumental core belongs to the Andes' early preceramic period, about 5,000 years ago.",
+       "source": {
+        "label": "UNESCO, Sacred City of Caral-Supe",
+        "url": "https://whc.unesco.org/en/list/1269"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What does preceramic identify in this account?",
+       "options": [
+        "A time before permanent settlement everywhere",
+        "A region with no access to clay",
+        "An archaeological period preceding pottery in this local sequence",
+        "A phase when people built only small shelters"
+       ],
+       "answer": 2,
+       "explain": "The term describes the local material sequence.",
+       "objectiveId": "history.caral.context",
+       "questionId": "h3.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Follow the floor of the court",
+       "body": "Caral has platform mounds and sunken circular plazas. Their scale and arrangement give archaeologists evidence of people coordinating substantial building work.",
+       "source": {
+        "label": "UNESCO, Sacred City of Caral-Supe",
+        "url": "https://whc.unesco.org/en/list/1269"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each observation to its scale",
+       "pairs": [
+        [
+         "Supe Valley",
+         "Regional setting"
+        ],
+        [
+         "Sunken circular court",
+         "A particular architectural feature"
+        ],
+        [
+         "Arrangement of mounds and plazas",
+         "Site layout"
+        ]
+       ],
+       "explain": "A region, an individual feature and a site plan support different observations.",
+       "objectiveId": "history.caral.context",
+       "questionId": "h3.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A lack of pottery in Caral's early monumental phase rules out coordinated labor there.",
+       "answer": false,
+       "explain": "The buildings themselves provide strong evidence for organized construction.",
+       "objectiveId": "history.caral.labor",
+       "questionId": "h3.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What can the size and layout support most directly?",
+       "options": [
+        "Names of each builder",
+        "Exact wages paid to each crew",
+        "The text of a founding law",
+        "People organized labor on a substantial scale"
+       ],
+       "answer": 3,
+       "explain": "Architecture preserves evidence of coordinated work without preserving a payroll or law.",
+       "objectiveId": "history.caral.labor",
+       "questionId": "h3.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Which comparison would test whether a newly found structure fits Caral's known plan?",
+       "options": [
+        "Its position and form relative to the courts and mounds",
+        "The source of the stone used in one wall",
+        "The age of a loose object found on the surface nearby",
+        "The elevation of the valley floor above sea level"
+       ],
+       "answer": 0,
+       "explain": "Spatial relationships and form can be compared with the site's archaeological plan.",
+       "objectiveId": "history.caral.labor",
+       "questionId": "h3.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Caral and Uruk provide different kinds of evidence for early urban organization.",
+       "answer": true,
+       "explain": "Caral's monumental landscape and Uruk's administrative records illuminate different activities.",
+       "objectiveId": "history.caral.labor",
+       "questionId": "h3.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A timeline puts Caral in Mesopotamia because its buildings are very old. Which correction is needed?",
+       "options": [
+        "Change its date to the medieval period",
+        "Place it in the Supe Valley on the Pacific side of the Andes",
+        "Move it beside Egypt's Nile",
+        "Identify it as a city of the Indus civilization"
+       ],
+       "answer": 1,
+       "explain": "Early monumental centers developed in more than one world region.",
+       "objectiveId": "history.caral.context",
+       "questionId": "h3.r3"
+      }
+     ]
+    },
+    {
+     "id": "h4",
+     "title": "The seal nobody can read aloud",
+     "icon": "seal",
+     "hook": "At Harappa, excavators found small seals with carved signs and animal images. You can examine their craft closely. You cannot yet read the short inscriptions aloud with confidence.",
+     "outro": "Knowing where the evidence stops is part of being able to read it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "An object fits in a hand",
+       "body": "Harappa was a city of the Indus civilization. Many Indus seals were carved from steatite, a soft stone that could be worked into small, detailed objects.",
+       "source": {
+        "label": "Harappa excavations, Indus script and seals",
+        "url": "https://www.harappa.com/sites/default/files/pdf/Kenoyer2006_The%20Origin%2C%20Context%20and%20Function%20of%20the%20Indus%20Sc.pdf#page=6"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A label describes a small carved object as steatite. What does that word identify?",
+       "options": [
+        "The language of its signs",
+        "The person who owned it",
+        "The animal represented",
+        "The stone from which it was made"
+       ],
+       "answer": 3,
+       "explain": "Steatite identifies the material.",
+       "objectiveId": "history.indus.material",
+       "questionId": "h4.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Signs and animals",
+       "body": "Many seals pair an animal image with a short row of signs. Researchers can compare recurring signs and arrangements even though the Indus script has no generally accepted decipherment.",
+       "source": {
+        "label": "Harappa excavations, Indus script and seals",
+        "url": "https://www.harappa.com/sites/default/files/pdf/Kenoyer2006_The%20Origin%2C%20Context%20and%20Function%20of%20the%20Indus%20Sc.pdf#page=6"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Separate what you see from what you infer",
+       "pairs": [
+        [
+         "Carved animal",
+         "Visible image"
+        ],
+        [
+         "Recurring sign sequence",
+         "Pattern observed across objects"
+        ],
+        [
+         "Proposed reading",
+         "Interpretation requiring further support"
+        ]
+       ],
+       "explain": "A pattern can be documented before anyone knows its words.",
+       "objectiveId": "history.indus.script",
+       "questionId": "h4.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Failure to decipher the script prevents archaeologists from comparing two seals' materials or designs.",
+       "answer": false,
+       "explain": "Materials and visual features can be examined independently of a translation.",
+       "objectiveId": "history.indus.script",
+       "questionId": "h4.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which museum caption is most defensible without a decipherment?",
+       "options": [
+        "The inscription gives the owner's full name",
+        "The inscription dates a particular tax payment",
+        "The seal bears a short sequence of signs beside an animal",
+        "The inscription names the animal's keeper"
+       ],
+       "answer": 2,
+       "explain": "The arrangement is visible even while the linguistic reading remains uncertain.",
+       "objectiveId": "history.indus.script",
+       "questionId": "h4.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Two seal impressions share an unusual sign group. Which next step could strengthen the pattern claim?",
+       "options": [
+        "Assign a royal title immediately",
+        "Compare additional examples and their archaeological contexts",
+        "Treat the animal as a complete translation",
+        "Assume both belonged to one household"
+       ],
+       "answer": 1,
+       "explain": "More examples can test recurrence without presupposing a translation.",
+       "objectiveId": "history.indus.script",
+       "questionId": "h4.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A confident modern translation on its own would settle what all Indus seals say.",
+       "answer": false,
+       "explain": "A proposed decipherment needs independent evidence and consistency across examples.",
+       "objectiveId": "history.indus.script",
+       "questionId": "h4.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which material record would best support a study of seal manufacture?",
+       "options": [
+        "A finished seal in a royal collection without a findspot",
+        "A seal impression on an exported jar",
+        "A distribution map of finished seals at ports",
+        "A partly worked seal from an excavated context"
+       ],
+       "answer": 3,
+       "explain": "An unfinished piece can preserve evidence of the manufacturing process.",
+       "objectiveId": "history.indus.material",
+       "questionId": "h4.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bronze-age",
+   "title": "The Bronze Age in three deliveries",
+   "blurb": "A shipwreck, a letter and a treaty",
+   "lessons": [
+    {
+     "id": "h5",
+     "title": "A ship's last cargo",
+     "icon": "sailboat",
+     "hook": "Off the coast of present-day Türkiye, divers found the remains of a Late Bronze Age ship. Most of its metal cargo had traveled as heavy ingots. What was all that copper doing beside the tin?",
+     "outro": "A wreck is an interrupted journey. Its hold tells you what traveled together that day.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Look inside the hold",
+       "body": "The Uluburun ship carried copper and tin ingots as well as glass and luxury goods. The cargo gives archaeologists an unusual cross-section of items traveling together.",
+       "source": {
+        "label": "Institute of Nautical Archaeology, Uluburun",
+        "url": "https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which pair of metals in the cargo could be combined to make bronze?",
+       "options": [
+        "Copper and iron",
+        "Tin and lead",
+        "Copper and tin",
+        "Silver and gold"
+       ],
+       "answer": 2,
+       "explain": "Bronze can be made by alloying copper with tin.",
+       "objectiveId": "history.uluburun.cargo",
+       "questionId": "h5.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "One voyage, several clues",
+       "body": "Ingots are convenient forms of metal for transport and later use. The variety of material on this ship is evidence for long-distance exchange in the Late Bronze Age.",
+       "source": {
+        "label": "Institute of Nautical Archaeology, Uluburun",
+        "url": "https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the evidence with the narrowest supported conclusion",
+       "pairs": [
+        [
+         "Copper and tin ingots",
+         "Bronze-making materials traveled together"
+        ],
+        [
+         "Glass in the same wreck",
+         "The vessel also carried other materials"
+        ],
+        [
+         "One excavated cargo",
+         "A sample of a particular voyage"
+        ]
+       ],
+       "explain": "The strongest claim stays close to the scale of the evidence.",
+       "objectiveId": "history.uluburun.cargo",
+       "questionId": "h5.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "This ship's cargo establishes the exact share of copper in every Bronze Age merchant vessel's hold.",
+       "answer": false,
+       "explain": "One wreck cannot establish the composition of every voyage.",
+       "objectiveId": "history.uluburun.inference",
+       "questionId": "h5.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which additional evidence would best test how typical Uluburun's cargo was?",
+       "options": [
+        "The weight of a single ingot already counted",
+        "Cargo records or wrecks from other comparable voyages",
+        "A chemical analysis of one copper ingot from this wreck",
+        "An inventory of this wreck's tin sorted by weight"
+       ],
+       "answer": 1,
+       "explain": "Independent voyages provide the comparison group.",
+       "objectiveId": "history.uluburun.inference",
+       "questionId": "h5.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A researcher writes that every ingot had the same final buyer. What is missing?",
+       "options": [
+        "Evidence that the ship carried metal",
+        "Evidence that copper can be transported",
+        "Evidence that tin was present",
+        "Evidence identifying the intended buyers"
+       ],
+       "answer": 3,
+       "explain": "Sharing a hold establishes transport together but does not establish ownership at destination.",
+       "objectiveId": "history.uluburun.inference",
+       "questionId": "h5.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Finding luxury goods beside bulk metal shows that one vessel could carry more than one kind of cargo.",
+       "answer": true,
+       "explain": "The objects are evidence of different categories transported on the same voyage.",
+       "objectiveId": "history.uluburun.cargo",
+       "questionId": "h5.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which title best fits the evidence from the Uluburun wreck?",
+       "options": [
+        "A complete map of every Late Bronze Age route",
+        "One cargo in an eastern Mediterranean trading network",
+        "The accounts of every copper mine",
+        "A list of all the ship's eventual customers"
+       ],
+       "answer": 1,
+       "explain": "The wreck documents one material assemblage in a wider network.",
+       "objectiveId": "history.uluburun.cargo",
+       "questionId": "h5.r3"
+      }
+     ]
+    },
+    {
+     "id": "h6",
+     "title": "A letter the pharaoh could receive",
+     "icon": "envelope",
+     "hook": "An Assyrian king sent a letter to Egypt in the fourteenth century BCE. The language on the clay was one that scribes well beyond either court could use.",
+     "outro": "The address points to Egypt. The script points to a much wider conversation.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the address",
+       "body": "The Amarna archive includes clay tablets exchanged between Egypt and other rulers. A surviving letter in the Met was sent by the Assyrian king Ashur-uballit to the king of Egypt.",
+       "source": {
+        "label": "The Met, Ashur-uballit letter",
+        "url": "https://www.metmuseum.org/art/collection/search/544695"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which relationship is directly documented by that tablet?",
+       "options": [
+        "Two towns exchanging local tax receipts",
+        "Two rulers communicating across kingdoms",
+        "Two armies signing the final Kadesh treaty",
+        "Two merchants selling a single shipment"
+       ],
+       "answer": 1,
+       "explain": "The surviving piece is royal correspondence between Assyria and Egypt.",
+       "objectiveId": "history.amarna.correspondence",
+       "questionId": "h6.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Language and script",
+       "body": "Many Amarna letters use Akkadian, written in cuneiform. Akkadian is the language, while cuneiform names the writing system pressed into clay.",
+       "source": {
+        "label": "The Met, the Amarna letters",
+        "url": "https://www.metmuseum.org/pt/essays/the-amarna-letters"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Put the label on the right feature",
+       "pairs": [
+        [
+         "Akkadian",
+         "Language used in much of the correspondence"
+        ],
+        [
+         "Cuneiform",
+         "Writing system"
+        ],
+        [
+         "Clay",
+         "Physical material of the tablet"
+        ]
+       ],
+       "explain": "The message's language, notation and surface are separate features.",
+       "objectiveId": "history.amarna.scribes",
+       "questionId": "h6.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Finding an Akkadian-language diplomatic letter in Egypt proves all Egyptian households spoke Akkadian.",
+       "answer": false,
+       "explain": "Diplomatic communication is evidence about a specialized setting.",
+       "objectiveId": "history.amarna.scribes",
+       "questionId": "h6.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Why might a scribe's language differ from the one spoken by many people near the recipient's palace?",
+       "options": [
+        "The tablet necessarily came from a local shop",
+        "The king could only receive stone inscriptions",
+        "International correspondence could use a shared diplomatic language",
+        "Every cuneiform sign names an Egyptian town"
+       ],
+       "answer": 2,
+       "explain": "A shared scribal practice helped courts communicate across regions.",
+       "objectiveId": "history.amarna.scribes",
+       "questionId": "h6.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A catalogue identifies Ashur-uballit as sender. Which entry correctly identifies the direction of this letter?",
+       "options": [
+        "Egypt to Assyria",
+        "Babylon to Hatti",
+        "Egypt to a local grain clerk",
+        "Assyria to Egypt"
+       ],
+       "answer": 3,
+       "explain": "The Assyrian king addressed the Egyptian ruler.",
+       "objectiveId": "history.amarna.correspondence",
+       "questionId": "h6.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A historian can use the collection to study relations among rulers even when one letter preserves only one side of an exchange.",
+       "answer": true,
+       "explain": "Correspondence can document contacts and requests without preserving both sets of replies.",
+       "objectiveId": "history.amarna.correspondence",
+       "questionId": "h6.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which pair belongs under “how the text was written” and “what it was written on”?",
+       "options": [
+        "Akkadian and Egypt",
+        "Cuneiform and clay",
+        "Assyria and Akkadian",
+        "Pharaoh and cuneiform"
+       ],
+       "answer": 1,
+       "explain": "Cuneiform describes the script and clay describes the support.",
+       "objectiveId": "history.amarna.scribes",
+       "questionId": "h6.r3"
+      }
+     ]
+    },
+    {
+     "id": "h7",
+     "title": "Two rulers keep copies",
+     "icon": "doc.on.doc",
+     "hook": "Egypt and Hatti fought at Kadesh. Years later, Ramesses II and Hattusili III concluded a peace treaty. Which part of their relationship would a treaty preserve that a battle scene might leave out?",
+     "outro": "Two versions can be compared. A signed promise still leaves room for a historian to ask what happened next.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "After the battle",
+       "body": "The agreement between Egypt and the Hittite kingdom followed the battle by years. It promised peace and mutual assistance between the rulers.",
+       "source": {
+        "label": "BAS Library, the Hittite-Egyptian treaty",
+        "url": "https://library.biblicalarchaeology.org/sidebar/good-peace-the-hittite-egyptian-treaty/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A museum puts a battle scene and the later treaty on a single date. Which correction matters most?",
+       "options": [
+        "The treaty was a battle report written that same day",
+        "The battle and the peace agreement were separate events",
+        "The two objects must come from one scribe",
+        "The agreement involved Assyria instead of Hatti"
+       ],
+       "answer": 1,
+       "explain": "The treaty belongs to a later diplomatic stage.",
+       "objectiveId": "history.kadesh.chronology",
+       "questionId": "h7.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Follow the text across borders",
+       "body": "Egyptian inscriptions and cuneiform tablets preserve versions of the agreement. Comparing them gives historians access to how the settlement was recorded in different political settings.",
+       "source": {
+        "label": "BAS Library, the Hittite-Egyptian treaty",
+        "url": "https://library.biblicalarchaeology.org/sidebar/good-peace-the-hittite-egyptian-treaty/"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the source or claim to its use",
+       "pairs": [
+        [
+         "Treaty clause",
+         "Evidence of an agreed obligation"
+        ],
+        [
+         "Battle depiction",
+         "Evidence of how the encounter was represented"
+        ],
+        [
+         "Later records of conduct",
+         "Evidence for whether a promise was observed"
+        ]
+       ],
+       "explain": "Different sources address terms, portrayal and implementation.",
+       "objectiveId": "history.kadesh.treaty",
+       "questionId": "h7.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A mutual-assistance clause by itself proves that assistance was later requested and delivered.",
+       "answer": false,
+       "explain": "An agreement documents an obligation rather than every subsequent action.",
+       "objectiveId": "history.kadesh.treaty",
+       "questionId": "h7.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which question is best answered by comparing the surviving texts?",
+       "options": [
+        "How a later king enforced every clause",
+        "How the battle unfolded hour by hour",
+        "What ordinary households thought of the peace",
+        "How each version expressed the rulers' obligations"
+       ],
+       "answer": 3,
+       "explain": "The texts preserve wording that can be compared across versions.",
+       "objectiveId": "history.kadesh.treaty",
+       "questionId": "h7.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Who were the parties to the agreement in this lesson?",
+       "options": [
+        "Egypt and Assyria",
+        "Babylon and Persia",
+        "Egypt and Hatti",
+        "Athens and Sparta"
+       ],
+       "answer": 2,
+       "explain": "The treaty connected the Egyptian and Hittite rulers.",
+       "objectiveId": "history.kadesh.treaty",
+       "questionId": "h7.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A peace agreement can preserve evidence of diplomacy between former enemies.",
+       "answer": true,
+       "explain": "The treaty records an agreed relationship following earlier conflict.",
+       "objectiveId": "history.kadesh.treaty",
+       "questionId": "h7.r2"
+      },
+      {
+       "kind": "order",
+       "prompt": "Put this historian's comparison in a workable order",
+       "items": [
+        "Identify the two versions of the treaty",
+        "Compare the clauses describing the same obligation",
+        "Use the comparison to explain a difference in wording"
+       ],
+       "explain": "A claim about divergent wording depends on first identifying and comparing the texts.",
+       "objectiveId": "history.kadesh.treaty",
+       "questionId": "h7.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "h7.r4",
+       "objectiveId": "history.kadesh.chronology",
+       "prompt": "Which label belongs later on a timeline of Egypt and the Hittites?",
+       "options": [
+        "The peace agreement that followed Kadesh",
+        "The battle at Kadesh",
+        "The advance to the battlefield before the fighting"
+       ],
+       "answer": 0,
+       "explain": "The two powers concluded the agreement years after the battle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empire",
+   "title": "How an empire presents itself",
+   "blurb": "Cylinders, palaces and ballots",
+   "lessons": [
+    {
+     "id": "h8",
+     "title": "Who speaks for Babylon?",
+     "icon": "scroll",
+     "hook": "Cyrus took Babylon in 539 BCE. A clay cylinder placed in a foundation then described his rule in a voice a Babylonian audience would recognize. Whose story was buried there?",
+     "outro": "Keep the voice attached to the source. It makes the words more informative.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the object first",
+       "body": "The Cyrus Cylinder is a clay foundation deposit inscribed in Babylonian cuneiform. It belongs to the aftermath of Cyrus's conquest of Babylon.",
+       "source": {
+        "label": "The Met, Cyrus Cylinder",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What does calling the cylinder a foundation deposit describe?",
+       "options": [
+        "A list of annual taxes",
+        "How the inscribed object was placed",
+        "A modern English translation",
+        "A direct vote by Babylon's citizens"
+       ],
+       "answer": 1,
+       "explain": "The term identifies the object's archaeological function and placement.",
+       "objectiveId": "history.cyrus.context",
+       "questionId": "h8.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "A god in the narrative",
+       "body": "The inscription invokes Marduk, Babylon's god, in presenting Cyrus as a legitimate ruler. It tells historians how the new kingship chose to explain itself.",
+       "source": {
+        "label": "The Met, Cyrus Cylinder",
+        "url": "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Identify three different clues",
+       "pairs": [
+        [
+         "Clay cylinder",
+         "Physical object"
+        ],
+        [
+         "Babylonian cuneiform",
+         "Language and script of the inscription"
+        ],
+        [
+         "Marduk",
+         "God invoked in the narrative"
+        ]
+       ],
+       "explain": "Material, writing and religious reference do different evidentiary work.",
+       "objectiveId": "history.cyrus.context",
+       "questionId": "h8.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "The cylinder alone establishes that every resident welcomed Cyrus.",
+       "answer": false,
+       "explain": "A presentation of royal legitimacy does not reveal every resident's response.",
+       "objectiveId": "history.cyrus.voice",
+       "questionId": "h8.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which caption keeps the speaker visible?",
+       "options": [
+        "The whole city speaks with one voice",
+        "An eyewitness poll of all households",
+        "The new ruler's account invokes a Babylonian god",
+        "An impartial census of political opinion"
+       ],
+       "answer": 2,
+       "explain": "The caption identifies the royal perspective and the local religious reference.",
+       "objectiveId": "history.cyrus.voice",
+       "questionId": "h8.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A historian wants to learn how a workshop owner experienced the conquest. Which source would most usefully complement the cylinder?",
+       "options": [
+        "A second modern photograph of it",
+        "An enlarged view of the same royal claim",
+        "A measurement of its diameter",
+        "Independent contemporary records from people or institutions in the city"
+       ],
+       "answer": 3,
+       "explain": "Other perspectives can test what the royal account leaves unanswered.",
+       "objectiveId": "history.cyrus.voice",
+       "questionId": "h8.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "An inscription can be valuable evidence even if its author intended to persuade.",
+       "answer": true,
+       "explain": "The attempt to persuade can itself reveal the ruler's intended message.",
+       "objectiveId": "history.cyrus.voice",
+       "questionId": "h8.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which sequence fits the artifact's historical setting?",
+       "options": [
+        "Cyrus conquers Babylon, then his rule is presented in a Babylonian foundation text",
+        "Cyrus commissions his own victory text before capturing the city",
+        "A private trader composes the foundation deposit as a cargo receipt",
+        "The community first conducts a public ballot and records the tally on the cylinder"
+       ],
+       "answer": 0,
+       "explain": "The object presents royal legitimacy in the aftermath of conquest.",
+       "objectiveId": "history.cyrus.context",
+       "questionId": "h8.r3"
+      }
+     ]
+    },
+    {
+     "id": "h9",
+     "title": "Climb the stairs at Persepolis",
+     "icon": "building.columns",
+     "hook": "Around 518 BCE Darius began building on a great terrace at Persepolis. Before a visitor spoke to anyone in the palace, the architecture was already making an introduction.",
+     "outro": "An audience hall can tell a political story before anyone takes the floor.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A stage for the court",
+       "body": "Persepolis was an Achaemenid royal center built on a monumental terrace. Darius I began the project, and later rulers continued it.",
+       "source": {
+        "label": "UNESCO, Persepolis",
+        "url": "https://whc.unesco.org/pg.cfm?cid=31&id_site=114"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What does the scale of the terrace most directly establish?",
+       "options": [
+        "The opinion of every subject",
+        "The exact tax paid by each province",
+        "An ability to organize a substantial royal building project",
+        "That the entire empire used stone houses"
+       ],
+       "answer": 2,
+       "explain": "Monumental construction required organized resources and labor.",
+       "objectiveId": "history.persepolis.evidence",
+       "questionId": "h9.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "People in procession",
+       "body": "Reliefs show delegations bearing gifts before the royal court. The images arrange many peoples within a single ordered imperial scene.",
+       "source": {
+        "label": "UNESCO, Persepolis",
+        "url": "https://whc.unesco.org/pg.cfm?cid=31&id_site=114"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match what a visitor studies to the kind of evidence",
+       "pairs": [
+        [
+         "Terrace",
+         "Scale and setting of construction"
+        ],
+        [
+         "Delegation reliefs",
+         "Visual representation of subject peoples"
+        ],
+        [
+         "A ruler's court",
+         "Political setting of the display"
+        ]
+       ],
+       "explain": "Architecture, imagery and audience help explain the intended effect.",
+       "objectiveId": "history.persepolis.evidence",
+       "questionId": "h9.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "The orderly appearance of delegations in a relief establishes that relations everywhere in the empire were always harmonious.",
+       "answer": false,
+       "explain": "A court display represents an imperial vision of order.",
+       "objectiveId": "history.persepolis.voice",
+       "questionId": "h9.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which observation would best support an argument about how diversity was depicted?",
+       "options": [
+        "The foundation height beneath the central palace",
+        "The sequence of Achaemenid kings",
+        "The dimensions of the terrace alone",
+        "Differences in dress and gifts among carved delegations"
+       ],
+       "answer": 3,
+       "explain": "Visible details in the reliefs bear on how the delegations were represented.",
+       "objectiveId": "history.persepolis.voice",
+       "questionId": "h9.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A reader wants an independent account of one delegation's journey. Which would add a new perspective?",
+       "options": [
+        "A second tracing of the same relief",
+        "An account produced by members of that delegation",
+        "A close-up of the palace stair alone",
+        "A modern replica of the same image"
+       ],
+       "answer": 1,
+       "explain": "A record from the visitors could complement the court's depiction.",
+       "objectiveId": "history.persepolis.voice",
+       "questionId": "h9.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A royal building and a royal inscription can both express claims about political authority.",
+       "answer": true,
+       "explain": "Patrons can communicate through arrangement and imagery as well as words.",
+       "objectiveId": "history.persepolis.voice",
+       "questionId": "h9.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which place belongs beside Darius and the Achaemenid royal terrace on a map?",
+       "options": [
+        "Uruk",
+        "Caral",
+        "Persepolis",
+        "Hierakonpolis"
+       ],
+       "answer": 2,
+       "explain": "Persepolis is the royal center associated with this building project.",
+       "objectiveId": "history.persepolis.setting",
+       "questionId": "h9.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "h9.r4",
+       "objectiveId": "history.persepolis.evidence",
+       "prompt": "Which feature at Persepolis would you measure to study how much space the builders prepared for royal buildings?",
+       "options": [
+        "The number of figures carved on a single stair",
+        "The extent of the constructed terrace",
+        "The height of a gift shown in a relief"
+       ],
+       "answer": 1,
+       "explain": "The terrace gives physical evidence for the scale of the building project."
+      }
+     ]
+    },
+    {
+     "id": "h10",
+     "title": "A vote on a potsherd",
+     "icon": "square.and.pencil",
+     "hook": "In classical Athens, a citizen could scratch a name onto a broken piece of pottery. An archaeologist who finds that shard has a vote in hand. Does it reveal the result?",
+     "outro": "One vote survives. The outcome belongs to a different level of evidence.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A ballot made from a broken pot",
+       "body": "An ostrakon was a potsherd that could be used to cast a vote in an ostracism. Citizens wrote names on the fragments, examples of which survive from Athens.",
+       "source": {
+        "label": "University of Reading, Athenian voting",
+        "url": "https://collections.reading.ac.uk/ure-musuem/wp-content/uploads/sites/4/2020/06/Government_Ure_UoR.pdf#page=1"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A single inscribed shard bears a politician's name. What is the strongest immediate inference in its voting context?",
+       "options": [
+        "He certainly went into exile",
+        "He won an election",
+        "Every citizen opposed him",
+        "His name appears on an ostracism ballot"
+       ],
+       "answer": 3,
+       "explain": "The fragment supplies evidence of a named individual on a ballot.",
+       "objectiveId": "history.athens.ballots",
+       "questionId": "h10.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "What was at stake?",
+       "body": "Ostracism could send a person away from Athens for ten years. The surviving name on one object cannot tell us whether enough votes were cast against that person.",
+       "source": {
+        "label": "Berkeley Law, Athenian ostracism",
+        "url": "https://www.law.berkeley.edu/archive/files/Precautionary_Constitutionalism_in_Ancient_Athens.pdf#page=9"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the scale of evidence",
+       "pairs": [
+        [
+         "One named ostrakon",
+         "A surviving individual ballot"
+        ],
+        [
+         "A group of inscribed sherds",
+         "A sample of names that appears in the find"
+        ],
+        [
+         "An independently documented exile",
+         "Evidence about an outcome"
+        ]
+       ],
+       "explain": "Counting surviving objects and establishing a historical result are different tasks.",
+       "objectiveId": "history.athens.sample",
+       "questionId": "h10.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "An ostracism ballot bears the name of the person a voter wanted sent away.",
+       "answer": true,
+       "explain": "It names the target of the proposed exile.",
+       "objectiveId": "history.athens.ballots",
+       "questionId": "h10.q3"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Why be cautious about reconstructing a full tally from one excavated group?",
+       "options": [
+        "The sherds document a proposal rather than the identity of any nominee",
+        "Recovered ballots can be an incomplete sample",
+        "Their findspot automatically identifies the date of exile",
+        "Each surviving name must represent a separate year"
+       ],
+       "answer": 1,
+       "explain": "Archaeological survival and recovery can leave only part of the original population.",
+       "objectiveId": "history.athens.sample",
+       "questionId": "h10.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "What is the ordinary object being reused as a ballot?",
+       "options": [
+        "A clay grain tablet",
+        "A seal made of steatite",
+        "A piece of broken pottery",
+        "A stone treaty inscription"
+       ],
+       "answer": 2,
+       "explain": "An ostrakon is a potsherd.",
+       "objectiveId": "history.athens.ballots",
+       "questionId": "h10.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Repeated appearances of a name across a surviving sample are meaningful even if the total vote is unknown.",
+       "answer": true,
+       "explain": "A sample can document recurrence without proving a final tally.",
+       "objectiveId": "history.athens.sample",
+       "questionId": "h10.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which exhibit question takes a learner one step beyond “whose name is this”?",
+       "options": [
+        "Can I recognize the same letters in a second photograph?",
+        "Can I make a more legible drawing of this name?",
+        "Which letters of the name are easiest to read?",
+        "What other evidence would show whether exile followed?"
+       ],
+       "answer": 3,
+       "explain": "That question connects the surviving vote to the larger historical outcome.",
+       "objectiveId": "history.athens.sample",
+       "questionId": "h10.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rulers-instructions",
+   "title": "Three rulers leave instructions",
+   "blurb": "A pillar, a measuring scoop and a stone in three scripts",
+   "lessons": [
+    {
+     "id": "h11",
+     "title": "Read the pillar at Lumbini",
+     "icon": "mappin",
+     "hook": "One place, two events centuries apart. At Lumbini, an emperor left a message about the birth of someone he had never met. Which event could he speak for himself about?",
+     "outro": "A date on a monument can belong to the visitor as well as to the story he came to honor.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A ruler makes a pilgrimage",
+       "body": "In the third century BCE, Ashoka, emperor of the Mauryan Empire, visited Lumbini in present-day Nepal. An inscription on a stone pillar records his visit and identifies Lumbini as the birthplace of the Buddha.",
+       "source": {
+        "label": "UNESCO, Lumbini",
+        "url": "https://whc.unesco.org/en/list/666/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which entry belongs on a map of Ashoka's own travels?",
+       "options": [
+        "The Buddha visits the Mauryan court",
+        "Ashoka visits Lumbini",
+        "Ashoka witnesses the Buddha's birth",
+        "The Buddha dedicates Ashoka's pillar"
+       ],
+       "answer": 1,
+       "objectiveId": "history.lumbini.visit",
+       "questionId": "h11.q1",
+       "explain": "The inscription records the emperor's visit to a place already associated with the Buddha."
+      },
+      {
+       "kind": "concept",
+       "title": "Read the date twice",
+       "body": "UNESCO dates the pillar to 249 BCE. That date anchors a moment when a ruler publicly honored the birthplace. The birth commemorated there belonged to an earlier time.",
+       "source": {
+        "label": "UNESCO, Lumbini",
+        "url": "https://whc.unesco.org/en/list/666/"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Put the commemoration in sequence",
+       "items": [
+        "The birth remembered at Lumbini",
+        "Ashoka visits the sacred site",
+        "A historian reads the surviving account of his visit"
+       ],
+       "objectiveId": "history.evidence.commemoration",
+       "questionId": "h11.q2",
+       "explain": "The remembered event precedes the royal pilgrimage, and the inscription survives both."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which museum caption makes the strongest claim the pillar itself supports?",
+       "options": [
+        "A calendar kept by the Buddha's family",
+        "A register of all visitors to Lumbini",
+        "Royal recognition of Lumbini as a birthplace in Ashoka's time",
+        "An eyewitness account of the birth"
+       ],
+       "answer": 2,
+       "objectiveId": "history.evidence.commemoration",
+       "questionId": "h11.q3",
+       "explain": "The monument shows what the site meant when Ashoka visited it."
+      },
+      {
+       "kind": "tf",
+       "statement": "Present-day Nepal and the Mauryan Empire can both appear on a label for this pillar.",
+       "answer": true,
+       "objectiveId": "history.lumbini.visit",
+       "questionId": "h11.q4",
+       "explain": "One locates the site today. The other identifies the visiting emperor's historical setting."
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A draft label gives 249 BCE as the Buddha's birth year because that date appears in the object's catalogue. Which edit is justified?",
+       "options": [
+        "Use 249 BCE for both events",
+        "Move the inscription to the year of the birth",
+        "Remove the emperor from the label",
+        "Attach 249 BCE to the pillar"
+       ],
+       "answer": 3,
+       "objectiveId": "history.evidence.commemoration",
+       "questionId": "h11.r1",
+       "explain": "The catalogue dates the monument. Dating the birth requires separate evidence."
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the people and place to their roles",
+       "pairs": [
+        [
+         "Ashoka",
+         "Mauryan visitor"
+        ],
+        [
+         "Lumbini",
+         "Sacred place in present-day Nepal"
+        ],
+        [
+         "The Buddha",
+         "Person whose birth the inscription recalls"
+        ]
+       ],
+       "objectiveId": "history.lumbini.visit",
+       "questionId": "h11.r2",
+       "explain": "The emperor visited the place associated with the Buddha's birth."
+      },
+      {
+       "kind": "tf",
+       "statement": "A later monument can be direct evidence for what people publicly commemorated when they erected it.",
+       "answer": true,
+       "objectiveId": "history.evidence.commemoration",
+       "questionId": "h11.r3",
+       "explain": "Its own moment of commemoration is part of the history it preserves."
+      }
+     ]
+    },
+    {
+     "id": "h12",
+     "title": "One weight across Qin China",
+     "icon": "scalemass",
+     "hook": "A bronze scoop was already years old when someone carved a new decree into its side in 221 BCE. Why keep the old scoop when an emperor had just ordered new standards?",
+     "outro": "A new rule left a fresh mark on an old tool.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "One empire, one measure",
+       "body": "In 221 BCE the Qin ruler unified rival states and became the First Emperor. The government standardized weights and measures. A common unit let officials compare amounts of grain recorded in different places.",
+       "source": {
+        "label": "National Museum of China, Qin weights and measures",
+        "url": "https://en.chnmuseum.cn/collections_577/collection_highlights_608/artifacts_handed___down_from_ancient_times_612/202008/t20200811_246886.html"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Two districts each report ten measures of grain. What must be true before the totals can be compared directly?",
+       "options": [
+        "Both shipments left on the same day",
+        "A measure represents the same quantity in both districts",
+        "Both clerks used the same ink",
+        "The grain had the same selling price"
+       ],
+       "answer": 1,
+       "objectiveId": "history.qin.standard",
+       "questionId": "h12.q1",
+       "explain": "The same numeral can describe different quantities when local units differ."
+      },
+      {
+       "kind": "concept",
+       "title": "An old scoop passes inspection",
+       "body": "A bronze scoop from a Qin palace treasury had its capacity marked before unification. Officials later added the emperor's certification in small seal script. Standardizing measures and official writing could leave traces on the same tool.",
+       "source": {
+        "label": "University of Hamburg, an inscribed Qin measure",
+        "url": "https://www.csmc.uni-hamburg.de/publications/aom/007-en.html"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Reconstruct the life of this scoop",
+       "items": [
+        "The scoop is made",
+        "The treasury records its capacity on it",
+        "The new imperial certification is added"
+       ],
+       "objectiveId": "history.qin.certification",
+       "questionId": "h12.q2",
+       "explain": "The tool and its earlier markings predate the empire-wide certification."
+      },
+      {
+       "kind": "tf",
+       "statement": "The imperial inscription establishes that this particular scoop was newly cast in 221 BCE.",
+       "answer": false,
+       "objectiveId": "history.qin.certification",
+       "questionId": "h12.q3",
+       "explain": "An existing measure that met the standard could be certified and kept."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What could a common weight settle for two merchants even if they still disagreed about price?",
+       "options": [
+        "How much profit each deserved",
+        "Who owned the next shipment",
+        "Whether the stated weight meant the same amount",
+        "How quickly the goods would sell"
+       ],
+       "answer": 2,
+       "objectiveId": "history.qin.standard",
+       "questionId": "h12.q4",
+       "explain": "Standard units make quantities comparable. Prices are a separate matter."
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Which feature most directly connects the surviving scoop to the imperial standardization order?",
+       "options": [
+        "The color of the metal",
+        "The shape of its handle",
+        "Its modern display case",
+        "The certification cut into its side"
+       ],
+       "answer": 3,
+       "objectiveId": "history.qin.certification",
+       "questionId": "h12.r1",
+       "explain": "The inscription links this tool to the decree."
+      },
+      {
+       "kind": "tf",
+       "statement": "Using the same written symbol for a unit guarantees equal quantities even if the two physical measures differ in size.",
+       "answer": false,
+       "objectiveId": "history.qin.standard",
+       "questionId": "h12.r2",
+       "explain": "Standard writing helps readers recognize a label. The measures themselves must also agree."
+      },
+      {
+       "kind": "match",
+       "prompt": "Sort three clues found on the Qin scoop",
+       "pairs": [
+        [
+         "Capacity mark",
+         "Amount the scoop was made to hold"
+        ],
+        [
+         "Treasury mark",
+         "Institution associated with the tool"
+        ],
+        [
+         "Imperial certification",
+         "Recognition under the new standard"
+        ]
+       ],
+       "objectiveId": "history.qin.certification",
+       "questionId": "h12.r3",
+       "explain": "Different inscriptions document different parts of the object's working life."
+      }
+     ]
+    },
+    {
+     "id": "h13",
+     "title": "The stone with three scripts",
+     "icon": "text.book.closed",
+     "hook": "A broken stone has three panels of writing. A scholar can read the Greek panel. How much does that help with the two Egyptian panels above it?",
+     "outro": "One known version gave scholars a way into two unfamiliar scripts.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A decree for a king",
+       "body": "In 196 BCE Egyptian priests issued a decree honoring King Ptolemy V. The Rosetta Stone preserves a copy. The decree called for copies to be displayed in temples.",
+       "source": {
+        "label": "British Museum, Hieroglyphs exhibition guide",
+        "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=22"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A curator must label the speaker and the honoree. Which pairing fits?",
+       "options": [
+        "Ptolemy V speaks about his priests",
+        "Egyptian priests honor Ptolemy V",
+        "Greek scholars honor an Egyptian translator",
+        "A temple architect honors the stonecutters"
+       ],
+       "answer": 1,
+       "objectiveId": "history.rosetta.decree",
+       "questionId": "h13.q1",
+       "explain": "The priests issued the decree. Ptolemy V was the king it honored."
+      },
+      {
+       "kind": "concept",
+       "title": "Three scripts, two languages",
+       "body": "Hieroglyphic and Demotic writing both recorded Egyptian. The third version used Greek. Because scholars could read Greek, they could compare versions of the same decree for clues to the Egyptian signs.",
+       "source": {
+        "label": "British Museum, Hieroglyphs exhibition guide",
+        "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=22"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Place each script beside its role on the stone",
+       "pairs": [
+        [
+         "Hieroglyphic",
+         "Egyptian written in monumental signs"
+        ],
+        [
+         "Demotic",
+         "Egyptian written in a cursive script"
+        ],
+        [
+         "Greek",
+         "The version scholars could already read"
+        ]
+       ],
+       "objectiveId": "history.rosetta.scripts",
+       "questionId": "h13.q2",
+       "explain": "Two Egyptian writing systems and one Greek text account for the three panels."
+      },
+      {
+       "kind": "tf",
+       "statement": "The Greek section would have been just as useful for decipherment if it had described an unrelated shipment of grain.",
+       "answer": false,
+       "objectiveId": "history.rosetta.scripts",
+       "questionId": "h13.q3",
+       "explain": "Knowing the versions express the same decree gives the reader a basis for comparison."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What does the instruction to set up copies in temples reveal?",
+       "options": [
+        "Which visitors could read all three scripts",
+        "How many copies survive today",
+        "Where the decree was meant to reach an audience",
+        "Who carved every surviving sign"
+       ],
+       "answer": 2,
+       "objectiveId": "history.rosetta.decree",
+       "questionId": "h13.q4",
+       "explain": "An instruction establishes the intended setting, even when the full distribution record is lost."
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A catalogue counts three languages because it sees three scripts. Which correction fits the stone?",
+       "options": [
+        "One language in three scripts",
+        "Three languages in two scripts",
+        "Two languages in three scripts",
+        "Three unrelated texts in one language"
+       ],
+       "answer": 2,
+       "objectiveId": "history.rosetta.scripts",
+       "questionId": "h13.r1",
+       "explain": "Hieroglyphic and Demotic both represent Egyptian here. Greek supplies the second language."
+      },
+      {
+       "kind": "tf",
+       "statement": "The year 196 BCE dates the priests' decree, even though decipherment happened much later.",
+       "answer": true,
+       "objectiveId": "history.rosetta.decree",
+       "questionId": "h13.r2",
+       "explain": "The ancient decree and the later work of reading it are separate events."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A royal name is recognizable in the Greek passage. What is the most useful next move?",
+       "options": [
+        "Count every sign as one Greek letter",
+        "Compare groups of signs where the other versions refer to the king",
+        "Assume the two Egyptian panels are identical in spelling",
+        "Translate all three sections independently from their lengths"
+       ],
+       "answer": 1,
+       "objectiveId": "history.rosetta.scripts",
+       "questionId": "h13.r3",
+       "explain": "A known reference gives a possible correspondence to test against other passages."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daily-life",
+   "title": "Windows into ancient daily life",
+   "blurb": "A silk banner and a Pompeii bakery",
+   "lessons": [
+    {
+     "id": "h14",
+     "title": "A painting above Lady Dai",
+     "icon": "paintpalette",
+     "hook": "A T-shaped piece of painted silk lay face down over a coffin. Hang it on a museum wall and you can see its colors. What would the wall label need to tell you about its first home?",
+     "outro": "The coffin belongs in the story of the painting.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The silk over the coffin",
+       "body": "In the second century BCE, a Han noblewoman known as Xin Zhui, or Lady Dai, was buried at Mawangdui near Changsha in China. Archaeologists found the painted banner over her innermost coffin.",
+       "source": {
+        "label": "Smarthistory, the tomb of Lady Dai",
+        "url": "https://smarthistory.org/tomb-of-lady-dai"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which detail gives the strongest clue to the banner's role in a funeral?",
+       "options": [
+        "Its present display height",
+        "Its width across the top",
+        "Its placement directly over the innermost coffin",
+        "The number of colors that survive"
+       ],
+       "answer": 2,
+       "objectiveId": "history.archaeology.context",
+       "questionId": "h14.q1",
+       "explain": "Where the banner lay connects it to the burial of a particular person."
+      },
+      {
+       "kind": "concept",
+       "title": "Look from earth toward the sky",
+       "body": "The painter arranged scenes in bands, one above another. Human figures occupy part of the banner, with a celestial realm above them. Scholars have read the arrangement as a journey between worlds.",
+       "source": {
+        "label": "Smarthistory, the tomb of Lady Dai",
+        "url": "https://smarthistory.org/tomb-of-lady-dai"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Distinguish three kinds of description",
+       "pairs": [
+        [
+         "Painted silk",
+         "What the banner is made of"
+        ],
+        [
+         "One scene above another",
+         "How the imagery is arranged"
+        ],
+        [
+         "A journey to the celestial realm",
+         "An interpretation of the design"
+        ]
+       ],
+       "objectiveId": "history.dai.imagery",
+       "questionId": "h14.q2",
+       "explain": "A material, a layout and a reading of the scene answer different questions."
+      },
+      {
+       "kind": "tf",
+       "statement": "One noblewoman's elaborate burial is enough evidence that all Han households used a painted silk banner.",
+       "answer": false,
+       "objectiveId": "history.archaeology.context",
+       "questionId": "h14.q3",
+       "explain": "This burial shows what was provided for Lady Dai. A claim about other households needs evidence from other burials."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "An illustrator redraws the scenes in a single horizontal row. Which clue to meaning gets lost?",
+       "options": [
+        "The name of the city near the tomb",
+        "The placement of the celestial realm above the human figures",
+        "The century of the burial",
+        "The material of the original coffin"
+       ],
+       "answer": 1,
+       "objectiveId": "history.dai.imagery",
+       "questionId": "h14.q4",
+       "explain": "Vertical placement is part of the painter's composition."
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Which catalogue detail would best help a historian reconnect a detached piece of burial art with its original use?",
+       "options": [
+        "Its auction estimate",
+        "Its frame dimensions",
+        "The year of its latest photograph",
+        "The excavation record showing its position in the tomb"
+       ],
+       "answer": 3,
+       "objectiveId": "history.archaeology.context",
+       "questionId": "h14.r1",
+       "explain": "Find position can connect an object with a coffin, room or other grave goods."
+      },
+      {
+       "kind": "tf",
+       "statement": "A photograph can establish that scenes are stacked even when two viewers disagree about what the arrangement meant.",
+       "answer": true,
+       "objectiveId": "history.dai.imagery",
+       "questionId": "h14.r2",
+       "explain": "The layout is observable. Its significance requires interpretation."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which museum label makes clear where interpretation begins?",
+       "options": [
+        "The banner was made of silk",
+        "The painting is T-shaped",
+        "The arrangement may evoke a passage between worlds",
+        "The upper scenes sit above the lower ones"
+       ],
+       "answer": 2,
+       "objectiveId": "history.dai.imagery",
+       "questionId": "h14.r3",
+       "explain": "A passage between worlds is a reading of the imagery. The other labels describe visible features."
+      }
+     ]
+    },
+    {
+     "id": "h15",
+     "title": "An ordinary street stops",
+     "icon": "building.2",
+     "hook": "At Pompeii, four millstones stood in a room with an oven at the back of the building. Imagine the roof is gone and the workers' names are lost. What part of their day can you still reconstruct?",
+     "outro": "Start with what the workers left in the room. Then look for the parts of their lives the room cannot tell you.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A town under volcanic debris",
+       "body": "In 79 CE Vesuvius buried Pompeii and Herculaneum near the Bay of Naples. Excavation at Pompeii exposed streets, homes and workplaces. Their positions help historians reconstruct how people used the city.",
+       "source": {
+        "label": "UNESCO, Pompeii and Herculaneum",
+        "url": "https://whc.unesco.org/en/list/829/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What can a plan of an excavated Pompeian block show most directly?",
+       "options": [
+        "Exactly how many customers came each morning",
+        "Where a workplace stood in relation to the street and homes",
+        "The price customers paid on the last day",
+        "The name of each worker on the block"
+       ],
+       "answer": 1,
+       "objectiveId": "history.archaeology.context",
+       "questionId": "h15.q1",
+       "explain": "A plan preserves the spatial relationships between buildings and streets."
+      },
+      {
+       "kind": "concept",
+       "title": "Follow the grain",
+       "body": "One Pompeian building held large stone mills for grinding grain and an oven for baking bread. Taken together, those fittings let us reconstruct a sequence of work, even without a written account from the baker.",
+       "source": {
+        "label": "Pompeii Archaeological Park, excavation guide",
+        "url": "https://pompeiisites.org/wp-content/uploads/A-Guide-to-the-Pompeii-Excavations-2.pdf#page=62"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Put the bakery's work in order",
+       "items": [
+        "Grind grain into flour",
+        "Use the flour to make dough",
+        "Bake the dough in the oven"
+       ],
+       "objectiveId": "history.pompeii.work",
+       "questionId": "h15.q2",
+       "explain": "The millstones and oven preserve evidence for the first and last steps."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which find would give the best independent evidence of the price charged for a loaf?",
+       "options": [
+        "The oven's opening width",
+        "A count of the surviving mills",
+        "The length of the street",
+        "A contemporary sale record naming the loaf and its price"
+       ],
+       "answer": 3,
+       "objectiveId": "history.pompeii.work",
+       "questionId": "h15.q3",
+       "explain": "The equipment shows how workers could make bread. A priced sale record would address what it sold for."
+      },
+      {
+       "kind": "tf",
+       "statement": "Finding the oven and millstones together supports a stronger claim about this room's use than finding a loose millstone with no recorded location.",
+       "answer": true,
+       "objectiveId": "history.archaeology.context",
+       "questionId": "h15.q4",
+       "explain": "The combination and placement help connect the equipment to one workplace."
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Match each source to the question it can answer most directly",
+       "pairs": [
+        [
+         "Millstones",
+         "How could workers grind the grain?"
+        ],
+        [
+         "Built-in oven",
+         "Where could they bake the dough?"
+        ],
+        [
+         "A surviving sales tally",
+         "How many sales did the seller record?"
+        ]
+       ],
+       "objectiveId": "history.pompeii.work",
+       "questionId": "h15.r1",
+       "explain": "Each source preserves a different part of the bakery's working day."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "An archive has two photographs of a Roman millstone. Which extra detail makes one more useful for reconstructing a particular bakery?",
+       "options": [
+        "A larger print size",
+        "A more recent frame",
+        "The recorded building and room where it was found",
+        "A darker background"
+       ],
+       "answer": 2,
+       "objectiveId": "history.archaeology.context",
+       "questionId": "h15.r2",
+       "explain": "A findspot lets historians place the tool alongside the site's other evidence."
+      },
+      {
+       "kind": "tf",
+       "statement": "Four surviving mills establish exactly how many loaves this bakery sold on its final day.",
+       "answer": false,
+       "objectiveId": "history.pompeii.work",
+       "questionId": "h15.r3",
+       "explain": "Equipment gives clues about production. Actual daily sales require a different record."
+      }
+     ]
+    },
+    {
+     "id": "h16",
+     "title": "A loan crosses the Indian Ocean",
+     "icon": "ferry",
+     "hook": "Turn over a scrap of papyrus from the second century CE. On one side a merchant promises to move goods. On the other, someone has worked out what cargo was worth. Why did a lender care where the goods went?",
+     "outro": "The goods crossed water and desert. The lender's claim followed them on paper.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A loan behind the voyage",
+       "body": "The Muziris papyrus preserves part of a Greek agreement tied to trade between India and Roman Egypt. The merchant refers to a separate loan for the voyage to Muziris. The cargo served as security if the debt went unpaid.",
+       "source": {
+        "label": "Oxford Classical Dictionary, Muziris papyrus",
+        "url": "https://academic.oup.com/edited-volume/61673/chapter-abstract/550528330"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Why would the lender want authority over the cargo if the merchant missed the repayment date?",
+       "options": [
+        "To steer the ship on its return journey",
+        "To recover money owed from the goods pledged for the loan",
+        "To set the tax rate at Alexandria",
+        "To certify that every item had been sold"
+       ],
+       "answer": 1,
+       "objectiveId": "history.muziris.security",
+       "questionId": "h16.q1",
+       "explain": "Security gives the lender a claim against property if the borrower fails to repay."
+      },
+      {
+       "kind": "concept",
+       "title": "Read the verbs on each side",
+       "body": "The merchant promises to carry goods across the Egyptian desert to Koptos and then down the Nile to Alexandria. The reverse records cargo values. A promised journey and a calculation answer different questions.",
+       "source": {
+        "label": "Muziris papyrus, D. Rathbone translation",
+        "url": "https://www.attalus.org/docs/select1/p187A.html"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Trace the Egyptian leg as the merchant promised to carry it out",
+       "items": [
+        "Carry the goods across the desert",
+        "Place them in the warehouses at Koptos",
+        "Load them for the river journey to Alexandria"
+       ],
+       "objectiveId": "history.muziris.records",
+       "questionId": "h16.q2",
+       "explain": "Koptos links the overland leg to the river leg in the written agreement."
+      },
+      {
+       "kind": "tf",
+       "statement": "Listing goods as security tells us the merchant actually failed to repay the loan.",
+       "answer": false,
+       "objectiveId": "history.muziris.security",
+       "questionId": "h16.q3",
+       "explain": "A default clause explains what may happen. The borrower's eventual payment history needs separate evidence."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which question would send you to the figures on the reverse first?",
+       "options": [
+        "Who could claim security after default?",
+        "Where did the merchant promise to load the riverboat?",
+        "What value was assigned to the listed cargo?",
+        "Who agreed to arrange the desert crossing?"
+       ],
+       "answer": 2,
+       "objectiveId": "history.muziris.records",
+       "questionId": "h16.q4",
+       "explain": "The figures value goods. The promises and remedies belong to the agreement."
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Put each part of the deal beside its role",
+       "pairs": [
+        [
+         "Merchant",
+         "Undertakes to transport the goods"
+        ],
+        [
+         "Financier",
+         "Has a claim if the loan goes unpaid"
+        ],
+        [
+         "Pledged cargo",
+         "Property backing the debt"
+        ]
+       ],
+       "objectiveId": "history.muziris.security",
+       "questionId": "h16.r1",
+       "explain": "Transporting, financing and securing the voyage are distinct roles."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A caption says the contract proves the goods arrived on schedule. Which record would best test that claim?",
+       "options": [
+        "Another copy of the transport promise",
+        "An estimate of the cargo's value",
+        "A list of penalties for delay",
+        "A dated receipt for these goods at destination"
+       ],
+       "answer": 3,
+       "objectiveId": "history.muziris.records",
+       "questionId": "h16.r2",
+       "explain": "A receipt can document arrival. The agreement records planned movement."
+      },
+      {
+       "kind": "tf",
+       "statement": "The Greek text can document trade with India without establishing what language every sailor spoke.",
+       "answer": true,
+       "objectiveId": "history.muziris.records",
+       "questionId": "h16.r3",
+       "explain": "The language used for one written deal does not identify every participant's spoken language."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "faith",
+   "title": "Faith changes the public landscape",
+   "blurb": "A toleration order, a royal coin and a rebuilt dome",
+   "lessons": [
+    {
+     "id": "h17",
+     "title": "The property clause",
+     "icon": "building.columns",
+     "hook": "Imagine a community in 313 CE: it may worship openly again, but someone else now owns its meeting place. Read the next clause before telling its members where they can meet.",
+     "outro": "Permission could be announced in a sentence. Getting a building back took another instruction.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Who could choose?",
+       "body": "In 313 the emperors Constantine and Licinius agreed on the policy commonly called the Edict of Milan. It allowed Christians and others to follow their chosen religion.",
+       "source": {
+        "label": "Fordham, the 313 agreement in translation",
+        "url": "https://sourcebooks.fordham.edu/source/edict-milan.asp"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which notice stays closest to the 313 agreement?",
+       "options": [
+        "Every subject must join a Christian congregation",
+        "Only officeholders may choose their religion",
+        "People may follow the religion they choose",
+        "Every community must worship in a single state building"
+       ],
+       "answer": 2,
+       "objectiveId": "history.milan.toleration",
+       "questionId": "h17.q1",
+       "explain": "The policy extends religious choice beyond a single group."
+      },
+      {
+       "kind": "concept",
+       "title": "Return the meeting place",
+       "body": "The instructions also dealt with property taken from Christian communities. Even a buyer who had paid for a former meeting place was directed to return it without charging the Christians for it.",
+       "source": {
+        "label": "Fordham, the 313 agreement in translation",
+        "url": "https://sourcebooks.fordham.edu/source/edict-milan.asp"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A buyer asks the congregation to reimburse his purchase price before he releases the meeting place. What does the clause require?",
+       "options": [
+        "Return the property without charging the congregation",
+        "Collect the full price from the congregation",
+        "Keep the building until a new church opens",
+        "Give the congregation a share of future rent"
+       ],
+       "answer": 0,
+       "objectiveId": "history.milan.property",
+       "questionId": "h17.q2",
+       "explain": "The text separates return of the property from any claim the holder might make to the authorities."
+      },
+      {
+       "kind": "tf",
+       "statement": "A town could allow Christian worship under the 313 policy while residents continued to practice other religions.",
+       "answer": true,
+       "objectiveId": "history.milan.toleration",
+       "questionId": "h17.q3",
+       "explain": "Permission to practice Christianity did not impose it on everyone."
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each record to the question it answers",
+       "pairs": [
+        [
+         "Imperial return clause",
+         "What were officials instructed to restore?"
+        ],
+        [
+         "Record of the prior confiscation",
+         "Which property had been taken?"
+        ],
+        [
+         "Receipt for the handover",
+         "Was possession actually transferred?"
+        ]
+       ],
+       "objectiveId": "history.milan.property",
+       "questionId": "h17.q4",
+       "explain": "A rule, a property history and a completed transfer are different pieces of evidence."
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A timeline labels 313 “Everyone must become Christian.” Which replacement fits the text?",
+       "options": [
+        "Christianity permitted only in Milan",
+        "Religious choice permitted, including Christianity",
+        "Christian worship restricted to private houses",
+        "Christianity adopted as the compulsory imperial faith"
+       ],
+       "answer": 1,
+       "objectiveId": "history.milan.toleration",
+       "questionId": "h17.r1",
+       "explain": "Constantine and Licinius authorized religious practice by Christians and others."
+      },
+      {
+       "kind": "tf",
+       "statement": "The restitution clause would concern only buildings that had never changed hands after confiscation.",
+       "answer": false,
+       "objectiveId": "history.milan.property",
+       "questionId": "h17.r2",
+       "explain": "It expressly addresses property that another holder had acquired."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A historian wants to know how quickly one town obeyed. What should she look for beside the imperial instruction?",
+       "options": [
+        "A second translation of its first sentence",
+        "A list of the emperors' titles",
+        "Local records dating the actual returns",
+        "A map of the road to Milan"
+       ],
+       "answer": 2,
+       "objectiveId": "history.milan.property",
+       "questionId": "h17.r3",
+       "explain": "The instruction sets a policy. Dated local actions can show how quickly it was carried out."
+      }
+     ]
+    },
+    {
+     "id": "h18",
+     "title": "A new symbol on a coin",
+     "icon": "circle.circle",
+     "hook": "A coin small enough for your palm carries a king's public message. Compare an early Aksumite coin with a later one of King Ezana. What has changed above the ruler?",
+     "outro": "A royal mint can announce a change of faith in the space above a portrait.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The mint in the Horn of Africa",
+       "body": "Aksum was a kingdom in the Horn of Africa that minted its own money. Some early Aksumite coins carry a crescent and disc. A coin could circulate those symbols far beyond the royal court.",
+       "source": {
+        "label": "British Museum via Smarthistory, Aksumite coins",
+        "url": "https://smarthistory.org/aksumite-coins/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "You are sorting early Aksumite designs from those associated with Ezana's Christian kingship. Which pair belongs in the earlier group?",
+       "options": [
+        "Cross inside a circle",
+        "Crescent and disc",
+        "Cross alone",
+        "Cross between two branches"
+       ],
+       "answer": 1,
+       "objectiveId": "history.aksum.symbols",
+       "questionId": "h18.q1",
+       "explain": "The crescent and disc appear on early issues before the change to Christian imagery."
+      },
+      {
+       "kind": "concept",
+       "title": "A king changes the design",
+       "body": "In the fourth century, coins of King Ezana came to bear a cross as the monarchy adopted Christianity. The change tells us something specific about the authority that issued the money. It leaves the beliefs of individual coin holders open.",
+       "source": {
+        "label": "British Museum via Smarthistory, Aksumite coins",
+        "url": "https://smarthistory.org/aksumite-coins/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A cross-bearing coin turns up in a merchant's purse. What can its design establish most directly?",
+       "options": [
+        "The merchant's religion",
+        "The faith of everyone in that market",
+        "The day the merchant converted",
+        "The issuing monarchy used a Christian symbol"
+       ],
+       "answer": 3,
+       "objectiveId": "history.aksum.inference",
+       "questionId": "h18.q2",
+       "explain": "The mint chose the design. A person could use the money for many reasons."
+      },
+      {
+       "kind": "tf",
+       "statement": "Comparing issues from before and after Ezana's conversion can reveal a change that a single undated coin cannot place in sequence.",
+       "answer": true,
+       "objectiveId": "history.aksum.symbols",
+       "questionId": "h18.q3",
+       "explain": "A dated sequence helps establish which motif appeared earlier."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Why place a religious symbol on a coin if a royal announcement could also be read aloud?",
+       "options": [
+        "It records who agreed with the announcement",
+        "People can encounter the royal design while exchanging money",
+        "It sets a uniform price for all goods",
+        "It gives the exact number of worshippers"
+       ],
+       "answer": 1,
+       "objectiveId": "history.aksum.inference",
+       "questionId": "h18.q4",
+       "explain": "Repeated transactions carry a design beyond its original place of issue."
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Connect the clues in the Aksumite sequence",
+       "pairs": [
+        [
+         "Crescent and disc",
+         "Motif on earlier issues"
+        ],
+        [
+         "Cross",
+         "Sign of the monarchy's Christian allegiance"
+        ],
+        [
+         "Ezana",
+         "King associated with the fourth-century change"
+        ]
+       ],
+       "objectiveId": "history.aksum.symbols",
+       "questionId": "h18.r1",
+       "explain": "The two motifs belong to the comparison. Ezana is the ruler whose issues help date the change."
+      },
+      {
+       "kind": "tf",
+       "statement": "Finding the same royal cross on a hundred coins amounts to a survey of a hundred people's beliefs.",
+       "answer": false,
+       "objectiveId": "history.aksum.inference",
+       "questionId": "h18.r2",
+       "explain": "It repeats the issuing authority's choice. Individual belief requires other evidence."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A gallery places the cross before the crescent and disc in its timeline of this change. What should be revised?",
+       "options": [
+        "Move Aksum out of the Horn of Africa",
+        "Identify both objects as Roman issues",
+        "Reverse the order of those two motifs",
+        "Move the change to the reign of Justinian"
+       ],
+       "answer": 2,
+       "objectiveId": "history.aksum.symbols",
+       "questionId": "h18.r3",
+       "explain": "The earlier motif preceded the Christian design on Ezana's coinage."
+      }
+     ]
+    },
+    {
+     "id": "h19",
+     "title": "Build a dome after a riot",
+     "icon": "building.columns",
+     "hook": "In 532, a church burned during a revolt in Constantinople. Five years later, visitors stood under the dome of its replacement and looked up. What had the emperor asked his designers to build?",
+     "outro": "The emperor commissioned a church. Its builders gave visitors a ceiling they described as heaven.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Rebuilding in the capital",
+       "body": "The Nika revolt destroyed the earlier Hagia Sophia in Constantinople, the Byzantine capital. Emperor Justinian ordered it rebuilt as a church. The new building opened in 537.",
+       "source": {
+        "label": "The Met, Hagia Sophia",
+        "url": "https://www.metmuseum.org/essays/hagia-sophia-532-37"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Arrange the milestones in Justinian's rebuilding project",
+       "items": [
+        "The earlier church burns during the revolt",
+        "Justinian orders a replacement",
+        "The new church opens to worshippers"
+       ],
+       "objectiveId": "history.sophia.rebuild",
+       "questionId": "h19.q1",
+       "explain": "The destruction in 532 prompted the commission. The inauguration followed in 537."
+      },
+      {
+       "kind": "concept",
+       "title": "Light beneath the dome",
+       "body": "Anthemius of Tralles and Isidore of Miletus designed the church. Windows near the foot of its great dome light the interior. Contemporary writers compared the dome to heaven.",
+       "source": {
+        "label": "The Met, Hagia Sophia",
+        "url": "https://www.metmuseum.org/essays/hagia-sophia-532-37"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match three contributions to the rebuilding story",
+       "pairs": [
+        [
+         "Justinian",
+         "Commissioned the replacement church"
+        ],
+        [
+         "Anthemius and Isidore",
+         "Designed the building"
+        ],
+        [
+         "Contemporary commentators",
+         "Described the dome's heavenly effect"
+        ]
+       ],
+       "objectiveId": "history.sophia.design",
+       "questionId": "h19.q2",
+       "explain": "Patronage, design and the response to a space leave different records."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which observation helps explain why the dome could look as though it floated?",
+       "options": [
+        "The date of the emperor's accession",
+        "Light entering around the dome's base",
+        "The number of earlier churches on the site",
+        "The city's distance from Rome"
+       ],
+       "answer": 1,
+       "objectiveId": "history.sophia.design",
+       "questionId": "h19.q3",
+       "explain": "Light at the base changes how clearly a visitor perceives the dome's support."
+      },
+      {
+       "kind": "tf",
+       "statement": "A label dating Justinian's building to 537 implies that this was the first church ever to stand on the site.",
+       "answer": false,
+       "objectiveId": "history.sophia.rebuild",
+       "questionId": "h19.q4",
+       "explain": "The opening date belongs to the replacement. An earlier church burned in the revolt."
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "An exhibition puts the Nika revolt and the opening of the rebuilt church in the same year. Which pair fixes the timeline?",
+       "options": [
+        "313 and 337",
+        "537 and 532",
+        "532 and 537",
+        "532 and 683"
+       ],
+       "answer": 2,
+       "objectiveId": "history.sophia.rebuild",
+       "questionId": "h19.r1",
+       "explain": "The revolt came in 532 and the inauguration followed five years later."
+      },
+      {
+       "kind": "tf",
+       "statement": "A writer's description of the dome as heaven is evidence about how the interior could be experienced.",
+       "answer": true,
+       "objectiveId": "history.sophia.design",
+       "questionId": "h19.r2",
+       "explain": "The image records an interpretation of the space. It is not a measurement of its structure."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A model reproduces the dome's outline but makes its ring of windows solid. Which historical effect is hardest to demonstrate with that model?",
+       "options": [
+        "The span between the dome's supports",
+        "The curve of the dome in profile",
+        "The height of the central space",
+        "The way daylight separates the dome visually from the space below"
+       ],
+       "answer": 3,
+       "objectiveId": "history.sophia.design",
+       "questionId": "h19.r3",
+       "explain": "A solid ring blocks the light that helped create that impression."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stone-paper",
+   "title": "A kingdom in stone, cities on paper and porcelain",
+   "blurb": "A Maya king's tomb and what came after",
+   "lessons": [
+    {
+     "id": "h20",
+     "title": "The staircase beneath a Maya temple",
+     "icon": "stairs",
+     "hook": "In 1952, excavators at Palenque reached a burial chamber beneath a temple. They had followed a staircase. Its destination takes us back to a Maya king who died in 683 CE.",
+     "outro": "A staircase gives the tomb an address. Carvings and texts help explain whose past was being remembered there.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Beneath the Temple of the Inscriptions",
+       "body": "Pakal ruled the Maya city of Palenque in present-day Mexico. After his death in 683 CE he was buried beneath the temple. A stairway connected the temple above with the chamber below.",
+       "source": {
+        "label": "Laura Filloy Nadal, Pakal el Grande",
+        "url": "https://secihti.mx/wp-content/uploads/publicaciones/2025/Filloy_Pakal_el_Grande_9786071683632.pdf#page=118"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which excavation detail most directly links the burial chamber to the temple overhead?",
+       "options": [
+        "A similar stone used in another local temple",
+        "The stairway connecting the two spaces",
+        "A carved motif also found elsewhere in the city",
+        "A king list recorded at a neighboring site"
+       ],
+       "answer": 1,
+       "objectiveId": "history.archaeology.context",
+       "questionId": "h20.q1",
+       "explain": "The physical connection establishes how the burial fits within the building."
+      },
+      {
+       "kind": "concept",
+       "title": "Two ways to remember a ruler",
+       "body": "Palenque's hieroglyphic texts record names, dates and dynastic events. The carved lid of Pakal's stone coffin represents the king in a symbolic scene. The text and image help answer different questions about how the court remembered him.",
+       "source": {
+        "label": "Smarthistory, Palenque",
+        "url": "https://smarthistory.org/palenque/"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Choose the record best suited to each question",
+       "pairs": [
+        [
+         "Translated royal inscription",
+         "Which event and date does the text record?"
+        ],
+        [
+         "Carved coffin lid",
+         "How was the ruler represented in the burial image?"
+        ],
+        [
+         "Excavation plan",
+         "How did the stairway reach the chamber?"
+        ]
+       ],
+       "objectiveId": "history.palenque.records",
+       "questionId": "h20.q2",
+       "explain": "Words, imagery and measured space offer different kinds of evidence."
+      },
+      {
+       "kind": "order",
+       "prompt": "Build a timeline that keeps the ancient ruler separate from his excavators",
+       "items": [
+        "Pakal rules at Palenque",
+        "Pakal dies in 683 CE",
+        "Archaeologists reach his tomb in 1952"
+       ],
+       "objectiveId": "history.palenque.records",
+       "questionId": "h20.q3",
+       "explain": "The modern excavation dates the rediscovery of the chamber. The burial belongs to the seventh century."
+      },
+      {
+       "kind": "tf",
+       "statement": "Moving the carved lid to a gallery without its findspot would make its original relationship to the temple harder to reconstruct.",
+       "answer": true,
+       "objectiveId": "history.archaeology.context",
+       "questionId": "h20.q4",
+       "explain": "Its recorded position preserves evidence beyond what is visible in the carving."
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A draft caption dates Pakal's funeral to 1952. Which event actually belongs to that year?",
+       "options": [
+        "The king's accession",
+        "The carving of the coffin lid",
+        "The excavators' arrival at the tomb",
+        "The founding of the Maya city"
+       ],
+       "answer": 2,
+       "objectiveId": "history.palenque.records",
+       "questionId": "h20.r1",
+       "explain": "Pakal died in 683. The twentieth-century date refers to archaeological work."
+      },
+      {
+       "kind": "tf",
+       "statement": "A dated inscription can help place a ruler in a sequence even when scholars debate how to interpret a carved scene.",
+       "answer": true,
+       "objectiveId": "history.palenque.records",
+       "questionId": "h20.r2",
+       "explain": "The two sources answer different questions and can be evaluated separately."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "If the team had photographed only the lid, what useful evidence would a plan of the tomb add?",
+       "options": [
+        "A translation of every glyph",
+        "The exact meaning of each carved figure",
+        "The king's preferred title",
+        "The position of the coffin relative to the entrance and stairway"
+       ],
+       "answer": 3,
+       "objectiveId": "history.archaeology.context",
+       "questionId": "h20.r3",
+       "explain": "A plan preserves spatial relationships that an isolated image cannot show."
+      }
+     ]
+    },
+    {
+     "id": "h21",
+     "title": "Draw a capital from scratch",
+     "icon": "circle.circle",
+     "hook": "Atlas gives you a compass, a blank map and the Tigris. In 762, the Abbasid ruler al-Mansur chose a site beside that river for a new capital. Where does the first circle go?",
+     "outro": "Keep the circle on your map. It marks where the court began, even after Baghdad grew past it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Put the court at the center",
+       "body": "Al-Mansur founded Baghdad in what is now Iraq. The palace stood near the center of the planned circular enclosure, beside the mosque.",
+       "source": {
+        "label": "Islam Museum, Baghdad’s round-city plan",
+        "url": "https://www.islam.museum/en/invention/round-city-baghdad/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.baghdad.plan",
+       "prompt": "You are shading the seat of Abbasid government on the founding plan. Which feature belongs at its center?",
+       "options": [
+        "A harbor at the mouth of the Tigris",
+        "The caliph’s palace",
+        "An outer ring of later suburbs"
+       ],
+       "answer": 1,
+       "explain": "The plan placed the ruler’s residence at the heart of the new capital.",
+       "questionId": "h21.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "history.baghdad.plan",
+       "prompt": "Give each map label its place in the story.",
+       "pairs": [
+        [
+         "Al-Mansur",
+         "Ruler who founded the capital"
+        ],
+        [
+         "Tigris",
+         "River beside the site"
+        ],
+        [
+         "Abbasids",
+         "Dynasty whose court moved here"
+        ]
+       ],
+       "explain": "The ruler, the river and the dynasty explain who founded Baghdad, where it stood and whom it served.",
+       "questionId": "h21.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "The city escapes the compass",
+       "body": "The Round City was the planned core of Baghdad. New neighborhoods grew beyond its walls, so a drawing of the original enclosure tells only part of the later city’s story.",
+       "source": {
+        "label": "Cambridge World History, Baghdad: an imperial foundation",
+        "url": "https://www.cambridge.org/core/books/abs/cambridge-world-history/baghdad-an-imperial-foundation-762836ce/BF772E2AAF4E5677A881AB43FFBB79F2"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.baghdad.extent",
+       "prompt": "A later map shows homes beyond the circle. What should Atlas change on a map labeled “Baghdad at that later date”?",
+       "options": [
+        "Erase the original enclosure",
+        "Move the founding date forward",
+        "Extend the inhabited area beyond the old wall"
+       ],
+       "answer": 2,
+       "explain": "The founding plan and the later extent describe the city at different times.",
+       "questionId": "h21.q3"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "history.baghdad.extent",
+       "statement": "Measuring only the founding enclosure would miss part of the later built-up area.",
+       "answer": true,
+       "explain": "Later neighborhoods extended beyond that boundary.",
+       "questionId": "h21.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "history.baghdad.plan",
+       "prompt": "A museum model shows the Abbasid palace surrounded by concentric walls. Which caption identifies the plan?",
+       "options": [
+        "Al-Mansur’s capital on the Tigris",
+        "A port at the meeting of the Tigris and the sea",
+        "A plan of all settlements in Abbasid Iraq"
+       ],
+       "answer": 0,
+       "explain": "The model shows the planned core of Baghdad, founded in 762.",
+       "questionId": "h21.r1"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.baghdad.extent",
+       "prompt": "Two estimates of Baghdad’s area differ. One uses the founding walls. What should you check before comparing it with the other?",
+       "options": [
+        "Whether the plans are printed at the same page size",
+        "Which date and boundary the other estimate uses",
+        "Whether both maps put north at the top"
+       ],
+       "answer": 1,
+       "explain": "To compare city sizes, the time and area being counted must be clear.",
+       "questionId": "h21.r2"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "history.baghdad.plan",
+       "statement": "The palace’s position on the plan is evidence of how the founders wanted to arrange political power in space.",
+       "answer": true,
+       "explain": "They gave the caliph’s residence a central place in the new capital.",
+       "questionId": "h21.r3"
+      }
+     ]
+    },
+    {
+     "id": "h22",
+     "title": "The bowls in the hold",
+     "icon": "ferry",
+     "hook": "Off Belitung, a ninth-century ship went down with bowls by the thousand. Atlas wants two labels for the wreck: where the pots came from and how the ship was built.",
+     "outro": "A Chinese bowl in a stitched ship off Indonesia puts three places on the map. The buyer’s name is still missing.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A cargo big enough for a market",
+       "body": "The wreck lies off Belitung in present-day Indonesia. Much of its cargo came from the Changsha kilns in Tang China, including thousands of bowls.",
+       "source": {
+        "label": "Smithsonian, Shipwrecked: Tang Treasures and Monsoon Winds",
+        "url": "https://asia.si.edu/research/publications/shipwrecked-tang-treasures-and-monsoon-winds/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.belitung.cargo",
+       "prompt": "Which observation gives the best reason to describe the bowls as a commercial shipment?",
+       "options": [
+        "One bowl has a painted design",
+        "Many bowls from the same production center traveled together",
+        "The wreck lies close to an island"
+       ],
+       "answer": 1,
+       "explain": "The scale and concentration of the cargo point to goods being carried for trade.",
+       "questionId": "h22.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Read the seams",
+       "body": "The ship’s planks were stitched together. Archaeologists compared its hull construction and wood with western Indian Ocean shipbuilding traditions.",
+       "source": {
+        "label": "Michael Flecker, excavation of the Belitung wreck",
+        "url": "https://www.tandfonline.com/doi/abs/10.1080/00438240120048662"
+       }
+      },
+      {
+       "kind": "match",
+       "objectiveId": "history.archaeology.context",
+       "prompt": "Put each clue in the correct part of the wreck report.",
+       "pairs": [
+        [
+         "Changsha kiln wares",
+         "Origin of much of the cargo"
+        ],
+        [
+         "Stitches joining hull planks",
+         "Evidence of boatbuilding technique"
+        ],
+        [
+         "Belitung waters",
+         "Place the ship sank"
+        ]
+       ],
+       "explain": "Pottery, hull and wreck site answer different questions.",
+       "questionId": "h22.q2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.archaeology.context",
+       "prompt": "A caption calls the ship Chinese because the bowls were made in China. Which find most directly tests that claim about its construction?",
+       "options": [
+        "More examples of the bowl decoration",
+        "A count of the jars in the same hold",
+        "The pattern of joints in the vessel’s own hull"
+       ],
+       "answer": 2,
+       "explain": "The hull preserves the builders’ choices. Cargo could travel aboard a vessel built elsewhere.",
+       "questionId": "h22.q3"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "history.belitung.cargo",
+       "statement": "The bowls show goods moving at sea even if we cannot name the buyer of each bowl.",
+       "answer": true,
+       "explain": "A cargo can document commerce without a surviving sales contract.",
+       "questionId": "h22.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "history.belitung.cargo",
+       "prompt": "An intact Changsha bowl turns up with no known findspot. Which claim is easier to support for the Belitung bowls than for this loose bowl?",
+       "options": [
+        "They traveled together in one shipment",
+        "Their surfaces can be examined",
+        "They were shaped before firing"
+       ],
+       "answer": 0,
+       "explain": "The wreck preserves an association that the loose object lacks.",
+       "questionId": "h22.r1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "history.archaeology.context",
+       "prompt": "Match the researcher to the evidence that best answers the question.",
+       "pairs": [
+        [
+         "How were these vessels made at the kiln?",
+         "Marks on the ceramic bodies"
+        ],
+        [
+         "How were the ship’s planks fastened?",
+         "Surviving seams between timbers"
+        ],
+        [
+         "Which objects were stowed together?",
+         "Recorded positions in the wreck"
+        ]
+       ],
+       "explain": "Each inference starts with evidence left by a different activity.",
+       "questionId": "h22.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.belitung.cargo",
+       "prompt": "Which new find would most directly identify the intended customer for a particular lot?",
+       "options": [
+        "A bathymetric map of the reef",
+        "A timber sample from the keel",
+        "A shipment record naming the buyer and identifying that lot"
+       ],
+       "answer": 2,
+       "explain": "A linked record could connect specific goods to a customer. The wreck alone cannot name one.",
+       "questionId": "h22.r3"
+      }
+     ]
+    },
+    {
+     "id": "h23",
+     "title": "When a receipt becomes money",
+     "icon": "doc.text",
+     "hook": "Imagine paying for a large order in Sichuan with heavy iron coins. A merchant offers a piece of paper instead. Why would the seller take it?",
+     "outro": "Atlas folds the note into a pocket. Carrying it is easy. Spending it depends on who will take it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Leave the iron behind",
+       "body": "In Song-era Sichuan, iron coins made large payments heavy to carry. Private merchants began issuing paper bills called jiaozi.",
+       "source": {
+        "label": "Cambridge, the invention of paper currency in Sichuan",
+        "url": "https://www.cambridge.org/core/books/abs/rise-and-demise-of-paper-money-in-imperial-china/northern-song-monetary-policy-and-the-invention-of-paper-currency-in-sichuan/8D4E47993802972BFFEE47EC0DF7CD22"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.song.exchange",
+       "prompt": "A trader carries a paper bill worth the same amount as a load of coins. What immediate problem has the bill solved?",
+       "options": [
+        "The weight of moving the payment",
+        "Uncertainty about tomorrow’s grain price",
+        "Whether the buyer wants the goods"
+       ],
+       "answer": 0,
+       "explain": "A light bill can stand for a bulky sum without changing the goods or their price.",
+       "questionId": "h23.q1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "history.song.exchange",
+       "statement": "A seller who doubts anyone else will accept the bill has a reason to prefer coins.",
+       "answer": true,
+       "explain": "A bill works in exchange only when someone is willing to take it.",
+       "questionId": "h23.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Who stands behind the paper?",
+       "body": "Some private issuers ran out of money. In 1024 the Song government took over the issue of jiaozi in Sichuan. Traders still carried paper, but a different issuer stood behind it.",
+       "source": {
+        "label": "Cambridge, the invention of paper currency in Sichuan",
+        "url": "https://www.cambridge.org/core/books/abs/rise-and-demise-of-paper-money-in-imperial-china/northern-song-monetary-policy-and-the-invention-of-paper-currency-in-sichuan/8D4E47993802972BFFEE47EC0DF7CD22"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.song.issue",
+       "prompt": "A shop issued a note before the takeover and then closed. What would you need to know before treating its note as equivalent to a new official one?",
+       "options": [
+        "Whether both notes used the same sheet size",
+        "Whether the government agreed to honor the shop’s note",
+        "Whether the new official notes were lighter than coins"
+       ],
+       "answer": 1,
+       "explain": "Taking over future issues does not by itself settle who will honor an earlier private promise.",
+       "questionId": "h23.q3"
+      },
+      {
+       "kind": "order",
+       "objectiveId": "history.song.issue",
+       "prompt": "Put the changes in order.",
+       "items": [
+        "Large payments rely on cumbersome coins",
+        "Merchants issue paper bills in Sichuan",
+        "Song authorities take over issuance"
+       ],
+       "explain": "The government took over an existing practice of private issue.",
+       "questionId": "h23.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "history.song.exchange",
+       "prompt": "A shop takes a bill at breakfast and uses it to pay a supplier that afternoon. Which feature makes the second exchange possible?",
+       "options": [
+        "The paper contains iron",
+        "The supplier minted the original coins",
+        "The supplier accepts the bill in payment"
+       ],
+       "answer": 2,
+       "explain": "The bill can circulate when a new recipient agrees to take it.",
+       "questionId": "h23.r1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "history.song.issue",
+       "prompt": "Match each entry in the exhibit to its role.",
+       "pairs": [
+        [
+         "A private merchant issuing jiaozi",
+         "Early issuer"
+        ],
+        [
+         "Song government taking over issue",
+         "Later official issuer"
+        ],
+        [
+         "Iron coins carried in bulk",
+         "Earlier transport burden"
+        ]
+       ],
+       "explain": "The payment problem, private response and official takeover belong to different parts of the story.",
+       "questionId": "h23.r2"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "history.song.issue",
+       "statement": "Finding a paper payment instrument alone is enough to identify it as a government issue.",
+       "answer": false,
+       "explain": "Private merchants also issued paper. Look for evidence of who issued that particular instrument.",
+       "questionId": "h23.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "passes-pilgrims",
+   "title": "Passes, pilgrims and port cities",
+   "blurb": "A metal travel pass, a king on a foreign map and the roads between",
+   "lessons": [
+    {
+     "id": "h24",
+     "title": "The traveler’s metal pass",
+     "icon": "person.text.rectangle",
+     "hook": "A traveler arrives at a Mongol relay station with a metal pass. Before anyone knows the traveler’s name, the pass has something to say about whose business brought them there.",
+     "outro": "Atlas files the pass under authority. To tell this particular traveler’s story, the archive still needs a record of the trip.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A command you could carry",
+       "body": "A late thirteenth-century Yuan pass in the Met is made of iron with silver inlay. Its inscription invokes the khan’s command in Phakpa script.",
+       "source": {
+        "label": "The Met, Safe Conduct Pass",
+        "url": "https://www.metmuseum.org/art/collection/search/39624"
+       }
+      },
+      {
+       "kind": "match",
+       "objectiveId": "history.paiza.inscription",
+       "prompt": "Identify the three clues on the museum label.",
+       "pairs": [
+        [
+         "Phakpa",
+         "Script used for the inscription"
+        ],
+        [
+         "Iron and silver",
+         "Materials of the object"
+        ],
+        [
+         "Khan",
+         "Ruler whose order it invokes"
+        ]
+       ],
+       "explain": "The script, materials and named authority tell you different things about the pass.",
+       "questionId": "h24.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "A horse for the next stage",
+       "body": "A messenger with the right paiza could claim help along the Mongol post roads, including fresh horses. The pass gave someone at the station a reason to recognize that claim.",
+       "source": {
+        "label": "Rubin Museum, Mongol messenger’s badge",
+        "url": "https://rubinmuseum.org/projecthimalayanart/wp-content/uploads/sites/2/2023/12/Mongol-Messengers-Badge-Paiza-or-Gerege-in-Pakpa-Script-I-Project-Himalayan-Art.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.paiza.authority",
+       "prompt": "Two travelers want a fresh mount. What does the messenger’s official pass add to the request?",
+       "options": [
+        "A record of which horse arrived first",
+        "Proof that every traveler has that right",
+        "Evidence that the bearer can claim help under imperial authority"
+       ],
+       "answer": 2,
+       "explain": "The privilege belonged to authorized bearers. A station could recognize the ruler’s authority in the credential.",
+       "questionId": "h24.q2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.paiza.inscription",
+       "prompt": "The museum wants visitors to examine how the letters were formed. What should it enlarge?",
+       "options": [
+        "A close view of the silver-filled characters",
+        "A map of distances between stations",
+        "A list of the relay horses"
+       ],
+       "answer": 0,
+       "explain": "The characters preserve the script itself. The route and station records answer other questions.",
+       "questionId": "h24.q3"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "history.paiza.authority",
+       "statement": "A surviving pass proves its holder received a horse at every station on a specific journey.",
+       "answer": false,
+       "explain": "A credential establishes a claim to assistance. A record of actual stops would be needed to reconstruct the journey.",
+       "questionId": "h24.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "history.paiza.authority",
+       "prompt": "A station ledger lists a horse issued to a named messenger on Tuesday. What can that entry add to the surviving pass?",
+       "options": [
+        "The alphabet used throughout the empire",
+        "Evidence that a particular handover occurred",
+        "Proof all merchants rode free that day"
+       ],
+       "answer": 1,
+       "explain": "The ledger records a particular event. The credential explains the basis for an authorized request.",
+       "questionId": "h24.r1"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.paiza.inscription",
+       "questionId": "h24.r2",
+       "prompt": "Which part of this particular pass would let a historian identify the source of its authority even if its museum label went missing?",
+       "options": [
+        "Its circular outline",
+        "The weight of its iron",
+        "The inscription invoking the khan’s command"
+       ],
+       "answer": 2,
+       "explain": "The wording names imperial authority. Shape and metal alone cannot identify whose order the bearer carried."
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "history.paiza.authority",
+       "statement": "A messenger’s entitlement to relay assistance tells us little by itself about what an ordinary trader could claim.",
+       "answer": true,
+       "explain": "The pass distinguishes an authorized holder from travelers without that privilege.",
+       "questionId": "h24.r3"
+      }
+     ]
+    },
+    {
+     "id": "h25",
+     "title": "The king on somebody else’s map",
+     "icon": "map",
+     "hook": "On a map made in Majorca, a king sits in West Africa holding gold. The picture was painted decades after his famous journey. Whose view are you looking at?",
+     "outro": "Atlas leaves two dates beside Mali: one for Musa’s journey, another for the picture that later travelers could see.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The journey people remembered",
+       "body": "Mansa Musa ruled Mali in West Africa. In 1324 he traveled through Cairo on his pilgrimage to Mecca.",
+       "source": {
+        "label": "History in Africa, Mansa Musa’s pilgrimage",
+        "url": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/echos-darabie-le-pelerinage-a-la-mecque-de-mansa-musa-72472513241325-dapres-des-nouvelles-sources/6621DFBE19EDD839E80372C81529CF4A"
+       }
+      },
+      {
+       "kind": "order",
+       "objectiveId": "history.musa.journey",
+       "prompt": "Trace the outward journey from Musa’s kingdom to the pilgrimage destination.",
+       "items": [
+        "Leave Mali",
+        "Pass through Cairo",
+        "Reach Mecca"
+       ],
+       "explain": "Mali was his kingdom, Cairo a stop along the way and Mecca the destination.",
+       "questionId": "h25.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Gold in the king’s hand",
+       "body": "The Catalan Atlas of 1375 pictures Musa holding gold. Made decades after his pilgrimage, the map shows how a mapmaker presented Mali’s ruler to a distant audience.",
+       "source": {
+        "label": "Smithsonian, Mansa Musa in the Catalan Atlas",
+        "url": "https://www.smithsonianmag.com/smart-news/richest-man-who-ever-lived-180971409/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.musa.depiction",
+       "prompt": "What exhibit question can the picture answer most directly?",
+       "options": [
+        "How much gold was in Mali’s treasury that day?",
+        "Which symbol did the mapmaker choose for Musa’s wealth?",
+        "What did Musa say when he reached Cairo?"
+       ],
+       "answer": 1,
+       "explain": "Gold is visible in the image. Treasury totals and spoken words need other sources.",
+       "questionId": "h25.q2"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "history.musa.journey",
+       "prompt": "Give each date its own caption.",
+       "pairs": [
+        [
+         "1324",
+         "Musa’s pilgrimage through Cairo"
+        ],
+        [
+         "1375",
+         "Making of the Catalan Atlas"
+        ]
+       ],
+       "explain": "The later map and the earlier journey are separate historical events.",
+       "questionId": "h25.q3"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "history.musa.depiction",
+       "statement": "The gold in the image can be evidence of Mali’s reputation abroad even without a measurement of its gold reserves.",
+       "answer": true,
+       "explain": "A symbol tells us what the maker chose to emphasize. Its size does not measure a treasury.",
+       "questionId": "h25.q4"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "history.musa.depiction",
+       "prompt": "A visitor calls the atlas picture a sketch made during the pilgrimage. Which detail should the guide check first?",
+       "options": [
+        "The gold color in the image",
+        "The direction Musa faces",
+        "The map’s production date relative to the journey"
+       ],
+       "answer": 2,
+       "explain": "The map was made in 1375, decades after the 1324 pilgrimage. The image itself supplies no eyewitness claim.",
+       "questionId": "h25.r1"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.musa.journey",
+       "prompt": "Atlas is filing an account of Musa’s stay in Cairo. Which heading puts that stop in context?",
+       "options": [
+        "A West African ruler on his way to Mecca",
+        "The workshop that completed the Catalan Atlas",
+        "A move of Mali’s capital to Egypt"
+       ],
+       "answer": 0,
+       "explain": "Cairo was a stop on a pilgrimage. The journey began in Mali and continued to Mecca.",
+       "questionId": "h25.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "history.musa.depiction",
+       "prompt": "Which second source would let you compare this foreign image with a view from within Mali?",
+       "options": [
+        "Another tracing of the same atlas figure",
+        "An independent account from someone at the Malian court",
+        "A modern map showing only the atlas workshop"
+       ],
+       "answer": 1,
+       "explain": "A source produced at court could bring a different perspective on the same ruler.",
+       "questionId": "h25.r3"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "campaigns": [
+  {
+   "id": "rulers",
+   "title": "Read what rulers left behind",
+   "lessons": [
+    "h2",
+    "h8",
+    "h11",
+    "h20",
+    "h25"
+   ]
+  },
+  {
+   "id": "cargo",
+   "title": "Cargo that never arrived",
+   "lessons": [
+    "h5",
+    "h16",
+    "h22",
+    "h32"
+   ]
+  },
+  {
+   "id": "calendar",
+   "title": "Messages that changed the calendar",
+   "lessons": [
+    "h6",
+    "h13",
+    "h28",
+    "h33",
+    "h49"
+   ]
+  },
+  {
+   "id": "voice",
+   "title": "Who gets a voice?",
+   "lessons": [
+    "h10",
+    "h34",
+    "h35",
+    "h37",
+    "h50"
+   ]
+  },
+  {
+   "id": "ordinary",
+   "title": "One day in an ordinary life",
+   "lessons": [
+    "h14",
+    "h15",
+    "h38",
+    "h39",
+    "h43"
+   ]
+  }
+ ]
+}

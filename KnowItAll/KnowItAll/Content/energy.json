@@ -1,0 +1,2461 @@
+{
+ "id": "energy",
+ "name": "Energy Markets",
+ "icon": "flame.fill",
+ "units": [
+  {
+   "id": "rock-to-barrel",
+   "title": "From rock to barrel",
+   "blurb": "From a Texas gusher to the barrel on your invoice",
+   "lessons": [
+    {
+     "id": "e1",
+     "title": "The Beaumont gusher",
+     "icon": "drop.fill",
+     "hook": "On January 10, 1901, oil shot from a well at Spindletop near Beaumont, Texas. The crew had found crude. A motorist still could not fill a tank there with gasoline.",
+     "outro": "A discovery puts oil at the well. Getting the right product to a customer takes a longer chain.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The discovery",
+       "body": "The Spindletop discovery came from a salt dome near Beaumont in southeast Texas. Finding and producing oil are called upstream activities.",
+       "source": {
+        "label": "Texas State Historical Association, Spindletop",
+        "url": "https://www.tshaonline.org/handbook/entries/spindletop-oilfield"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which activity would belong to the upstream part of the Spindletop story?",
+       "options": [
+        "Shipping gasoline to a station",
+        "Bringing crude out of the producing well",
+        "Blending finished motor fuel",
+        "Selling diesel at a truck stop"
+       ],
+       "answer": 1,
+       "explain": "Upstream covers exploration and production.",
+       "objectiveId": "energy.supply.upstream",
+       "questionId": "e1.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "The industry's barrel",
+       "body": "A US petroleum barrel is a unit equal to 42 US gallons. A sale quoted in barrels can move through a pipe without a single physical barrel changing hands.",
+       "source": {
+        "label": "EIA, petroleum units",
+        "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each item to the question it answers",
+       "pairs": [
+        [
+         "Spindletop",
+         "Which oilfield?"
+        ],
+        [
+         "Upstream",
+         "Which stage of the business?"
+        ],
+        [
+         "Barrel",
+         "Which volume unit?"
+        ]
+       ],
+       "explain": "A location, activity and measurement belong in different fields.",
+       "objectiveId": "energy.supply.upstream",
+       "questionId": "e1.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A new crude discovery is also proof that finished gasoline is ready for delivery.",
+       "answer": false,
+       "explain": "Crude still needs processing and a delivery chain to become a retail fuel.",
+       "objectiveId": "energy.supply.upstream",
+       "questionId": "e1.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Start with the point in the chain where the buyer takes the oil. A price at a producing field answers a different question from a price delivered at a refinery.",
+       "source": {
+        "label": "EIA, oil and petroleum products in depth",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/in-depth.php"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A production ticket records two US petroleum barrels. What volume does it represent?",
+       "options": [
+        "21 US gallons",
+        "42 US gallons",
+        "84 US gallons",
+        "100 US gallons"
+       ],
+       "answer": 2,
+       "explain": "Two barrels times 42 gallons per barrel gives 84 gallons.",
+       "objectiveId": "energy.units.barrels",
+       "questionId": "e1.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "The Spindletop discovery discussed here occurred near Beaumont rather than in the West Texas Permian Basin.",
+       "answer": true,
+       "explain": "The documented discovery site lies in southeast Texas.",
+       "objectiveId": "energy.supply.spindletop",
+       "questionId": "e1.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A proposal promises to find a new reservoir. What work is the customer primarily buying?",
+       "options": [
+        "Pipeline transport",
+        "Product retailing",
+        "Refinery conversion",
+        "Exploration"
+       ],
+       "answer": 3,
+       "explain": "Searching for a reservoir is an upstream exploration activity.",
+       "objectiveId": "energy.supply.upstream",
+       "questionId": "e1.r3"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "title": "Follow one Texas barrel",
+     "icon": "arrow.triangle.branch",
+     "hook": "Spindletop's discovery drew businesses that could move and refine Texas crude. Follow one imaginary barrel beyond the well. Its next owner needs to know what is actually inside.",
+     "outro": "A line on a map moves the crude. A refinery changes what a customer can buy.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A mixture at the well",
+       "body": "Crude oil contains many hydrocarbons. Refineries separate and process that mixture to produce fuels and other petroleum products.",
+       "source": {
+        "label": "EIA, refining crude oil",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Follow this barrel on a typical route from well to finished fuel",
+       "items": [
+        "Produce the crude",
+        "Transport it to a refinery",
+        "Refine it into products"
+       ],
+       "explain": "A refinery needs a crude feed before it can make saleable fuels from it.",
+       "objectiveId": "energy.supply.chain",
+       "questionId": "e2.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "One input, several outputs",
+       "body": "Gasoline, diesel and jet fuel are distinct products. A refinery's equipment and its crude feed influence how much of each it makes.",
+       "source": {
+        "label": "EIA, crude inputs and refinery outputs",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A supplier offers crude at the refinery gate to a buyer who needs finished jet fuel. What is missing?",
+       "options": [
+        "A new geological survey",
+        "A second unit of volume",
+        "The processing and product specification",
+        "A different name for the same liquid"
+       ],
+       "answer": 2,
+       "explain": "A crude feedstock and a finished aviation fuel are different products.",
+       "objectiveId": "energy.refining.inputoutput",
+       "questionId": "e2.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Transporting crude by tanker can change its location without turning it into gasoline.",
+       "answer": true,
+       "explain": "Transport moves the commodity while refining changes the product mix.",
+       "objectiveId": "energy.supply.chain",
+       "questionId": "e2.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Name the grade or finished product and the delivery point on the same bid line. Give a crude offer and a diesel offer separate rows.",
+       "source": {
+        "label": "EIA, crude inputs and refinery outputs",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Which role owns each part of this hypothetical journey?",
+       "pairs": [
+        [
+         "Producer",
+         "Brings the crude to the surface"
+        ],
+        [
+         "Carrier",
+         "Moves the crude to the refinery"
+        ],
+        [
+         "Refiner",
+         "Makes saleable products from the feed"
+        ]
+       ],
+       "explain": "The roles follow physical production, movement and processing.",
+       "objectiveId": "energy.supply.chain",
+       "questionId": "e2.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Two refineries buy similar crude but report different gasoline yields. Which difference could account for it?",
+       "options": [
+        "The export destination printed on each bill of lading",
+        "Their processing equipment",
+        "The number of gallons in a US barrel",
+        "The distance the crude traveled to the refinery"
+       ],
+       "answer": 1,
+       "explain": "Refinery configuration affects the outputs obtainable from a crude feed.",
+       "objectiveId": "energy.refining.fit",
+       "questionId": "e2.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which record would best confirm the carrier completed its leg of the journey?",
+       "options": [
+        "Retail gasoline sales",
+        "A new well permit",
+        "A product blending recipe",
+        "Receipt of the specified crude at the agreed destination"
+       ],
+       "answer": 3,
+       "explain": "The carrier's obligation concerns delivery of the named material to the named place.",
+       "objectiveId": "energy.quotes.delivery",
+       "questionId": "e2.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "e2.r4",
+       "objectiveId": "energy.refining.inputoutput",
+       "prompt": "A carrier delivers crude to a refinery. Which later event produces finished transport fuels?",
+       "options": [
+        "Moving the crude into a second storage tank",
+        "Measuring the volume at the gate",
+        "Processing the crude in the refinery"
+       ],
+       "answer": 2,
+       "explain": "Refining changes crude into products. Moving or measuring it does not perform that conversion."
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "title": "The barrel count on the invoice",
+     "icon": "number",
+     "hook": "Spindletop was famous for how fast it flowed. Suppose one fictional sales ticket says 100 barrels and another says 100 barrels per day. Only one tells you how quickly oil is moving.",
+     "outro": "Circle “per day.” That small phrase changes what you can infer.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Inventory or flow?",
+       "body": "Barrels measure a volume. Barrels per day measure the rate at which volume is produced, transported or delivered.",
+       "source": {
+        "label": "EIA, petroleum units",
+        "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A tank contains 600 barrels at noon. Which detail does that fact give you?",
+       "options": [
+        "The time it took to fill",
+        "The next day's production rate",
+        "The volume present at noon",
+        "The amount shipped that morning"
+       ],
+       "answer": 2,
+       "explain": "A tank reading at a moment measures a stock.",
+       "objectiveId": "energy.inventory.stockflow",
+       "questionId": "e3.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Put time back into the ticket",
+       "body": "At a steady 100 barrels per day, ten days gives 1,000 barrels. Multiply by 42 US gallons per barrel to get 42,000 US gallons.",
+       "source": {
+        "label": "EIA, petroleum units",
+        "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the statement to its unit",
+       "pairs": [
+        [
+         "How much sits in the tank",
+         "Barrels"
+        ],
+        [
+         "How fast it arrives",
+         "Barrels per day"
+        ],
+        [
+         "How long delivery lasts",
+         "Days"
+        ]
+       ],
+       "explain": "Two of these quantities determine the third when flow is steady.",
+       "objectiveId": "energy.inventory.stockflow",
+       "questionId": "e3.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Knowing only the daily rate is enough to state total delivered volume over an unspecified period.",
+       "answer": false,
+       "explain": "The delivery duration is needed to convert the rate into a total.",
+       "objectiveId": "energy.inventory.stockflow",
+       "questionId": "e3.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Put a date range next to the rate in a volume commitment. Specify the unit again on the invoice so barrels and gallons cannot be exchanged by mistake.",
+       "source": {
+        "label": "EIA, petroleum units",
+        "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A load of 4,200 US gallons appears on a ticket. How many petroleum barrels is that?",
+       "options": [
+        "10",
+        "100",
+        "420",
+        "1,000"
+       ],
+       "answer": 1,
+       "explain": "Divide 4,200 gallons by 42 gallons per barrel.",
+       "objectiveId": "energy.units.barrels",
+       "questionId": "e3.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A well produces 60 barrels per day for two days and 30 on the third. What total belongs on the three-day report?",
+       "options": [
+        "90 barrels",
+        "120 barrels",
+        "150 barrels",
+        "180 barrels"
+       ],
+       "answer": 2,
+       "explain": "The daily volumes sum to 60 plus 60 plus 30.",
+       "objectiveId": "energy.inventory.stockflow",
+       "questionId": "e3.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Two wells can produce the same weekly volume even when their daily flows differ.",
+       "answer": true,
+       "explain": "Different daily production patterns can sum to the same total.",
+       "objectiveId": "energy.inventory.stockflow",
+       "questionId": "e3.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shale",
+   "title": "What changed in shale?",
+   "blurb": "How tight rock became America's gas machine",
+   "lessons": [
+    {
+     "id": "e4",
+     "title": "The Texas gas field that kept growing",
+     "icon": "arrow.turn.down.right",
+     "hook": "In Texas's Barnett Shale, the number of producing horizontal wells rose from fewer than 400 in 2004 to more than 10,000 in 2010. Gas had been there before. What changed was access to it.",
+     "outro": "More access to gas in the rock is one milestone. Delivered production is another.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Gas that does not flow easily",
+       "body": "Shale is fine-grained sedimentary rock. Even when it contains gas, low permeability can make it difficult for that gas to travel through the rock to a well.",
+       "source": {
+        "label": "EIA, technology and shale gas growth",
+        "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=2170"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What does low permeability tell a buyer about the reservoir?",
+       "options": [
+        "No gas can be present",
+        "The gas has already reached a pipeline",
+        "The field is necessarily small",
+        "Fluids do not move easily through the rock"
+       ],
+       "answer": 3,
+       "explain": "Permeability describes how readily fluids move through a material.",
+       "objectiveId": "energy.shale.flow",
+       "questionId": "e4.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Two changes, two jobs",
+       "body": "Horizontal drilling exposes more of a target layer to the well. Hydraulic fracturing creates paths through the rock that help gas flow toward it.",
+       "source": {
+        "label": "EIA, technology and shale gas growth",
+        "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=2170"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the term to its contribution",
+       "pairs": [
+        [
+         "Horizontal well section",
+         "More contact along a target layer"
+        ],
+        [
+         "Fractures",
+         "Additional paths toward the well"
+        ],
+        [
+         "Permeability",
+         "Ease of flow through the rock"
+        ]
+       ],
+       "explain": "The three terms describe contact, pathways and a property of the formation.",
+       "objectiveId": "energy.shale.methods",
+       "questionId": "e4.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "The Barnett's growth in horizontal well count directly specifies the volume each well produced.",
+       "answer": false,
+       "explain": "A count of wells alone does not give output per well.",
+       "objectiveId": "energy.supply.output",
+       "questionId": "e4.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Put well count, measured production and promised delivery on separate lines. Each requires different evidence from the supplier.",
+       "source": {
+        "label": "EIA, technology and shale gas growth",
+        "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=2170"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A geologist reports substantial gas in the formation. What additional question addresses whether it can flow?",
+       "options": [
+        "How permeable is the rock?",
+        "What is the downstream pipeline diameter?",
+        "How far away is the nearest processor?",
+        "How much capacity has the buyer reserved?"
+       ],
+       "answer": 0,
+       "explain": "Gas in place and the ability of the rock to transmit it are separate considerations.",
+       "objectiveId": "energy.shale.flow",
+       "questionId": "e4.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which change most directly increases the length of the well in contact with a thin layer?",
+       "options": [
+        "A larger export terminal",
+        "An extra retail meter",
+        "A lateral running along that layer",
+        "A longer pipeline after processing"
+       ],
+       "answer": 2,
+       "explain": "A horizontal section can follow the productive layer.",
+       "objectiveId": "energy.shale.methods",
+       "questionId": "e4.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A technology that improves flow from rock can raise production without changing the amount of rock in the field.",
+       "answer": true,
+       "explain": "Improved access can change recoverable production from an existing formation.",
+       "objectiveId": "energy.shale.flow",
+       "questionId": "e4.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "e4.r4",
+       "objectiveId": "energy.supply.output",
+       "prompt": "A field adds ten wells. Which record shows how its production actually changed?",
+       "options": [
+        "Metered output before and after the additions",
+        "The new count of drilling permits",
+        "The combined length of the access roads"
+       ],
+       "answer": 0,
+       "explain": "A well count alone gives no production rate. Compare measured output over comparable periods."
+      }
+     ]
+    },
+    {
+     "id": "e5",
+     "title": "Wet gas at the gathering line",
+     "icon": "line.3.horizontal.decrease",
+     "hook": "The Barnett boom sent more gas toward gathering lines. Follow a raw stream from one well. The gas may contain components a downstream pipeline does not want.",
+     "outro": "“Gas” is a starting description. The receiving pipeline supplies the acceptance specification.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Raw gas carries companions",
+       "body": "Methane is the main component of natural gas. A raw stream can also contain water and heavier hydrocarbons, some of which can become saleable liquids.",
+       "source": {
+        "label": "EIA, where hydrocarbon gas liquids come from",
+        "url": "https://www.eia.gov/energyexplained/hydrocarbon-gas-liquids/where-do-hydrocarbon-gas-liquids-come-from.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "An analyzer finds ethane and propane alongside methane. What is the most useful first conclusion?",
+       "options": [
+        "The sample must be crude oil",
+        "The raw stream contains components that may be separated",
+        "No part of it can enter a gas pipeline",
+        "It already meets every delivery specification"
+       ],
+       "answer": 1,
+       "explain": "Raw natural gas can contain recoverable hydrocarbon gas liquids.",
+       "objectiveId": "energy.gas.processing",
+       "questionId": "e5.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Prepare gas for the next owner",
+       "body": "Processing can remove water and separate hydrocarbon liquids. The receiving pipeline's quality requirements determine whether the delivered gas is acceptable.",
+       "source": {
+        "label": "EIA, natural gas delivery and storage",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/delivery-and-storage.php"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each stage with its job",
+       "pairs": [
+        [
+         "Gathering",
+         "Collect gas from producing areas"
+        ],
+        [
+         "Processing",
+         "Prepare gas and separate selected components"
+        ],
+        [
+         "Transmission",
+         "Carry pipeline-quality gas over distance"
+        ]
+       ],
+       "explain": "The chain moves raw gas, treats it and then transports a specified stream.",
+       "objectiveId": "energy.gas.processing",
+       "questionId": "e5.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "In gas processing, the word wet can refer to recoverable hydrocarbons as well as a discussion of water content.",
+       "answer": true,
+       "explain": "Wet gas commonly contains heavier hydrocarbons that can be separated as liquids.",
+       "objectiveId": "energy.gas.processing",
+       "questionId": "e5.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask for the receiving pipeline's gas-quality specification. State who must treat an off-spec stream and who gets the value of recovered liquids.",
+       "source": {
+        "label": "EIA, where hydrocarbon gas liquids come from",
+        "url": "https://www.eia.gov/energyexplained/hydrocarbon-gas-liquids/where-do-hydrocarbon-gas-liquids-come-from.php"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "The receiving pipeline rejects gas for excess moisture. Which contract provision is most directly relevant?",
+       "options": [
+        "The refinery gasoline yield",
+        "The crude barrel price",
+        "The ship's loading rate",
+        "The delivery quality limit and treatment responsibility"
+       ],
+       "answer": 3,
+       "explain": "Moisture is a quality acceptance issue at the transfer point.",
+       "objectiveId": "energy.gas.quality",
+       "questionId": "e5.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A processor can produce both pipeline gas and a separate stream of hydrocarbon liquids from the same feed.",
+       "answer": true,
+       "explain": "Separation yields different product streams from the raw mixture.",
+       "objectiveId": "energy.gas.processing",
+       "questionId": "e5.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Two proposals quote the same raw gas volume. Which missing detail could change the value recovered from processing?",
+       "options": [
+        "The composition of the raw streams",
+        "The length of the sales contract alone",
+        "The distance to the downstream buyer alone",
+        "The number of producing wells alone"
+       ],
+       "answer": 0,
+       "explain": "Different compositions can yield different quantities of recoverable liquids.",
+       "objectiveId": "energy.gas.quality",
+       "questionId": "e5.r3"
+      }
+     ]
+    },
+    {
+     "id": "e6",
+     "title": "More wells, same takeaway",
+     "icon": "arrow.right.to.line",
+     "hook": "As horizontal wells spread through the Barnett, production climbed. A seller shows you a rising well count. Can it promise more gas at your gate next month?",
+     "outro": "Follow the narrowest part of the route before you count the extra gas.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Count, flow and capacity",
+       "body": "A well count tells how many wells are producing. Output is a flow over time, and the volume that can reach a buyer also depends on gathering, treatment and transport.",
+       "source": {
+        "label": "EIA, technology and shale gas growth",
+        "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=2170"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A producer has twice as many wells as last year. Which evidence would establish twice the delivered volume?",
+       "options": [
+        "The new well count alone",
+        "The field's total acreage",
+        "The stated processing design capacity",
+        "Metered delivery over comparable periods"
+       ],
+       "answer": 3,
+       "explain": "A delivery record measures the result the buyer wants to verify.",
+       "objectiveId": "energy.supply.output",
+       "questionId": "e6.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Find the bottleneck",
+       "body": "Gathering lines collect gas from wells and move it toward processing or transmission. An increase at the wells cannot flow through a downstream link beyond its available capacity.",
+       "source": {
+        "label": "EIA, natural gas delivery and storage",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/delivery-and-storage.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A simplified chain can produce 90 units per day, process 80 and ship 60. With no storage or other route, how much can reach the buyer each day?",
+       "options": [
+        "90",
+        "80",
+        "60",
+        "230"
+       ],
+       "answer": 2,
+       "explain": "All delivered units must pass through the 60-unit transport link.",
+       "objectiveId": "energy.supply.bottleneck",
+       "questionId": "e6.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Expanding only the processor in that example would immediately raise delivery above 60 units per day.",
+       "answer": false,
+       "explain": "The unchanged transport limit still governs the illustrated route.",
+       "objectiveId": "energy.supply.bottleneck",
+       "questionId": "e6.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Request separate evidence for expected well output, processing access and firm pipeline capacity. Ask which link sets the committed daily delivery.",
+       "source": {
+        "label": "EIA, natural gas delivery and storage",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/delivery-and-storage.php"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Match the metric to the question",
+       "pairs": [
+        [
+         "Active well count",
+         "How many producing wells?"
+        ],
+        [
+         "Metered production rate",
+         "How much came out per day?"
+        ],
+        [
+         "Booked transport capacity",
+         "How much movement is reserved?"
+        ]
+       ],
+       "explain": "Production and transport records answer different commercial questions.",
+       "objectiveId": "energy.supply.output",
+       "questionId": "e6.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Two fields with different well counts can deliver the same daily volume.",
+       "answer": true,
+       "explain": "Output per well and downstream limits can differ.",
+       "objectiveId": "energy.supply.output",
+       "questionId": "e6.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A seller has available pipeline space but gives no production forecast. What part of its promise remains open?",
+       "options": [
+        "Destination route",
+        "Reservation quantity",
+        "Availability of gas to fill that space",
+        "Identity of the carrier"
+       ],
+       "answer": 2,
+       "explain": "A transport right cannot produce the commodity.",
+       "objectiveId": "energy.supply.output",
+       "questionId": "e6.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "e6.r4",
+       "objectiveId": "energy.supply.bottleneck",
+       "prompt": "A chain can produce 95, process 70 and ship 85 units per day. With no storage or alternate route, where would added capacity first raise sustained deliveries?",
+       "options": [
+        "Production",
+        "Processing",
+        "Shipping"
+       ],
+       "answer": 1,
+       "explain": "Processing sets the 70-unit limit. Both other links can already handle more."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lng",
+   "title": "Making gas fit on a ship",
+   "blurb": "How LNG crosses an ocean",
+   "lessons": [
+    {
+     "id": "e7",
+     "title": "A cargo leaves Louisiana",
+     "icon": "ferry",
+     "hook": "In February 2016 a cargo of liquefied natural gas left Sabine Pass in Louisiana. A pipeline had brought the fuel to shore. How did enough of it fit aboard a ship?",
+     "outro": "The cargo changed its physical state twice on the journey.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Shrink the volume",
+       "body": "Liquefied natural gas, or LNG, is natural gas cooled until it becomes liquid. LNG occupies about one six-hundredth of the volume the gas would occupy at normal atmospheric conditions.",
+       "source": {
+        "label": "EIA, liquefied natural gas",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Why liquefy gas before an ocean voyage?",
+       "options": [
+        "To turn methane into gasoline",
+        "To increase the amount of gas originally produced",
+        "To carry much more gas in the available tank space",
+        "To eliminate the need for storage at either end"
+       ],
+       "answer": 2,
+       "explain": "Liquefaction sharply reduces the volume needed for a given quantity of gas.",
+       "objectiveId": "energy.lng.chain",
+       "questionId": "e7.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Two terminals, opposite jobs",
+       "body": "The export terminal cools the gas and loads the LNG onto a specialized ship. An import terminal can warm the LNG back into gas for delivery into a pipeline.",
+       "source": {
+        "label": "EIA, liquefied natural gas",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Trace a conventional LNG cargo from an export pipeline to an importing network",
+       "items": [
+        "Receive pipeline gas at the export terminal",
+        "Liquefy and load the cargo",
+        "Carry LNG across the water",
+        "Regasify it for the receiving pipeline"
+       ],
+       "explain": "The two changes of state fall on opposite sides of the voyage.",
+       "objectiveId": "energy.lng.chain",
+       "questionId": "e7.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "The 2016 Sabine Pass milestone was a cargo departing an export terminal.",
+       "answer": true,
+       "explain": "The Louisiana terminal loaded LNG for export.",
+       "objectiveId": "energy.lng.chain",
+       "questionId": "e7.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask where the buyer takes delivery. A feedgas quote inland, an LNG cargo at the loading terminal and gas sent into an importing pipeline cover different services.",
+       "source": {
+        "label": "EIA, liquefied natural gas",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Match the term to the physical state change or movement",
+       "pairs": [
+        [
+         "Liquefaction",
+         "Gas becomes liquid"
+        ],
+        [
+         "Ocean transport",
+         "Liquid travels in a vessel"
+        ],
+        [
+         "Regasification",
+         "Liquid becomes gas"
+        ]
+       ],
+       "explain": "The middle leg moves the fuel while the terminal processes change its state.",
+       "objectiveId": "energy.lng.chain",
+       "questionId": "e7.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A pipeline customer's bid includes an LNG ship but no receiving terminal access. Which link is missing?",
+       "options": [
+        "Production well access only",
+        "A second export liquefaction plant",
+        "Additional ocean distance",
+        "Unloading and returning the cargo to gas for send-out"
+       ],
+       "answer": 3,
+       "explain": "The importing side must make the fuel available to the pipeline customer.",
+       "objectiveId": "energy.lng.chain",
+       "questionId": "e7.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "The six-hundred-to-one comparison describes an increase in the fuel's energy content.",
+       "answer": false,
+       "explain": "The comparison is about occupied volume.",
+       "objectiveId": "energy.lng.volume",
+       "questionId": "e7.r3"
+      }
+     ]
+    },
+    {
+     "id": "e8",
+     "title": "Read the terminal drawing",
+     "icon": "square.stack.3d.up",
+     "hook": "Sabine Pass could send its first cargo only after a gas pipeline, a liquefaction plant, a tank and a ship were ready. A ship sitting at the berth proves just one of those things.",
+     "outro": "The buyer needs a working chain. Spare capacity in one link cannot sign for the others.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read from the inlet",
+       "body": "Feedgas enters from the pipeline network. Liquefaction equipment cools it, using energy to produce the liquid that can enter insulated LNG storage.",
+       "source": {
+        "label": "EIA, liquefied natural gas",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "The terminal has a vessel slot but its feedgas supply is interrupted. Which operation can no longer continue on that incoming supply?",
+       "options": [
+        "Making fresh LNG from that feedgas",
+        "Keeping previously made LNG in a tank",
+        "Loading inventory already on site",
+        "Sailing a vessel that was loaded earlier"
+       ],
+       "answer": 0,
+       "explain": "A terminal needs incoming gas to make new LNG even when stored product is available.",
+       "objectiveId": "energy.lng.export",
+       "questionId": "e8.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "The tank separates two clocks",
+       "body": "A terminal can accumulate LNG before a vessel loads a large cargo. Production into a tank and loading out of a tank therefore need not follow the same hourly pattern.",
+       "source": {
+        "label": "EIA, liquefied natural gas",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Place each measurement on the drawing",
+       "pairs": [
+        [
+         "Pipeline inlet",
+         "Gas received for processing"
+        ],
+        [
+         "Liquefaction outlet",
+         "LNG produced"
+        ],
+        [
+         "Ship loading arm",
+         "LNG transferred onto the vessel"
+        ]
+       ],
+       "explain": "Measurements at different boundaries describe different physical movements.",
+       "objectiveId": "energy.lng.export",
+       "questionId": "e8.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A full terminal tank by itself proves that the next vessel has loaded.",
+       "answer": false,
+       "explain": "Tank inventory precedes a separate transfer to the ship.",
+       "objectiveId": "energy.lng.export",
+       "questionId": "e8.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Request three commitments on a terminal offer: access to feedgas, liquefaction throughput and loading access. A guarantee at one boundary can leave another unpriced.",
+       "source": {
+        "label": "EIA, liquefied natural gas",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "The tank starts with 70 units, receives 20 and loads 40. Ignoring losses, what inventory remains?",
+       "options": [
+        "30",
+        "50",
+        "90",
+        "130"
+       ],
+       "answer": 1,
+       "explain": "Starting inventory plus receipts minus loading equals 50 units.",
+       "objectiveId": "energy.inventory.stockflow",
+       "questionId": "e8.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A ship can load from previously produced inventory while current liquefaction output is lower than the loading rate.",
+       "answer": true,
+       "explain": "Stored LNG can bridge a temporary difference between production and loading.",
+       "objectiveId": "energy.inventory.stockflow",
+       "questionId": "e8.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A seller guarantees only liquefaction availability. Which separate request most directly addresses getting the cargo onto a ship?",
+       "options": [
+        "The upstream well count",
+        "The buyer's annual retail sales",
+        "A confirmed loading window and berth access",
+        "The nominal length of the pipeline"
+       ],
+       "answer": 2,
+       "explain": "A cargo also needs access to the transfer point at the required time.",
+       "objectiveId": "energy.lng.export",
+       "questionId": "e8.r3"
+      }
+     ]
+    },
+    {
+     "id": "e9",
+     "title": "The buyer waits at the other end",
+     "icon": "arrow.up.forward.square",
+     "hook": "Follow a cargo like the one that left Louisiana in 2016. When the ship reaches its destination, a power plant inland is still waiting for gas.",
+     "outro": "Arrival, unloading and pipeline send-out each deserve their own timestamp.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Three different milestones",
+       "body": "A vessel arriving at port still has to unload its LNG. The import system can store the liquid and regasify it for pipeline delivery.",
+       "source": {
+        "label": "EIA, liquefied natural gas",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A vessel is at the berth but has transferred no cargo. What has happened so far?",
+       "options": [
+        "Pipeline delivery",
+        "Vessel arrival",
+        "Completed unloading",
+        "Full cargo send-out"
+       ],
+       "answer": 1,
+       "explain": "Arrival records the ship's position and does not certify product transfer.",
+       "objectiveId": "energy.lng.import",
+       "questionId": "e9.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Inventory versus send-out",
+       "body": "The tank holds a quantity of LNG. Send-out capacity limits the rate at which regasified fuel can enter the downstream system, even if the tank contains ample fuel.",
+       "source": {
+        "label": "EIA, liquefied natural gas",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A terminal holds enough gas-equivalent inventory for 90 units and can send out 30 units per day. Ignoring losses and new receipts, what is the shortest time to send all 90?",
+       "options": [
+        "One day",
+        "Two days",
+        "Three days",
+        "Ninety days"
+       ],
+       "answer": 2,
+       "explain": "Ninety units divided by a rate of 30 units per day gives three days.",
+       "objectiveId": "energy.supply.bottleneck",
+       "questionId": "e9.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Import storage allows a ship unloading on Tuesday to supply pipeline demand on later days.",
+       "answer": true,
+       "explain": "Stored LNG decouples the unloading time from later regasification and send-out.",
+       "objectiveId": "energy.lng.import",
+       "questionId": "e9.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Compare the promised arrival window with the pipeline send-out schedule. Ask who has secured the terminal capacity needed for the buyer's peak day.",
+       "source": {
+        "label": "EIA, liquefied natural gas",
+        "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "order",
+       "prompt": "Trace one portion of fuel through a shore-based terminal with tank storage",
+       "items": [
+        "Unload LNG to storage",
+        "Regasify that portion",
+        "Deliver the resulting gas into the pipeline"
+       ],
+       "explain": "A shore tank can hold the fuel between ship discharge and pipeline send-out.",
+       "objectiveId": "energy.lng.import",
+       "questionId": "e9.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A supply contract that states only an annual LNG volume establishes the buyer's maximum daily send-out.",
+       "answer": false,
+       "explain": "Annual volume alone gives no daily delivery rate or terminal commitment.",
+       "objectiveId": "energy.supply.bottleneck",
+       "questionId": "e9.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A plant needs 40 units tomorrow. The terminal has 100 in storage but a 25-unit daily send-out limit. Where is the immediate gap?",
+       "options": [
+        "Total stored inventory",
+        "Cargo size already received",
+        "Annual energy demand",
+        "Daily send-out capability"
+       ],
+       "answer": 3,
+       "explain": "The terminal cannot deliver 40 units in a day through a 25-unit daily link.",
+       "objectiveId": "energy.supply.bottleneck",
+       "questionId": "e9.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pipes-ports",
+   "title": "Pipes, ports and inventory",
+   "blurb": "Long lines, marine terminals and handoff points",
+   "lessons": [
+    {
+     "id": "e10",
+     "title": "Eight hundred miles to a port",
+     "icon": "point.topleft.down.curvedto.point.bottomright.up",
+     "hook": "In 1977 oil started down the Trans-Alaska Pipeline from the North Slope. About 800 miles later it reached Valdez. Why put a port at the end of such a long line?",
+     "outro": "The first leg ended at Valdez. For many barrels, the voyage was just beginning.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A pipeline with two named ends",
+       "body": "The Trans-Alaska Pipeline connects the oil-producing area near Prudhoe Bay with Valdez. It carries crude across Alaska to a marine terminal.",
+       "source": {
+        "label": "Alyeska, pipeline history",
+        "url": "https://www.alyeska-pipe.com/wp-content/uploads/2025/01/24-APSC-0352-FACTBOOK-UPDATE-FOR-WEB-FINAL1_AA.pdf#page=84"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A buyer specifies “Valdez terminal” as the handoff. Which leg has the oil completed when it reaches that destination from the North Slope?",
+       "options": [
+        "A refinery run",
+        "A tanker voyage out of Valdez",
+        "The cross-Alaska pipeline leg",
+        "Retail distribution of finished fuel"
+       ],
+       "answer": 2,
+       "explain": "Valdez is the marine endpoint of the pipeline route.",
+       "objectiveId": "energy.pipeline.milestones",
+       "questionId": "e10.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Why a marine terminal?",
+       "body": "Valdez provides storage and tanker-loading facilities. In 1977 the first oil reached the terminal in July, before the first tanker departed with that oil.",
+       "source": {
+        "label": "Alyeska, TAPS since start-up",
+        "url": "https://alyeska-pipe.com/pipeline_facts/since-start-up/"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Order the physical locations on a southbound Alaska crude shipment",
+       "items": [
+        "Prudhoe Bay area",
+        "Trans-Alaska Pipeline route",
+        "Valdez marine terminal",
+        "Outbound tanker"
+       ],
+       "explain": "The marine handoff follows the overland pipeline journey.",
+       "objectiveId": "energy.pipeline.milestones",
+       "questionId": "e10.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Reaching Valdez changes the crude into a finished petroleum product.",
+       "answer": false,
+       "explain": "The terminal handles and loads crude, while refining is a separate process.",
+       "objectiveId": "energy.supply.chain",
+       "questionId": "e10.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Use the contract to name the handoff point along this route. Distinguish a terminal receipt from loading aboard the outbound vessel.",
+       "source": {
+        "label": "Alyeska, pipeline history",
+        "url": "https://www.alyeska-pipe.com/wp-content/uploads/2025/01/24-APSC-0352-FACTBOOK-UPDATE-FOR-WEB-FINAL1_AA.pdf#page=84"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Match each Alaska route component to its role",
+       "pairs": [
+        [
+         "North Slope",
+         "Producing region"
+        ],
+        [
+         "Trans-Alaska Pipeline",
+         "Overland transport"
+        ],
+        [
+         "Valdez terminal",
+         "Marine storage and loading"
+        ]
+       ],
+       "explain": "The route connects a production area with a shipping gateway.",
+       "objectiveId": "energy.pipeline.milestones",
+       "questionId": "e10.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A supplier has a Valdez tank receipt but has promised delivery on board a tanker. What additional evidence matters most?",
+       "options": [
+        "The original drilling permit",
+        "The vessel loading record",
+        "The distance from Prudhoe Bay",
+        "The daily production forecast"
+       ],
+       "answer": 1,
+       "explain": "The agreed delivery milestone is the transfer aboard the ship.",
+       "objectiveId": "energy.quotes.delivery",
+       "questionId": "e10.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A second quote includes ocean transport after Valdez. What should a buyer normalize before comparing prices?",
+       "options": [
+        "The year the pipeline opened",
+        "The width of the inlet line",
+        "The seller's annual production",
+        "Which transport legs each quoted price includes"
+       ],
+       "answer": 3,
+       "explain": "The two quotes cover different delivered locations and services.",
+       "objectiveId": "energy.quotes.delivery",
+       "questionId": "e10.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "e10.r4",
+       "objectiveId": "energy.supply.chain",
+       "prompt": "A barrel moves from a North Slope well to a tank at Valdez. Which stage has taken place between those points?",
+       "options": [
+        "Refining into fuel",
+        "Retail distribution of gasoline",
+        "Transport of crude"
+       ],
+       "answer": 2,
+       "explain": "The pipeline moves the crude to a new location. Refining is a separate stage."
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "title": "First oil is not instant delivery",
+     "icon": "arrow.right",
+     "hook": "On June 20, 1977, oil started down the Alaska pipeline. A buyer in Valdez opened the receipt book. Which date would go in it?",
+     "outro": "Three records, three places. Follow the barrel before you pick the date.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Follow the first oil",
+       "body": "Oil began entering the line on June 20. It first reached the Valdez terminal on July 28, and the first tanker carrying it left on August 1.",
+       "source": {
+        "label": "Alyeska, first oil milestones",
+        "url": "https://alyeska-pipe.com/pipeline_facts/since-start-up/"
+       }
+      },
+      {
+       "kind": "order",
+       "objectiveId": "energy.pipeline.milestones",
+       "prompt": "Put the three first-oil records in physical order",
+       "items": [
+        "Oil enters the pipeline",
+        "Oil reaches Valdez",
+        "The loaded tanker leaves port"
+       ],
+       "explain": "The line connects the producing end to the terminal. The ship takes over after the oil reaches port.",
+       "questionId": "e11.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "The oil between the ends",
+       "body": "Oil inside the line is part of the inventory in transit. Barrels tell you how much is there. Barrels per day tell you how fast oil is moving through a specified point.",
+       "source": {
+        "label": "Alyeska, first oil milestones",
+        "url": "https://alyeska-pipe.com/pipeline_facts/since-start-up/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.inventory.stockflow",
+       "prompt": "A report lists 8,000 barrels in a short line and an inlet rate of 2,000 barrels per day. Which figure belongs on the inventory sheet?",
+       "options": [
+        "2,000 barrels",
+        "8,000 barrels",
+        "4 days",
+        "10,000 barrels"
+       ],
+       "answer": 1,
+       "explain": "Inventory is an amount at a moment. The inlet reading is a rate.",
+       "questionId": "e11.q2"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.pipeline.milestones",
+       "statement": "A June inlet receipt alone proves that the same shipment reached Valdez in June.",
+       "answer": false,
+       "explain": "The two receipts record different physical milestones. The first oil arrived at Valdez in July.",
+       "questionId": "e11.q3"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "If payment is due on receipt, name the receiving point and the record that starts the clock. Write ownership transfer separately if the parties intend a different milestone.",
+       "source": {
+        "label": "Alyeska, first oil milestones",
+        "url": "https://alyeska-pipe.com/pipeline_facts/since-start-up/"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.pipeline.milestones",
+       "prompt": "A contract says payment starts on first receipt at Valdez. Which 1977 milestone starts that clock?",
+       "options": [
+        "June 20, pipeline start",
+        "August 1, ship departure",
+        "July 28, terminal receipt",
+        "The date the buyer placed its order"
+       ],
+       "answer": 2,
+       "explain": "This contract names the receiving terminal.",
+       "questionId": "e11.r1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.inventory.stockflow",
+       "prompt": "Match each quantity to the kind of entry it belongs in",
+       "pairs": [
+        [
+         "Barrels in the line at noon",
+         "Stock"
+        ],
+        [
+         "Barrels pumped per hour",
+         "Flow rate"
+        ],
+        [
+         "Hours from entry to arrival",
+         "Elapsed time"
+        ]
+       ],
+       "explain": "Only the first entry measures how much oil is held at one moment.",
+       "questionId": "e11.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.inventory.stockflow",
+       "prompt": "Both inlet and outlet average 400 barrels per hour for a shift. With no losses or adjustments, what happens to the volume held in the line?",
+       "options": [
+        "It falls by 400 barrels each hour",
+        "It stays level",
+        "It rises by 400 barrels each hour",
+        "It falls to zero by shift end"
+       ],
+       "answer": 1,
+       "explain": "Equal inflow and outflow leave the stock unchanged even while oil moves.",
+       "questionId": "e11.r3"
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "title": "What if the tanker is late?",
+     "icon": "ferry",
+     "hook": "First oil reached Valdez four days before the first loaded tanker sailed. Imagine the next ship slips a day while oil keeps arriving. Where does the extra oil go?",
+     "outro": "The berth calendar just became a storage calculation.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Draw the boundary around the tanks",
+       "body": "At Valdez, tanks hold crude between the pipeline and the ship. For a simple tank ledger, add receipts to opening stock and subtract loadings.",
+       "source": {
+        "label": "Alyeska, Valdez Marine Terminal",
+        "url": "https://www.alyeska-pipe.com/wp-content/uploads/2025/01/24-APSC-0352-FACTBOOK-UPDATE-FOR-WEB-FINAL1_AA.pdf#page=73"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.inventory.stockflow",
+       "prompt": "A tank opens with 40,000 barrels, receives 12,000 and loads 9,000 onto a ship. Ignore adjustments. How many barrels remain?",
+       "options": [
+        "19,000",
+        "37,000",
+        "43,000",
+        "61,000"
+       ],
+       "answer": 2,
+       "explain": "The net gain is 3,000 barrels, bringing the closing stock to 43,000.",
+       "questionId": "e12.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Room left to receive",
+       "body": "Headroom is the space left below the usable storage limit. With no loadings, divide that space by the receipt rate to see how long arrivals can continue at that rate.",
+       "source": {
+        "label": "Alyeska, Valdez Marine Terminal",
+        "url": "https://www.alyeska-pipe.com/wp-content/uploads/2025/01/24-APSC-0352-FACTBOOK-UPDATE-FOR-WEB-FINAL1_AA.pdf#page=73"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.storage.headroom",
+       "prompt": "There is room for 18,000 more barrels. Oil arrives at 6,000 barrels a day and no ship loads. When does that space run out?",
+       "options": [
+        "Three days",
+        "Six days",
+        "Twelve days",
+        "One third of a day"
+       ],
+       "answer": 0,
+       "explain": "18,000 barrels divided by 6,000 barrels per day is three days.",
+       "questionId": "e12.q2"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.storage.headroom",
+       "statement": "A late tanker can force a change to pipeline receipts even if the crude itself is ready to ship.",
+       "answer": true,
+       "explain": "Once usable storage fills, continuing receipts require somewhere else for oil to go.",
+       "questionId": "e12.q3"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Put usable headroom and expected receipts beside each ship arrival. Ask who can change the receiving plan if the vessel misses its slot.",
+       "source": {
+        "label": "Alyeska, Valdez Marine Terminal",
+        "url": "https://www.alyeska-pipe.com/wp-content/uploads/2025/01/24-APSC-0352-FACTBOOK-UPDATE-FOR-WEB-FINAL1_AA.pdf#page=73"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.inventory.stockflow",
+       "prompt": "Opening stock is 30,000 barrels and closing stock is 26,000. Receipts were 5,000. With no adjustments, how much shipped?",
+       "options": [
+        "1,000 barrels",
+        "4,000 barrels",
+        "5,000 barrels",
+        "9,000 barrels"
+       ],
+       "answer": 3,
+       "explain": "There were 35,000 barrels available. Shipping 9,000 leaves 26,000.",
+       "questionId": "e12.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.storage.headroom",
+       "statement": "Two terminals with the same usable capacity can have different amounts of room for a delayed cargo.",
+       "answer": true,
+       "explain": "Their opening stocks can differ. Available space depends on how much is already in the tanks.",
+       "questionId": "e12.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.storage.headroom",
+       "prompt": "A terminal has 10,000 barrels of headroom and expects 16,000 in receipts before the ship arrives. What minimum volume must it defer or move elsewhere?",
+       "options": [
+        "6,000 barrels",
+        "10,000 barrels",
+        "16,000 barrels",
+        "26,000 barrels"
+       ],
+       "answer": 0,
+       "explain": "Receipts exceed available space by 6,000 barrels.",
+       "questionId": "e12.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "refinery",
+   "title": "Inside a refinery",
+   "blurb": "Harvey, crude quality and what comes out of a barrel",
+   "lessons": [
+    {
+     "id": "e13",
+     "title": "Harvey closes the gate",
+     "icon": "drop",
+     "hook": "After Harvey hit the Gulf Coast in 2017, crude was still in tanks while gasoline prices rose. Follow one barrel to the refinery gate. What changed there?",
+     "outro": "A full crude tank cannot fill a gasoline truck until someone refines the oil.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "One gate faces two markets",
+       "body": "A refinery buys crude and turns it into products such as gasoline. When Harvey interrupted Gulf Coast operations, refineries processed less crude and supplied less fuel.",
+       "source": {
+        "label": "EIA, Harvey and Gulf Coast refinery runs",
+        "url": "https://www.eia.gov/todayinEnergy/detail.php?id=32852"
+       }
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.refining.inputoutput",
+       "prompt": "Place each record on the correct side of the refinery",
+       "pairs": [
+        [
+         "Crude received for processing",
+         "Input receipt"
+        ],
+        [
+         "Crude fed to refinery units per day",
+         "Processing rate"
+        ],
+        [
+         "Finished gasoline shipped",
+         "Product delivery"
+        ]
+       ],
+       "explain": "Receipt, processing and shipment can take place at different times.",
+       "questionId": "e13.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Why buyers watched the runs",
+       "body": "Refinery runs measure how much feed the plants process over time. EIA reported that Gulf Coast runs fell after Harvey and US gasoline prices rose. A refinery outage can tighten product supply even when there is oil available.",
+       "source": {
+        "label": "EIA, Harvey and Gulf Coast refinery runs",
+        "url": "https://www.eia.gov/todayinEnergy/detail.php?id=32852"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.refining.bottleneck",
+       "prompt": "A distributor needs gasoline this week. Which update most directly improves its supply outlook?",
+       "options": [
+        "More crude has been discovered inland",
+        "A producer has leased another rig",
+        "A crude tank inspection is complete",
+        "A working refinery confirms gasoline is available for delivery"
+       ],
+       "answer": 3,
+       "explain": "The distributor needs finished fuel and a way to receive it.",
+       "questionId": "e13.q2"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.refining.inputoutput",
+       "statement": "A refinery shutdown can reduce local demand for crude and local supply of gasoline at the same time.",
+       "answer": true,
+       "explain": "The same plant consumes one material and produces the other.",
+       "questionId": "e13.q3"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "For a disruption update, ask for the refinery operating status, finished fuel available and the delivery route. A crude inventory figure answers only the feedstock question.",
+       "source": {
+        "label": "EIA, Harvey and Gulf Coast refinery runs",
+        "url": "https://www.eia.gov/todayinEnergy/detail.php?id=32852"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.refining.bottleneck",
+       "prompt": "A seller points to full crude tanks as proof that tomorrow's gasoline order will ship. Which record would best support that promise?",
+       "options": [
+        "Crude price at the coast",
+        "Confirmed gasoline allocation and loading slot",
+        "Crude production last month",
+        "Number of wells supplying the plant"
+       ],
+       "answer": 1,
+       "explain": "A product allocation and loading slot address the promised shipment.",
+       "questionId": "e13.r1"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.refining.inputoutput",
+       "prompt": "A plant processes fewer barrels per day after a storm. Which measure has directly fallen?",
+       "options": [
+        "Refinery runs",
+        "Crude inventory at every terminal",
+        "Pump prices",
+        "The number of producing wells"
+       ],
+       "answer": 0,
+       "explain": "Runs measure the rate of processing. The other measures need separate evidence.",
+       "questionId": "e13.r2"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.refining.bottleneck",
+       "statement": "A rise in retail gasoline prices establishes the exact restart date of the nearest refinery.",
+       "answer": false,
+       "explain": "Prices reflect several supply and demand conditions. A facility restart requires plant-specific evidence.",
+       "questionId": "e13.r3"
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "title": "Two crudes reach the same gate",
+     "icon": "scalemass",
+     "hook": "As Gulf Coast refineries recovered from Harvey, imagine a buyer offered two cargoes at the same dock. One is light and sour. Can a crude really be both?",
+     "outro": "Two adjectives tell two different parts of the barrel's story.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two independent properties",
+       "body": "Light and heavy describe how dense a crude is. Sweet and sour describe its sulfur content. A light crude can contain more sulfur than a heavier one.",
+       "source": {
+        "label": "EIA, crude inputs and refinery outputs",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.crude.quality",
+       "prompt": "Two samples have the same density, but sample B contains more sulfur. Which description fits B relative to A?",
+       "options": [
+        "Heavier",
+        "Lighter",
+        "More sour",
+        "Sweeter"
+       ],
+       "answer": 2,
+       "explain": "Sulfur provides the distinction here. The density is unchanged.",
+       "questionId": "e14.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Why the buyer cares",
+       "body": "A refinery equipped to turn heavier material into lighter products has more ways to use a heavy crude. Processing sulfur also takes suitable equipment. Buyers consider both the products they expect to sell and the cost of making them.",
+       "source": {
+        "label": "EIA, crude inputs and refinery outputs",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.refining.fit",
+       "prompt": "A heavy cargo is discounted. Which comparison tells this refinery whether the discount is worthwhile?",
+       "options": [
+        "Tanker size against berth length alone",
+        "Expected product value less feedstock and processing costs",
+        "Cargo price against last year's gasoline price",
+        "Sulfur percentage against freight cost alone"
+       ],
+       "answer": 1,
+       "explain": "A cheaper feed can still cost more to process or yield a less valuable product mix.",
+       "questionId": "e14.q2"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.crude.quality",
+       "statement": "A certificate reporting only sulfur content gives enough information to label a crude light or heavy.",
+       "answer": false,
+       "explain": "That label depends on density.",
+       "questionId": "e14.q3"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Ask for density and sulfur on the same offer sheet as price and delivery point. Have the refinery confirm that the quoted grade fits its equipment.",
+       "source": {
+        "label": "EIA, crude inputs and refinery outputs",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "objectiveId": "energy.crude.quality",
+       "prompt": "Decode the four grade words",
+       "pairs": [
+        [
+         "Light",
+         "Lower density"
+        ],
+        [
+         "Heavy",
+         "Higher density"
+        ],
+        [
+         "Sweet",
+         "Lower sulfur"
+        ],
+        [
+         "Sour",
+         "Higher sulfur"
+        ]
+       ],
+       "explain": "One pair describes density and the other describes sulfur.",
+       "questionId": "e14.r1"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.refining.fit",
+       "prompt": "Two plants at one port bid differently for the same heavy cargo. Which difference could explain their bids?",
+       "options": [
+        "The density of the very same sample",
+        "The number of barrels in that same cargo",
+        "The sulfur reading on the shared assay",
+        "The equipment each plant has for processing heavy streams"
+       ],
+       "answer": 3,
+       "explain": "Different equipment changes the cost and product value each plant expects.",
+       "questionId": "e14.r2"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.refining.fit",
+       "statement": "A discount that makes one cargo attractive to one refinery can be too small for another refinery.",
+       "answer": true,
+       "explain": "The plants can have different processing costs and achievable yields.",
+       "questionId": "e14.r3"
+      }
+     ]
+    },
+    {
+     "id": "e15",
+     "title": "What comes out of a barrel?",
+     "icon": "slider.horizontal.3",
+     "hook": "Harvey interrupted the journey from crude to finished fuel. Walk a barrel through three jobs inside a refinery and find the one that changes a heavy stream into lighter products.",
+     "outro": "A barrel is a buying unit. A refinery decides which products it can make from it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "First, sort the mixture",
+       "body": "Distillation separates crude into streams with different boiling ranges. Lighter fractions rise higher in the tower. Sorting the mixture leaves the refinery with heavier streams to work on.",
+       "source": {
+        "label": "EIA, the refining process",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.refining.process",
+       "prompt": "A tower produces several streams grouped by boiling range. Which job did it perform?",
+       "options": [
+        "Distillation",
+        "Cracking",
+        "Sulfur removal",
+        "Final product blending"
+       ],
+       "answer": 0,
+       "explain": "Distillation separates components according to how readily they vaporize.",
+       "questionId": "e15.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Then change or clean a stream",
+       "body": "Conversion can break large molecules into smaller ones. Treatment can remove sulfur compounds. The refinery's mix of equipment and the crude it starts with help determine which saleable products it makes.",
+       "source": {
+        "label": "EIA, the refining process",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-the-refining-process.php"
+       }
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.refining.process",
+       "prompt": "Match each job to the result it targets",
+       "pairs": [
+        [
+         "Distillation",
+         "Separate by boiling range"
+        ],
+        [
+         "Cracking",
+         "Break heavier molecules into lighter ones"
+        ],
+        [
+         "Sulfur removal",
+         "Reduce sulfur in a stream"
+        ]
+       ],
+       "explain": "Sorting components, changing molecules and treating a stream solve different problems.",
+       "questionId": "e15.q2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.refining.fit",
+       "prompt": "Two plants receive the same crude, but only one can convert a particular heavy stream. Which outcome is plausible?",
+       "options": [
+        "They must produce identical amounts of gasoline",
+        "The equipped plant can make a different mix of lighter products",
+        "The crude changes sulfur content before it arrives",
+        "Their finished products must have the same price"
+       ],
+       "answer": 1,
+       "explain": "Conversion equipment gives one plant a processing option the other lacks.",
+       "questionId": "e15.q3"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Compare offers in the units you intend to buy. Ask the supplier to name the finished grade, available volume and delivery date behind its crude supply figure.",
+       "source": {
+        "label": "EIA, crude inputs and refinery outputs",
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.refining.process",
+       "prompt": "A separated stream still contains too much sulfur for its intended use. Which operation addresses that property directly?",
+       "options": [
+        "Sorting tanks by volume",
+        "Recording the crude receipt",
+        "Treating the stream to remove sulfur",
+        "Loading a larger product tanker"
+       ],
+       "answer": 2,
+       "explain": "Treatment addresses an impurity remaining after separation.",
+       "questionId": "e15.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.refining.fit",
+       "statement": "A guaranteed volume of crude alone guarantees a fixed number of barrels of finished diesel at any refinery.",
+       "answer": false,
+       "explain": "The feed quality, processing equipment and operation affect diesel yield.",
+       "questionId": "e15.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.refining.process",
+       "prompt": "A unit breaks heavy molecules into smaller ones. Which evidence most clearly distinguishes its job from distillation?",
+       "options": [
+        "The unit handles hot oil",
+        "The output contains molecules made by breaking larger ones",
+        "Several streams leave the equipment",
+        "The plant records volumes in barrels"
+       ],
+       "answer": 1,
+       "explain": "Conversion changes molecules. Distillation separates components already present.",
+       "questionId": "e15.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marine-fuel",
+   "title": "When a fuel specification changes",
+   "blurb": "IMO 2020, scrubbers and comparing bunker offers",
+   "lessons": [
+    {
+     "id": "e16",
+     "title": "Midnight on the world's ships",
+     "icon": "ferry",
+     "hook": "On January 1, 2020, a ship has the same engine, route and supplier as yesterday. One line on its next fuel order suddenly matters a great deal.",
+     "outro": "A fuel specification needs a number, a unit and a stretch of sea.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What changed at midnight?",
+       "body": "The International Maritime Organization cut the sulfur limit for fuel used outside designated emission control areas from 3.50% to 0.50% by mass. Burning fuel with less sulfur reduces sulfur oxide emissions.",
+       "source": {
+        "label": "IMO, 2020 sulfur limit",
+        "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/34-imo-2020-sulphur-limit-.aspx"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which line on the fuel certificate directly tests the new limit?",
+       "options": [
+        "Density at 15°C",
+        "Sulfur as a percentage of mass",
+        "Flash point in °C",
+        "Viscosity at delivery"
+       ],
+       "answer": 1,
+       "objectiveId": "energy.marine.sulfur",
+       "questionId": "e16.q1",
+       "explain": "The rule specifies what share of the fuel's mass can be sulfur."
+      },
+      {
+       "kind": "concept",
+       "title": "Draw the route first",
+       "body": "In designated sulfur emission control areas, the fuel ceiling was already 0.10% in 2020. Buyers relying on compliant fuel need to know where it will be burned.",
+       "source": {
+        "label": "IMO, 2020 sulfur limit",
+        "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/34-imo-2020-sulphur-limit-.aspx"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A ship using compliant fuel sails outside those areas. Which offer has the highest sulfur content still within the new ceiling?",
+       "options": [
+        "0.10%",
+        "0.49%",
+        "0.50%",
+        "0.55%"
+       ],
+       "answer": 2,
+       "objectiveId": "energy.marine.zone",
+       "questionId": "e16.q2",
+       "explain": "A ceiling of 0.50% includes exactly 0.50%."
+      },
+      {
+       "kind": "tf",
+       "statement": "Fuel with 0.30% sulfur meets the 2020 fuel ceiling both inside and outside a designated sulfur control area.",
+       "answer": false,
+       "objectiveId": "energy.marine.zone",
+       "questionId": "e16.q3",
+       "explain": "It meets the outside limit and exceeds the 0.10% ceiling inside."
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Write the maximum sulfur percentage by mass on the order. Identify the voyage leg where the fuel will be used.",
+       "source": {
+        "label": "IMO, 2020 sulfur limit",
+        "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/34-imo-2020-sulphur-limit-.aspx"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A 1,000 kg fuel sample contains exactly 0.50% sulfur by mass. How much sulfur is there?",
+       "options": [
+        "0.5 kg",
+        "5 kg",
+        "50 kg",
+        "500 kg"
+       ],
+       "answer": 1,
+       "objectiveId": "energy.marine.sulfur",
+       "questionId": "e16.r1",
+       "explain": "Half of one percent of 1,000 kg is 5 kg."
+      },
+      {
+       "kind": "tf",
+       "statement": "Knowing where the ship bought its fuel is enough to determine which sulfur ceiling applied along its entire voyage.",
+       "answer": false,
+       "objectiveId": "energy.marine.zone",
+       "questionId": "e16.r2",
+       "explain": "The ship can enter a different control area after fueling."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which result most directly reflects the aim of the 2020 sulfur rule?",
+       "options": [
+        "A smaller carbon fraction in all crude",
+        "Less ballast discharged",
+        "Fewer tonnes of fuel bought per voyage",
+        "Less sulfur oxide pollution from ships"
+       ],
+       "answer": 3,
+       "objectiveId": "energy.marine.sulfur",
+       "questionId": "e16.r3",
+       "explain": "Lower sulfur in fuel reduces sulfur oxides in exhaust."
+      }
+     ]
+    },
+    {
+     "id": "e17",
+     "title": "One rule, two purchases",
+     "icon": "gearshape",
+     "hook": "At the 2020 changeover, one shipowner calls a fuel supplier. Another asks the engineer to find a scrubber approval. They face the same emissions requirement.",
+     "outro": "Check the vessel file before combining two fuel orders.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two ways to meet the requirement",
+       "body": "One route is to burn fuel within the applicable limit. Another is to operate an approved exhaust gas cleaning system, commonly called a scrubber, to achieve equivalent control of sulfur oxide emissions.",
+       "source": {
+        "label": "IMO, approved exhaust cleaning systems",
+        "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/03-1-march-carriage-ban-.aspx"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Pair each purchase or record with its purpose",
+       "pairs": [
+        [
+         "Compliant fuel",
+         "Meets the limit through fuel composition"
+        ],
+        [
+         "Scrubber",
+         "Treats engine exhaust"
+        ],
+        [
+         "Vessel approval record",
+         "Documents the accepted equivalent method"
+        ]
+       ],
+       "objectiveId": "energy.marine.method",
+       "questionId": "e17.q1",
+       "explain": "A fuel specification, an equipment purchase and an approval each answer a different question."
+      },
+      {
+       "kind": "concept",
+       "title": "Follow the sulfur past the engine",
+       "body": "A scrubber treats the gases produced when fuel burns. Fuel used with it can still have a high sulfur content. The buyer needs the approved arrangement for the ship and its intended operation.",
+       "source": {
+        "label": "IMO, approved exhaust cleaning systems",
+        "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/03-1-march-carriage-ban-.aspx"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A bidder says a sister ship uses higher-sulfur fuel. What supports that choice for this vessel?",
+       "options": [
+        "The sister ship's invoice",
+        "Fleet average sulfur percentage",
+        "This vessel's approved arrangement and operating conditions",
+        "The shipyard's installation brochure"
+       ],
+       "answer": 2,
+       "objectiveId": "energy.marine.method",
+       "questionId": "e17.q2",
+       "explain": "Approval and suitability depend on this vessel's arrangement."
+      },
+      {
+       "kind": "tf",
+       "statement": "Operating a scrubber changes the sulfur percentage on the original fuel delivery certificate.",
+       "answer": false,
+       "objectiveId": "energy.marine.sulfur",
+       "questionId": "e17.q3",
+       "explain": "The certificate describes the fuel delivered. The equipment acts on the exhaust."
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Group vessels by route and approved compliance method before pooling their volumes. Separate fuel supply costs from scrubber ownership and service costs.",
+       "source": {
+        "label": "IMO, approved exhaust cleaning systems",
+        "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/03-1-march-carriage-ban-.aspx"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A scrubber will be installed next year. The ship sails next week with no equivalent method in service. Which purchase addresses the immediate sulfur requirement?",
+       "options": [
+        "Higher-sulfur fuel for the future installation",
+        "Fuel within the applicable limit on the voyage",
+        "A deposit on the scrubber",
+        "A spare pump for the planned installation"
+       ],
+       "answer": 1,
+       "objectiveId": "energy.marine.method",
+       "questionId": "e17.r1",
+       "explain": "The fuel must fit the arrangements actually in service for this voyage."
+      },
+      {
+       "kind": "tf",
+       "statement": "A laboratory can correctly report high sulfur in fuel even when the ship uses an approved scrubber.",
+       "answer": true,
+       "objectiveId": "energy.marine.sulfur",
+       "questionId": "e17.r2",
+       "explain": "Fuel composition and exhaust treatment describe different stages."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which costs belong in a comparison of the two compliance routes over the same period?",
+       "options": [
+        "Pilot fees at the two ports alone",
+        "Crude prices at the nearest wells",
+        "Cargo insurance and berth rent alone",
+        "Suitable fuel under each route plus equipment and operating costs where applicable"
+       ],
+       "answer": 3,
+       "objectiveId": "energy.marine.method",
+       "questionId": "e17.r3",
+       "explain": "A scrubber changes the equipment bill and may change the fuel bill."
+      }
+     ]
+    },
+    {
+     "id": "e18",
+     "title": "Compare the bunker offers",
+     "icon": "list.clipboard",
+     "hook": "A ship needs fuel at Port B. One offer is $590 per tonne at Port A. Another is $610 alongside the ship at Port B. Is the $590 offer cheaper?",
+     "outro": "Circle the delivery point before you circle the price.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "First check the grade",
+       "body": "Bunker fuel is fuel supplied for a ship's own use. Our ship relies on compliant fuel outside sulfur control areas under the 2020 rule. Its order sets a 0.50% sulfur ceiling.",
+       "source": {
+        "label": "IMO, 2020 sulfur limit",
+        "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/34-imo-2020-sulphur-limit-.aspx"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which offer can the buyer reject on sulfur alone under that order?",
+       "options": [
+        "0.10% sulfur",
+        "0.40% sulfur",
+        "0.50% sulfur",
+        "0.70% sulfur"
+       ],
+       "answer": 3,
+       "objectiveId": "energy.marine.zone",
+       "questionId": "e18.q1",
+       "explain": "0.70% exceeds the ceiling for this order."
+      },
+      {
+       "kind": "concept",
+       "title": "Price the last leg",
+       "body": "In this fictional comparison both suppliers quote per tonne, or 1,000 kilograms. To compare their prices at the ship, add any missing transfer charge to the offer that stops at Port A.",
+       "source": {
+        "label": "Platts, freight adjustment factor",
+        "url": "https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/042023-platts-clarifies-wti-midland-freight-adjustment-factor"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Both grades qualify. Transfer from Port A costs $28 per tonne, with all other charges equal. Which offer costs less at the ship?",
+       "options": [
+        "Port A by $20 per tonne",
+        "Port A by $8 per tonne",
+        "Port B by $8 per tonne",
+        "Port B by $28 per tonne"
+       ],
+       "answer": 2,
+       "objectiveId": "energy.quotes.delivery",
+       "questionId": "e18.q2",
+       "explain": "The Port A offer reaches $618 delivered. Port B is already delivered at $610."
+      },
+      {
+       "kind": "tf",
+       "statement": "At 100 tonnes, an $8 per tonne delivered price advantage saves $800 on the order.",
+       "answer": true,
+       "objectiveId": "energy.quotes.delivery",
+       "questionId": "e18.q3",
+       "explain": "Multiply the difference per tonne by the mass ordered."
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Specify grade, sulfur ceiling, tonnes, port and delivery window on both bid sheets. Ask each supplier to identify the charges included up to the ship.",
+       "source": {
+        "label": "IMO, 2020 sulfur limit",
+        "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/34-imo-2020-sulphur-limit-.aspx"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "One eligible delivered offer is $0.62 per kilogram. A second is $615 per tonne at the same berth. Which wins on price?",
+       "options": [
+        "First by $5 per tonne",
+        "Second by $5 per tonne",
+        "They are equal",
+        "Second by $62 per tonne"
+       ],
+       "answer": 1,
+       "objectiveId": "energy.quotes.delivery",
+       "questionId": "e18.r1",
+       "explain": "The first offer is $620 per tonne."
+      },
+      {
+       "kind": "tf",
+       "statement": "For use in a designated sulfur control area in 2020, a 0.40% offer meets the fuel ceiling for a ship relying on compliant fuel.",
+       "answer": false,
+       "objectiveId": "energy.marine.zone",
+       "questionId": "e18.r2",
+       "explain": "That area had a 0.10% ceiling."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Both offers now say $600 per tonne. Only one includes transfer alongside. What do you need to rank them?",
+       "options": [
+        "An annual crude price average",
+        "The vessel's build year",
+        "The extra transfer cost to the same berth",
+        "The suppliers' annual sales"
+       ],
+       "answer": 2,
+       "objectiveId": "energy.quotes.delivery",
+       "questionId": "e18.r3",
+       "explain": "The stated prices cover different portions of the delivery."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benchmarks",
+   "title": "How a benchmark earns its name",
+   "blurb": "Dated Brent, WTI Midland and freight adjustments",
+   "lessons": [
+    {
+     "id": "e19",
+     "title": "When Texas joined Brent",
+     "icon": "globe",
+     "hook": "On May 2, 2023, a Texas crude grade entered a North Sea price assessment. The oilfields stayed where they were. What changed?",
+     "outro": "A benchmark has a name on an invoice and a rulebook behind it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A price other deals can use",
+       "body": "A benchmark gives buyers and sellers a common reference price. A contract can price another cargo at that reference plus a premium or minus a discount per barrel.",
+       "source": {
+        "label": "EIA, crude oil benchmarks",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=18571"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A fictional contract specifies Dated Brent plus $1.20 per barrel. The reference for its pricing period is $80. What is the price before other charges?",
+       "options": [
+        "$78.80",
+        "$80.00",
+        "$81.20",
+        "$96.00"
+       ],
+       "answer": 2,
+       "objectiveId": "energy.benchmark.reference",
+       "questionId": "e19.q1",
+       "explain": "Add the agreed premium to the reference price."
+      },
+      {
+       "kind": "concept",
+       "title": "Who gets into the basket?",
+       "body": "Dated Brent assesses physical crude. From May 2, 2023, Platts could reflect qualifying WTI Midland cargoes delivered to Rotterdam. Adding the US grade broadened the supply the assessment could draw on.",
+       "source": {
+        "label": "Platts, May 2023 methodology change",
+        "url": "https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/050223-platts-reflects-wti-midland-cargoes-in-dated-brent-from-may-2"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Why could oil produced in Texas enter this assessment?",
+       "options": [
+        "It acquired North Sea origin at customs",
+        "The methodology admitted qualifying Midland cargoes",
+        "Every crude grade began trading at one price",
+        "The assessment moved its delivery basis to Texas"
+       ],
+       "answer": 1,
+       "objectiveId": "energy.benchmark.eligibility",
+       "questionId": "e19.q2",
+       "explain": "Eligibility follows the published rules. The oil keeps its physical origin."
+      },
+      {
+       "kind": "tf",
+       "statement": "Once WTI Midland was eligible, it had to set the Dated Brent assessment every day.",
+       "answer": false,
+       "objectiveId": "energy.benchmark.eligibility",
+       "questionId": "e19.q3",
+       "explain": "Eligibility allows a qualifying indication to be considered. It does not establish which indication determines the assessment on a particular day."
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Record the publisher, assessment name, pricing period and agreed differential. Keep a copy of the relevant methodology with the pricing terms.",
+       "source": {
+        "label": "Platts, May 2023 methodology change",
+        "url": "https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/050223-platts-reflects-wti-midland-cargoes-in-dated-brent-from-may-2"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Two contracts both say “Brent plus $1.” One uses a monthly average and one uses a single day. Why might the invoices differ?",
+       "options": [
+        "The premium, which is $1 in both contracts",
+        "The dates used for the reference value",
+        "The volume unit, when both figures are per barrel",
+        "The delivery location, when both name the same port"
+       ],
+       "answer": 1,
+       "objectiveId": "energy.benchmark.reference",
+       "questionId": "e19.r1",
+       "explain": "The same premium can be applied to different reference prices."
+      },
+      {
+       "kind": "tf",
+       "statement": "Reading the benchmark's name alone tells you every grade eligible on a particular date.",
+       "answer": false,
+       "objectiveId": "energy.benchmark.eligibility",
+       "questionId": "e19.r2",
+       "explain": "The eligible basket can change. The methodology in force on that date identifies the grades."
+      },
+      {
+       "kind": "mcq",
+       "prompt": "The invoice is $74 per barrel against a $76 reference, with no other charges. What adjustment did the buyer receive?",
+       "options": [
+        "A $74 discount",
+        "A $2 premium",
+        "A $76 premium",
+        "A $2 discount"
+       ],
+       "answer": 3,
+       "objectiveId": "energy.benchmark.reference",
+       "questionId": "e19.r3",
+       "explain": "The invoiced price is $2 below its reference."
+      }
+     ]
+    },
+    {
+     "id": "e20",
+     "title": "A cargo offers itself in Rotterdam",
+     "icon": "shippingbox",
+     "hook": "On May 22, 2023, a Midland cargo traded in the Dated Brent assessment process. The offer included the trip to Rotterdam. How could anyone compare it with oil priced at a North Sea loading port?",
+     "outro": "Keep the port beside the price. It tells you which part of the trip that number buys.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the port after the three letters",
+       "body": "The Midland cargo was offered CIF Rotterdam. CIF means cost, insurance and freight to the named port. An FOB (free on board) price at a loading port leaves the onward ocean freight outside that quoted price.",
+       "source": {
+        "label": "Platts, first Midland trade in the assessment",
+        "url": "https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/052223-first-wti-midland-cargo-trades-in-platts-market-on-close-assessment-for-dated-brent"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which cost is already in CIF Rotterdam but still needs to be added to a loading-port FOB price to compare delivery to Rotterdam?",
+       "options": [
+        "Refining the crude",
+        "Storing it for a year after arrival",
+        "Ocean freight to Rotterdam",
+        "Inland transport from Rotterdam to a refinery"
+       ],
+       "answer": 2,
+       "objectiveId": "energy.quotes.delivery",
+       "questionId": "e20.q1",
+       "explain": "The named port marks the destination of the freight included in CIF."
+      },
+      {
+       "kind": "concept",
+       "title": "Work back to a common point",
+       "body": "Platts used a published freight adjustment to express a delivered Midland indication on an FOB North Sea-equivalent basis. That adjustment is part of the assessment method. An individual vessel's freight invoice can differ from it.",
+       "source": {
+        "label": "Platts, freight adjustment factor",
+        "url": "https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/042023-platts-clarifies-wti-midland-freight-adjustment-factor"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "In a simplified exercise the indication is $82 delivered. The specified deduction back to the comparison point is $2 per barrel. What is the comparable value?",
+       "options": [
+        "$80 per barrel",
+        "$82 per barrel",
+        "$84 per barrel",
+        "$41 per barrel"
+       ],
+       "answer": 0,
+       "objectiveId": "energy.benchmark.freight",
+       "questionId": "e20.q2",
+       "explain": "Subtract the $2 adjustment from the delivered price."
+      },
+      {
+       "kind": "tf",
+       "statement": "An FOB North Sea-equivalent calculation means this Midland cargo physically loaded in the North Sea.",
+       "answer": false,
+       "objectiveId": "energy.benchmark.freight",
+       "questionId": "e20.q3",
+       "explain": "The calculation changes the basis of comparison. The actual voyage stays the same."
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Put the original offer, delivery basis, dated adjustment and comparable result on separate lines. Keep the published adjustment distinct from actual freight paid.",
+       "source": {
+        "label": "Platts, freight adjustment factor",
+        "url": "https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/042023-platts-clarifies-wti-midland-freight-adjustment-factor"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Grade and timing match. Offer A is $77 FOB with $3 per barrel of additional costs to the destination. Offer B is $79 delivered. Which costs less there?",
+       "options": [
+        "A by $2",
+        "A by $1",
+        "B by $1",
+        "B by $3"
+       ],
+       "answer": 2,
+       "objectiveId": "energy.quotes.delivery",
+       "questionId": "e20.r1",
+       "explain": "A costs $80 at the destination. B costs $79."
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the three entries in the Midland calculation",
+       "pairs": [
+        [
+         "CIF Rotterdam indication",
+         "Starting delivered value"
+        ],
+        [
+         "Published freight adjustment",
+         "Amount deducted to change the price basis"
+        ],
+        [
+         "FOB North Sea-equivalent value",
+         "Result after the deduction"
+        ]
+       ],
+       "objectiveId": "energy.benchmark.freight",
+       "questionId": "e20.r2",
+       "explain": "The worksheet distinguishes the market observation, the adjustment and the result."
+      },
+      {
+       "kind": "tf",
+       "statement": "If the delivered indication stays fixed and the freight deduction increases, the FOB-equivalent value falls.",
+       "answer": true,
+       "objectiveId": "energy.benchmark.freight",
+       "questionId": "e20.r3",
+       "explain": "A larger amount comes off the same starting price."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

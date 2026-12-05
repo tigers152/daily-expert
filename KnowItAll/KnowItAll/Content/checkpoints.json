@@ -1,0 +1,1184 @@
+[
+ {
+  "id": "gc1",
+  "territory": "grid",
+  "afterUnit": "plant-to-plug",
+  "requires": [
+   "g1",
+   "g2",
+   "g3",
+   "g4",
+   "g5"
+  ],
+  "landmark": "The lit block",
+  "title": "Light the last block",
+  "icon": "bolt.fill",
+  "hook": "The line from Niagara reached Buffalo in 1896. Atlas has a map of a modern town with one block still missing. Trace the power all the way to its lamps.",
+  "outro": "Atlas inks in the last block. Now you can follow the power past the edge of the transmission map.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "Two ends of a long line",
+    "body": "Niagara's generators supplied power to Buffalo in 1896. On your modern map, a distant plant serves a town through a high-voltage line.",
+    "source": {
+     "label": "NPS, Adams Power Plant",
+     "url": "https://npgallery.nps.gov/GetAsset/bccab15f-4fe0-4909-82a6-ca499a8883c2"
+    }
+   },
+   {
+    "kind": "order",
+    "objectiveId": "grid.network.path",
+    "prompt": "Trace this town's supply from the source to the street.",
+    "items": [
+     "Generator at the plant",
+     "Bulk transmission line",
+     "Town distribution feeder"
+    ],
+    "explain": "The plant generates power. The bulk line carries it to the town, and the feeder distributes it locally.",
+    "questionId": "gc1.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Two bids for the long span",
+    "body": "Compare two bids for the bulk line on your map. Their wires have equal resistance, but bid B carries half the current of bid A at the same delivered power and power factor.",
+    "source": {
+     "label": "OpenStax, transformers",
+     "url": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.transmission.losses",
+    "prompt": "Bid A loses 80 kW as heat in the line. How much does bid B lose?",
+    "options": [
+     "40 kW",
+     "20 kW",
+     "160 kW"
+    ],
+    "answer": 1,
+    "explain": "Heating scales with current squared. Half the current gives one quarter of 80 kW.",
+    "questionId": "gc1.q2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.voltage.delivery",
+    "prompt": "The feeder now reaches the block. Which item on the drawing supplies household service voltage?",
+    "options": [
+     "The step-up transformer beside the generator",
+     "The switch that opens the feeder",
+     "The service transformer near the homes"
+    ],
+    "answer": 2,
+    "explain": "The service transformer makes the final step down to household voltage.",
+    "questionId": "gc1.q3"
+   },
+   {
+    "kind": "concept",
+    "tag": "field",
+    "title": "Field note",
+    "body": "Mark both voltage ratings on the drawing before comparing transformer quotes. A unit meant for the generating station serves a different job from one beside the homes.",
+    "source": {
+     "label": "EIA, delivering electricity",
+     "url": "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "match",
+    "objectiveId": "grid.network.path",
+    "prompt": "Match each part of the route to its job.",
+    "pairs": [
+     [
+      "Generator",
+      "Converts energy into electricity"
+     ],
+     [
+      "Transmission line",
+      "Moves power in bulk"
+     ],
+     [
+      "Local feeder",
+      "Distributes power through the neighborhood"
+     ]
+    ],
+    "explain": "Each link does a different job on this route.",
+    "questionId": "gc1.r1"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.transmission.losses",
+    "prompt": "On the same wire, current rises from 100 A to 200 A. What happens to resistive heating?",
+    "options": [
+     "It doubles",
+     "It stays the same",
+     "It quadruples"
+    ],
+    "answer": 2,
+    "explain": "Doubling current multiplies resistive heating by four.",
+    "questionId": "gc1.r2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.voltage.delivery",
+    "prompt": "A new home needs 120/240 V service. Which entry confirms the proposed transformer has the required output voltage?",
+    "options": [
+     "Secondary voltage: 120/240 V",
+     "Primary voltage: 12,470 V",
+     "Rated frequency: 60 Hz"
+    ],
+    "answer": 0,
+    "explain": "The secondary supplies the home. The primary rating describes the feeder connection.",
+    "questionId": "gc1.r3"
+   }
+  ]
+ },
+ {
+  "id": "gc2",
+  "territory": "grid",
+  "afterUnit": "hardware",
+  "requires": [
+   "g6",
+   "g7",
+   "g8",
+   "g9"
+  ],
+  "landmark": "The outage board",
+  "title": "Read the outage board",
+  "icon": "antenna.radiowaves.left.and.right",
+  "hook": "Burbank put smart-meter alerts on its outage map. Atlas hands you a practice incident with three open questions before the crew meeting.",
+  "outro": "Your incident record shows what happened, what needs checking and which spare needs engineering review.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "The first signal",
+    "body": "Burbank used meter alerts to help locate outages. On this practice map, several homes sent outage alerts, while one meter simply stopped reporting.",
+    "source": {
+     "label": "DOE, AMI field results",
+     "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.meter.alert",
+    "prompt": "What can you enter for the silent meter before a crew or another source confirms its status?",
+    "options": [
+     "Power loss confirmed at this address",
+     "Meter replacement required",
+     "Power status unknown"
+    ],
+    "answer": 2,
+    "explain": "A communications problem can also stop a report. Silence alone leaves the power status open.",
+    "questionId": "gc2.q1"
+   },
+   {
+    "kind": "match",
+    "objectiveId": "grid.protection.sequence",
+    "prompt": "Two devices appear in the incident log. Match each one to its recorded action.",
+    "pairs": [
+     [
+      "Protective relay",
+      "Detected fault current and issued a trip signal"
+     ],
+     [
+      "Circuit breaker",
+      "Opened its contacts to interrupt current"
+     ]
+    ],
+    "explain": "A trip signal and the opening of the circuit are separate events.",
+    "questionId": "gc2.q2"
+   },
+   {
+    "kind": "concept",
+    "title": "A spare on the shelf",
+    "body": "The crew later confirms that a pole-mounted transformer needs replacement. The warehouse has two spares of the same capacity.",
+    "source": {
+     "label": "DOE, transformer supply",
+     "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.transformer.fit",
+    "prompt": "Spare A fits the pole but has the wrong secondary voltage. Spare B matches both voltages but uses a pad mount. Which can the buyer mark as a direct replacement?",
+    "options": [
+     "Spare A",
+     "Neither spare",
+     "Spare B"
+    ],
+    "answer": 1,
+    "explain": "A fails the output requirement. B fails the mounting requirement. Equal capacity settles neither issue.",
+    "questionId": "gc2.q3"
+   },
+   {
+    "kind": "concept",
+    "tag": "field",
+    "title": "Field note",
+    "body": "Put the site requirements beside the spare's nameplate and mounting drawing. Flag any mismatch for engineering before counting that spare as available.",
+    "source": {
+     "label": "DOE, transformer supply",
+     "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.meter.alert",
+    "prompt": "A crew confirms the lights are on at a shop whose meter has stopped reporting. What should the outage record say?",
+    "options": [
+     "Service present, meter report missing",
+     "Service interrupted, repair complete",
+     "Service unknown until the next bill"
+    ],
+    "answer": 0,
+    "explain": "The crew verified service. The missing meter report is a separate issue.",
+    "questionId": "gc2.r1"
+   },
+   {
+    "kind": "order",
+    "objectiveId": "grid.protection.sequence",
+    "prompt": "Trace a relay-operated breaker trip from the first abnormal event.",
+    "items": [
+     "A fault occurs",
+     "The relay detects it and sends a trip signal",
+     "The breaker opens the circuit"
+    ],
+    "explain": "The protective relay signals the breaker to interrupt fault current.",
+    "questionId": "gc2.r2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.transformer.fit",
+    "prompt": "Two sites need the same secondary voltage and mounting, but their feeder voltages differ. What else must a shared spare support?",
+    "options": [
+     "The same serial number as each original",
+     "The primary voltage at each site",
+     "The same purchase year as both originals"
+    ],
+    "answer": 1,
+    "explain": "The primary winding must be suitable for the feeder where the spare will connect.",
+    "questionId": "gc2.r3"
+   }
+  ]
+ },
+ {
+  "id": "gc3",
+  "territory": "grid",
+  "afterUnit": "money",
+  "requires": [
+   "g10",
+   "g11"
+  ],
+  "landmark": "The hearing room",
+  "title": "Defend the substation filing",
+  "icon": "doc.text.magnifyingglass",
+  "hook": "In 1996, Pennsylvania passed a law opening electricity supply to competition. In this practice case, residents have switched suppliers and their local wires utility has rebuilt a substation.",
+  "outro": "Atlas files the hearing notes. They distinguish who owns the wires, what the commission approved and how much the approved investment can earn.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "A different supplier on the bill",
+    "body": "A Pennsylvania household can choose its electricity supplier and still receive delivery from its local distribution utility. The town wants to know who maintains the rebuilt substation.",
+    "source": {
+     "label": "Pennsylvania PUC, understanding your bill",
+     "url": "https://www.papowerswitch.com/understanding-energy/understanding-your-bill/"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.regulation.roles",
+    "prompt": "The substation belongs to the local distribution network. Who should the town call about its maintenance schedule?",
+    "options": [
+     "Its new competitive supplier",
+     "Its local distribution utility",
+     "The state commission's rates office"
+    ],
+    "answer": 1,
+    "explain": "The local distribution utility maintains its network after customers switch suppliers.",
+    "questionId": "gc3.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "The hearing file",
+    "body": "For this exercise, the commission approves $2 million of net investment in rate base and a 5% annual rate of return. The invoice shows $2.5 million before adjustments.",
+    "source": {
+     "label": "Indiana commission, utility guide",
+     "url": "https://www.in.gov/iurc/files/IURC-Utility-Guide-WEB-version.pdf"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.rates.return",
+    "prompt": "Which amount is the annual allowed return component on this investment?",
+    "options": [
+     "$125,000",
+     "$25,000",
+     "$100,000"
+    ],
+    "answer": 2,
+    "explain": "Use the approved $2 million. Five percent is $100,000, one component of the revenue requirement.",
+    "questionId": "gc3.q2"
+   },
+   {
+    "kind": "order",
+    "objectiveId": "grid.rates.process",
+    "prompt": "Arrange the records in this ordinary base-rate proceeding from first to last.",
+    "items": [
+     "The utility files its request",
+     "Parties submit testimony on the request",
+     "The commission issues its decision"
+    ],
+    "explain": "The requested amount can change as the commission weighs the evidence. Its decision establishes the approved amount.",
+    "questionId": "gc3.q3"
+   },
+   {
+    "kind": "concept",
+    "tag": "field",
+    "title": "Field note",
+    "body": "Keep the purchase invoice, the record of when the equipment entered service and the commission order. Each answers a different question when finance reconciles the purchase to the approved investment.",
+    "source": {
+     "label": "Indiana commission, utility guide",
+     "url": "https://www.in.gov/iurc/files/IURC-Utility-Guide-WEB-version.pdf"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "match",
+    "objectiveId": "grid.regulation.roles",
+    "prompt": "In this Pennsylvania example, match the decision to its owner.",
+    "pairs": [
+     [
+      "Offers a competitive supply contract",
+      "Retail supplier"
+     ],
+     [
+      "Maintains the local delivery wires",
+      "Distribution utility"
+     ],
+     [
+      "Approves regulated delivery rates",
+      "State commission"
+     ]
+    ],
+    "explain": "Supply, physical delivery and approval of regulated delivery rates have separate owners.",
+    "questionId": "gc3.r1"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.rates.return",
+    "prompt": "Approved net investment falls from $2 million to $1.8 million. At the same 5% rate, how does the annual allowed return component change?",
+    "options": [
+     "It falls by $10,000",
+     "It falls by $200,000",
+     "It stays at $100,000"
+    ],
+    "answer": 0,
+    "explain": "The base falls by $200,000. Five percent of that difference is $10,000.",
+    "questionId": "gc3.r2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "grid.rates.process",
+    "prompt": "A buyer has the filing and a witness's recommended reduction. Which record settles what the commission approved in this case?",
+    "options": [
+     "The witness's calculation",
+     "The commission's final order",
+     "The utility's original request"
+    ],
+    "answer": 1,
+    "explain": "Testimony and the filing are evidence and proposals. The final order records the decision.",
+    "questionId": "gc3.r3"
+   }
+  ]
+ },
+ {
+  "id": "ec1",
+  "territory": "energy",
+  "afterUnit": "rock-to-barrel",
+  "requires": [
+   "e1",
+   "e2",
+   "e3"
+  ],
+  "landmark": "Beaumont refinery gate",
+  "title": "Sign for the right barrels",
+  "icon": "doc.text",
+  "hook": "The 1901 Spindletop discovery put Beaumont on the oil map. At a modern refinery gate, Atlas hands you a ticket for crude and an order for diesel. Can you tell what has actually arrived?",
+  "outro": "The receipt now names the product, the place and the quantity. Someone reading it tomorrow can tell what is still owed.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "At the refinery gate",
+    "body": "Oil flowed from the Spindletop discovery well in January 1901. Your practice ticket follows a later, fictional shipment from a Texas field to a refinery.",
+    "source": {
+     "label": "TSHA, Spindletop Oilfield",
+     "url": "https://www.tshaonline.org/handbook/entries/spindletop-oilfield"
+    }
+   },
+   {
+    "kind": "match",
+    "objectiveId": "energy.supply.chain",
+    "prompt": "Match each entry in the shipment file to the team that did the work.",
+    "pairs": [
+     [
+      "Brought crude up from the well",
+      "Producer"
+     ],
+     [
+      "Moved the crude to the refinery gate",
+      "Carrier"
+     ],
+     [
+      "Made diesel from crude",
+      "Refiner"
+     ]
+    ],
+    "explain": "Producing, moving and processing the oil are three distinct jobs.",
+    "questionId": "ec1.q1"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.refining.inputoutput",
+    "prompt": "The gate receipt says “crude received.” Which record would show that the refinery has since produced diesel?",
+    "options": [
+     "A crude tank inventory taken at the gate",
+     "A production report listing finished diesel output",
+     "A carrier invoice for the trip from the well"
+    ],
+    "answer": 1,
+    "explain": "Only the production report records diesel coming out of the refinery.",
+    "questionId": "ec1.q2"
+   },
+   {
+    "kind": "concept",
+    "title": "The meter ticket",
+    "body": "The gate meter recorded a steady 30 barrels per hour for four hours. The storage tank already held 70 barrels before the transfer.",
+    "source": {
+     "label": "EIA, petroleum units",
+     "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_pnp_caprec_tbldef2.asp"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.inventory.stockflow",
+    "prompt": "How many barrels belong on the receipt for this transfer?",
+    "options": [
+     "120",
+     "190",
+     "30"
+    ],
+    "answer": 0,
+    "explain": "30 barrels per hour for four hours gives 120 barrels received. The 70 already in storage came from an earlier delivery.",
+    "questionId": "ec1.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Procurement field note",
+    "body": "Put the product, transfer point and quantity unit on the receipt. A signed crude receipt can close the carrier’s leg while the customer’s diesel order stays open.",
+    "source": {
+     "label": "EIA, refining crude oil",
+     "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil.php"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "order",
+    "objectiveId": "energy.supply.chain",
+    "prompt": "Trace a diesel order from the field to the finished product.",
+    "items": [
+     "Produce crude at the well",
+     "Carry the crude to the refinery",
+     "Refine the crude into diesel"
+    ],
+    "explain": "The carrier changes the location. The refinery changes the product.",
+    "questionId": "ec1.r1"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.refining.inputoutput",
+    "prompt": "A refinery reports 500 barrels of crude processed. What would establish how many barrels of jet fuel it produced?",
+    "options": [
+     "The pipeline distance from the field",
+     "The number of crude tanks at the gate",
+     "Measured jet fuel output for the same run"
+    ],
+    "answer": 2,
+    "explain": "A crude input total does not identify how much of any one product came out.",
+    "questionId": "ec1.r2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.inventory.stockflow",
+    "prompt": "A tank begins with 40 barrels. It receives 12 barrels per hour for five hours and ships nothing. What is the closing stock?",
+    "options": [
+     "60 barrels",
+     "100 barrels",
+     "52 barrels"
+    ],
+    "answer": 1,
+    "explain": "The tank receives 60 barrels. Add those to the opening 40.",
+    "questionId": "ec1.r3"
+   }
+  ]
+ },
+ {
+  "id": "ec2",
+  "territory": "energy",
+  "afterUnit": "shale",
+  "requires": [
+   "e4",
+   "e5",
+   "e6"
+  ],
+  "landmark": "Barnett gathering line",
+  "title": "Find the missing gas",
+  "icon": "magnifyingglass",
+  "hook": "Horizontal wells spread across the Barnett Shale. A supplier in your practice case points to its new wells and promises a bigger delivery on Monday. Atlas gives you its one-page bid.",
+  "outro": "You found the limit behind the promise. The buyer now knows which capacity to verify before accepting Monday’s delivery.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "Two changes below ground",
+    "body": "Horizontal drilling and hydraulic fracturing helped expand gas production in the Barnett Shale. The bid credits both changes with helping gas reach the well.",
+    "source": {
+     "label": "EIA, growth of shale gas production",
+     "url": "https://www.eia.gov/todayinenergy/detail.php?id=2170"
+    }
+   },
+   {
+    "kind": "match",
+    "objectiveId": "energy.shale.methods",
+    "prompt": "Match the change on the drawing to the job it does.",
+    "pairs": [
+     [
+      "Well turns and follows the target layer",
+      "Exposes more of the well to the layer"
+     ],
+     [
+      "Fractures extend into the surrounding rock",
+      "Give gas additional paths toward the well"
+     ]
+    ],
+    "explain": "The well’s path changes how much rock it reaches. Fractures change the paths gas can take through that rock.",
+    "questionId": "ec2.q1"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.gas.quality",
+    "prompt": "The buyer needs gas that meets the receiving pipeline’s moisture limit. Which bid attachment addresses that requirement?",
+    "options": [
+     "A map of the new horizontal wells",
+     "A forecast of total raw gas volume",
+     "A gas analysis at the handoff showing water content"
+    ],
+    "answer": 2,
+    "explain": "The water measurement can be checked against the receiving limit. A map or volume forecast cannot establish gas quality.",
+    "questionId": "ec2.q2"
+   },
+   {
+    "kind": "concept",
+    "title": "Three limits on Monday",
+    "body": "The bid lists 90 units per day available from the wells, 60 through processing and 75 on the outbound pipeline. All three figures use the same delivered-gas basis. There is no stored gas or other route.",
+    "source": {
+     "label": "EIA, delivering natural gas",
+     "url": "https://www.eia.gov/energyexplained/natural-gas/delivery-and-storage.php"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.supply.bottleneck",
+    "prompt": "The buyer needs 70 units on Monday. Which single change would make that possible on the stated figures?",
+    "options": [
+     "Raise processing capacity from 60 to 70",
+     "Raise production from 90 to 100",
+     "Raise pipeline capacity from 75 to 85"
+    ],
+    "answer": 0,
+    "explain": "Processing is the only link below 70. Both the wells and pipeline can already handle the order.",
+    "questionId": "ec2.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Procurement field note",
+    "body": "Ask for the quantity each link can handle on the promised date. Record the gas quality and measurement basis at the handoff so the figures can be compared.",
+    "source": {
+     "label": "EIA, delivering natural gas",
+     "url": "https://www.eia.gov/energyexplained/natural-gas/delivery-and-storage.php"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.shale.methods",
+    "prompt": "A geologist wants the well to stay in a thin target layer for a longer distance. Which change addresses that request?",
+    "options": [
+     "Increase the pipe diameter at the processing plant",
+     "Extend the horizontal section within the layer",
+     "Add storage at the delivery point"
+    ],
+    "answer": 1,
+    "explain": "A longer horizontal section in the layer increases contact with that layer.",
+    "questionId": "ec2.r1"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.gas.quality",
+    "prompt": "Two sellers quote equal gas volumes. What would let the buyer compare whether both streams qualify at the delivery point?",
+    "options": [
+     "Raw gas volumes from the discovery wells",
+     "The age of each gathering line",
+     "Handoff gas analyses checked against the same pipeline specifications"
+    ],
+    "answer": 2,
+    "explain": "Compare the composition and quality at the point where the pipeline accepts gas.",
+    "questionId": "ec2.r2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.supply.bottleneck",
+    "prompt": "Processing has since risen to 80 units per day. Wells still supply 90 and the only pipeline can take 75. Without storage, how much can the buyer receive each day?",
+    "options": [
+     "75 units",
+     "80 units",
+     "90 units"
+    ],
+    "answer": 0,
+    "explain": "The pipeline is now the smallest link at 75 units per day.",
+    "questionId": "ec2.r3"
+   }
+  ]
+ },
+ {
+  "id": "ec3",
+  "territory": "energy",
+  "afterUnit": "lng",
+  "requires": [
+   "e7",
+   "e8",
+   "e9"
+  ],
+  "landmark": "Sabine Pass loading berth",
+  "title": "Book the send-out",
+  "icon": "ferry.fill",
+  "hook": "In 2016 the first export cargo left Sabine Pass in Louisiana. Atlas has a similar shipment on the map, but your buyer wants gas in a pipeline by Friday. A ship booking covers only part of that trip.",
+  "outro": "The cargo has a berth, a place in storage and a send-out commitment. The buyer can finally tell when gas will reach the pipeline.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "The cargo changes form",
+    "body": "Sabine Pass loaded its first export cargo in February 2016. For the practice shipment, follow gas from a pipeline on the export side to a pipeline on the import side.",
+    "source": {
+     "label": "EIA, first Sabine Pass cargo",
+     "url": "https://www.eia.gov/todayinenergy/detail.php?id=67224"
+    }
+   },
+   {
+    "kind": "order",
+    "objectiveId": "energy.lng.chain",
+    "prompt": "Put the events for this parcel in travel order.",
+    "items": [
+     "Cool export feedgas into LNG",
+     "Carry the LNG by ship",
+     "Unload the LNG at the receiving terminal",
+     "Turn the LNG back into gas for the pipeline"
+    ],
+    "explain": "Liquefaction makes the outward cargo. Regasification prepares it for pipeline delivery after the voyage.",
+    "questionId": "ec3.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Two entries in the tank log",
+    "body": "The export tank starts with 70 units of LNG. During the shift, 25 units arrive from the plant and 40 leave for the ship. Use the same units throughout and assume zero losses.",
+    "source": {
+     "label": "EIA, liquefied natural gas",
+     "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.inventory.stockflow",
+    "prompt": "What inventory should the operator hand over to the next shift?",
+    "options": [
+     "95 units",
+     "55 units",
+     "30 units"
+    ],
+    "answer": 1,
+    "explain": "Start at 70, add 25 received and subtract 40 loaded. The tank ends at 55.",
+    "questionId": "ec3.q2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.lng.import",
+    "prompt": "The ship has finished unloading. Which record confirms that gas has crossed from the receiving terminal into the buyer’s pipeline?",
+    "options": [
+     "The berth arrival notice",
+     "The receiving tank level after unloading",
+     "The gas meter reading for flow into the pipeline"
+    ],
+    "answer": 2,
+    "explain": "The ship and tank records locate the LNG. The send-out meter records gas crossing into the pipeline.",
+    "questionId": "ec3.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Procurement field note",
+    "body": "Give vessel unloading and pipeline delivery separate milestones. For a Friday requirement, specify the quantity of gas that must cross the pipeline meter and the time window for that delivery.",
+    "source": {
+     "label": "EIA, liquefied natural gas",
+     "url": "https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "match",
+    "objectiveId": "energy.lng.chain",
+    "prompt": "Match each operation to its physical result.",
+    "pairs": [
+     [
+      "Liquefaction",
+      "Gas becomes liquid for transport"
+     ],
+     [
+      "Ocean carriage",
+      "The LNG moves between ports"
+     ],
+     [
+      "Regasification",
+      "Liquid becomes gas for delivery"
+     ]
+    ],
+    "explain": "Each operation changes either the state of the cargo or its location.",
+    "questionId": "ec3.r1"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.inventory.stockflow",
+    "prompt": "An export tank ends a shift with 48 units. It received 16 and loaded 28, with no other flows or losses. How much did it hold at the start?",
+    "options": [
+     "60 units",
+     "36 units",
+     "92 units"
+    ],
+    "answer": 0,
+    "explain": "Loading exceeded receipts by 12. The opening stock was 12 above the closing stock.",
+    "questionId": "ec3.r2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "energy.lng.import",
+    "prompt": "An importer has already unloaded a cargo. Its customer wants a steady hourly flow tomorrow. Which reservation is most relevant now?",
+    "options": [
+     "A second unloading window for the same ship",
+     "Regasification and pipeline send-out capacity for the required hours",
+     "Liquefaction capacity at the export terminal"
+    ],
+    "answer": 1,
+    "explain": "The LNG is already ashore. The next service is turning it back into gas and delivering it on schedule.",
+    "questionId": "ec3.r3"
+   }
+  ]
+ },
+ {
+  "id": "hc1",
+  "territory": "history",
+  "afterUnit": "first-records",
+  "requires": [
+   "h1",
+   "h2",
+   "h3",
+   "h4"
+  ],
+  "landmark": "The first gallery",
+  "title": "The labels fell off",
+  "icon": "tag",
+  "hook": "The first gallery opens in ten minutes. Atlas has the objects and photographs in place, but three captions still need your signature.",
+  "outro": "The doors open. A visitor can now read a grain account, turn a palette over and picture the people it took to build a city.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "A mark beside a grain sign",
+    "body": "A clay tablet from early southern Mesopotamia records the distribution of barley and emmer. Round impressions beside the picture signs stand for numbers.",
+    "source": {
+     "label": "Cuneiform tablet: administrative account concerning the distribution of barley and emmer",
+     "url": "https://www.metmuseum.org/art/collection/search/327384"
+    }
+   },
+   {
+    "kind": "match",
+    "objectiveId": "history.uruk.accounts",
+    "prompt": "Rebuild the label for this tablet. What does each detail tell the visitor?",
+    "pairs": [
+     [
+      "Barley and emmer signs",
+      "Which goods the account concerns"
+     ],
+     [
+      "Numerical impressions",
+      "Quantities entered in the account"
+     ],
+     [
+      "Clay surface",
+      "What the record was made on"
+     ]
+    ],
+    "explain": "Together, signs for goods and numbers let someone keep a record of grain. Clay preserved the marks.",
+    "questionId": "hc1.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Turn the palette over",
+    "body": "On one face of the Narmer Palette the ruler wears the white crown of Upper Egypt. On the other he wears the red crown of Lower Egypt.",
+    "source": {
+     "label": "Narmer Palette - Discover Egypt's Monuments - Ministry of Tourism and Antiquities",
+     "url": "https://egymonuments.gov.eg/en/collections/narmer-palette-1/"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.narmer.crowns",
+    "prompt": "The display can show only the white-crown face. Which addition would let a visitor see how the artist linked Narmer to both regions?",
+    "options": [
+     "A close-up of the white crown",
+     "A map of the findspot alone",
+     "A photograph of the red-crown face beside it"
+    ],
+    "answer": 2,
+    "explain": "A photograph restores the missing half of the comparison. The two crowns associate one ruler with two regions.",
+    "questionId": "hc1.q2"
+   },
+   {
+    "kind": "concept",
+    "title": "A building where the label should be",
+    "body": "At Caral in Peru, builders raised large platforms and laid out sunken circular courts. The structures survive even though we lack a list naming their builders.",
+    "source": {
+     "label": "Sacred City of Caral-Supe - UNESCO World Heritage Centre",
+     "url": "https://whc.unesco.org/en/list/1269"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.caral.labor",
+    "prompt": "Which caption can you sign on the strength of that building work?",
+    "options": [
+     "People organized labor on a large scale",
+     "Each household owed exactly one worker",
+     "All builders worked for wages in grain"
+    ],
+    "answer": 0,
+    "explain": "The scale and layout support coordinated work. The buildings alone give no head count, labor rule or pay record.",
+    "questionId": "hc1.q3"
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "objectiveId": "history.uruk.accounts",
+    "prompt": "A visitor asks where to look for the amount of grain distributed. Which detail on this tablet should Atlas enlarge?",
+    "options": [
+     "The outline of the grain sign",
+     "The number marks beside the grain signs",
+     "The dimensions of the clay tablet"
+    ],
+    "answer": 1,
+    "explain": "The number marks carry quantity information alongside the signs for goods.",
+    "questionId": "hc1.r1"
+   },
+   {
+    "kind": "match",
+    "objectiveId": "history.narmer.crowns",
+    "prompt": "Restore the key to the two photographs.",
+    "pairs": [
+     [
+      "White crown",
+      "Upper Egypt"
+     ],
+     [
+      "Red crown",
+      "Lower Egypt"
+     ]
+    ],
+    "explain": "The two faces use different regional crowns to depict the same ruler.",
+    "questionId": "hc1.r2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.caral.labor",
+    "prompt": "A guide proposes that exactly 200 people built one platform. Which missing evidence would most directly test that number?",
+    "options": [
+     "Another photograph of the finished platform",
+     "The modern distance to the river",
+     "A reliable worker count tied to that construction"
+    ],
+    "answer": 2,
+    "explain": "A worker count could test a specific figure. The scale of the structure alone establishes a much broader claim about labor.",
+    "questionId": "hc1.r3"
+   }
+  ]
+ },
+ {
+  "id": "hc2",
+  "territory": "history",
+  "afterUnit": "bronze-age",
+  "requires": [
+   "h5",
+   "h6",
+   "h7"
+  ],
+  "landmark": "The cargo hall",
+  "title": "Pieces of a Bronze Age crossing",
+  "icon": "water.waves",
+  "hook": "A diver uncovers a cargo of copper and tin. Across the gallery, a clay letter and a treaty tell two other stories of contact across borders. Atlas needs a caption for each.",
+  "outro": "Your display follows goods, messages and promises across borders. Each caption tells visitors what actually made the crossing.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "A ship’s hold off Uluburun",
+    "body": "Divers recovered copper and tin ingots from the same Late Bronze Age wreck off the coast of present-day Türkiye. Other finds included glass and luxury goods.",
+    "source": {
+     "label": "Uluburun Late Bronze Age Shipwreck Excavation - Institute of Nautical Archaeology",
+     "url": "https://nauticalarch.org/projects/uluburun-late-bronze-age-shipwreck-excavation/"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.uluburun.inference",
+    "prompt": "The draft label says “Most ships on this route carried copper and tin together.” Which revision could this wreck support by itself?",
+    "options": [
+     "Each port on the route stocked both metals",
+     "This ship carried both metals on the same voyage",
+     "Most buyers on this route bought the metals as a pair"
+    ],
+    "answer": 1,
+    "explain": "The wreck preserves one cargo. Estimating how typical it was takes evidence from other voyages.",
+    "questionId": "hc2.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Read the address",
+    "body": "A clay letter from the Amarna archive names Ashur-uballit, king of Assyria, as its sender. It addresses the king of Egypt.",
+    "source": {
+     "label": "Amarna letter: Royal Letter from Ashur-uballit, the king of Assyria, to the king of Egypt",
+     "url": "https://www.metmuseum.org/art/collection/search/544695"
+    }
+   },
+   {
+    "kind": "match",
+    "objectiveId": "history.amarna.correspondence",
+    "prompt": "Place the two pins on the map of this letter.",
+    "pairs": [
+     [
+      "Court that sent the message",
+      "Assyria"
+     ],
+     [
+      "Court the message addressed",
+      "Egypt"
+     ]
+    ],
+    "explain": "The address gives the direction of the exchange. The Egyptian archive preserved the incoming letter.",
+    "questionId": "hc2.q2"
+   },
+   {
+    "kind": "concept",
+    "title": "A promise survives",
+    "body": "Years after the battle of Kadesh, Egypt and Hatti made a treaty that included mutual assistance. The surviving text lets us read the rulers’ obligation.",
+    "source": {
+     "label": "“Good Peace”: The Hittite-Egyptian Treaty - The BAS Library",
+     "url": "https://library.biblicalarchaeology.org/sidebar/good-peace-the-hittite-egyptian-treaty/"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.kadesh.treaty",
+    "prompt": "The exhibit designer wants to show troops actually arriving in response to a later request. Which evidence would that scene need?",
+    "options": [
+     "A second copy of the assistance clause",
+     "A relief showing the earlier battle of Kadesh",
+     "A dated account of troops arriving in response to that request"
+    ],
+    "answer": 2,
+    "explain": "A treaty records a promise. An account of the later response could show that it was carried out.",
+    "questionId": "hc2.q3"
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "objectiveId": "history.uluburun.inference",
+    "prompt": "Which addition would help Atlas test whether glass often traveled with metal ingots?",
+    "options": [
+     "Cargo records or wrecks from comparable voyages",
+     "A second drawing of the same Uluburun ingot",
+     "A closer weight estimate for a single copper ingot"
+    ],
+    "answer": 0,
+    "explain": "Other voyages add independent observations about which goods traveled together.",
+    "questionId": "hc2.r1"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.amarna.correspondence",
+    "prompt": "Atlas finds space for a return arrow from Egypt to Assyria. Which find would justify labeling it “reply to this letter”?",
+    "options": [
+     "Another Assyrian copy of the outgoing message",
+     "An Egyptian response that identifies the earlier message",
+     "A clay tablet from either court with its address missing"
+    ],
+    "answer": 1,
+    "explain": "A linked Egyptian response documents the return exchange. The surviving outgoing letter alone establishes one direction.",
+    "questionId": "hc2.r2"
+   },
+   {
+    "kind": "match",
+    "objectiveId": "history.kadesh.treaty",
+    "prompt": "Match each historical question to the evidence that could answer it.",
+    "pairs": [
+     [
+      "What help did the rulers promise?",
+      "The treaty’s assistance clause"
+     ],
+     [
+      "Did a particular request bring help?",
+      "A record of the response to that request"
+     ]
+    ],
+    "explain": "The agreement and a later response document different moments.",
+    "questionId": "hc2.r3"
+   }
+  ]
+ },
+ {
+  "id": "hc3",
+  "territory": "history",
+  "afterUnit": "empire",
+  "requires": [
+   "h8",
+   "h9",
+   "h10"
+  ],
+  "landmark": "The listening room",
+  "title": "Who gets to speak?",
+  "icon": "text.bubble",
+  "hook": "Atlas is recording an audio guide. A Persian king, a palace artist and an Athenian voter each left a trace. Decide whose voice a visitor can hear in each one.",
+  "outro": "The guide now names its speakers. A king’s account, a court image and a ballot each get a voice without speaking for everyone.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "The king introduces himself",
+    "body": "After Cyrus took Babylon in 539 BCE, a clay cylinder recorded a royal account of his rule. It was placed in a building foundation.",
+    "source": {
+     "label": "The Met, Cyrus Cylinder",
+     "url": "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.cyrus.voice",
+    "prompt": "Which opening for the audio guide makes the source of the account clear?",
+    "options": [
+     "“The cylinder tells how Cyrus presented his rule in Babylon.”",
+     "“Here is how one Babylonian family remembered the conquest.”",
+     "“Here is the verdict of a gathering of Babylonian citizens.”"
+    ],
+    "answer": 0,
+    "explain": "The cylinder preserves a royal account. A household recollection or a civic verdict would require a different source.",
+    "questionId": "hc3.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "A procession in stone",
+    "body": "At Persepolis, carved delegations bring gifts toward the royal court. The sculptors arranged people from different places into an orderly procession.",
+    "source": {
+     "label": "UNESCO, Persepolis",
+     "url": "https://whc.unesco.org/en/list/114/"
+    }
+   },
+   {
+    "kind": "match",
+    "objectiveId": "history.persepolis.voice",
+    "prompt": "Choose the evidence each audio segment would need.",
+    "pairs": [
+     [
+      "How the court pictured visiting groups",
+      "The carved procession at Persepolis"
+     ],
+     [
+      "How a particular visitor felt about the journey",
+      "An independent account from that visitor"
+     ]
+    ],
+    "explain": "The carving preserves choices about how to depict the visitors. Their own views require evidence from their side.",
+    "questionId": "hc3.q2"
+   },
+   {
+    "kind": "concept",
+    "title": "A name on a broken pot",
+    "body": "At Athens, citizens could scratch a name on a potsherd to vote in an ostracism. A group of surviving sherds gives us some of the names that were written.",
+    "source": {
+     "label": "University of Reading, Athenian voting",
+     "url": "https://collections.reading.ac.uk/ure-musuem/wp-content/uploads/sites/4/2020/06/Government_Ure_UoR.pdf#page=1"
+    }
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.athens.sample",
+    "prompt": "In a practice tray, six of ten named ballots carry the same name. What should Atlas record?",
+    "options": [
+     "The named person received 60% of every vote cast",
+     "Six ballots in this tray name that person",
+     "The city sent the named person into exile"
+    ],
+    "answer": 1,
+    "explain": "Count what is in the tray. To establish the overall result you would also need evidence about the rest of the vote.",
+    "questionId": "hc3.q3"
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "objectiveId": "history.cyrus.voice",
+    "prompt": "A producer wants a second voice alongside the cylinder. Which source would add a local viewpoint independent of the royal text?",
+    "options": [
+     "A modern reading of the same inscription",
+     "A cast made from the original cylinder",
+     "A contemporary private letter describing life in Babylon"
+    ],
+    "answer": 2,
+    "explain": "A private letter could preserve another person’s experience. Reading or copying the cylinder preserves the same royal account.",
+    "questionId": "hc3.r1"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.persepolis.voice",
+    "prompt": "A narrator calls the carved procession proof that every delegation welcomed Persian rule. Which edit can the relief support?",
+    "options": [
+     "The court showed delegations taking part in an orderly ceremony",
+     "Every delegate chose the scene carved on the stairs",
+     "The visitors all reported the same experience afterward"
+    ],
+    "answer": 0,
+    "explain": "Order is visible in the composition. The carving gives no direct testimony from each delegate.",
+    "questionId": "hc3.r2"
+   },
+   {
+    "kind": "mcq",
+    "objectiveId": "history.athens.sample",
+    "prompt": "Two excavation trays contain different proportions of the same name. What should you check before combining them to study one vote?",
+    "options": [
+     "Whether both groups contain exactly the same number of sherds",
+     "Whether both groups can be tied to the same voting occasion",
+     "Whether the same name is most common in both groups"
+    ],
+    "answer": 1,
+    "explain": "Mixing voting occasions changes the question the combined sample can answer. Even a well-dated sample can be incomplete.",
+    "questionId": "hc3.r3"
+   }
+  ]
+ }
+]

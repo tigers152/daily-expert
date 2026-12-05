@@ -1,0 +1,4503 @@
+{
+ "id": "grid",
+ "name": "Grid and Utilities",
+ "icon": "bolt.fill",
+ "units": [
+  {
+   "id": "plant-to-plug",
+   "title": "From Plant to Plug",
+   "blurb": "How electricity gets from a power plant to your wall",
+   "lessons": [
+    {
+     "id": "g1",
+     "title": "The Big Three",
+     "icon": "point.3.connected.trianglepath.dotted",
+     "hook": "Track a light switched on miles from its power plant. Who makes the electricity, who moves it across the region, and who gets it down your street?",
+     "outro": "Generation, transmission, distribution. You'll hear those three words in every utility meeting from now on.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "It started on Pearl Street",
+       "body": "On September 4, 1882, Pearl Street Station began supplying direct current to a small district in lower Manhattan. The station was close enough to send electricity straight to its customers.",
+       "source": {
+        "label": "IEEE: Pearl Street Station",
+        "url": "https://ethw.org/Milestones:Pearl_Street_Station,_1882"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "Three jobs, three parts",
+       "body": "Generation makes the power. Transmission moves it long distances on high-voltage lines. Distribution delivers it the last few miles to homes and businesses.",
+       "source": {
+        "label": "EIA: Delivery to consumers",
+        "url": "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Put the trip in order, from the plant to your house",
+       "items": [
+        "Generation",
+        "Transmission",
+        "Distribution",
+        "Your outlet"
+       ],
+       "explain": "Power is made, moved in bulk, then delivered locally.",
+       "objectiveId": "grid.network.path",
+       "questionId": "g1.q1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which part of the grid carries power hundreds of miles?",
+       "options": [
+        "Distribution",
+        "Transmission",
+        "Generation",
+        "Metering"
+       ],
+       "answer": 1,
+       "explain": "Transmission is the bulk highway. Distribution is the neighborhood streets.",
+       "objectiveId": "grid.network.path",
+       "questionId": "g1.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Most plants spin something",
+       "body": "Coal, gas, nuclear, hydro and wind plants all turn a generator, a spinning magnet inside coils of wire. Solar panels are the big exception: they turn sunlight straight into electricity with no moving parts.",
+       "source": {
+        "label": "EIA: How electricity is generated",
+        "url": "https://www.eia.gov/energyexplained/electricity/how-electricity-is-generated.php"
+       }
+      },
+      {
+       "kind": "tf",
+       "statement": "Solar panels generate electricity by spinning a turbine.",
+       "answer": false,
+       "explain": "Solar cells turn light into current directly. No turbine, no spinning.",
+       "objectiveId": "grid.generation.conversion",
+       "questionId": "g1.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Start by finding which team uses the part. Then ask what would lose service if it failed, which spare would fit and how long a replacement would take.",
+       "source": {
+        "label": "GAO: Transformer reserves",
+        "url": "https://www.gao.gov/assets/d23106180high.pdf#page=1"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A rooftop panel powers the kitchen while the sun is out. Which part of the usual plant-to-home trip can it skip?",
+       "options": [
+        "Generating electricity",
+        "Supplying the appliance",
+        "Using local wiring",
+        "Moving power on a long-distance line"
+       ],
+       "answer": 3,
+       "explain": "Power made and used at the same site can skip the transmission trip.",
+       "objectiveId": "grid.network.path",
+       "questionId": "g1.r1"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each crew to the job it just finished",
+       "pairs": [
+        [
+         "Wind farm crew",
+         "Restored generation"
+        ],
+        [
+         "Bulk power line crew",
+         "Restored transmission"
+        ],
+        [
+         "Neighborhood feeder crew",
+         "Restored distribution"
+        ]
+       ],
+       "explain": "The jobs differ by where electricity is made, moved in bulk or delivered locally.",
+       "objectiveId": "grid.network.path",
+       "questionId": "g1.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A dam and a wind farm use different sources of energy. Which conversion do both make?",
+       "options": [
+        "Sunlight directly into current",
+        "Fuel into steam",
+        "Electrical energy into stored heat",
+        "Turning motion into electricity"
+       ],
+       "answer": 3,
+       "explain": "Flowing water and moving air can each turn a turbine connected to a generator.",
+       "objectiveId": "grid.generation.conversion",
+       "questionId": "g1.r3"
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "title": "Why Voltage Goes Up",
+     "icon": "arrow.up.right",
+     "hook": "Here's the trick that won a corporate war in the 1890s. It's simple math.",
+     "outro": "Higher voltage lets the line carry the same power with less current. Towers hold the conductors clear of the ground as they sag.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Wires waste power as heat",
+       "body": "Every wire resists current, and that resistance turns some power into heat. For the same wire at the same resistance, doubling current produces four times the heating loss.",
+       "source": {
+        "label": "OpenStax: Power in an AC circuit",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/15-4-power-in-an-ac-circuit"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "So raise the voltage",
+       "body": "Raise voltage and you can deliver the same power with less current. That cuts the heat lost in the wires, which is why transmission lines run at hundreds of thousands of volts.",
+       "source": {
+        "label": "OpenStax: Transformers",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Same line, same delivered power and same power factor. Double the voltage. Roughly how much resistive loss remains?",
+       "options": [
+        "Half",
+        "A quarter",
+        "The same",
+        "Double"
+       ],
+       "answer": 1,
+       "explain": "Twice the voltage means half the current, and losses scale with current squared: one half squared is one quarter.",
+       "objectiveId": "grid.transmission.losses",
+       "questionId": "g2.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "The War of the Currents",
+       "body": "Edison backed direct current, which couldn't easily change voltage. George Westinghouse and Nikola Tesla backed alternating current, which could be stepped up and down with transformers. In 1896, the Niagara plant sent power more than 20 miles to Buffalo. It showed how far AC could carry useful power.",
+       "source": {
+        "label": "NPS: Adams Power Plant history",
+        "url": "https://npgallery.nps.gov/GetAsset/bccab15f-4fe0-4909-82a6-ca499a8883c2#page=11"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the person to their side",
+       "pairs": [
+        [
+         "Edison",
+         "Championed DC lighting systems"
+        ],
+        [
+         "Westinghouse",
+         "Supplied Niagara AC generators"
+        ],
+        [
+         "Tesla",
+         "Developed polyphase AC motor patents"
+        ]
+       ],
+       "explain": "Westinghouse made generators for Niagara using AC technology, and Tesla developed key polyphase motor designs.",
+       "objectiveId": "grid.ac.history",
+       "questionId": "g2.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "AC won mainly because its voltage is easy to change with transformers.",
+       "answer": true,
+       "explain": "Transformers made it practical to raise AC voltage for the journey and lower it for customers.",
+       "objectiveId": "grid.ac.voltage",
+       "questionId": "g2.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Start a switchgear comparison with voltage class. Then check current and fault ratings before engineering considers a substitute.",
+       "source": {
+        "label": "USDA: Recloser operation",
+        "url": "https://www.rd.usda.gov/media/file/download/uep-bulletin-1724e-300.pdf#page=374"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Two lines carry the same current. One has twice the resistance. How much heat does that line lose each second?",
+       "options": [
+        "The same amount",
+        "Twice as much",
+        "Four times as much",
+        "Half as much"
+       ],
+       "answer": 1,
+       "explain": "At the same current, resistive heating rises in direct proportion to resistance.",
+       "objectiveId": "grid.transmission.losses",
+       "questionId": "g2.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "At Niagara, why was it useful to change voltage at both ends of the trip?",
+       "options": [
+        "A higher voltage suited the long trip and a lower one suited the customer",
+        "A lower voltage at the plant reduced current on the long trip",
+        "The voltage had to be the same at the plant and in each home",
+        "Stepping down the voltage at the far end recovered the heat lost along the way"
+       ],
+       "answer": 0,
+       "explain": "Transformers let the line and the customer's equipment operate at different voltages.",
+       "objectiveId": "grid.ac.voltage",
+       "questionId": "g2.r2"
+      },
+      {
+       "kind": "order",
+       "prompt": "Follow what changes when an engineer raises line voltage to deliver the same power",
+       "items": [
+        "Send the same power at a higher voltage",
+        "Current on the line falls",
+        "Heating losses in the line fall"
+       ],
+       "explain": "At the same power factor, raising voltage reduces current and therefore resistive heating.",
+       "objectiveId": "grid.transmission.losses",
+       "questionId": "g2.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "g2.r4",
+       "objectiveId": "grid.ac.history",
+       "prompt": "Which name belongs on a museum label for the company that supplied Niagara's AC generators?",
+       "options": [
+        "Edison",
+        "Westinghouse",
+        "Tesla"
+       ],
+       "answer": 1,
+       "explain": "Westinghouse supplied the generators. Tesla developed polyphase motor patents."
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "title": "Stepping Down",
+     "icon": "arrow.down.right",
+     "hook": "That giant voltage has to come down before it reaches a toaster. Three steps.",
+     "outro": "Look for where the neighborhood feeder gives way to household voltage.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Substations",
+       "body": "At a distribution substation, a transformer lowers voltage so local feeders can carry the electricity through town. Those feeders still carry much higher voltage than a household outlet, often somewhere between about 4,000 and 35,000 volts.",
+       "source": {
+        "label": "EIA: Delivery to consumers",
+        "url": "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "The can on the pole",
+       "body": "A pole-mounted transformer can supply a US single-family home with 120 and 240 volts. Underground neighborhoods often have a pad-mounted transformer doing the same job.",
+       "source": {
+        "label": "Utility service manual: Service voltages",
+        "url": "https://www.ameren.com/-/media/illinois-site/files/construction-services/ameren-service-manual-11-1-2022.ashx#page=47"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "On this plant-to-home trip, order the three locations by voltage, highest first.",
+       "items": [
+        "Transmission line",
+        "Distribution line",
+        "Your wall outlet"
+       ],
+       "explain": "A typical feeder runs below transmission voltage and above household voltage.",
+       "objectiveId": "grid.voltage.delivery",
+       "questionId": "g3.q1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What does a US home typically receive?",
+       "options": [
+        "12,470 volts",
+        "480 volts",
+        "120 and 240 volts",
+        "69,000 volts"
+       ],
+       "answer": 2,
+       "explain": "Outlets use 120 V. Big appliances like dryers and ranges use 240 V.",
+       "objectiveId": "grid.voltage.delivery",
+       "questionId": "g3.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A green box in a front yard can do the same job as a can on a pole.",
+       "answer": true,
+       "explain": "Pad-mounted transformers serve underground distribution.",
+       "objectiveId": "grid.voltage.delivery",
+       "questionId": "g3.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "A yard full of spare transformers can still be short of the model a crew needs. Check voltage, capacity and mounting before counting a unit as storm coverage.",
+       "source": {
+        "label": "Public transformer bid: Item specs",
+        "url": "https://www.guc.com/sites/default/files/uploads/bids/26-18-rfb-for-transformers-05.26.2026-at-2-pm.pdf#page=6"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A crew restores the local feeder at 12,470 volts. What still has to happen before that supply reaches a typical house?",
+       "options": [
+        "Step voltage up before it enters the house",
+        "Keep the feeder voltage through the meter",
+        "Step it down to household voltage",
+        "Split the feeder into more branches at the same voltage"
+       ],
+       "answer": 2,
+       "explain": "A service transformer lowers feeder voltage to the level the house uses.",
+       "objectiveId": "grid.voltage.delivery",
+       "questionId": "g3.r1"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each reading to a likely point on this trip",
+       "pairs": [
+        [
+         "230,000 V",
+         "Bulk transmission line"
+        ],
+        [
+         "12,470 V",
+         "Neighborhood feeder"
+        ],
+        [
+         "120 V",
+         "Standard household receptacle"
+        ]
+       ],
+       "explain": "These are example voltages for three different stages of delivery.",
+       "objectiveId": "grid.voltage.delivery",
+       "questionId": "g3.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Moving a neighborhood's wires underground removes the need for the final voltage change.",
+       "answer": false,
+       "explain": "An underground neighborhood can use a pad-mounted transformer for the same final step.",
+       "objectiveId": "grid.voltage.delivery",
+       "questionId": "g3.r3"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "title": "The Balancing Act",
+     "icon": "scale.3d",
+     "hook": "A generator trips while the city is still using just as much power. What can fill the gap before frequency falls too far?",
+     "outro": "60 Hz is the target. Operators keep nudging supply and demand back into balance.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "60 times a second",
+       "body": "On a 60 Hz grid, alternating current completes 60 full cycles each second. It flows one way and then the other during each cycle. Europe and much of the world run at 50 Hz.",
+       "source": {
+        "label": "DOE: Transmission primer",
+        "url": "https://www.energy.gov/sites/prod/files/oeprod/DocumentsandMedia/primer.pdf#page=70"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "Frequency tells the truth",
+       "body": "When demand outruns supply, generators slow down slightly and frequency drops. Too low for too long and equipment starts tripping offline to protect itself. Operators watch frequency constantly to keep supply and demand matched.",
+       "source": {
+        "label": "FERC and NERC: 2021 freeze report",
+        "url": "https://www.ferc.gov/media/february-2021-cold-weather-outages-texas-and-south-central-united-states-ferc-nerc-and"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Demand suddenly jumps above supply. What happens to grid frequency?",
+       "options": [
+        "It rises",
+        "It falls",
+        "It stays at 60",
+        "It switches to 50"
+       ],
+       "answer": 1,
+       "explain": "Generators get dragged down, so frequency sags.",
+       "objectiveId": "grid.balance.response",
+       "questionId": "g4.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Texas, February 2021",
+       "body": "In February 2021, freezing equipment and fuel supply problems took generators offline in Texas. ERCOT ordered emergency cuts in demand to prevent a wider collapse. Some customers stayed without power for days.",
+       "deep": "The FERC and NERC investigation recommended stronger cold-weather preparation. In 2023 FERC approved two new extreme-cold reliability standards.",
+       "source": {
+        "label": "FERC and NERC Uri report",
+        "url": "https://www.ferc.gov/media/february-2021-cold-weather-outages-texas-and-south-central-united-states-ferc-nerc-and"
+       }
+      },
+      {
+       "kind": "tf",
+       "statement": "ERCOT ordered emergency power cuts to protect the rest of the grid.",
+       "answer": true,
+       "explain": "Shedding load deliberately kept frequency from falling into total collapse.",
+       "objectiveId": "grid.balance.response",
+       "questionId": "g4.q2"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each reading to what it tells the operator",
+       "pairs": [
+        [
+         "60 Hz",
+         "At the US target"
+        ],
+        [
+         "59.8 Hz",
+         "Below the US target"
+        ],
+        [
+         "50 Hz",
+         "Normal target in much of Europe"
+        ]
+       ],
+       "explain": "Read a frequency against the target for that grid.",
+       "objectiveId": "grid.frequency.measure",
+       "questionId": "g4.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask which equipment has to keep working in extreme cold. Use that list to scope insulation, heating and maintenance needs before winter.",
+       "source": {
+        "label": "FERC: Cold-weather standards",
+        "url": "https://www.ferc.gov/news-events/news/ferc-approves-extreme-cold-weather-reliability-standards-directs-improvements"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "The grid is balanced until a large generator stops. Demand holds steady. Which response helps restore the balance?",
+       "options": [
+        "Charge a grid battery",
+        "Bring a flexible industrial load online",
+        "Reduce another generator's output",
+        "Discharge a grid battery"
+       ],
+       "answer": 3,
+       "explain": "A discharging battery supplies some of the power the grid just lost.",
+       "objectiveId": "grid.balance.response",
+       "questionId": "g4.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A screen reads 59.8 Hz on a 60 Hz grid. What does 59.8 measure?",
+       "options": [
+        "The time between two peaks in milliseconds",
+        "The number of AC cycles per second",
+        "The voltage at the nearest substation",
+        "The amount of power missing in megawatts"
+       ],
+       "answer": 1,
+       "explain": "Hertz counts complete cycles per second.",
+       "objectiveId": "grid.frequency.measure",
+       "questionId": "g4.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Asking customers to cut demand can help cover a sudden loss of generation.",
+       "answer": true,
+       "explain": "A drop in demand narrows the gap while other supply comes online.",
+       "objectiveId": "grid.balance.response",
+       "questionId": "g4.r3"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "title": "Three Grids, Not One",
+     "icon": "map",
+     "hook": "On a map of the lower 48, one country contains three major synchronized power grids.",
+     "outro": "One interconnection can cross borders. A disturbance can cross them, too.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The three interconnections",
+       "body": "The lower 48 states run on three big interconnections: the Eastern, the Western, and ERCOT, which covers most of Texas. Within each interconnection, the AC grid operates in synchronism. Limited links can exchange power between them.",
+       "source": {
+        "label": "EIA: Interconnections",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=27152"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which state has its own interconnection covering most of the state?",
+       "options": [
+        "California",
+        "New York",
+        "Texas",
+        "Florida"
+       ],
+       "answer": 2,
+       "explain": "ERCOT serves most of Texas. Most wholesale sales wholly within ERCOT fall outside FERC's ordinary rate jurisdiction, and federal reliability standards still apply.",
+       "objectiveId": "grid.interconnection.boundaries",
+       "questionId": "g5.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "August 14, 2003",
+       "body": "Overgrown trees touched sagging power lines in Ohio, and a software failure kept a utility's control room alarms silent. The failures cascaded across the region, and about 50 million people in the US Northeast, Midwest and Ontario lost power.",
+       "source": {
+        "label": "US-Canada Task Force: 2003 blackout",
+        "url": "https://eta-publications.lbl.gov/sites/default/files/2003-blackout-us-canada.pdf#page=54"
+       }
+      },
+      {
+       "kind": "tf",
+       "statement": "One tree contact fully explains why the 2003 blackout spread so far.",
+       "answer": false,
+       "explain": "Investigators also identified failures in monitoring, operator awareness and regional coordination.",
+       "objectiveId": "grid.cascade.sequence",
+       "questionId": "g5.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "What changed after",
+       "body": "Congress set up mandatory bulk-power reliability standards in 2005. FERC approved the first set in 2007. NERC and its regional entities oversee compliance under FERC oversight.",
+       "source": {
+        "label": "FERC: History of reliability standards",
+        "url": "https://www.ferc.gov/sites/default/files/2024-10/24_Reliability-Primer_0710.pdf#page=51"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Order the 2003 chain of events",
+       "items": [
+        "Ohio control-room alarms stop updating",
+        "Later tree contacts trip several major lines",
+        "Outages spread rapidly across the region",
+        "About 50 million people lose service"
+       ],
+       "explain": "Small local failures plus blind operators let it spread.",
+       "objectiveId": "grid.cascade.sequence",
+       "questionId": "g5.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "A transmission corridor and a neighborhood feeder can have different tree-clearance requirements. Identify the applicable rules and inspection records for each scope before you bid the work.",
+       "source": {
+        "label": "FERC: Vegetation management",
+        "url": "https://www.ferc.gov/frequently-asked-questions-faqs-0/tree-trimming-and-vegetation-management-landowners-faq"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A Texas site is being added to a grid map. What must the mapmaker check before putting it in ERCOT?",
+       "options": [
+        "Whether the site buys wind power",
+        "Whether the meter is digital",
+        "Which interconnection serves its location",
+        "Whether it uses 60 Hz power"
+       ],
+       "answer": 2,
+       "explain": "Parts of Texas belong to the Eastern or Western Interconnection.",
+       "objectiveId": "grid.interconnection.boundaries",
+       "questionId": "g5.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Two grids can both run at a nominal 60 Hz and still operate out of sync with each other.",
+       "answer": true,
+       "explain": "Sharing a target frequency does not make two grids one synchronized system.",
+       "objectiveId": "grid.interconnection.boundaries",
+       "questionId": "g5.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A utility is bidding tree work on neighborhood streets and major transmission corridors. What belongs in the bid?",
+       "options": [
+        "Separate requirements for the two types of line",
+        "The transmission standard for both scopes",
+        "The local feeder specification for both scopes",
+        "One inspection checklist based only on route mileage"
+       ],
+       "answer": 0,
+       "explain": "Local distribution work and covered transmission lines can fall under different requirements.",
+       "objectiveId": "grid.cascade.vegetation",
+       "questionId": "g5.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "g5.r4",
+       "objectiveId": "grid.cascade.sequence",
+       "prompt": "By the time several later FirstEnergy lines tripped after tree contacts, what had already failed?",
+       "options": [
+        "The control-room alarm updates",
+        "Service across the entire affected region",
+        "Every link between the eastern and western grids"
+       ],
+       "answer": 0,
+       "explain": "The alarm failure preceded those later line trips. It made the unfolding trouble harder for operators to see."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hardware",
+   "title": "Grid Hardware",
+   "blurb": "The equipment you'll see on every utility materials list",
+   "lessons": [
+    {
+     "id": "g6",
+     "title": "Transformers",
+     "icon": "bolt.horizontal.circle",
+     "hook": "What happens when a transformer takes longer to replace than the project takes to build?",
+     "outro": "You now know the single piece of equipment every utility procurement team worries about.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two coils and an iron core",
+       "body": "AC in the first winding creates a changing magnetic field. That field induces voltage in the second winding, and current can flow when a load is connected. The ratio of winding turns sets the voltage ratio.",
+       "source": {
+        "label": "OpenStax: Transformers",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A transformer's secondary coil has half the turns of its primary. The voltage...",
+       "options": [
+        "Doubles",
+        "Halves",
+        "Stays the same",
+        "Becomes DC"
+       ],
+       "answer": 1,
+       "explain": "Voltage follows the turns ratio: half the turns, half the voltage.",
+       "objectiveId": "grid.transformer.induction",
+       "questionId": "g6.q1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A conventional transformer can continuously step up a steady DC input.",
+       "answer": false,
+       "explain": "A steady input produces no continuing change in magnetic flux to induce secondary voltage.",
+       "objectiveId": "grid.transformer.induction",
+       "questionId": "g6.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "The giants",
+       "body": "Large power transformers at major substations can weigh hundreds of tons and are often custom-built for their site. Moving one can take special rail cars and road permits.",
+       "source": {
+        "label": "DOE: Large power transformers",
+        "url": "https://www.energy.gov/sites/prod/files/Large%20Power%20Transformer%20Study%20-%20June%202012_0.pdf#page=6"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "The bottleneck",
+       "body": "DOE found that US distribution transformer lead times rose from three to six months in 2019 to 12 to 30 months in 2023. Large power transformers are a separate market, where custom requirements and transport can add to the wait.",
+       "deep": "Shared spares and compatible designs can widen the replacement options.",
+       "source": {
+        "label": "DOE: Distribution transformer supply",
+        "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the transformer to where you'd find it",
+       "pairs": [
+        [
+         "Large power transformer",
+         "Transmission substation"
+        ],
+        [
+         "Pole-mounted transformer",
+         "Top of a utility pole"
+        ],
+        [
+         "Pad-mounted transformer",
+         "Green box in a yard"
+        ]
+       ],
+       "explain": "Same principle, very different sizes.",
+       "objectiveId": "grid.transformer.fit",
+       "questionId": "g6.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Transformers are where procurement strategy meets grid reliability. Standard specs, capacity reservations, spare-sharing and accurate demand forecasts are the tools that matter, and they're exactly where a materials management team earns its keep.",
+       "source": {
+        "label": "GAO: Transformer reserves",
+        "url": "https://www.gao.gov/assets/d23106180high.pdf#page=1"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A transformer needs to raise voltage. Compared with its primary winding, what should its secondary have?",
+       "options": [
+        "Thicker wire with the same turns",
+        "Fewer turns",
+        "More turns",
+        "The same turns on a larger core"
+       ],
+       "answer": 2,
+       "explain": "In an ideal transformer, more secondary turns give a higher secondary voltage.",
+       "objectiveId": "grid.transformer.induction",
+       "questionId": "g6.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "An AC transformer can have voltage at its secondary terminals even when no appliance is connected.",
+       "answer": true,
+       "explain": "A changing magnetic field induces voltage before a load is connected.",
+       "objectiveId": "grid.transformer.induction",
+       "questionId": "g6.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Two sites could share one spare transformer. What is the best first check?",
+       "options": [
+        "Whether both units have similar purchase prices",
+        "Whether both sites have the same annual demand",
+        "Whether the suppliers quote the same lead time",
+        "Whether the spare meets both sites' electrical ratings and fits"
+       ],
+       "answer": 3,
+       "explain": "A shared spare only helps if either site can put it into service.",
+       "objectiveId": "grid.transformer.fit",
+       "questionId": "g6.r3"
+      }
+     ]
+    },
+    {
+     "id": "g7",
+     "title": "Breakers and Reclosers",
+     "icon": "power",
+     "hook": "Ever had the lights blink twice and come back? That was a machine making a decision.",
+     "outro": "Blink, blink, back on. Now you know who to thank.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Protection",
+       "body": "Many faults cause a surge in current, like a fallen tree or a squirrel across two wires. A protective relay can detect a fault and signal a breaker to open the circuit.",
+       "source": {
+        "label": "USDA: Recloser operation",
+        "url": "https://www.rd.usda.gov/media/file/download/uep-bulletin-1724e-300.pdf#page=374"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "Try again",
+       "body": "On overhead lines a branch may touch a wire and fall clear. A recloser can interrupt the fault and try closing again after a pause, usually a few times before locking out.",
+       "source": {
+        "label": "UFC: Application of reclosing",
+        "url": "https://www.nibs.org/sites/default/files/FFC/DOD/UFC/ufc_3_550_07_2017.pdf#page=50"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Your lights blink off and on twice, then stay on. What most likely happened?",
+       "options": [
+        "A transformer exploded",
+        "A recloser restored service after a temporary fault",
+        "The utility shut off power for a moment",
+        "Your meter reset"
+       ],
+       "answer": 1,
+       "explain": "The recloser tried, tried again, and the fault was gone.",
+       "objectiveId": "grid.protection.reclose",
+       "questionId": "g7.q1"
+      },
+      {
+       "kind": "order",
+       "prompt": "A recloser is enabled on this overhead feeder. Put the events in order",
+       "items": [
+        "A temporary fault appears",
+        "The recloser interrupts the current",
+        "The branch falls clear during the pause",
+        "The recloser closes and service returns"
+       ],
+       "explain": "Sense, interrupt, then test whether the fault cleared.",
+       "objectiveId": "grid.protection.sequence",
+       "questionId": "g7.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A temporary fault on an overhead line always requires a crew to restore service.",
+       "answer": false,
+       "explain": "If the fault clears, a successful reclose can restore service automatically.",
+       "objectiveId": "grid.protection.reclose",
+       "questionId": "g7.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Relays, breakers and reclosers are increasingly electronic and networked. That pulls IT and cybersecurity requirements into what used to be a pure equipment purchase, and firmware versions become part of what you track.",
+       "source": {
+        "label": "NIST: OT asset management",
+        "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf#page=108"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Match the protection term to the event in a crew log",
+       "pairs": [
+        [
+         "Trip",
+         "Contacts open to interrupt current"
+        ],
+        [
+         "Reclose",
+         "Contacts close for another try"
+        ],
+        [
+         "Lockout",
+         "Automatic tries stop"
+        ]
+       ],
+       "explain": "A recloser can interrupt a fault, retry and then lock out if the fault persists.",
+       "objectiveId": "grid.protection.reclose",
+       "questionId": "g7.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A fault was detected, but the breaker did not open. Which two jobs did the incident separate?",
+       "options": [
+        "Measuring usage and changing voltage",
+        "Detecting a fault and interrupting current",
+        "Reclosing and returning to normal service",
+        "Stepping down voltage and isolating a line"
+       ],
+       "answer": 1,
+       "explain": "A relay can detect a fault even when the device that should interrupt the current fails to open.",
+       "objectiveId": "grid.protection.sequence",
+       "questionId": "g7.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A networked recloser purchase can need a firmware support plan as well as an electrical rating.",
+       "answer": true,
+       "explain": "A utility has to maintain the electronic control as well as the equipment it operates.",
+       "objectiveId": "grid.protection.support",
+       "questionId": "g7.r3"
+      }
+     ]
+    },
+    {
+     "id": "g8",
+     "title": "Poles and Wires",
+     "icon": "line.3.horizontal",
+     "hook": "The most boring-looking stuff on the grid has some clever engineering hiding in plain sight.",
+     "outro": "Wood, aluminum, steel and glass. The grid is built from humble materials.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Mostly wood",
+       "body": "Most US utility poles are treated wood, often southern yellow pine. Steel, concrete and composite poles show up where loads are heavy or storms are severe.",
+       "source": {
+        "label": "EPRI: Distribution poles",
+        "url": "https://restservice.epri.com/publicdownload/000000000001019849/0/Product#page=25"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "Aluminum with a steel spine",
+       "body": "Many overhead transmission lines use aluminum conductor, steel reinforced, or ACSR. The aluminum strands carry most of the current. The steel core adds tensile strength.",
+       "source": {
+        "label": "Southwire: ACSR construction",
+        "url": "https://cabletechsupport.southwire.com/en/cablespec/download_spec/?country=US&spec=80100#page=1"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "The air is the insulation",
+       "body": "Overhead transmission conductors are typically bare. Air clearance and insulators on the supports keep energized metal separated from its surroundings.",
+       "source": {
+        "label": "DOE: Distribution system baseline",
+        "url": "https://www.energy.gov/sites/default/files/2017/01/f34/Electricity%20Distribution%20System%20Baseline%20Report.pdf#page=59"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "In ACSR conductor, what does the steel do?",
+       "options": [
+        "Carries most of the current",
+        "Adds strength",
+        "Insulates the line",
+        "Prevents rust"
+       ],
+       "answer": 1,
+       "explain": "The steel core reinforces the span, while aluminum carries most of the current.",
+       "objectiveId": "grid.conductor.materials",
+       "questionId": "g8.q1"
+      },
+      {
+       "kind": "tf",
+       "statement": "On a typical overhead transmission span, each conductor has a continuous insulating jacket between towers.",
+       "answer": false,
+       "explain": "It relies on air clearance and insulators at the supports.",
+       "objectiveId": "grid.conductor.insulation",
+       "questionId": "g8.q2"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the material to its job",
+       "pairs": [
+        [
+         "Aluminum",
+         "Carries current"
+        ],
+        [
+         "Steel core",
+         "Adds strength"
+        ],
+        [
+         "Porcelain or polymer",
+         "Insulates from the pole"
+        ]
+       ],
+       "explain": "Each material does one job well.",
+       "objectiveId": "grid.conductor.materials",
+       "questionId": "g8.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Two conductor records can look alike and still specify different strength or current ratings. Compare the engineering requirements before merging the records.",
+       "source": {
+        "label": "DOE: Conductor designs and sag",
+        "url": "https://www.energy.gov/sites/default/files/2024-08/Advanced%20Conductor%20Report%20December%202023.pdf#page=6"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A buyer wants to compare two overhead conductors for a long span. Which pair of specifications best addresses the pull on the wire and how low it hangs?",
+       "options": [
+        "Voltage class and insulation rating",
+        "Current rating and electrical resistance",
+        "Rated strength and sag at operating temperature",
+        "Strand count and reel length"
+       ],
+       "answer": 2,
+       "explain": "Strength and sag tell the engineer how the conductor handles tension and clearance on that span.",
+       "objectiveId": "grid.conductor.materials",
+       "questionId": "g8.r1"
+      },
+      {
+       "kind": "match",
+       "prompt": "Which specification would you compare for each purchase?",
+       "pairs": [
+        [
+         "Wood pole",
+         "Pole strength class"
+        ],
+        [
+         "Overhead conductor",
+         "Conductor size and construction"
+        ],
+        [
+         "Line insulator",
+         "Insulation rating"
+        ]
+       ],
+       "explain": "The pole supports the line, the conductor carries current and the insulator separates it electrically from its support.",
+       "objectiveId": "grid.conductor.materials",
+       "questionId": "g8.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A drawing shows bare transmission wires spaced apart and held off a tower. What provides insulation across the open space?",
+       "options": [
+        "The steel in the tower",
+        "The surrounding air",
+        "The aluminum strands",
+        "The conductor's thermal rating"
+       ],
+       "answer": 1,
+       "explain": "Adequate air clearance separates energized parts at different voltages.",
+       "objectiveId": "grid.conductor.insulation",
+       "questionId": "g8.r3"
+      }
+     ]
+    },
+    {
+     "id": "g9",
+     "title": "Smart Meters",
+     "icon": "gauge.with.dots.needle.33percent",
+     "hook": "The meter reader who used to walk your yard? Mostly replaced by a radio.",
+     "outro": "Your meter is the grid's last sensor and its newest data source.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "From dials to data",
+       "body": "A smart meter can record how much electricity a home uses in each short interval. It can send a whole set of readings to the utility later. That is how a daily upload can still show an evening surge.",
+       "source": {
+        "label": "EIA: Smart meters",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=108&t=3"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "What utilities get",
+       "body": "Some meters send a final outage alert when power fails. Utilities can combine alerts, meter checks and other reports to find the outage. Some systems also support remote service switching.",
+       "source": {
+        "label": "DOE: AMI field results",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=25"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What does AMI stand for?",
+       "options": [
+        "Automated Meter Inspection",
+        "Advanced Metering Infrastructure",
+        "Average Megawatt Index",
+        "Applied Metering Interface"
+       ],
+       "answer": 1,
+       "explain": "AMI is the network of smart meters plus the communications and software behind them.",
+       "objectiveId": "grid.meter.scope",
+       "questionId": "g9.q1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Smart meters can help a utility spot outages without customers calling in.",
+       "answer": true,
+       "explain": "Outage alerts from nearby meters can give the utility an early signal to investigate.",
+       "objectiveId": "grid.meter.alert",
+       "questionId": "g9.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Burbank's two-minute alerts",
+       "body": "In Burbank, California, smart meters sent outage alerts to the utility's outage system within two minutes. Crews could use the mapped alerts to help locate trouble.",
+       "source": {
+        "label": "DOE: AMI field results",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=25"
+       }
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Give meters, installation work, communications and software clear owners in the bid. Agree how a failed installation, a returned meter and a warranty claim will be recorded.",
+       "source": {
+        "label": "DOE: AMI field results",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=25"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A meter records four readings per hour but uploads one file overnight. Which detail tells you it can show an evening usage spike?",
+       "options": [
+        "The time the file arrives",
+        "The number of times the radio transmits",
+        "The 15-minute measurement interval",
+        "The number of digits on the display"
+       ],
+       "answer": 2,
+       "explain": "The interval preserves when energy was used even if the utility receives the file later.",
+       "objectiveId": "grid.meter.latency",
+       "questionId": "g9.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A smart meter's missed report, by itself, proves the house lost power.",
+       "answer": false,
+       "explain": "A communications problem can also prevent a report from reaching the utility.",
+       "objectiveId": "grid.meter.alert",
+       "questionId": "g9.r2"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the utility's question to the meter data it needs",
+       "pairs": [
+        [
+         "When was energy used?",
+         "Interval readings"
+        ],
+        [
+         "Did the meter detect a power loss?",
+         "Outage notification"
+        ],
+        [
+         "Can the meter respond now?",
+         "Meter ping result"
+        ]
+       ],
+       "explain": "Usage history, outage alerts and current communication status answer different questions.",
+       "objectiveId": "grid.meter.scope",
+       "questionId": "g9.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "title": "How Utilities Make Money",
+   "blurb": "Why a utility's business model looks nothing like a normal company",
+   "lessons": [
+    {
+     "id": "g10",
+     "title": "The Regulated Monopoly",
+     "icon": "building.columns",
+     "hook": "You can change electricity suppliers in parts of Pennsylvania. Why does the same truck still come when a wire falls?",
+     "outro": "Look for the energy charge and the delivery charge on the bill.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The bargain",
+       "body": "One utility usually runs the local wires, because building two sets of poles down every street makes no sense. In some states a household can choose which supplier sells it energy.",
+       "source": {
+        "label": "Pennsylvania PUC: Your electric bill",
+        "url": "https://www.papowerswitch.com/understanding-energy/understanding-your-bill/"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "Who regulates",
+       "body": "State commissions generally approve retail delivery rates for investor-owned utilities. FERC generally oversees interstate transmission and wholesale sales under its jurisdiction.",
+       "source": {
+        "label": "FERC: Regional market operation",
+        "url": "https://www.ferc.gov/ferc-order-no-2222-explainer-facilitating-participation-electricity-markets-distributed-energy"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the regulator to what it oversees",
+       "pairs": [
+        [
+         "State commission",
+         "Regulated retail delivery rates"
+        ],
+        [
+         "FERC",
+         "Interstate transmission and wholesale"
+        ],
+        [
+         "NERC",
+         "Develops bulk-power reliability standards"
+        ]
+       ],
+       "explain": "Three layers, three jobs.",
+       "objectiveId": "grid.regulation.roles",
+       "questionId": "g10.q1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Who generally approves a regulated investor-owned utility's residential delivery rates?",
+       "options": [
+        "The utility alone",
+        "FERC",
+        "A state commission",
+        "The grid operator"
+       ],
+       "answer": 2,
+       "explain": "Retail rates go through the state commission.",
+       "objectiveId": "grid.regulation.roles",
+       "questionId": "g10.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Investor-owned utilities can raise rates whenever they want.",
+       "answer": false,
+       "explain": "The utility must follow an approved tariff. Some charges adjust under formulas the commission has already approved.",
+       "objectiveId": "grid.regulation.roles",
+       "questionId": "g10.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Because regulators review costs, utility procurement has to be defensible. Competitive bids, documented sole-source justifications and clean audit trails aren't just good practice; they protect the utility's ability to recover what it spent.",
+       "source": {
+        "label": "California PUC: Electric rates",
+        "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-rates"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A Pennsylvania household picks a new electricity supplier. Who still maintains the local wires?",
+       "options": [
+        "The wholesale market operator",
+        "The new retail supplier",
+        "The company that generated the power",
+        "The local distribution utility"
+       ],
+       "answer": 3,
+       "explain": "Retail supplier choice changes the source of supply while the local utility continues delivery.",
+       "objectiveId": "grid.regulation.roles",
+       "questionId": "g10.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A regulated wires utility wants to recover a sole-source purchase. What would best support its case?",
+       "options": [
+        "The reason alternatives fell short and how the price was checked",
+        "The purchase order with the total price only",
+        "The winning supplier's standard brochure",
+        "A record of last year's approved budget"
+       ],
+       "answer": 0,
+       "explain": "A record of the need, alternatives and price gives a reviewer evidence to assess the decision.",
+       "objectiveId": "grid.regulation.prudence",
+       "questionId": "g10.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A household's delivery charge and its competitive supplier's energy price can be set in different ways.",
+       "answer": true,
+       "explain": "A regulated delivery tariff can coexist with a supply price agreed with a retailer.",
+       "objectiveId": "grid.regulation.roles",
+       "questionId": "g10.r3"
+      }
+     ]
+    },
+    {
+     "id": "g11",
+     "title": "Rate Base",
+     "icon": "chart.bar.fill",
+     "hook": "This is the one idea that explains why utilities love building things. Pay attention.",
+     "outro": "Return on rate base. Learn that phrase and you'll understand utility strategy better than most people in the room.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Earning on what you build",
+       "body": "Rates can give a utility a chance to earn a return on approved investments that serve customers, its rate base. The allowed return accounts for debt and equity. Actual earnings can differ.",
+       "source": {
+        "label": "Indiana commission: Ratemaking",
+        "url": "https://www.in.gov/iurc/files/IURC-Utility-Guide-WEB-version.pdf#page=17"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "Recovering operating costs",
+       "body": "Rates generally include an allowance for running the system. Ordinary operating expenses do not usually earn the return that applies to rate base.",
+       "source": {
+        "label": "Indiana commission: Ratemaking",
+        "url": "https://www.in.gov/iurc/files/IURC-Utility-Guide-WEB-version.pdf#page=17"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which would usually add to rate base once it is approved and in service?",
+       "options": [
+        "Fuel purchases",
+        "A new substation",
+        "Tree trimming costs",
+        "Office supplies"
+       ],
+       "answer": 1,
+       "explain": "Capital investment goes into rate base and earns a return. The others are expenses.",
+       "objectiveId": "grid.rates.return",
+       "questionId": "g11.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "The rate case",
+       "body": "For a general change in base rates, a utility typically files a rate case showing its costs and investment. Staff, consumer advocates and others push back, and the commission decides what's fair. Cases can take most of a year.",
+       "source": {
+        "label": "Indiana commission: Ratemaking",
+        "url": "https://www.in.gov/iurc/files/IURC-Utility-Guide-WEB-version.pdf#page=17"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Order the steps in this typical general rate case",
+       "items": [
+        "Utility files request",
+        "Parties review and challenge",
+        "Commission rules",
+        "New rates take effect"
+       ],
+       "explain": "Request, scrutiny, decision, new rates.",
+       "objectiveId": "grid.rates.process",
+       "questionId": "g11.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A utility generally earns the same return on fuel costs as on new power lines.",
+       "answer": false,
+       "explain": "An approved fuel expense is ordinarily recovered as a cost. Eligible net plant can also earn an allowed return.",
+       "objectiveId": "grid.rates.return",
+       "questionId": "g11.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Some commissions include necessary materials and supplies in rate base. Ask which balances qualify and what records support them before assuming a spare earns a return.",
+       "source": {
+        "label": "Indiana commission: Ratemaking",
+        "url": "https://www.in.gov/iurc/files/IURC-Utility-Guide-WEB-version.pdf#page=17"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A commission allows a 6% annual return on $10 million of rate base. How large is the return component before any other costs?",
+       "options": [
+        "$60,000",
+        "$6 million",
+        "$600,000",
+        "$10.6 million"
+       ],
+       "answer": 2,
+       "explain": "Six percent of $10 million is $600,000.",
+       "objectiveId": "grid.rates.return",
+       "questionId": "g11.r1"
+      },
+      {
+       "kind": "order",
+       "prompt": "Follow one approved substation investment through a simple annual return calculation",
+       "items": [
+        "Start with the plant investment in service",
+        "Subtract accumulated depreciation to get net plant",
+        "Multiply the eligible net investment by the allowed rate of return"
+       ],
+       "explain": "The return applies to the eligible amount remaining after depreciation.",
+       "objectiveId": "grid.rates.return",
+       "questionId": "g11.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "If a commission authorizes a return, the utility is guaranteed to earn exactly that amount.",
+       "answer": false,
+       "explain": "Rates give the utility an opportunity to earn the allowed return and actual results can differ.",
+       "objectiveId": "grid.rates.return",
+       "questionId": "g11.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "g11.r4",
+       "objectiveId": "grid.rates.process",
+       "prompt": "A utility has filed its rate request. Which record would show the commission's decision on that request?",
+       "options": [
+        "The utility's filing receipt",
+        "A consumer advocate's testimony",
+        "The commission's rate order"
+       ],
+       "answer": 2,
+       "explain": "The filing starts the case. The order records what the commission decided."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "markets",
+   "title": "Markets and Grid Operators",
+   "blurb": "Who runs the grid, how power is priced, and who waits in line",
+   "lessons": [
+    {
+     "id": "g12",
+     "title": "Who calls the next generator?",
+     "icon": "map",
+     "hook": "In 1999, US regulators asked utilities to think beyond their own boundaries. Could a company keep its wires while someone else coordinated the region?",
+     "outro": "Atlas marks two names beside the same line. One owns the equipment. One coordinates its use.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two names on one line",
+       "body": "A transmission owner maintains the high-voltage lines it owns. In much of the US, an independent organization coordinates how participating utilities use those lines together. In a traditional wholesale market, two utilities can trade power directly in a bilateral sale.",
+       "source": {
+        "label": "FERC, regional market operation",
+        "url": "https://ferc.gov/electric-power-markets"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A crew needs the approved replacement specification for a damaged tower. Who should it start with?",
+       "options": [
+        "The wholesale market desk",
+        "The transmission asset owner",
+        "The electricity supplier serving the nearest home",
+        "The agency that issued Order 2000"
+       ],
+       "answer": 1,
+       "explain": "The owner is the starting point for its asset specifications.",
+       "objectiveId": "grid.market.roles",
+       "questionId": "g12.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Who coordinates the region?",
+       "body": "An independent system operator is an ISO. In 1999, FERC encouraged utilities to form regional transmission organizations, or RTOs, and set requirements for that designation.",
+       "source": {
+        "label": "FERC, Order 2000",
+        "url": "https://ferc.gov/sites/default/files/2020-06/RM99-2-00K_0.pdf#page=1"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the actor to its role in this example",
+       "pairs": [
+        [
+         "Transmission owner",
+         "Maintains its line"
+        ],
+        [
+         "Regional operator",
+         "Coordinates use of the participating grid"
+        ],
+        [
+         "FERC",
+         "Issued Order 2000"
+        ]
+       ],
+       "explain": "Ownership, regional operation and federal oversight belong to different actors.",
+       "objectiveId": "grid.market.roles",
+       "questionId": "g12.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "If a regional operator runs the wholesale market, it must own each generator that sells there.",
+       "answer": false,
+       "explain": "A market operator can coordinate transactions among independently owned resources.",
+       "objectiveId": "grid.market.roles",
+       "questionId": "g12.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Put two names in the project brief. Ask the asset owner who approves the equipment and the regional operator how a planned outage will be coordinated.",
+       "source": {
+        "label": "FERC, regional market operation",
+        "url": "https://ferc.gov/electric-power-markets"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A utility outside an organized regional market agrees to buy power directly from another utility. What is this arrangement called?",
+       "options": [
+        "A retail delivery tariff",
+        "An equipment lease",
+        "A bilateral wholesale purchase",
+        "A capacity rating"
+       ],
+       "answer": 2,
+       "explain": "Bilateral means the two parties transact directly.",
+       "objectiveId": "grid.market.structure",
+       "questionId": "g12.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A utility can transfer regional operating control while retaining ownership of a transmission line.",
+       "answer": true,
+       "explain": "Separate ownership and operating roles are part of the regional model.",
+       "objectiveId": "grid.market.roles",
+       "questionId": "g12.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "In a meeting, someone calls the ISO a contractor hired to repair towers. Which question would clarify the mix-up?",
+       "options": [
+        "Who last read the residential meters?",
+        "Who coordinates regional flows and who maintains the structure?",
+        "Which plant supplied the most energy yesterday?",
+        "What was last month's clearing price?"
+       ],
+       "answer": 1,
+       "explain": "The question distinguishes system operation from physical maintenance.",
+       "objectiveId": "grid.market.roles",
+       "questionId": "g12.r3"
+      }
+     ]
+    },
+    {
+     "id": "g13",
+     "title": "One pool, two prices",
+     "icon": "point.3.connected.trianglepath.dotted",
+     "hook": "In 1927, three utilities in Pennsylvania and New Jersey pooled their operations. Jump ahead to a hot afternoon when the cheapest generator has power to spare, but the line into town is full.",
+     "outro": "A price needs a place and a clock. Atlas pins both to the map.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Share the reserve",
+       "body": "The early power pool let neighboring utilities coordinate production and share reserves. Keeping a backup plant available became a regional problem they could solve together.",
+       "source": {
+        "label": "PJM, the 1927 pool",
+        "url": "https://insidelines.pjm.com/pjm-marks-94-years-of-keeping-the-lights-on/"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "Tomorrow's plan, today's conditions",
+       "body": "PJM's day-ahead market prices energy for the following day. The real-time market reflects conditions closer to delivery, including changes in demand and equipment availability.",
+       "source": {
+        "label": "PJM, energy markets",
+        "url": "https://learn.pjm.com/three-priorities/buying-and-selling-energy/energy-markets.aspx"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A buyer wants yesterday's market price for power scheduled for this afternoon. Which record fits?",
+       "options": [
+        "Today's real-time price",
+        "The monthly retail bill",
+        "Yesterday's day-ahead result for today's hour",
+        "The annual capacity auction result"
+       ],
+       "answer": 2,
+       "explain": "The day-ahead result prices the specified delivery hour in advance.",
+       "objectiveId": "grid.market.timing",
+       "questionId": "g13.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "A busy line changes the next MWh",
+       "body": "If a line is full, the cheapest plant may be unable to deliver another unit of energy into town. Meeting the next increment of demand can require a more expensive local plant.",
+       "source": {
+        "label": "PJM, locational pricing",
+        "url": "https://learn.pjm.com/three-priorities/buying-and-selling-energy/lmp"
+       }
+      },
+      {
+       "kind": "tf",
+       "statement": "Two locations in PJM can have different wholesale energy prices during the same interval.",
+       "answer": true,
+       "explain": "A transmission constraint can change the cost of serving one more unit at each location.",
+       "objectiveId": "grid.market.location",
+       "questionId": "g13.q2"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Write the pricing location next to the market name. Two offers labeled “PJM energy” can settle at different places or times.",
+       "source": {
+        "label": "PJM, locational pricing",
+        "url": "https://learn.pjm.com/three-priorities/buying-and-selling-energy/lmp"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Put the right label on each market record",
+       "pairs": [
+        [
+         "Day-ahead result",
+         "Price established for a future delivery hour"
+        ],
+        [
+         "Real-time result",
+         "Price reflecting current grid conditions"
+        ],
+        [
+         "Locational price",
+         "Price for energy at a specified point"
+        ]
+       ],
+       "explain": "Each record describes a time basis or a place.",
+       "objectiveId": "grid.market.timing",
+       "questionId": "g13.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "The line into town gains spare capacity. Which change could follow, with all else held fixed?",
+       "options": [
+        "A cheaper remote generator can serve more local demand",
+        "The retail tariff must change that minute",
+        "All plants acquire the same fuel cost",
+        "PJM stops needing reserves"
+       ],
+       "answer": 0,
+       "explain": "More transfer capability can reduce the need for higher-cost local output.",
+       "objectiveId": "grid.market.location",
+       "questionId": "g13.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Two supplier quotes use the same hour but different nodes. What exposure is still different?",
+       "options": [
+        "Currency conversion",
+        "Billing year",
+        "Meter interval length",
+        "The cost of delivering energy at each location"
+       ],
+       "answer": 3,
+       "explain": "Different nodes can face different transmission constraints.",
+       "objectiveId": "grid.market.location",
+       "questionId": "g13.r3"
+      }
+     ]
+    },
+    {
+     "id": "g14",
+     "title": "Texas puts a price on place",
+     "icon": "mappin.and.ellipse",
+     "hook": "On December 1, 2010, ERCOT launched a market that gave thousands of points on the Texas grid their own price signals. What did those dots represent?",
+     "outro": "Texas is a location. A contract needs a much more precise one.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A node is a place in a model",
+       "body": "A node represents a point on the electrical network. ERCOT's 2010 launch introduced location-specific pricing for generation, allowing prices to reflect conditions at different points.",
+       "source": {
+        "label": "ERCOT, 2010 nodal launch",
+        "url": "https://www.ercot.com/files/docs/2011/04/26/ercot_2010_financial_statements.pdf#page=24"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A generator reports a different price from a generator across the state at the same time. Which detail do you check first?",
+       "options": [
+        "The settlement interval on last month's invoice",
+        "The fixed charge on each plant's service contract",
+        "The total energy each owner sold last year",
+        "The pricing point assigned to each generator"
+       ],
+       "answer": 3,
+       "explain": "Location is part of a nodal energy price.",
+       "objectiveId": "grid.market.location",
+       "questionId": "g14.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "What ERCOT buys",
+       "body": "ERCOT operates day-ahead and real-time energy markets and procures ancillary services to support reliability. Its energy-only design has no PJM-style forward capacity auction.",
+       "source": {
+        "label": "FERC, ERCOT market and jurisdiction",
+        "url": "https://www.ferc.gov/industries-data/electric/electric-power-markets/ercot"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each Texas market term to its meaning",
+       "pairs": [
+        [
+         "Energy",
+         "Electricity bought and sold"
+        ],
+        [
+         "Ancillary services",
+         "Services that help maintain reliability"
+        ],
+        [
+         "Node",
+         "A modeled point on the network"
+        ]
+       ],
+       "explain": "A location, a delivered product and a reliability service answer different questions.",
+       "objectiveId": "grid.market.products",
+       "questionId": "g14.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A Texas street address alone proves that ERCOT is the site's grid operator.",
+       "answer": false,
+       "explain": "Some parts of Texas belong to other interconnections.",
+       "objectiveId": "grid.interconnection.boundaries",
+       "questionId": "g14.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask the bidder to name the settlement point or load zone. Check which reference actually drives the invoice before comparing a generator price with a customer offer.",
+       "source": {
+        "label": "ERCOT, 2010 nodal launch",
+        "url": "https://www.ercot.com/files/docs/2011/04/26/ercot_2010_financial_statements.pdf#page=24"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "What changed on ERCOT's December 2010 launch date?",
+       "options": [
+        "Retail bills became identical statewide",
+        "Texas joined the Eastern Interconnection",
+        "Generator prices began reflecting thousands of individual network points",
+        "Every generator entered a forward capacity auction"
+       ],
+       "answer": 2,
+       "explain": "The nodal launch gave generation location-specific price signals.",
+       "objectiveId": "grid.market.location",
+       "questionId": "g14.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "An energy-only market can still buy reserves.",
+       "answer": true,
+       "explain": "Ancillary services can be procured alongside energy.",
+       "objectiveId": "grid.market.products",
+       "questionId": "g14.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A buyer sees a low generator-node price and expects the same number on a home bill. What needs checking?",
+       "options": [
+        "The retail contract and the wholesale settlement reference",
+        "Only the plant's previous monthly average",
+        "The unit price of fuel at the plant alone",
+        "Only the generator's contracted output"
+       ],
+       "answer": 0,
+       "explain": "A wholesale generator price and a retail contract have different pricing terms.",
+       "objectiveId": "grid.market.location",
+       "questionId": "g14.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "g14.r4",
+       "objectiveId": "grid.interconnection.boundaries",
+       "prompt": "What would establish whether a Texas facility sits within ERCOT?",
+       "options": [
+        "Its state sales tax rate",
+        "Its location on the grid operator's service map",
+        "Its distance from the nearest gas plant"
+       ],
+       "answer": 1,
+       "explain": "ERCOT covers most of Texas. The site's actual grid boundary matters."
+      }
+     ]
+    },
+    {
+     "id": "g15",
+     "title": "What did $269.92 buy?",
+     "icon": "calendar",
+     "hook": "In July 2024, a PJM auction produced a price of $269.92. The buyer who reads only the dollar sign will misunderstand the entire deal.",
+     "outro": "Atlas circles the unit on the invoice. That little denominator tells you what was sold.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A promise for a future season",
+       "body": "PJM's capacity auction secured commitments for June 2025 through May 2026. Across most of PJM its price was $269.92 per megawatt per day of capacity.",
+       "source": {
+        "label": "PJM, 2024 auction results",
+        "url": "https://insidelines.pjm.com/2024-in-review-pjm-markets-adapting-for-energy-transition/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "What does one day of a 1 MW commitment at that price represent in this simple example?",
+       "options": [
+        "One MWh delivered for $269.92",
+        "A $269.92 capacity payment for the day",
+        "24 MW delivered at once",
+        "An entire year's capacity payment"
+       ],
+       "answer": 1,
+       "explain": "The auction unit prices one megawatt of commitment for one day.",
+       "objectiveId": "grid.capacity.units",
+       "questionId": "g15.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Two ways to help during stress",
+       "body": "A generator can commit to supply power. Eligible demand response can contribute by cutting consumption when called, freeing capacity for others.",
+       "source": {
+        "label": "PJM, demand response",
+        "url": "https://www.pjm.com/markets-and-operations/demand-response"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the entry to what it measures",
+       "pairs": [
+        [
+         "MW",
+         "Rate of power supply or demand"
+        ],
+        [
+         "MWh",
+         "Energy over time"
+        ],
+        [
+         "Dollars per MW-day",
+         "Price for a daily capacity commitment"
+        ]
+       ],
+       "explain": "These units distinguish instantaneous power, accumulated energy and a capacity price.",
+       "objectiveId": "grid.capacity.units",
+       "questionId": "g15.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Every part of PJM cleared at exactly $269.92 per MW-day in that auction.",
+       "answer": false,
+       "explain": "Some constrained areas cleared at higher capacity prices.",
+       "objectiveId": "grid.capacity.zones",
+       "questionId": "g15.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Keep the capacity obligation and the energy purchase on separate bid lines. Give each a quantity, unit price and delivery period.",
+       "source": {
+        "label": "PJM, 2024 auction results",
+        "url": "https://insidelines.pjm.com/2024-in-review-pjm-markets-adapting-for-energy-transition/"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "At an illustrative $100 per MW-day, what is the simple capacity charge for 2 MW across three days?",
+       "options": [
+        "$200",
+        "$300",
+        "$600",
+        "$4,800"
+       ],
+       "answer": 2,
+       "explain": "Two megawatts times three days times $100 equals $600.",
+       "objectiveId": "grid.capacity.units",
+       "questionId": "g15.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A factory that qualifies to cut demand when called can contribute to PJM capacity.",
+       "answer": true,
+       "explain": "An eligible demand resource can reduce the system's need for generation.",
+       "objectiveId": "grid.capacity.resources",
+       "questionId": "g15.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A bid gives only a price per MWh. Which line remains unpriced?",
+       "options": [
+        "Fuel per unit of energy",
+        "The energy delivery itself",
+        "Metered energy consumption",
+        "A separate future capacity commitment"
+       ],
+       "answer": 3,
+       "explain": "An energy price does not specify the price of availability.",
+       "objectiveId": "grid.capacity.units",
+       "questionId": "g15.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "g15.r4",
+       "objectiveId": "grid.capacity.zones",
+       "prompt": "A buyer finds the price for most of PJM in the 2025/26 capacity auction. What must it check before applying that price to its site?",
+       "options": [
+        "The site's capacity zone and its clearing price",
+        "The daily run time of the nearest plant",
+        "The site's latest hourly energy price"
+       ],
+       "answer": 0,
+       "explain": "Some zones cleared at different capacity prices in that auction."
+      }
+     ]
+    },
+    {
+     "id": "g16",
+     "title": "A place in line for a wind farm",
+     "icon": "list.number",
+     "hook": "Two wind farms want to connect near the same transmission line. In July 2023, FERC changed how projects like these would be studied together.",
+     "outro": "A queue position starts a question. The study and the agreement answer different parts of it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What the developer is asking",
+       "body": "An interconnection request asks the transmission provider to evaluate a proposed connection. The request alone does not establish when the plant can begin delivering power.",
+       "source": {
+        "label": "FERC, interconnection rule",
+        "url": "https://www.ferc.gov/explainer-interconnection-final-rule"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A developer shows a queue entry as evidence of a firm opening date. Which document would tell you more about required equipment?",
+       "options": [
+        "The interconnection study results",
+        "The developer's requested service date",
+        "The dated site-control agreement",
+        "The original queue receipt"
+       ],
+       "answer": 0,
+       "explain": "The study assesses the connection and any needed upgrades.",
+       "objectiveId": "grid.queue.milestones",
+       "questionId": "g16.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Study the neighbors together",
+       "body": "Order 2023 calls for groups of proposed generators to be studied in clusters. A cluster study can consider combined effects and identify network upgrades needed for the connections.",
+       "source": {
+        "label": "FERC, interconnection rule",
+        "url": "https://www.ferc.gov/explainer-interconnection-final-rule"
+       }
+      },
+      {
+       "kind": "concept",
+       "title": "What if one leaves?",
+       "body": "Readiness requirements include financial commitments and site control. If an important project drops out, the remaining group may need another study.",
+       "source": {
+        "label": "FERC, interconnection rule",
+        "url": "https://www.ferc.gov/explainer-interconnection-final-rule"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Put these simplified project milestones in sequence",
+       "items": [
+        "Submit an interconnection request",
+        "Study the proposed connection and upgrades",
+        "Enter the interconnection agreement"
+       ],
+       "explain": "The study informs the agreement that follows it.",
+       "objectiveId": "grid.queue.milestones",
+       "questionId": "g16.q2"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Give the requested date, the study result and the signed agreement separate entries in the schedule. Ask which upgrade determines the earliest credible service date.",
+       "source": {
+        "label": "FERC, interconnection rule",
+        "url": "https://www.ferc.gov/explainer-interconnection-final-rule"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "tf",
+       "statement": "Two projects at nearby connection points can be studied in the same cluster.",
+       "answer": true,
+       "explain": "A cluster evaluates the combined effects of multiple proposed projects.",
+       "objectiveId": "grid.queue.cluster",
+       "questionId": "g16.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A project leaves after a cluster study. Which assumption should the remaining developers revisit?",
+       "options": [
+        "How much capacity the departing project originally requested",
+        "What date the original requests were filed",
+        "Which upgrades the remaining group needs",
+        "What fee each developer paid at entry"
+       ],
+       "answer": 2,
+       "explain": "A withdrawal can change the network effects that drove an upgrade.",
+       "objectiveId": "grid.queue.cluster",
+       "questionId": "g16.r2"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the evidence to the milestone",
+       "pairs": [
+        [
+         "Queue acknowledgment",
+         "Request has entered the process"
+        ],
+        [
+         "Study report",
+         "Connection effects and upgrades have been assessed"
+        ],
+        [
+         "Signed agreement",
+         "Parties have agreed to connection terms"
+        ]
+       ],
+       "explain": "Each document supports a different degree of schedule confidence.",
+       "objectiveId": "grid.queue.milestones",
+       "questionId": "g16.r3"
+      }
+     ]
+    },
+    {
+     "id": "g17",
+     "title": "A data center asks for 100 MW",
+     "icon": "server.rack",
+     "hook": "In July 2025 Ohio regulators approved a tariff for large data centers. Picture a developer reserving 100 MW while the second server hall still stands empty.",
+     "outro": "A blank server hall can carry a very real bill.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two numbers on the same drawing",
+       "body": "A 100 MW request describes how fast a site wants to draw power. Running at 100 MW for one hour uses 100 MWh of energy.",
+       "source": {
+        "label": "EIA, power and energy units",
+        "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A hall runs at a steady 25 MW for four hours. How much electricity did it use?",
+       "options": [
+        "25 MWh",
+        "100 MWh",
+        "6.25 MWh",
+        "100 MW"
+       ],
+       "answer": 1,
+       "explain": "Power multiplied by hours gives energy in MWh.",
+       "objectiveId": "grid.power.energy",
+       "questionId": "g17.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Who pays while the site fills?",
+       "body": "Ohio Power's process requires a load-study fee for data centers requesting at least 25 MW. Its tariff also sets a ramp period and a minimum billing demand, so a partly occupied site can owe more than actual demand alone would suggest.",
+       "source": {
+        "label": "Ohio Power, data center tariff",
+        "url": "https://www.aepohio.com/company/about/rates/data-center-tariff/"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Which document answers each question?",
+       "pairs": [
+        [
+         "Load study",
+         "How the requested site load can be served"
+        ],
+        [
+         "Ramp schedule",
+         "When the campus expects to take each increment"
+        ],
+        [
+         "Minimum demand provision",
+         "What demand the contract can bill even if use is lower"
+        ]
+       ],
+       "explain": "Service feasibility, timing and billing are distinct pieces of a site offer.",
+       "objectiveId": "grid.load.connection",
+       "questionId": "g17.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A server campus asking to consume electricity is making the same request as a wind farm asking to inject it.",
+       "answer": false,
+       "explain": "The campus is a load seeking service while the wind farm is a generator seeking interconnection.",
+       "objectiveId": "grid.load.connection",
+       "questionId": "g17.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Run a delayed-occupancy case alongside the base case. Include study fees, the load ramp and any minimum billing demand.",
+       "source": {
+        "label": "Ohio Power, data center tariff",
+        "url": "https://www.aepohio.com/company/about/rates/data-center-tariff/"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Two sites consume the same annual MWh but have different minimum billing commitments. Which cost might differ?",
+       "options": [
+        "Demand charges",
+        "The number of MWh consumed",
+        "The number of hours in the year",
+        "The conversion between kW and MW"
+       ],
+       "answer": 0,
+       "explain": "A contractual demand floor can affect charges independently of annual energy.",
+       "objectiveId": "grid.load.commitment",
+       "questionId": "g17.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "An application for exactly 25,000 kW reaches Ohio Power's stated 25 MW study-fee threshold.",
+       "answer": true,
+       "explain": "One megawatt equals one thousand kilowatts.",
+       "objectiveId": "grid.power.energy",
+       "questionId": "g17.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "The opening slips a year. Which assumption deserves the first new sensitivity case?",
+       "options": [
+        "How many billing cycles the base case assumed in a year",
+        "The fee already paid for the completed load study",
+        "When the minimum demand begins relative to actual usage",
+        "The maximum load once every hall is occupied"
+       ],
+       "answer": 2,
+       "explain": "A delay can separate contractual charges from the site's actual load ramp.",
+       "objectiveId": "grid.load.commitment",
+       "questionId": "g17.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "g17.r4",
+       "objectiveId": "grid.load.connection",
+       "prompt": "A new computing site will draw power. Which request describes the connection it needs?",
+       "options": [
+        "Approval to inject output from a new generator",
+        "A reservation to ship fuel to a power plant",
+        "A study of service for the proposed electrical load"
+       ],
+       "answer": 2,
+       "explain": "The site adds demand. Serving that demand calls for a load-service assessment."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outages",
+   "title": "Reading an outage report",
+   "blurb": "What the reliability numbers really measure",
+   "lessons": [
+    {
+     "id": "g18",
+     "title": "Eight hours on whose clock?",
+     "icon": "clock",
+     "hook": "EIA put the average US customer's 2020 power interruptions at just over eight hours. One neighbor remembers ten minutes. Another remembers two days. Could both be right?",
+     "outro": "An outage average describes a system. An individual customer's clock can tell a different story.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Count customer-minutes",
+       "body": "An hour-long outage affecting two customers creates 120 customer-minutes. The total grows with the number of customer accounts affected and the length of each interruption.",
+       "source": {
+        "label": "EIA, annual reliability tables and definitions",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_11_02.html"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Ten customers lose power for 30 minutes. How many customer-minutes is that?",
+       "options": [
+        "3",
+        "30",
+        "300",
+        "3,000"
+       ],
+       "answer": 2,
+       "explain": "Ten customers times thirty minutes gives 300 customer-minutes.",
+       "objectiveId": "grid.reliability.saidi",
+       "questionId": "g18.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Who goes in the denominator?",
+       "body": "SAIDI is the System Average Interruption Duration Index. Divide total customer interruption minutes by all customers served in the reporting population, including those with uninterrupted service.",
+       "source": {
+        "label": "EIA, annual reliability tables and definitions",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_11_02.html"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Those 300 customer-minutes occurred on a system with 100 customers. What is its SAIDI for this example?",
+       "options": [
+        "30 minutes",
+        "300 minutes",
+        "0.3 minutes",
+        "3 minutes"
+       ],
+       "answer": 3,
+       "explain": "Three hundred customer-minutes divided by 100 customers is three minutes per customer served.",
+       "objectiveId": "grid.reliability.saidi",
+       "questionId": "g18.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "An eight-hour system average establishes that at least one customer lost power for exactly eight hours.",
+       "answer": false,
+       "explain": "An average can fall between individual experiences.",
+       "objectiveId": "grid.reliability.saidi",
+       "questionId": "g18.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Put the customer population in the reliability target. Ask the bidder to show the numerator and denominator behind its headline minutes.",
+       "source": {
+        "label": "EIA, annual reliability tables and definitions",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_11_02.html"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "One feeder outage lasts 20 minutes for 60 customers. Another lasts 60 minutes for 20. Which contributes more customer-minutes?",
+       "options": [
+        "The longer event",
+        "They contribute equally",
+        "The larger feeder event",
+        "The one that occurred last"
+       ],
+       "answer": 1,
+       "explain": "Both events contribute 1,200 customer-minutes.",
+       "objectiveId": "grid.reliability.saidi",
+       "questionId": "g18.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Adding uninterrupted customers to the reporting population lowers SAIDI when total interruption minutes stay fixed.",
+       "answer": true,
+       "explain": "The same numerator is spread over a larger denominator.",
+       "objectiveId": "grid.reliability.saidi",
+       "questionId": "g18.r2"
+      },
+      {
+       "kind": "match",
+       "prompt": "Label the three quantities in a duration report",
+       "pairs": [
+        [
+         "Customer-minutes",
+         "Sum of time lost across affected customers"
+        ],
+        [
+         "Customers served",
+         "Population used as the denominator"
+        ],
+        [
+         "Minutes per customer",
+         "Unit of the resulting average"
+        ]
+       ],
+       "explain": "The units show exactly what was counted and what was averaged.",
+       "objectiveId": "grid.reliability.saidi",
+       "questionId": "g18.r3"
+      }
+     ]
+    },
+    {
+     "id": "g19",
+     "title": "One long outage or many short ones?",
+     "icon": "waveform.path.ecg",
+     "hook": "EIA's 2020 duration report leaves a question open. Were the lights out once for an hour, or six times for ten minutes?",
+     "outro": "Ask how often, how long in total, and how long a typical interruption lasted.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Add up the starts",
+       "body": "SAIFI is the System Average Interruption Frequency Index. It counts sustained customer interruptions per customer served, so one customer can contribute several interruptions.",
+       "source": {
+        "label": "EIA, annual reliability tables and definitions",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_11_02.html"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A utility serves 100 customers and records 150 sustained customer interruptions. What is its SAIFI?",
+       "options": [
+        "150 minutes",
+        "0.67 interruptions per customer",
+        "1.5 interruptions per customer",
+        "50 minutes"
+       ],
+       "answer": 2,
+       "explain": "Divide 150 sustained customer interruptions by 100 customers served.",
+       "objectiveId": "grid.reliability.indices",
+       "questionId": "g19.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Duration per interruption",
+       "body": "With the same population, period and event rules, SAIDI divided by SAIFI gives CAIDI. That measures average duration per customer interruption when there are interruptions to count.",
+       "source": {
+        "label": "EIA, annual reliability tables and definitions",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_11_02.html"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Which number answers the question?",
+       "pairs": [
+        [
+         "How often did a customer lose service on average?",
+         "SAIFI"
+        ],
+        [
+         "How many total minutes per customer served?",
+         "SAIDI"
+        ],
+        [
+         "How many minutes per customer interruption?",
+         "CAIDI"
+        ]
+       ],
+       "explain": "Frequency, total duration and duration per interruption use different denominators.",
+       "objectiveId": "grid.reliability.indices",
+       "questionId": "g19.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "One 60-minute interruption and six 10-minute interruptions can contribute the same customer-minutes for one household.",
+       "answer": true,
+       "explain": "The total duration is 60 minutes either way.",
+       "objectiveId": "grid.reliability.indices",
+       "questionId": "g19.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Say which problem a service contract should improve. Fewer interruptions and shorter interruptions call for different evidence.",
+       "source": {
+        "label": "EIA, annual reliability tables and definitions",
+        "url": "https://www.eia.gov/electricity/annual/html/epa_11_02.html"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "SAIDI is 120 minutes and SAIFI is 2 for matching data. What is CAIDI?",
+       "options": [
+        "240 minutes",
+        "60 minutes",
+        "122 minutes",
+        "2 minutes"
+       ],
+       "answer": 1,
+       "explain": "Divide 120 minutes per customer by two interruptions per customer.",
+       "objectiveId": "grid.reliability.indices",
+       "questionId": "g19.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A contractor halves the time needed to restore each event, with the same customers interrupted just as often. Which index stays unchanged?",
+       "options": [
+        "SAIDI",
+        "CAIDI",
+        "Customer-minutes",
+        "SAIFI"
+       ],
+       "answer": 3,
+       "explain": "The number of interruptions per customer has not changed.",
+       "objectiveId": "grid.reliability.indices",
+       "questionId": "g19.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A report with zero interruptions provides an observed average restoration time per interruption.",
+       "answer": false,
+       "explain": "There is no observed interruption duration to average when the count is zero.",
+       "objectiveId": "grid.reliability.indices",
+       "questionId": "g19.r3"
+      }
+     ]
+    },
+    {
+     "id": "g20",
+     "title": "The storm-year comparison",
+     "icon": "cloud.rain",
+     "hook": "Louisiana's 2020 hurricane season pushed its reported outage duration far above an ordinary year. A contractor opens a pitch with a much better number from a quieter year.",
+     "outro": "Keep both views of the storm. One helps compare ordinary operations, and one records what customers lived through.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two views of one year",
+       "body": "EIA publishes reliability results with and without major events. Excluding qualifying events changes the interruptions included in the calculation.",
+       "source": {
+        "label": "EIA, U.S. power interruptions in 2020",
+        "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=50316"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Last year's figure includes major events. This year's leaves them out. What should you request?",
+       "options": [
+        "A statewide population forecast",
+        "A list of all contractors",
+        "The number of new meters only",
+        "Both years calculated with the same event rule"
+       ],
+       "answer": 3,
+       "explain": "A changed event rule can create an apparent improvement.",
+       "objectiveId": "grid.reliability.comparability",
+       "questionId": "g20.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "The customer's record",
+       "body": "The all-event figure includes eligible interruptions during major events. A filtered figure helps examine ordinary performance, while the wider customer experience includes storms too.",
+       "source": {
+        "label": "EIA, U.S. power interruptions in 2020",
+        "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=50316"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Choose the right comparison",
+       "pairs": [
+        [
+         "Routine operations across years",
+         "Same major-event exclusion in both years"
+        ],
+        [
+         "Annual customer experience",
+         "All-event results"
+        ],
+        [
+         "Claim about contractor impact",
+         "Comparable data plus evidence of the contractor's work"
+        ]
+       ],
+       "explain": "Each question requires a different view of the record.",
+       "objectiveId": "grid.reliability.comparability",
+       "questionId": "g20.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Using the same event rule across both years proves the contractor caused the entire improvement.",
+       "answer": false,
+       "explain": "Comparable measurement alone cannot establish causation.",
+       "objectiveId": "grid.reliability.attribution",
+       "questionId": "g20.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Put the event rule, reporting period and customer population in the bid. Ask for both all-event and filtered results when evaluating storm-year performance.",
+       "source": {
+        "label": "EIA, U.S. power interruptions in 2020",
+        "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=50316"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A press release says “customers were without power less” but shows only a filtered metric. What is missing for the wider claim?",
+       "options": [
+        "An estimate of peak load during the storms",
+        "The all-event result",
+        "The total number of meters replaced",
+        "A count of crews called in from elsewhere"
+       ],
+       "answer": 1,
+       "explain": "The filtered metric omits qualifying major-event interruptions.",
+       "objectiveId": "grid.reliability.comparability",
+       "questionId": "g20.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Removing one large qualifying event can move the average even if routine operations were identical.",
+       "answer": true,
+       "explain": "The excluded event contributed customer-minutes to the all-event total.",
+       "objectiveId": "grid.reliability.comparability",
+       "questionId": "g20.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which headline is supportable from otherwise comparable filtered data alone?",
+       "options": [
+        "The utility prevented every storm outage",
+        "Every household's service improved",
+        "Average interruption duration outside major events declined",
+        "The winning supplier caused all the gains"
+       ],
+       "answer": 2,
+       "explain": "The narrower statement matches the observations included.",
+       "objectiveId": "grid.reliability.attribution",
+       "questionId": "g20.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "island",
+   "title": "Restoring an island",
+   "blurb": "Puerto Rico after Maria, and what restored really means",
+   "lessons": [
+    {
+     "id": "g21",
+     "title": "The cargo that cannot drive in",
+     "icon": "ferry",
+     "hook": "In 2017 Irma and Maria damaged Puerto Rico's electric grid. A mainland crew could fill a truck with poles, but it could not drive that truck all the way to the island.",
+     "outro": "Mark the port and the job site separately. A spare on the dock is still a trip away from a crew.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The missing road",
+       "body": "The storms damaged transmission and distribution equipment. Crews and materials sent from the mainland had to cross water or arrive by air before local delivery could begin.",
+       "source": {
+        "label": "GAO, 2017 hurricane grid restoration",
+        "url": "https://www.gao.gov/products/gao-19-296"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A vendor offers “delivery to Puerto Rico” with a port receipt. Which milestone does that receipt support?",
+       "options": [
+        "Installation complete",
+        "Customer service restored",
+        "Cargo reached the port",
+        "Crew acceptance at the job site"
+       ],
+       "answer": 2,
+       "explain": "A port receipt does not document inland transport or installation.",
+       "objectiveId": "grid.restoration.logistics",
+       "questionId": "g21.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "A chain of repairs",
+       "body": "Electric service needs a working path from supply to the customer. Restoring generation cannot repair damaged lines that carry power across the island or through a neighborhood.",
+       "source": {
+        "label": "DOE, Puerto Rico restoration logistics",
+        "url": "https://www.energy.gov/sites/prod/files/2018/06/f53/DOE%20Report_Energy%20Resilience%20Solutions%20for%20the%20PR%20Grid%20Final%20June%202018.pdf#page=39"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Put this imported replacement pole's delivery milestones in order",
+       "items": [
+        "Load the pole for sea transport",
+        "Receive it at the island port",
+        "Move it to the assigned work site"
+       ],
+       "explain": "Shipping, port receipt and local delivery are separate steps.",
+       "objectiveId": "grid.restoration.logistics",
+       "questionId": "g21.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "The arrival of extra workers automatically resolves a shortage of compatible replacement material.",
+       "answer": false,
+       "explain": "Crews and materials must meet at the right location for work to proceed.",
+       "objectiveId": "grid.restoration.constraints",
+       "questionId": "g21.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Assign ownership for port handling and the final trip to site. Ask what evidence closes each milestone before paying for delivered material.",
+       "source": {
+        "label": "GAO, 2017 hurricane grid restoration",
+        "url": "https://www.gao.gov/products/gao-19-296"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A repair crew is ready and the right spare is on the mainland. Which constraint is still visible?",
+       "options": [
+        "Travel and handling time to the island site",
+        "Uncertainty about whether the crew exists",
+        "The customer's retail rate",
+        "The rated output of every island generator"
+       ],
+       "answer": 0,
+       "explain": "A ready crew and an available spare still need a transport connection.",
+       "objectiveId": "grid.restoration.constraints",
+       "questionId": "g21.r1"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the milestone to its evidence",
+       "pairs": [
+        [
+         "Loaded for transport",
+         "Carrier loading record"
+        ],
+        [
+         "Received at the port",
+         "Island terminal receipt"
+        ],
+        [
+         "Received at the work site",
+         "Acceptance by the designated site receiver"
+        ]
+       ],
+       "explain": "Separate evidence prevents one shipment from being counted as three completed milestones.",
+       "objectiveId": "grid.restoration.logistics",
+       "questionId": "g21.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A generator restarts, but a neighborhood feeder remains damaged. What can the dispatcher conclude?",
+       "options": [
+        "Every home must have power",
+        "The storm repair is complete",
+        "All meters must be faulty",
+        "A customer can still lack a working delivery path"
+       ],
+       "answer": 3,
+       "explain": "Available generation alone cannot supply a disconnected feeder.",
+       "objectiveId": "grid.restoration.constraints",
+       "questionId": "g21.r3"
+      }
+     ]
+    },
+    {
+     "id": "g22",
+     "title": "What does restored mean?",
+     "icon": "person.3",
+     "hook": "Puerto Rico's restoration after the 2017 hurricanes took about 11 months. Imagine a family reading that headline months after its own lights came back.",
+     "outro": "Put a date and a denominator beside every restoration percentage.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The last restoration is a milestone",
+       "body": "GAO described an island-wide restoration effort lasting about 11 months. Service returned in stages, so that duration cannot tell you how long one household waited.",
+       "source": {
+        "label": "GAO, 2017 hurricane grid restoration",
+        "url": "https://www.gao.gov/products/gao-19-296"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A town reports 90% restored among 1,000 affected accounts. How many of those accounts are still waiting?",
+       "options": [
+        "10",
+        "100",
+        "900",
+        "1,000"
+       ],
+       "answer": 1,
+       "explain": "Ten percent of the 1,000 affected accounts equals 100.",
+       "objectiveId": "grid.restoration.denominator",
+       "questionId": "g22.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Which customers count?",
+       "body": "A restoration share needs a stated group, such as affected accounts capable of receiving service. Changing that group can change a percentage even when no additional crew has finished a repair.",
+       "source": {
+        "label": "GAO, 2017 hurricane grid restoration",
+        "url": "https://www.gao.gov/products/gao-19-296"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Two dashboards each say 95%. Which detail makes comparison possible?",
+       "options": [
+        "How many crews worked the final shift",
+        "Total line miles owned by each utility",
+        "Who was counted and when the snapshot was taken",
+        "What each utility spent on repairs"
+       ],
+       "answer": 2,
+       "explain": "A percentage refers to a particular population at a particular time.",
+       "objectiveId": "grid.restoration.denominator",
+       "questionId": "g22.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "The date the last eligible customer was restored also gives the average customer's outage duration.",
+       "answer": false,
+       "explain": "One completion date cannot recover the distribution of individual interruptions.",
+       "objectiveId": "grid.restoration.timeline",
+       "questionId": "g22.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Agree how to classify a site that cannot safely receive service. Report the excluded count alongside the restoration percentage so the remaining work stays visible.",
+       "source": {
+        "label": "GAO, 2017 hurricane grid restoration",
+        "url": "https://www.gao.gov/products/gao-19-296"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Match each measure to the question it answers",
+       "pairs": [
+        [
+         "Last restoration date",
+         "When did the final eligible site return?"
+        ],
+        [
+         "Customer-minutes lost",
+         "How much interruption time accumulated?"
+        ],
+        [
+         "Share restored today",
+         "How many of the defined accounts have service now?"
+        ]
+       ],
+       "explain": "A timeline ending, accumulated burden and a snapshot are different measures.",
+       "objectiveId": "grid.restoration.timeline",
+       "questionId": "g22.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Two systems can reach 100% on the same date even if one restored most customers much earlier.",
+       "answer": true,
+       "explain": "The final date hides the path each system took.",
+       "objectiveId": "grid.restoration.timeline",
+       "questionId": "g22.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A buyer wants to know what the last 40 customers experienced. What evidence best answers that?",
+       "options": [
+        "Systemwide average energy price",
+        "Total generating capacity",
+        "Annual customer count",
+        "Their service restoration timestamps and interruption starts"
+       ],
+       "answer": 3,
+       "explain": "Endpoint records reveal the duration for the customers in question.",
+       "objectiveId": "grid.restoration.timeline",
+       "questionId": "g22.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "g22.r4",
+       "objectiveId": "grid.restoration.denominator",
+       "prompt": "Yesterday's report counted 800 affected accounts. Today it counts only 600 accessible accounts. Can their restoration percentages alone show how many accounts regained service?",
+       "options": [
+        "Yes, subtract the two percentages",
+        "No, the reports use different groups of accounts",
+        "Yes, use the larger percentage as the number restored"
+       ],
+       "answer": 1,
+       "explain": "Track restoration for the same group or reconcile which accounts entered or left it."
+      }
+     ]
+    },
+    {
+     "id": "g23",
+     "title": "Repair or rebuild?",
+     "icon": "building.2",
+     "hook": "Puerto Rico needed emergency repairs after Maria and a grid it could rely on for years afterward. GAO found that uncertainty over eligible work made planning permanent projects harder.",
+     "outro": "A repair record, a funding decision and an acceptance test belong on separate lines.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two jobs at one site",
+       "body": "Emergency work can return service while a permanent upgrade is still being designed. GAO tracked federal support for both restoration and longer-term recovery in Puerto Rico.",
+       "source": {
+        "label": "GAO, 2017 hurricane grid restoration",
+        "url": "https://www.gao.gov/products/gao-19-296"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the document to the claim it supports",
+       "pairs": [
+        [
+         "Temporary repair log",
+         "Emergency work was carried out"
+        ],
+        [
+         "Funding decision",
+         "A stated scope has funding approval"
+        ],
+        [
+         "Acceptance record",
+         "Completed work met the stated test"
+        ]
+       ],
+       "explain": "Each document answers a different project question.",
+       "objectiveId": "grid.rebuild.milestones",
+       "questionId": "g23.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Eligibility changes the plan",
+       "body": "GAO found that agencies and local entities needed clearer information about eligible work. A project team can have a technically sound proposal while its funding and scope remain unsettled.",
+       "source": {
+        "label": "GAO, Puerto Rico grid recovery",
+        "url": "https://www.gao.gov/assets/gao-20-141.pdf#page=2"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "The team has funding approval but has not issued a construction order. Which status can it honestly report?",
+       "options": [
+        "Permanent system commissioned",
+        "Contractor finished site work",
+        "Customers already receiving the upgrade",
+        "Funding approved for the specified scope"
+       ],
+       "answer": 3,
+       "explain": "Funding approval alone does not document construction.",
+       "objectiveId": "grid.rebuild.milestones",
+       "questionId": "g23.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A temporary repair can restore today's service and still leave a permanent resilience project open.",
+       "answer": true,
+       "explain": "The two scopes can have different completion criteria.",
+       "objectiveId": "grid.rebuild.scope",
+       "questionId": "g23.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Give emergency repairs and capital reconstruction separate deliverables. Require a scope, funding status and acceptance record for the permanent work.",
+       "source": {
+        "label": "GAO, Puerto Rico grid recovery",
+        "url": "https://www.gao.gov/assets/gao-20-141.pdf#page=2"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "The contractor proposes a stronger permanent design than the temporary repair. What needs checking before committing funds?",
+       "options": [
+        "Whether the revised scope is eligible and approved",
+        "Whether the temporary work order has been closed",
+        "Whether the emergency contractor has left the site",
+        "Whether the replacement will reuse the existing right of way"
+       ],
+       "answer": 0,
+       "explain": "A changed permanent scope can change eligibility and approval requirements.",
+       "objectiveId": "grid.rebuild.scope",
+       "questionId": "g23.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "An agency's announcement of funds is enough to certify a finished installation.",
+       "answer": false,
+       "explain": "Installation and acceptance require evidence of the actual work.",
+       "objectiveId": "grid.rebuild.milestones",
+       "questionId": "g23.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which dashboard entry best preserves the history of one damaged site?",
+       "options": [
+        "Restored or unrestored only",
+        "Emergency service restored, permanent design pending",
+        "One combined percent for every project",
+        "One cost total without dates"
+       ],
+       "answer": 1,
+       "explain": "Separate statuses show what the temporary repair accomplished and what remains.",
+       "objectiveId": "grid.rebuild.milestones",
+       "questionId": "g23.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storage",
+   "title": "Energy in reserve",
+   "blurb": "Pumped hydro, batteries, and the two numbers every storage bid needs",
+   "lessons": [
+    {
+     "id": "g24",
+     "title": "A lake that charges",
+     "icon": "drop",
+     "hook": "Virginia's Bath County station began commercial operation in 1985. At times this power station consumes electricity. Follow the water to find out why.",
+     "outro": "The lake keeps energy between shifts. The pump and turbine each take a share along the way.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Charge the hill",
+       "body": "The station uses electricity to pump water from a lower reservoir to a higher one. Elevation lets that water store energy until the grid needs it.",
+       "source": {
+        "label": "Bath County Pumped Storage Station | Dominion Energy",
+        "url": "https://www.dominionenergy.com/about/making-energy/hydroelectric-power-facilities/bath-county-pumped-storage-station"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Follow one storage cycle from available charging power",
+       "items": [
+        "Use electricity to lift water",
+        "Hold water in the upper reservoir",
+        "Release water through a turbine to generate electricity"
+       ],
+       "explain": "Pumping stores energy and downhill flow releases it.",
+       "objectiveId": "grid.storage.cycle",
+       "questionId": "g24.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "What comes back?",
+       "body": "Moving water downhill drives a turbine and generator. Losses during pumping and generation mean the returned electricity is less than the electricity bought to charge.",
+       "source": {
+        "label": "DOE, pumped storage",
+        "url": "https://www.energy.gov/cmei/water/how-pumped-storage-hydropower-works"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A simplified cycle uses 100 MWh to pump and returns 80 MWh. What is its round-trip efficiency?",
+       "options": [
+        "20%",
+        "125%",
+        "80%",
+        "180%"
+       ],
+       "answer": 2,
+       "explain": "Eighty MWh returned divided by 100 MWh consumed equals 80%.",
+       "objectiveId": "grid.storage.efficiency",
+       "questionId": "g24.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Buying power to pump water can make sense when the stored energy is more valuable later.",
+       "answer": true,
+       "explain": "Storage shifts when energy can be delivered despite losses in the cycle.",
+       "objectiveId": "grid.storage.shift",
+       "questionId": "g24.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask which party buys charging energy. Include the expected losses when comparing a storage offer with a quote for delivered electricity.",
+       "source": {
+        "label": "DOE, pumped storage",
+        "url": "https://www.energy.gov/cmei/water/how-pumped-storage-hydropower-works"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "What physical change stores energy during pumping?",
+       "options": [
+        "The water heats up as it passes through the pump",
+        "Water gains elevation",
+        "The lower reservoir gains water as the upper one empties",
+        "The turbine picks up speed and stores the charge in its rotation"
+       ],
+       "answer": 1,
+       "explain": "The lifted water gains gravitational potential energy.",
+       "objectiveId": "grid.storage.cycle",
+       "questionId": "g24.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A charged upper reservoir guarantees unlimited generation at rated power.",
+       "answer": false,
+       "explain": "The amount of usable water available to release is finite.",
+       "objectiveId": "grid.storage.duration",
+       "questionId": "g24.r2"
+      },
+      {
+       "kind": "match",
+       "prompt": "Identify the event in each operating log",
+       "pairs": [
+        [
+         "Upper reservoir filling from pumping",
+         "Charging"
+        ],
+        [
+         "Water held at elevation",
+         "Energy stored"
+        ],
+        [
+         "Downhill flow driving the generator",
+         "Discharging"
+        ]
+       ],
+       "explain": "Water movement identifies each stage of a pumped storage cycle.",
+       "objectiveId": "grid.storage.cycle",
+       "questionId": "g24.r3"
+      }
+     ],
+     "supplementalReview": [
+      {
+       "kind": "mcq",
+       "questionId": "g24.r4",
+       "objectiveId": "grid.storage.efficiency",
+       "prompt": "A storage cycle consumes 50 MWh and later returns 35 MWh. What fraction of the input comes back as electricity?",
+       "options": [
+        "70%",
+        "30%",
+        "143%"
+       ],
+       "answer": 0,
+       "explain": "Divide the 35 MWh returned by the 50 MWh used to charge."
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g24.r5",
+       "objectiveId": "grid.storage.shift",
+       "prompt": "A reservoir is pumped at noon and generates after sunset. Which service does that provide?",
+       "options": [
+        "Increasing the total energy put into storage",
+        "Moving electricity use and delivery to different hours",
+        "Supplying power continuously without recharging"
+       ],
+       "answer": 1,
+       "explain": "Pumping consumes electricity earlier so the plant can supply electricity later."
+      }
+     ]
+    },
+    {
+     "id": "g25",
+     "title": "How long can the lake run?",
+     "icon": "hourglass",
+     "hook": "At Bath County, the water available uphill sets a limit even when the turbine is ready to turn. A battery bid has the same two-number problem.",
+     "outro": "Write the output beside the energy. Now the clock has something to count.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "How hard and how long?",
+       "body": "MW measures a rate of power. MWh measures an amount of energy, so 200 usable MWh at a steady 50 MW supports four hours under that simple assumption.",
+       "source": {
+        "label": "EIA, power and energy units",
+        "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A 120 MWh battery supplies 30 MW steadily. Assume all 120 MWh are usable at the delivery point. When is that energy exhausted?",
+       "options": [
+        "Two hours",
+        "Four hours",
+        "Six hours",
+        "One quarter of an hour"
+       ],
+       "answer": 1,
+       "explain": "Duration equals usable energy divided by constant output power.",
+       "objectiveId": "grid.storage.duration",
+       "questionId": "g25.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Read the fine print on usable energy",
+       "body": "Battery duration is commonly expressed as the time it can discharge at its rated power. A comparison needs energy and power stated on the same delivery basis.",
+       "source": {
+        "label": "EIA, battery storage duration",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=51798"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Put a unit next to each requirement",
+       "pairs": [
+        [
+         "Sustained output",
+         "MW"
+        ],
+        [
+         "Usable delivered energy",
+         "MWh"
+        ],
+        [
+         "Time at the required output",
+         "Hours"
+        ]
+       ],
+       "explain": "Power times hours gives energy delivered.",
+       "objectiveId": "grid.power.energy",
+       "questionId": "g25.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "For a fixed stock of usable energy, doubling a feasible constant output halves the idealized runtime.",
+       "answer": true,
+       "explain": "The same energy stock is consumed twice as fast.",
+       "objectiveId": "grid.storage.duration",
+       "questionId": "g25.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Write sustained MW and usable MWh into the schedule. Ask where energy is measured so the same losses do not get deducted twice.",
+       "source": {
+        "label": "EIA, battery storage duration",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=51798"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A buyer specifies only 40 MW. What cannot yet be calculated?",
+       "options": [
+        "Maximum requested output",
+        "The requested power unit",
+        "How long the system can sustain it",
+        "The equivalent power in kW"
+       ],
+       "answer": 2,
+       "explain": "Duration also requires usable energy.",
+       "objectiveId": "grid.storage.duration",
+       "questionId": "g25.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A quoted 80 MWh automatically proves a device can deliver 80 MW for one hour.",
+       "answer": false,
+       "explain": "Its rated power must also support an 80 MW discharge.",
+       "objectiveId": "grid.storage.duration",
+       "questionId": "g25.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A site needs 15 MW for six hours. What minimum delivered energy does that imply?",
+       "options": [
+        "2.5 MWh",
+        "21 MWh",
+        "60 MWh",
+        "90 MWh"
+       ],
+       "answer": 3,
+       "explain": "Fifteen megawatts multiplied by six hours equals 90 MWh.",
+       "objectiveId": "grid.power.energy",
+       "questionId": "g25.r3"
+      }
+     ]
+    },
+    {
+     "id": "g26",
+     "title": "Two identical MW bids",
+     "icon": "battery.100",
+     "hook": "EIA's 2021 storage report distinguished battery power from battery duration. On your desk, two bids both say 20 MW. One supplier stops after an hour.",
+     "outro": "The cheaper headline still has to last until the event ends.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Same power, different inventory",
+       "body": "At a constant 20 MW, a one-hour offer delivers 20 MWh. A four-hour offer at the same output delivers 80 MWh, assuming the promise applies at the delivery point.",
+       "source": {
+        "label": "EIA, US battery storage market report",
+        "url": "https://www.eia.gov/analysis/studies/electricity/batterystorage/pdf/battery_storage.pdf#page=13"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A four-hour event needs 20 MW throughout. Which offer meets both requirements on its stated terms?",
+       "options": [
+        "40 MW for one hour",
+        "10 MW for eight hours",
+        "20 MW for four hours",
+        "80 MW for fifteen minutes"
+       ],
+       "answer": 2,
+       "explain": "Only that offer guarantees the requested output across the entire four-hour window.",
+       "objectiveId": "grid.storage.duration",
+       "questionId": "g26.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Energy alone can hide a shortfall",
+       "body": "A 10 MW device operating for eight hours also delivers 80 MWh. It cannot deliver 20 MW during the short peak just because its energy total matches.",
+       "source": {
+        "label": "EIA, battery storage duration",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=51798"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Identify the mismatch against 20 MW for four hours",
+       "pairs": [
+        [
+         "10 MW for eight hours",
+         "Output too low"
+        ],
+        [
+         "20 MW for one hour",
+         "Duration too short"
+        ],
+        [
+         "20 MW for four hours",
+         "Both stated requirements met"
+        ]
+       ],
+       "explain": "A compliant offer has to meet power and duration together.",
+       "objectiveId": "grid.storage.duration",
+       "questionId": "g26.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "If an event ends after 30 minutes, both 20 MW bids could deliver the same energy during that interval.",
+       "answer": true,
+       "explain": "At 20 MW, each supplies 10 MWh in half an hour if charged and available.",
+       "objectiveId": "grid.power.energy",
+       "questionId": "g26.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Write the acceptance test around the whole event window. Ask each bidder to guarantee the requested MW at the delivery point for every required hour.",
+       "source": {
+        "label": "EIA, battery storage duration",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=51798"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A vendor quotes 80 MWh and a separate maximum of 20 MW. Which clarification most directly tests its four-hour promise?",
+       "options": [
+        "Whether 20 MW is also the site's charging limit",
+        "Whether all 80 MWh are deliverable at a sustained 20 MW",
+        "How much space the battery occupies at full buildout",
+        "How the annual maintenance price will be indexed"
+       ],
+       "answer": 1,
+       "explain": "A sustained guarantee joins the two ratings under one set of conditions.",
+       "objectiveId": "grid.storage.duration",
+       "questionId": "g26.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Doubling the required event time at unchanged MW doubles the required delivered MWh.",
+       "answer": true,
+       "explain": "Energy increases in direct proportion to time at fixed power.",
+       "objectiveId": "grid.power.energy",
+       "questionId": "g26.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A supplier offers $8,000 for a guaranteed 80 MWh delivered in one event. What is the simple price per delivered MWh?",
+       "options": [
+        "$100",
+        "$400",
+        "$640",
+        "$8,080"
+       ],
+       "answer": 0,
+       "explain": "Dividing $8,000 by 80 MWh gives $100 per delivered MWh.",
+       "objectiveId": "grid.storage.unitcost",
+       "questionId": "g26.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rooftop",
+   "title": "Power from the rooftop",
+   "blurb": "Solar exports, self-supply and what the bill really counts",
+   "lessons": [
+    {
+     "id": "g27",
+     "title": "When Hawaii closed a tariff",
+     "icon": "sun.max",
+     "hook": "In October 2015, two neighbors on Oahu could look at identical solar panels and face different deals. One had already joined net metering. The other was still shopping.",
+     "outro": "The panels explain how much a roof can make. The agreement explains what happens to the surplus.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The enrollment date mattered",
+       "body": "In 2015 Hawaii closed its old net metering program to new enrollment and approved two alternatives. One allowed eligible exports to earn a bill credit. The other was designed for customers to use their solar energy on site.",
+       "source": {
+        "label": "Hawaii regulatory record, tariff history",
+        "url": "https://gems.hawaii.gov/wp-content/uploads/2016/07/Notification-7-PUC-Copy.pdf#page=6"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A new customer wants the same export credit a neighbor received under the old program. What should the installer check first?",
+       "options": [
+        "Whether both houses face south",
+        "Which tariff the new customer can enroll under",
+        "Whether the panels have the same wattage",
+        "Which month the neighbor generated the most"
+       ],
+       "answer": 1,
+       "explain": "The governing tariff sets the credit. Similar roofs can have different agreements.",
+       "objectiveId": "grid.solar.tariff",
+       "questionId": "g27.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Follow the meter",
+       "body": "A rooftop panel can run an appliance while the sun is out. If the panels are making more power than the home uses, a system approved for export can send the surplus through the meter.",
+       "source": {
+        "label": "Hawaiian Electric, Customer Grid-Supply",
+        "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-grid-supply"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Pair each solar reading with what it measures",
+       "pairs": [
+        [
+         "Production",
+         "Electricity made by the panels"
+        ],
+        [
+         "On-site use of solar",
+         "Panel output consumed at the property"
+        ],
+        [
+         "Export",
+         "Electricity sent across the meter to the grid"
+        ]
+       ],
+       "explain": "The production meter sees the whole roof. The export reading sees only what leaves.",
+       "objectiveId": "grid.solar.flows",
+       "questionId": "g27.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "With no battery, a home using all its solar output as it is generated can show zero exports on a sunny day.",
+       "answer": true,
+       "explain": "The appliances can consume every solar kilowatt-hour before it reaches the grid.",
+       "objectiveId": "grid.solar.flows",
+       "questionId": "g27.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask the installer to show the export agreement beside the savings estimate. Mark which kilowatt-hours earn a credit and which ones avoid a purchase.",
+       "source": {
+        "label": "Hawaiian Electric, Customer Grid-Supply",
+        "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-grid-supply"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "During one hour a roof produces 6 kWh. The house uses 4 kWh, all from that roof. With no battery or losses, what reaches the grid?",
+       "options": [
+        "10 kWh",
+        "6 kWh",
+        "4 kWh",
+        "2 kWh"
+       ],
+       "answer": 3,
+       "explain": "Four of the six kilowatt-hours stay in the house.",
+       "objectiveId": "grid.solar.flows",
+       "questionId": "g27.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Matching annual panel production is enough to establish that two neighbors get the same export credit.",
+       "answer": false,
+       "explain": "Their eligibility, export volumes and tariff terms also matter.",
+       "objectiveId": "grid.solar.tariff",
+       "questionId": "g27.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which document establishes the price rule for exports from an enrolled home?",
+       "options": [
+        "The inverter specification",
+        "The panel warranty",
+        "The applicable utility tariff",
+        "The roof shading study"
+       ],
+       "answer": 2,
+       "explain": "The tariff states how eligible exports are credited. The other documents describe the equipment or site.",
+       "objectiveId": "grid.solar.tariff",
+       "questionId": "g27.r3"
+      }
+     ]
+    },
+    {
+     "id": "g28",
+     "title": "The surplus at noon",
+     "icon": "battery.75percent",
+     "hook": "A Hawaiian Electric customer in the old Self-Supply program comes home after sunset. The roof had plenty of sun at noon. Where could some of that electricity have waited?",
+     "outro": "Follow the noon sunlight to an evening appliance, with a battery in between.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "One house, two clocks",
+       "body": "The historical Self-Supply program let customers connect solar systems designed to use the energy on site. Charging a battery at midday gave the household a way to use some of that energy after sunset.",
+       "source": {
+        "label": "Hawaiian Electric, Customer Self-Supply",
+        "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-self-supply"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Trace the solar energy that powers an evening lamp through a home battery",
+       "items": [
+        "Panels generate at noon",
+        "Surplus charges the battery",
+        "The battery discharges after sunset",
+        "The lamp uses the delivered electricity"
+       ],
+       "explain": "The battery moves some of the roof's production from one time to another.",
+       "objectiveId": "grid.solar.shift",
+       "questionId": "g28.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "A connection with a condition",
+       "body": "Hawaiian Electric describes Self-Supply as a non-export program. Connecting to the grid under this agreement gave the customer access to electricity purchases, with no credit for exporting solar energy.",
+       "source": {
+        "label": "Hawaiian Electric, Customer Self-Supply",
+        "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-self-supply"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A proposal for this historical program includes a line for afternoon export revenue. What should the buyer do?",
+       "options": [
+        "Double the forecast on sunny days",
+        "Apply the home's retail rate to it",
+        "Remove the export revenue assumption",
+        "Move the same export revenue to nighttime"
+       ],
+       "answer": 2,
+       "explain": "Self-Supply offered no export credit.",
+       "objectiveId": "grid.solar.tariff",
+       "questionId": "g28.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Running a flexible appliance while the roof is generating can use more solar on site even if the home has no battery.",
+       "answer": true,
+       "explain": "The appliance and the panels then operate at the same time.",
+       "objectiveId": "grid.solar.shift",
+       "questionId": "g28.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask for a day with the house empty at noon. Have the bidder show where surplus production goes and how much stored energy reaches an evening load.",
+       "source": {
+        "label": "Hawaiian Electric, Customer Self-Supply",
+        "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-self-supply"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "The water heater can run at noon or midnight. With spare rooftop generation only at noon and no battery, which schedule uses more of it?",
+       "options": [
+        "Noon, while the roof has spare output",
+        "Midnight, after the home cools",
+        "Either, since daily water use is fixed",
+        "Midnight, if the grid price is lower"
+       ],
+       "answer": 0,
+       "explain": "A lower price changes cost. To use the actual rooftop output without storage, the heater must run when it is available.",
+       "objectiveId": "grid.solar.shift",
+       "questionId": "g28.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Buying electricity at night was compatible with the historical Self-Supply arrangement.",
+       "answer": true,
+       "explain": "The restriction concerned exports. The customer remained connected for electricity purchases.",
+       "objectiveId": "grid.solar.tariff",
+       "questionId": "g28.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "The owner wants to estimate how much stored solar can cover dinner. Which pair of readings is most useful?",
+       "options": [
+        "Annual roof generation and annual rainfall",
+        "Panel count and export credit rate",
+        "Grid voltage and monthly fixed charge",
+        "Usable battery energy at dinner and energy needed for the meal"
+       ],
+       "answer": 3,
+       "explain": "The two energy amounts show how much of the evening load the battery could cover.",
+       "objectiveId": "grid.solar.shift",
+       "questionId": "g28.r3"
+      }
+     ]
+    },
+    {
+     "id": "g29",
+     "title": "What the customer still buys",
+     "icon": "receipt",
+     "hook": "Two Hawaiian homes each make 10 kWh of solar electricity in a day. One family does its laundry at noon. The other waits until after dark. Their meters tell different stories.",
+     "outro": "The roof measured production. The bill followed the energy across the meter.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What crosses the boundary?",
+       "body": "Hawaiian Electric's historical Grid-Supply option credited eligible excess energy sent to the grid. Solar electricity used immediately inside the house reduces what the customer needs to buy.",
+       "source": {
+        "label": "Hawaiian Electric, Customer Grid-Supply",
+        "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-grid-supply"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "The home uses 12 kWh today. Of its 10 kWh of solar, it uses 7 on site and exports 3. With no battery, how much does it import?",
+       "options": [
+        "2 kWh",
+        "3 kWh",
+        "5 kWh",
+        "9 kWh"
+       ],
+       "answer": 2,
+       "explain": "Of the 12 kWh consumed, 7 came directly from the roof. The grid supplied the remaining 5.",
+       "objectiveId": "grid.solar.flows",
+       "questionId": "g29.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Two lines on the bill",
+       "body": "For a practice bill, assume imports cost 30 cents per kWh and every eligible export earns 10 cents per kWh. These are fictional prices. Calculate imports and export credits separately before subtracting the credit.",
+       "source": {
+        "label": "Hawaiian Electric, Customer Grid-Supply",
+        "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-grid-supply"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "In that practice bill, the home imports 5 kWh and receives credit for 3 kWh. What is the energy charge after the credit?",
+       "options": [
+        "$0.60",
+        "$1.20",
+        "$1.50",
+        "$1.80"
+       ],
+       "answer": 1,
+       "explain": "Imports cost $1.50. The $0.30 export credit reduces the charge to $1.20.",
+       "objectiveId": "grid.solar.bill",
+       "questionId": "g29.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Under the practice prices, using one more solar kWh on site saves 20 cents if it replaces one import and gives up one eligible export.",
+       "answer": true,
+       "explain": "The home avoids paying 30 cents and gives up a 10-cent credit.",
+       "objectiveId": "grid.solar.bill",
+       "questionId": "g29.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Request separate estimates for imports and eligible exports, with each rate beside the volume. Use interval data to check the proposed split.",
+       "source": {
+        "label": "Hawaiian Electric, Customer Grid-Supply",
+        "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-grid-supply"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Two identical homes make and use the same daily totals. Which change could increase imports at one home, with no battery?",
+       "options": [
+        "Moving laundry into an hour with unused solar",
+        "Moving laundry from a surplus-solar hour to after sunset",
+        "Changing only the export price on the bill",
+        "Renaming the meter's production register"
+       ],
+       "answer": 1,
+       "explain": "Moving that load out of the solar window can leave more surplus at noon and require a grid purchase at night.",
+       "objectiveId": "grid.solar.flows",
+       "questionId": "g29.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A different example has 8 kWh of imports at 25 cents and 4 eligible kWh of exports at 10 cents. Before fixed charges, what is due?",
+       "options": [
+        "$1.00",
+        "$2.00",
+        "$2.40",
+        "$1.60"
+       ],
+       "answer": 3,
+       "explain": "The $2.00 import cost falls by a $0.40 credit.",
+       "objectiveId": "grid.solar.bill",
+       "questionId": "g29.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "An inverter report showing 300 kWh of monthly generation establishes that the utility received all 300 kWh.",
+       "answer": false,
+       "explain": "Some of the production may have been used in the house.",
+       "objectiveId": "grid.solar.flows",
+       "questionId": "g29.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "title": "When customers become the resource",
+   "blurb": "Flex alerts, baselines and shifted load",
+   "lessons": [
+    {
+     "id": "g30",
+     "title": "The text on a hot evening",
+     "icon": "clock",
+     "hook": "California was still hot at dinner on September 6, 2022. The grid operator had called a Flex Alert for 4 to 9 p.m. Later, phones lit up with a state emergency text.",
+     "outro": "A five-hour window gave people a decision they could actually make.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The hour in the alert",
+       "body": "A Flex Alert asks people to voluntarily cut electricity use during specified hours. On September 6 California's grid operator asked for conservation from 4 to 9 p.m. The state emergency office later sent a separate text.",
+       "source": {
+        "label": "EIA, California's 2022 heat wave",
+        "url": "https://www.eia.gov/Todayinenergy/detail.php?id=54039"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A dishwasher normally starts at 7 p.m. Which new start time moves its whole one-hour cycle outside that alert?",
+       "options": [
+        "4:30 p.m.",
+        "6 p.m.",
+        "8:30 p.m.",
+        "9:15 p.m."
+       ],
+       "answer": 3,
+       "explain": "The alert ended at 9 p.m. A cycle starting at 9:15 falls wholly outside it.",
+       "objectiveId": "grid.demand.window",
+       "questionId": "g30.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Peak is a rate",
+       "body": "A megawatt measures the rate of electricity use at a moment. A megawatt-hour counts energy used over time. A short, high peak can be hard to serve even on a day with an ordinary energy total.",
+       "source": {
+        "label": "EIA, power and energy units",
+        "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Put the quantity beside its description",
+       "pairs": [
+        [
+         "Demand at 6 p.m.",
+         "MW"
+        ],
+        [
+         "Electricity used between 6 and 7 p.m.",
+         "MWh"
+        ],
+        [
+         "Length of the conservation request",
+         "Hours"
+        ]
+       ],
+       "explain": "A rate, an amount and a time window answer three different questions.",
+       "objectiveId": "grid.demand.metric",
+       "questionId": "g30.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Delaying a cycle until after the alert can relieve the stressed hours even if the appliance uses the same total energy.",
+       "answer": true,
+       "explain": "The timing of the load is what matters to the event.",
+       "objectiveId": "grid.demand.window",
+       "questionId": "g30.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Give a demand-response bidder the start time, end time and time zone. Ask what reduction it can sustain throughout that window.",
+       "source": {
+        "label": "EIA, California's 2022 heat wave",
+        "url": "https://www.eia.gov/Todayinenergy/detail.php?id=54039"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A facility reduces demand by a steady 2 MW for 30 minutes. How much less energy does it use in that interval?",
+       "options": [
+        "4 MWh",
+        "2 MWh",
+        "1 MWh",
+        "0.5 MWh"
+       ],
+       "answer": 2,
+       "explain": "Power times time gives energy. Two megawatts for half an hour gives one megawatt-hour.",
+       "objectiveId": "grid.demand.metric",
+       "questionId": "g30.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A site offers three hours of load reduction but only gives a daily total. What do you need to check its fit with a 4 to 7 p.m. request?",
+       "options": [
+        "The site's annual energy bill",
+        "Which hours actually contain the reduction",
+        "The average monthly retail rate",
+        "The supplier's total enrolled sites"
+       ],
+       "answer": 1,
+       "explain": "Three hours at midday would miss the requested window.",
+       "objectiveId": "grid.demand.window",
+       "questionId": "g30.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A day's total in MWh is enough to recover the highest MW reached that afternoon.",
+       "answer": false,
+       "explain": "Different hourly demand profiles can add up to the same energy total.",
+       "objectiveId": "grid.demand.metric",
+       "questionId": "g30.r3"
+      }
+     ]
+    },
+    {
+     "id": "g31",
+     "title": "Did the program deliver?",
+     "icon": "chart.line.uptrend.xyaxis",
+     "hook": "Demand in California fell below forecast just after the September 2022 text. A warehouse wants credit for its share. What would its meter have read without the event?",
+     "outro": "A meter records one history. A baseline estimates the one you cannot observe.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The reading you have and the one you need",
+       "body": "The meter records actual use. A baseline estimates what the same site would have used during the event without responding. Put both on the same time interval before subtracting.",
+       "source": {
+        "label": "DOE, demand response measurement and verification",
+        "url": "https://www.energy.gov/documents/napdr-mvpdf#page=33"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "For one interval the agreed baseline is 500 kW and the warehouse averages 420 kW. What reduction does that method estimate?",
+       "options": [
+        "920 kW",
+        "80 kW",
+        "420 kW",
+        "500 kW"
+       ],
+       "answer": 1,
+       "explain": "Subtract measured demand from the baseline, so 500 minus 420 gives 80 kW.",
+       "objectiveId": "grid.demand.baseline",
+       "questionId": "g31.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Whose drop was it?",
+       "body": "After the September 6 text, EIA reported grid demand below the hour-ahead forecast. That comparison covered the California grid operator's system. It cannot tell a settlement clerk what one warehouse delivered.",
+       "source": {
+        "label": "EIA, California's 2022 heat wave",
+        "url": "https://www.eia.gov/Todayinenergy/detail.php?id=54039"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Which record answers each question?",
+       "pairs": [
+        [
+         "Site interval meter",
+         "What this warehouse actually drew"
+        ],
+        [
+         "Approved site baseline",
+         "What this warehouse was expected to draw without responding"
+        ],
+        [
+         "Grid operator's demand series",
+         "How demand changed across the wider system"
+        ]
+       ],
+       "explain": "The record must cover the same participant and interval as the claim.",
+       "objectiveId": "grid.demand.attribution",
+       "questionId": "g31.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Holding actual demand fixed, a higher baseline produces a larger estimated reduction.",
+       "answer": true,
+       "explain": "The baseline is the starting point of the subtraction. That makes the choice of method consequential.",
+       "objectiveId": "grid.demand.baseline",
+       "questionId": "g31.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Agree on the baseline method before the event. Require meter readings, interval boundaries and the calculation behind each participant's payment.",
+       "source": {
+        "label": "DOE, demand response measurement and verification",
+        "url": "https://www.energy.gov/documents/napdr-mvpdf#page=33"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "The grid total fell and two warehouses participated. What would let you assign a separate estimate to each?",
+       "options": [
+        "Divide the grid change by two",
+        "Split the change by floor area",
+        "Use the same statewide forecast for both",
+        "Compare each site's interval reading with its own approved baseline"
+       ],
+       "answer": 3,
+       "explain": "A systemwide change does not reveal either site's individual contribution.",
+       "objectiveId": "grid.demand.attribution",
+       "questionId": "g31.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Baseline demand was 300 kW and measured demand was 315 kW. Before any payment floor, what is baseline minus measured demand?",
+       "options": [
+        "+15 kW",
+        "0 kW",
+        "Negative 15 kW",
+        "+615 kW"
+       ],
+       "answer": 2,
+       "explain": "Use was 15 kW above the baseline during the interval.",
+       "objectiveId": "grid.demand.baseline",
+       "questionId": "g31.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A meter reading alone reveals exactly what the warehouse would have consumed if nobody had asked it to respond.",
+       "answer": false,
+       "explain": "The alternative is unobserved. Estimating it requires a baseline and assumptions.",
+       "objectiveId": "grid.demand.attribution",
+       "questionId": "g31.r3"
+      }
+     ]
+    },
+    {
+     "id": "g32",
+     "title": "Shifted or saved?",
+     "icon": "clock.arrow.circlepath",
+     "hook": "At 9 p.m. on California's hot September evening in 2022, the conservation window ended. Electricity demand then climbed above forecast. Had customers saved energy or moved it?",
+     "outro": "A clock and two meter readings can settle an argument about what changed.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Catch the load on its way back",
+       "body": "During the California appeal, demand fell below the grid operator's forecast. After 9 p.m. it rose above forecast. EIA described that pattern as evidence that some electricity use moved later.",
+       "source": {
+        "label": "EIA, California's 2022 heat wave",
+        "url": "https://www.eia.gov/Todayinenergy/detail.php?id=54039"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A warehouse usually chills its stock from 5 to 6 p.m. The grid needs relief from 4 to 7. Which change moves the whole hour out of the window?",
+       "options": [
+        "Start at 4 p.m.",
+        "Start at 5:30 p.m.",
+        "Finish chilling by 4 p.m.",
+        "Finish chilling by 6:45 p.m."
+       ],
+       "answer": 2,
+       "explain": "Finishing by the start of the window leaves that whole hour of cooling outside it.",
+       "objectiveId": "grid.demand.window",
+       "questionId": "g32.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Read both columns",
+       "body": "Imagine a site that moves a steady 100 kW load from one hour to another. Its demand during the old hour falls by 100 kW. If the new hour uses the same 100 kWh, the site's daily energy total stays level.",
+       "source": {
+        "label": "EIA, power and energy units",
+        "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "One hour of cooling at 80 kW moves from 6 p.m. to 2 p.m. Nothing else changes. How much daily energy does the site save?",
+       "options": [
+        "80 kWh",
+        "40 kWh",
+        "160 kWh",
+        "0 kWh"
+       ],
+       "answer": 3,
+       "explain": "The site still uses 80 kWh for cooling. Only the hour changes.",
+       "objectiveId": "grid.demand.metric",
+       "questionId": "g32.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A site can deliver the requested evening reduction even if its morning demand rises.",
+       "answer": true,
+       "explain": "Earlier use falls outside the evening window. Its effect on daily energy is a separate measurement.",
+       "objectiveId": "grid.demand.window",
+       "questionId": "g32.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Give event demand and daily energy separate lines in the bid. Require kW for the event interval and kWh for the full comparison period.",
+       "source": {
+        "label": "DOE, demand response measurement and verification",
+        "url": "https://www.energy.gov/documents/napdr-mvpdf#page=33"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A chiller uses 120 extra kWh before the event and 100 fewer during it. Everything else stays level. How does daily use change?",
+       "options": [
+        "Falls 100 kWh",
+        "Rises 20 kWh",
+        "Falls 20 kWh",
+        "Rises 120 kWh"
+       ],
+       "answer": 1,
+       "explain": "Add the increase and subtract the decrease. The site can help during the event while using more that day.",
+       "objectiveId": "grid.demand.metric",
+       "questionId": "g32.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Moving a full one-hour process from 5 p.m. to 6 p.m. takes it outside a 4 to 8 p.m. alert.",
+       "answer": false,
+       "explain": "Both operating hours are inside the alert.",
+       "objectiveId": "grid.demand.window",
+       "questionId": "g32.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A chart shows lower average kW during the event. Which additional comparison tests a claim of energy savings across the day?",
+       "options": [
+        "Highest kW during the event",
+        "Number of participating sites",
+        "Full-day kWh against a comparable baseline",
+        "Minute the alert was issued"
+       ],
+       "answer": 2,
+       "explain": "Compare the amount of energy across the whole period covered by the claim.",
+       "objectiveId": "grid.demand.metric",
+       "questionId": "g32.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meter-evidence",
+   "title": "Evidence from the meter",
+   "blurb": "Last-gasp alerts, pings and latency contracts",
+   "lessons": [
+    {
+     "id": "g33",
+     "title": "The last message from a meter",
+     "icon": "envelope",
+     "hook": "A Burbank meter loses power. It can still send one brief message before it goes quiet. What does that message put on the utility's map?",
+     "outro": "A dot tells you where someone lost supply. Several dots give the investigation a place to start.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The meter gets a last word",
+       "body": "A meter with last-gasp capability can send a loss-of-supply alert over its communications network. Burbank passed these alerts from its meter data system to its outage management system.",
+       "source": {
+        "label": "DOE, Burbank meter and outage case study",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=59"
+       }
+      },
+      {
+       "kind": "order",
+       "prompt": "Trace a Burbank loss-of-supply message in the order it travels",
+       "items": [
+        "The meter detects loss of supply",
+        "The meter data system receives the alert",
+        "The outage management system receives the forwarded alert"
+       ],
+       "explain": "The map depends on the message reaching the system that records outages.",
+       "objectiveId": "grid.meter.alert",
+       "questionId": "g33.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Read a cluster",
+       "body": "An outage map can associate each reporting meter with a service location. Several nearby alerts give the utility a smaller area to investigate, although the dots alone cannot identify the exact failed component.",
+       "source": {
+        "label": "DOE, Burbank meter and outage case study",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=59"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Six neighboring meters report supply loss within a minute. What is the best first entry in the incident record?",
+       "options": [
+        "Six unrelated equipment failures confirmed",
+        "A transformer replacement approved",
+        "Cluster of reported service losses in this area",
+        "Every customer on the feeder confirmed out"
+       ],
+       "answer": 2,
+       "explain": "The alerts identify affected endpoints. Equipment cause and total extent still need evidence.",
+       "objectiveId": "grid.meter.scope",
+       "questionId": "g33.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A meter with last-gasp capability can report an interruption before anyone phones it in.",
+       "answer": true,
+       "explain": "The meter can initiate the message when it detects loss of supply.",
+       "objectiveId": "grid.meter.alert",
+       "questionId": "g33.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask bidders to show a test alert at its service address in the outage system. Keep the meter's event time and the time the operator could first see it.",
+       "source": {
+        "label": "DOE, Burbank meter and outage case study",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=59"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Put each part beside its job in the alert journey",
+       "pairs": [
+        [
+         "Meter",
+         "Detect loss of supply at the service point"
+        ],
+        [
+         "Communications network",
+         "Carry the message"
+        ],
+        [
+         "Outage management system",
+         "Record the reported outage for operations"
+        ]
+       ],
+       "explain": "Detection, delivery and recording are separate steps.",
+       "objectiveId": "grid.meter.alert",
+       "questionId": "g33.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Only one address has sent a fresh loss-of-supply alert. Which claim does that observation support directly?",
+       "options": [
+        "The whole block lost supply",
+        "This meter reported a local loss of supply",
+        "A damaged underground cable caused it",
+        "Supply has already returned next door"
+       ],
+       "answer": 1,
+       "explain": "An alert is evidence at the reporting endpoint.",
+       "objectiveId": "grid.meter.scope",
+       "questionId": "g33.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Two streets send alerts at different times. Which additional record helps determine whether their meters share a feeder?",
+       "options": [
+        "Customer billing cycle",
+        "Monthly kWh at each house",
+        "Individual meter purchase price",
+        "The utility's connectivity map"
+       ],
+       "answer": 3,
+       "explain": "The map links service locations to network equipment. Nearby addresses alone do not establish the connection.",
+       "objectiveId": "grid.meter.scope",
+       "questionId": "g33.r3"
+      }
+     ]
+    },
+    {
+     "id": "g34",
+     "title": "The silent house on the map",
+     "icon": "house",
+     "hook": "The main repair is complete and three homes answer a meter check. A fourth stays silent. Should the dispatcher mark all four restored?",
+     "outro": "Keep an unknown address visible until there is evidence for it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Ask the endpoint",
+       "body": "Utilities in DOE's smart-grid program sent requests called pings to check individual meters after repairs. A fresh response indicating power is evidence at the responding meter at the time of the check.",
+       "source": {
+        "label": "DOE, smart meter field results",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=25"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "The dispatcher sends a power-status request at 4:10. Which record answers it most directly?",
+       "options": [
+        "Yesterday's successful billing upload",
+        "A crew's planned finish time",
+        "The neighbor's 4:12 response",
+        "This meter's 4:11 response reporting power"
+       ],
+       "answer": 3,
+       "explain": "The response identifies the requested endpoint, the time and the supply status.",
+       "objectiveId": "grid.meter.ping",
+       "questionId": "g34.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Silence leaves two possibilities",
+       "body": "A missing response can mean the meter lacks supply or the communication failed. Other evidence, such as a service check or a customer report, helps distinguish those possibilities.",
+       "source": {
+        "label": "DOE, smart meter field results",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=25"
+       }
+      },
+      {
+       "kind": "tf",
+       "statement": "A fresh report of power at one house establishes that every meter on the same street has power.",
+       "answer": false,
+       "explain": "An individual endpoint check has a limited scope.",
+       "objectiveId": "grid.meter.scope",
+       "questionId": "g34.q2"
+      },
+      {
+       "kind": "match",
+       "prompt": "Choose the status supported by each observation",
+       "pairs": [
+        [
+         "Fresh reply reporting power",
+         "Power reported at this meter now"
+        ],
+        [
+         "No reply to the request",
+         "Status unresolved by this check"
+        ],
+        [
+         "Last successful read from yesterday",
+         "Evidence from before today's repair"
+        ]
+       ],
+       "explain": "The age and content of a record matter as much as the address.",
+       "objectiveId": "grid.meter.ping",
+       "questionId": "g34.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask how the dashboard handles silent meters after a repair. Have the vendor demonstrate that an unresolved account stays visible beside confirmed restorations.",
+       "source": {
+        "label": "DOE, smart meter field results",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=25"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "A household confirms its lights work, but its meter still does not reply. What should the team investigate next?",
+       "options": [
+        "Extend the outage to the whole feeder",
+        "Reopen every completed line repair",
+        "The meter and its communications path",
+        "Remove the account from follow-up"
+       ],
+       "answer": 2,
+       "explain": "Customer evidence supports an energized home. The missing meter reply still needs explanation.",
+       "objectiveId": "grid.meter.ping",
+       "questionId": "g34.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "A responsible restoration summary can report 19 meters confirmed and one still unresolved.",
+       "answer": true,
+       "explain": "Reporting the unverified endpoint separately preserves what the checks actually established.",
+       "objectiveId": "grid.meter.scope",
+       "questionId": "g34.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "An operator needs evidence for the last building on a street. Which record best fills that gap?",
+       "options": [
+        "A fresh reply from the first building",
+        "An independent service-status check at the last building",
+        "The number of meters on the feeder",
+        "A districtwide restoration percentage"
+       ],
+       "answer": 1,
+       "explain": "A record for the specific remaining building resolves a question that a street total cannot.",
+       "objectiveId": "grid.meter.scope",
+       "questionId": "g34.r3"
+      }
+     ]
+    },
+    {
+     "id": "g35",
+     "title": "A contract for faster evidence",
+     "icon": "stopwatch",
+     "hook": "A bid promises an outage alert in two minutes. Burbank's case study describes a two-minute wait after its meter data system received the alert. Where should your stopwatch start?",
+     "outro": "A two-minute promise is measurable once both ends of the clock have names.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Give both clocks names",
+       "body": "Burbank's meter data system held alerts briefly before forwarding them, giving momentary faults time to clear. In an acceptance test, elapsed time from loss of supply to the outage system includes more steps than time measured only after an intermediate system gets the alert.",
+       "source": {
+        "label": "DOE, Burbank meter and outage case study",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=59"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A test meter records loss at 10:00:00. The outage system records the alert at 10:02:15. What is the end-to-end latency?",
+       "options": [
+        "15 seconds",
+        "2 minutes",
+        "2 minutes 15 seconds",
+        "10 minutes 2 seconds"
+       ],
+       "answer": 2,
+       "explain": "Subtract the event timestamp from the outage-system receipt timestamp.",
+       "objectiveId": "grid.meter.latency",
+       "questionId": "g35.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Count the messages that never came",
+       "body": "For this fictional contract, an eligible event passes if its alert arrives within 120 seconds, including exactly 120. Every eligible test event goes in the denominator. A missing alert earns no pass.",
+       "source": {
+        "label": "DOE, Burbank meter and outage case study",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=59"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Of 100 eligible test events, 92 alerts arrive on time, five arrive late and three never arrive. What share passed?",
+       "options": [
+        "92%",
+        "97%",
+        "100%",
+        "About 95% after excluding the missing alerts"
+       ],
+       "answer": 0,
+       "explain": "The numerator is 92 and the denominator is all 100 eligible events.",
+       "objectiveId": "grid.meter.delivery",
+       "questionId": "g35.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "An alert reaching the outage system at 2:03 p.m. is enough to establish that electricity returned at 2:03 p.m.",
+       "answer": false,
+       "explain": "The alert receipt times delivery of a message. Power restoration needs its own evidence.",
+       "objectiveId": "grid.meter.latency",
+       "questionId": "g35.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Write the start event, destination timestamp, clock alignment, eligible events and threshold into the acceptance test. Score late and missing alerts explicitly.",
+       "source": {
+        "label": "DOE, Burbank meter and outage case study",
+        "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=59"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "The meter records loss at 11:03, the data system receives it at 11:04 and the outage system receives it at 11:06. How much time passed after the data system received it?",
+       "options": [
+        "One minute",
+        "Two minutes",
+        "Three minutes",
+        "Six minutes"
+       ],
+       "answer": 1,
+       "explain": "For this measure the clock starts at 11:04 and stops at 11:06.",
+       "objectiveId": "grid.meter.latency",
+       "questionId": "g35.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "Under the example's inclusive 120-second criterion, an eligible alert received at exactly 120 seconds passes.",
+       "answer": true,
+       "explain": "The agreed boundary includes equality.",
+       "objectiveId": "grid.meter.delivery",
+       "questionId": "g35.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A report says all 48 alerts that arrived were on time. The test log shows 50 eligible events. What should the buyer record?",
+       "options": [
+        "100% across all eligible events",
+        "48% across all eligible events",
+        "Two late alerts confirmed",
+        "96% on time across all eligible events"
+       ],
+       "answer": 3,
+       "explain": "Forty-eight divided by 50 is 96%. The two other events lack on-time receipts.",
+       "objectiveId": "grid.meter.delivery",
+       "questionId": "g35.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lead-times",
+   "title": "Buying in a tight market",
+   "blurb": "Lead times, commitments and the dates that matter",
+   "lessons": [
+    {
+     "id": "g36",
+     "title": "The lead time that changed",
+     "icon": "shippingbox",
+     "hook": "A planner opens a 2019 transformer estimate and pencils in six months. Then she finds DOE's figures for 2023. Which number belongs on today's purchase order?",
+     "outro": "A dated range can challenge a plan. A written commitment can go on the schedule.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the label on the range",
+       "body": "DOE reported distribution transformer lead times of three to six months in 2019 and 12 to 30 months in 2023. The comparison names the equipment and the observation years.",
+       "source": {
+        "label": "DOE, supply chain and market analysis",
+        "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which caption belongs on DOE's 12 to 30 month range?",
+       "options": [
+        "All grid equipment in 2023",
+        "All distribution transformers on order today",
+        "Large power transformers in 2019",
+        "Distribution transformer lead times reported for 2023"
+       ],
+       "answer": 3,
+       "explain": "The range refers to the named class in a particular year.",
+       "objectiveId": "grid.transformer.market",
+       "questionId": "g36.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "From a range to a date",
+       "body": "The DOE figures show how much planning assumptions changed. For a live purchase, ask the bidder when its clock starts and what milestone ends it. A factory ship date can precede delivery to the site.",
+       "source": {
+        "label": "DOE, supply chain and market analysis",
+        "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+       }
+      },
+      {
+       "kind": "match",
+       "prompt": "Match the purchasing record to the question it answers",
+       "pairs": [
+        [
+         "Dated industry range",
+         "What did the market report that year?"
+        ],
+        [
+         "Factory ship milestone",
+         "When is the unit due to leave the plant?"
+        ],
+        [
+         "Committed delivery-to-site date",
+         "When has the supplier agreed to deliver at the named destination?"
+        ]
+       ],
+       "explain": "Each record answers a different schedule question.",
+       "objectiveId": "grid.transformer.commit",
+       "questionId": "g36.q2"
+      },
+      {
+       "kind": "tf",
+       "statement": "Applying the 2023 distribution transformer range to every class of transformer would go beyond DOE's comparison.",
+       "answer": true,
+       "explain": "The figures cited here describe distribution transformers.",
+       "objectiveId": "grid.transformer.market",
+       "questionId": "g36.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Record equipment class, specification revision, quote date and delivery milestone together. Ask which date the supplier will commit to for the unit you intend to order.",
+       "source": {
+        "label": "DOE, supply chain and market analysis",
+        "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Vendor A offers ten months from drawing approval. Vendor B offers twelve months from the order. What do you need before ranking them by site arrival?",
+       "options": [
+        "The vendors' relative sizes",
+        "Drawing approval timing and the delivery endpoint for both",
+        "The midpoint of the 2023 industry range",
+        "The number of bids from each vendor"
+       ],
+       "answer": 1,
+       "explain": "Starting events and destination milestones must be comparable.",
+       "objectiveId": "grid.transformer.commit",
+       "questionId": "g36.r1"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which comparison stays within the evidence in the DOE figures?",
+       "options": [
+        "2019 delivery performance by individual factory",
+        "2023 shortages ranked by every equipment class",
+        "2019 and 2023 reported ranges for distribution transformers",
+        "Current prices for distribution and power transformers"
+       ],
+       "answer": 2,
+       "explain": "The two dated observations support a change over time within one equipment class.",
+       "objectiveId": "grid.transformer.market",
+       "questionId": "g36.r2"
+      },
+      {
+       "kind": "tf",
+       "statement": "A bidder quoting a date outside the historical range could still make a credible offer for the specific order.",
+       "answer": true,
+       "explain": "Assess the dated offer, capacity and terms. A historical range is planning context.",
+       "objectiveId": "grid.transformer.commit",
+       "questionId": "g36.r3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+import SwiftUI
+
+@main
+struct KnowItAllApp: App {
+    @State private var model = AppModel()
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environment(model)
+                .tint(Theme.teal)
+        }
+        #if os(macOS)
+        .defaultSize(width: 1100, height: 820)
+        #endif
+    }
+}
+
+struct RootView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.scenePhase) private var scenePhase
+
+    var body: some View {
+        Group {
+            if model.territories.isEmpty {
+                ContentUnavailableView("Lessons missing", systemImage: "exclamationmark.triangle",
+                                       description: Text("The lesson file didn't load. Check that grid.json is in the app target."))
+            } else {
+                TabView {
+                    PathView()
+                        .tabItem { Label("Path", systemImage: "point.topleft.down.to.point.bottomright.curvepath.fill") }
+                    MapView()
+                        .tabItem { Label("Map", systemImage: "map.fill") }
+                    ProfileView()
+                        .tabItem { Label("Field Book", systemImage: "book.closed.fill") }
+                }
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { model.rollDayIfNeeded() }
+        }
+    }
+}

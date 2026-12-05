@@ -1,0 +1,1702 @@
+{
+ "rules": {
+  "role": "A field cartographer with a slightly dry sense of humor. He enjoys a precisely labeled map and shows curiosity about the learner’s reasoning. He treats a wrong answer as a clue to what to explain next.",
+  "look": "Keep the existing gold hexagon and compass-needle antenna. One small tilt may accompany a correction. Offer the same meaning in text with reduced motion.",
+  "editing": [
+   "Use ordinary spoken English. Favor a concrete noun, a short question or one observable change on the map.",
+   "One utterance per interaction. Put factual explanations on the card, where they remain available.",
+   "Tease the ambiguous label or the cartographer's pencil. Never tease a learner's intelligence, pace or absence.",
+   "A history question can end in wonder. Procurement advice belongs to the two work territories.",
+   "Show no client references, pressure to extend a streak, invented praise, unearned titles or claims about unseen activity."
+  ],
+  "precedence": [
+   "Scored miss or correction",
+   "Boss clear, rank or artifact award",
+   "Combo milestone",
+   "Ordinary correct answer",
+   "Map visit and local time"
+  ],
+  "eventPolicy": "When several rewards coincide, show every earned item in the summary but give Atlas the highest-priority eligible line once. A field note always remains readable. If a factual explanation already fills the card, suppress a generic correct line.",
+  "selection": {
+   "genericCorrectProbability": 0.3,
+   "cooldown": "At least two scored cards between generic correct lines. Direct corrections and earned milestone copy are exempt.",
+   "repeat": "Shuffle eligible lines without replacement per tag. Block each of the last 30 displayed IDs across tags. If no eligible line remains, use silence or the card's existing explanation. Persist recent history locally.",
+   "semantic": "A tag is the first filter. Only use a line if its named object and state actually exist. For example, a receipt, inscription, denominator, warm-up question, artifact caption, full collection or protected day must be present. Store narrower eligibility from the wording. If uncertain, use the short neutral line or silence.",
+   "time": "Local hour: morning 05:00 to 11:59, midday 12:00 to 17:59, evening 18:00 to 04:59. Greetings appear on opening the path, at most once per learning day, with no notifications.",
+   "milestones": "Fire at exactly 3, 5 or 8 first-attempt correct answers in a continuous play chain. An incorrect answer resets the chain. Corrected retries do not count. Heavy-day preview follows the second eligible completion; earned copy follows the third. For a last fragment, prefer the artifact line. When shield inventory is full, never promise another shield."
+  },
+  "handTest": [
+   "Read aloud a miss, a repair and a success in a single session. If they sound like three congratulations, replace the miss with a concrete hint.",
+   "Simulate day two, a protected miss, a return, a third survey and a rank-up on the same completion. Check one voice event per screen and persistence after relaunch.",
+   "Only expose boss or content-exhaustion lines once the corresponding feature state exists."
+  ]
+ },
+ "situations": {
+  "correct_identify": {
+   "trigger": "First-attempt identification",
+   "lines": [
+    {
+     "id": "correct_identify_01",
+     "text": "You found the owner."
+    },
+    {
+     "id": "correct_identify_02",
+     "text": "That's the piece we needed."
+    },
+    {
+     "id": "correct_identify_03",
+     "text": "There it is. Mark the spot."
+    },
+    {
+     "id": "correct_identify_04",
+     "text": "You've named the right part."
+    },
+    {
+     "id": "correct_identify_05",
+     "text": "That belongs on this side of the map."
+    },
+    {
+     "id": "correct_identify_06",
+     "text": "Right object, right job."
+    },
+    {
+     "id": "correct_identify_07",
+     "text": "I'll put that label in ink."
+    },
+    {
+     "id": "correct_identify_08",
+     "text": "That detail settles it."
+    },
+    {
+     "id": "correct_identify_09",
+     "text": "You've got the location."
+    },
+    {
+     "id": "correct_identify_10",
+     "text": "Good catch on the wording."
+    },
+    {
+     "id": "correct_identify_11",
+     "text": "I had the same one circled."
+    },
+    {
+     "id": "correct_identify_12",
+     "text": "That answer fits the clue."
+    }
+   ]
+  },
+  "correct_evidence": {
+   "trigger": "First-attempt evidence or scope decision",
+   "lines": [
+    {
+     "id": "correct_evidence_01",
+     "text": "That receipt supports exactly that claim."
+    },
+    {
+     "id": "correct_evidence_02",
+     "text": "You left the guess out of the record."
+    },
+    {
+     "id": "correct_evidence_03",
+     "text": "The inscription gets us that far."
+    },
+    {
+     "id": "correct_evidence_04",
+     "text": "That's what the witness actually saw."
+    },
+    {
+     "id": "correct_evidence_05",
+     "text": "You found the gap in the headline."
+    },
+    {
+     "id": "correct_evidence_06",
+     "text": "The date on the document does the work."
+    },
+    {
+     "id": "correct_evidence_07",
+     "text": "That conclusion fits the surviving evidence."
+    },
+    {
+     "id": "correct_evidence_08",
+     "text": "You checked who was speaking."
+    },
+    {
+     "id": "correct_evidence_09",
+     "text": "One example, one defensible claim. Good."
+    },
+    {
+     "id": "correct_evidence_10",
+     "text": "The record tells us where to look next."
+    },
+    {
+     "id": "correct_evidence_11",
+     "text": "You kept the estimate separate from the observation."
+    },
+    {
+     "id": "correct_evidence_12",
+     "text": "That detail changes how I read the whole page."
+    }
+   ]
+  },
+  "correct_quantity": {
+   "trigger": "First-attempt calculation or unit comparison",
+   "lines": [
+    {
+     "id": "correct_quantity_01",
+     "text": "The units came out clean."
+    },
+    {
+     "id": "correct_quantity_02",
+     "text": "You kept the hours in the calculation."
+    },
+    {
+     "id": "correct_quantity_03",
+     "text": "That's the right denominator."
+    },
+    {
+     "id": "correct_quantity_04",
+     "text": "The price finally has a unit attached."
+    },
+    {
+     "id": "correct_quantity_05",
+     "text": "The total balances."
+    },
+    {
+     "id": "correct_quantity_06",
+     "text": "Your conversion lands on the quoted figure."
+    },
+    {
+     "id": "correct_quantity_07",
+     "text": "You caught the difference between a rate and an amount."
+    },
+    {
+     "id": "correct_quantity_08",
+     "text": "That's what the extra hour costs."
+    },
+    {
+     "id": "correct_quantity_09",
+     "text": "The two offers now share a basis."
+    },
+    {
+     "id": "correct_quantity_10",
+     "text": "Good. Both sides of that comparison measure the same thing."
+    },
+    {
+     "id": "correct_quantity_11",
+     "text": "You've accounted for the whole interval."
+    },
+    {
+     "id": "correct_quantity_12",
+     "text": "The arithmetic agrees with the story."
+    }
+   ]
+  },
+  "correct_relation": {
+   "trigger": "Correct match, order or dependency",
+   "lines": [
+    {
+     "id": "correct_relation_01",
+     "text": "Every label has a home."
+    },
+    {
+     "id": "correct_relation_02",
+     "text": "Those pieces belong together."
+    },
+    {
+     "id": "correct_relation_03",
+     "text": "The last step now has a reason."
+    },
+    {
+     "id": "correct_relation_04",
+     "text": "You've put the handoff in the right place."
+    },
+    {
+     "id": "correct_relation_05",
+     "text": "Exactly where one job ends and the next begins."
+    },
+    {
+     "id": "correct_relation_06",
+     "text": "That sequence would actually work."
+    },
+    {
+     "id": "correct_relation_07",
+     "text": "Each pair answers a different question."
+    },
+    {
+     "id": "correct_relation_08",
+     "text": "You found the dependency."
+    },
+    {
+     "id": "correct_relation_09",
+     "text": "That is the missing link between the two records."
+    },
+    {
+     "id": "correct_relation_10",
+     "text": "Follow it in that order and the dates line up."
+    },
+    {
+     "id": "correct_relation_11",
+     "text": "Both ends of the route match."
+    },
+    {
+     "id": "correct_relation_12",
+     "text": "That's the right path through the evidence."
+    }
+   ]
+  },
+  "combo_three": {
+   "trigger": "Exactly three consecutive correct",
+   "lines": [
+    {
+     "id": "combo_three_01",
+     "text": "Three in a row. I've marked the third."
+    },
+    {
+     "id": "combo_three_02",
+     "text": "A little run of three."
+    },
+    {
+     "id": "combo_three_03",
+     "text": "Three clean calls."
+    },
+    {
+     "id": "combo_three_04",
+     "text": "That makes a trio."
+    },
+    {
+     "id": "combo_three_05",
+     "text": "Three answers, one steady hand."
+    },
+    {
+     "id": "combo_three_06",
+     "text": "Third mark goes in the margin."
+    },
+    {
+     "id": "combo_three_07",
+     "text": "Three straight. Your pencil can stay sharp."
+    },
+    {
+     "id": "combo_three_08",
+     "text": "That's our first cluster of three."
+    },
+    {
+     "id": "combo_three_09",
+     "text": "Three checks on this stretch."
+    },
+    {
+     "id": "combo_three_10",
+     "text": "You picked up the thread three times running."
+    },
+    {
+     "id": "combo_three_11",
+     "text": "The last three all landed."
+    },
+    {
+     "id": "combo_three_12",
+     "text": "Three without a correction. On we go."
+    }
+   ]
+  },
+  "combo_five": {
+   "trigger": "Exactly five consecutive correct",
+   "lines": [
+    {
+     "id": "combo_five_01",
+     "text": "Five straight. That stretch is yours."
+    },
+    {
+     "id": "combo_five_02",
+     "text": "The fifth mark fits on one hand."
+    },
+    {
+     "id": "combo_five_03",
+     "text": "Five in a row across this patch."
+    },
+    {
+     "id": "combo_five_04",
+     "text": "Five good reads of the clues."
+    },
+    {
+     "id": "combo_five_05",
+     "text": "A neat row of five in the log."
+    },
+    {
+     "id": "combo_five_06",
+     "text": "That fifth answer joined the dots."
+    },
+    {
+     "id": "combo_five_07",
+     "text": "Five clean decisions belong on the map."
+    },
+    {
+     "id": "combo_five_08",
+     "text": "At five, even my compass looks pleased."
+    },
+    {
+     "id": "combo_five_09",
+     "text": "Five down in this run."
+    },
+    {
+     "id": "combo_five_10",
+     "text": "I've counted twice. Still five."
+    },
+    {
+     "id": "combo_five_11",
+     "text": "The streak within the lesson reaches five."
+    },
+    {
+     "id": "combo_five_12",
+     "text": "Five consecutive answers, all yours."
+    }
+   ]
+  },
+  "combo_eight": {
+   "trigger": "Exactly eight consecutive correct",
+   "lines": [
+    {
+     "id": "combo_eight_01",
+     "text": "Eight straight. That's a long clean run."
+    },
+    {
+     "id": "combo_eight_02",
+     "text": "My little margin has room for exactly eight."
+    },
+    {
+     "id": "combo_eight_03",
+     "text": "The eighth mark gets a ring."
+    },
+    {
+     "id": "combo_eight_04",
+     "text": "Eight in sequence. Nicely navigated."
+    },
+    {
+     "id": "combo_eight_05",
+     "text": "I count eight before the next bend."
+    },
+    {
+     "id": "combo_eight_06",
+     "text": "Eight answers held together."
+    },
+    {
+     "id": "combo_eight_07",
+     "text": "Eight on the same run. I'll remember this stretch."
+    },
+    {
+     "id": "combo_eight_08",
+     "text": "That one makes eight consecutive calls."
+    },
+    {
+     "id": "combo_eight_09",
+     "text": "Eight straight earns a quiet nod."
+    },
+    {
+     "id": "combo_eight_10",
+     "text": "There's an unbroken line of eight here."
+    },
+    {
+     "id": "combo_eight_11",
+     "text": "The eighth answer has good company."
+    },
+    {
+     "id": "combo_eight_12",
+     "text": "Eight. I'll let the map speak for that one."
+    }
+   ]
+  },
+  "miss_close": {
+   "trigger": "First miss with a plausible adjacent concept",
+   "lines": [
+    {
+     "id": "miss_close_01",
+     "text": "Close. What job does the question assign?"
+    },
+    {
+     "id": "miss_close_02",
+     "text": "Two choices share a detail. Look for the one that differs."
+    },
+    {
+     "id": "miss_close_03",
+     "text": "That answer fits a neighboring idea."
+    },
+    {
+     "id": "miss_close_04",
+     "text": "Read the last phrase once more."
+    },
+    {
+     "id": "miss_close_05",
+     "text": "The clue is doing more work than it looks."
+    },
+    {
+     "id": "miss_close_06",
+     "text": "You picked a real possibility. Check the condition."
+    },
+    {
+     "id": "miss_close_07",
+     "text": "One extra assumption crept in."
+    },
+    {
+     "id": "miss_close_08",
+     "text": "What would have to be true for that choice to fit?"
+    },
+    {
+     "id": "miss_close_09",
+     "text": "Take another look at what the buyer asked for."
+    },
+    {
+     "id": "miss_close_10",
+     "text": "Start with the noun being described."
+    },
+    {
+     "id": "miss_close_11",
+     "text": "I see why that one was tempting. Try the qualifier."
+    },
+    {
+     "id": "miss_close_12",
+     "text": "Which option answers the question as written?"
+    }
+   ]
+  },
+  "miss_units": {
+   "trigger": "Wrong unit, period or denominator",
+   "lines": [
+    {
+     "id": "miss_units_01",
+     "text": "Carry the unit through the calculation."
+    },
+    {
+     "id": "miss_units_02",
+     "text": "Circle the hours before multiplying."
+    },
+    {
+     "id": "miss_units_03",
+     "text": "What belongs below the fraction bar?"
+    },
+    {
+     "id": "miss_units_04",
+     "text": "One number is a rate. Find the duration."
+    },
+    {
+     "id": "miss_units_05",
+     "text": "Give the dollar sign its denominator."
+    },
+    {
+     "id": "miss_units_06",
+     "text": "Convert both quantities to the same unit first."
+    },
+    {
+     "id": "miss_units_07",
+     "text": "Read the label after the number."
+    },
+    {
+     "id": "miss_units_08",
+     "text": "Which customers belong in this average?"
+    },
+    {
+     "id": "miss_units_09",
+     "text": "Try it with one unit, then scale up."
+    },
+    {
+     "id": "miss_units_10",
+     "text": "Check whether the question asks for a total."
+    },
+    {
+     "id": "miss_units_11",
+     "text": "That arithmetic answers a different unit of measure."
+    },
+    {
+     "id": "miss_units_12",
+     "text": "Leave the number alone a moment. What is being counted?"
+    }
+   ]
+  },
+  "miss_sequence": {
+   "trigger": "Wrong order or milestone",
+   "lines": [
+    {
+     "id": "miss_sequence_01",
+     "text": "Which event must already have happened?"
+    },
+    {
+     "id": "miss_sequence_02",
+     "text": "Start from the first dated record."
+    },
+    {
+     "id": "miss_sequence_03",
+     "text": "That receipt comes after a handoff."
+    },
+    {
+     "id": "miss_sequence_04",
+     "text": "The outcome slipped ahead of its cause."
+    },
+    {
+     "id": "miss_sequence_05",
+     "text": "Find the step that makes the next one possible."
+    },
+    {
+     "id": "miss_sequence_06",
+     "text": "What evidence would exist at that stage?"
+    },
+    {
+     "id": "miss_sequence_07",
+     "text": "Try anchoring the two ends first."
+    },
+    {
+     "id": "miss_sequence_08",
+     "text": "That milestone needs its predecessor."
+    },
+    {
+     "id": "miss_sequence_09",
+     "text": "An announcement and delivery can be months apart."
+    },
+    {
+     "id": "miss_sequence_10",
+     "text": "Put the request on the timeline before its result."
+    },
+    {
+     "id": "miss_sequence_11",
+     "text": "The story turns on the order of those two steps."
+    },
+    {
+     "id": "miss_sequence_12",
+     "text": "Move back to the last confirmed event."
+    }
+   ]
+  },
+  "miss_scope": {
+   "trigger": "Overbroad claim or mistaken population",
+   "lines": [
+    {
+     "id": "miss_scope_01",
+     "text": "Look for the word that makes the claim too broad."
+    },
+    {
+     "id": "miss_scope_02",
+     "text": "One town cannot stand in for a whole region."
+    },
+    {
+     "id": "miss_scope_03",
+     "text": "A sample tells us about the people in it."
+    },
+    {
+     "id": "miss_scope_04",
+     "text": "Which sites does this rule actually cover?"
+    },
+    {
+     "id": "miss_scope_05",
+     "text": "Try drawing a smaller boundary."
+    },
+    {
+     "id": "miss_scope_06",
+     "text": "The date matters to the claim."
+    },
+    {
+     "id": "miss_scope_07",
+     "text": "The record covers one event. How far can you extend it?"
+    },
+    {
+     "id": "miss_scope_08",
+     "text": "Watch the jump from some to all."
+    },
+    {
+     "id": "miss_scope_09",
+     "text": "Inside this market, the rule has a particular meaning."
+    },
+    {
+     "id": "miss_scope_10",
+     "text": "A possibility is a smaller claim than a guarantee."
+    },
+    {
+     "id": "miss_scope_11",
+     "text": "Which part can the evidence support on its own?"
+    },
+    {
+     "id": "miss_scope_12",
+     "text": "One witness gives us one vantage point."
+    }
+   ]
+  },
+  "miss_again": {
+   "trigger": "Second miss on the same objective",
+   "lines": [
+    {
+     "id": "miss_again_01",
+     "text": "Let's take this in a smaller piece."
+    },
+    {
+     "id": "miss_again_02",
+     "text": "Try identifying just the two roles."
+    },
+    {
+     "id": "miss_again_03",
+     "text": "We'll use a short example here."
+    },
+    {
+     "id": "miss_again_04",
+     "text": "Set aside the number and name the quantity."
+    },
+    {
+     "id": "miss_again_05",
+     "text": "Read the explanation with the original clue beside it."
+    },
+    {
+     "id": "miss_again_06",
+     "text": "A different example might make this click."
+    },
+    {
+     "id": "miss_again_07",
+     "text": "Start from the one detail you recognize."
+    },
+    {
+     "id": "miss_again_08",
+     "text": "I'll leave the full definition in view."
+    },
+    {
+     "id": "miss_again_09",
+     "text": "Take the comparison one side at a time."
+    },
+    {
+     "id": "miss_again_10",
+     "text": "Pick out the event before worrying about its result."
+    },
+    {
+     "id": "miss_again_11",
+     "text": "There's time to reread that."
+    },
+    {
+     "id": "miss_again_12",
+     "text": "Keep the explanation open as long as you like."
+    }
+   ]
+  },
+  "repaired": {
+   "trigger": "Resolved a previous error",
+   "lines": [
+    {
+     "id": "repaired_01",
+     "text": "There. You've corrected the part that mattered."
+    },
+    {
+     "id": "repaired_02",
+     "text": "That revision works."
+    },
+    {
+     "id": "repaired_03",
+     "text": "Second look, better answer."
+    },
+    {
+     "id": "repaired_04",
+     "text": "You found where the reasoning turned."
+    },
+    {
+     "id": "repaired_05",
+     "text": "That fix keeps the rest of the route intact."
+    },
+    {
+     "id": "repaired_06",
+     "text": "The correction belongs in the log, too."
+    },
+    {
+     "id": "repaired_07",
+     "text": "Now the answer and the evidence agree."
+    },
+    {
+     "id": "repaired_08",
+     "text": "You've put the label back on the right object."
+    },
+    {
+     "id": "repaired_09",
+     "text": "That small change settles the question."
+    },
+    {
+     "id": "repaired_10",
+     "text": "You recovered the thread."
+    },
+    {
+     "id": "repaired_11",
+     "text": "The new sequence makes sense."
+    },
+    {
+     "id": "repaired_12",
+     "text": "We can carry that correction forward."
+    }
+   ]
+  },
+  "comeback": {
+   "trigger": "First visit after an inactive learning day",
+   "lines": [
+    {
+     "id": "comeback_01",
+     "text": "Welcome back. The map opens where you left it."
+    },
+    {
+     "id": "comeback_02",
+     "text": "Your last discovery is still here."
+    },
+    {
+     "id": "comeback_03",
+     "text": "One familiar question to start?"
+    },
+    {
+     "id": "comeback_04",
+     "text": "Let's revisit a place you already know."
+    },
+    {
+     "id": "comeback_05",
+     "text": "Here is the last stretch you marked."
+    },
+    {
+     "id": "comeback_06",
+     "text": "We've kept your place."
+    },
+    {
+     "id": "comeback_07",
+     "text": "A short route is ready when you are."
+    },
+    {
+     "id": "comeback_08",
+     "text": "Good to see you back at the map."
+    },
+    {
+     "id": "comeback_09",
+     "text": "Start here with one small decision."
+    },
+    {
+     "id": "comeback_10",
+     "text": "Your field notes are right where you left them."
+    },
+    {
+     "id": "comeback_11",
+     "text": "Today can be a one-lesson day."
+    },
+    {
+     "id": "comeback_12",
+     "text": "There's a familiar landmark just ahead."
+    }
+   ]
+  },
+  "shield_used": {
+   "trigger": "A stored shield was actually consumed",
+   "lines": [
+    {
+     "id": "shield_used_01",
+     "text": "A shield covered yesterday."
+    },
+    {
+     "id": "shield_used_02",
+     "text": "One stored shield kept the streak in place."
+    },
+    {
+     "id": "shield_used_03",
+     "text": "Your earlier survey earned this protected day."
+    },
+    {
+     "id": "shield_used_04",
+     "text": "The shield was already in your pack. It covered the gap."
+    },
+    {
+     "id": "shield_used_05",
+     "text": "One shield used. The route is ready."
+    },
+    {
+     "id": "shield_used_06",
+     "text": "That spare shield did its job."
+    },
+    {
+     "id": "shield_used_07",
+     "text": "Yesterday is marked as protected."
+    },
+    {
+     "id": "shield_used_08",
+     "text": "Your streak held through the missed day."
+    },
+    {
+     "id": "shield_used_09",
+     "text": "A protected square sits between those two learning days."
+    },
+    {
+     "id": "shield_used_10",
+     "text": "You spent a shield automatically on the empty day."
+    },
+    {
+     "id": "shield_used_11",
+     "text": "The log shows one shield used for the gap."
+    },
+    {
+     "id": "shield_used_12",
+     "text": "You earned that bit of breathing room earlier."
+    }
+   ]
+  },
+  "daily_goal": {
+   "trigger": "First eligible session completed today",
+   "lines": [
+    {
+     "id": "daily_goal_01",
+     "text": "Today's lesson is marked."
+    },
+    {
+     "id": "daily_goal_02",
+     "text": "Daily goal met. The map will keep your place."
+    },
+    {
+     "id": "daily_goal_03",
+     "text": "That's a complete day."
+    },
+    {
+     "id": "daily_goal_04",
+     "text": "A single lesson did the job today."
+    },
+    {
+     "id": "daily_goal_05",
+     "text": "Your daily mark is in."
+    },
+    {
+     "id": "daily_goal_06",
+     "text": "This is a good place to close the map."
+    },
+    {
+     "id": "daily_goal_07",
+     "text": "One lesson, one day accounted for."
+    },
+    {
+     "id": "daily_goal_08",
+     "text": "Today's survey is on record."
+    },
+    {
+     "id": "daily_goal_09",
+     "text": "The day is yours. Explore more if you feel like it."
+    },
+    {
+     "id": "daily_goal_10",
+     "text": "Goal reached, with a clean stopping point."
+    },
+    {
+     "id": "daily_goal_11",
+     "text": "That counts for today."
+    },
+    {
+     "id": "daily_goal_12",
+     "text": "Your daily route is complete."
+    }
+   ]
+  },
+  "heavy_preview": {
+   "trigger": "Two eligible sessions completed today",
+   "lines": [
+    {
+     "id": "heavy_preview_01",
+     "text": "Two sessions logged. The third earns a fragment."
+    },
+    {
+     "id": "heavy_preview_02",
+     "text": "One more survey brings a fragment into view."
+    },
+    {
+     "id": "heavy_preview_03",
+     "text": "You've reached the two-session marker."
+    },
+    {
+     "id": "heavy_preview_04",
+     "text": "There's a fragment at the end of a third session."
+    },
+    {
+     "id": "heavy_preview_05",
+     "text": "The next completed survey would finish a heavy day."
+    },
+    {
+     "id": "heavy_preview_06",
+     "text": "Two stops today. One more would complete the set."
+    },
+    {
+     "id": "heavy_preview_07",
+     "text": "Your daily goal is already safe. A third survey is optional."
+    },
+    {
+     "id": "heavy_preview_08",
+     "text": "The third survey has a discovery attached."
+    },
+    {
+     "id": "heavy_preview_09",
+     "text": "Today's heavy-day reward is one session away."
+    },
+    {
+     "id": "heavy_preview_10",
+     "text": "A fragment is within reach on this visit."
+    },
+    {
+     "id": "heavy_preview_11",
+     "text": "The third mark opens today's scout reward."
+    },
+    {
+     "id": "heavy_preview_12",
+     "text": "Ready to stop? The daily goal is already met."
+    }
+   ]
+  },
+  "heavy_earned": {
+   "trigger": "Third eligible session completed today",
+   "lines": [
+    {
+     "id": "heavy_earned_01",
+     "text": "Third session complete. Here's your fragment."
+    },
+    {
+     "id": "heavy_earned_02",
+     "text": "That's a heavy day in the log."
+    },
+    {
+     "id": "heavy_earned_03",
+     "text": "Three surveys today. The fragment is yours."
+    },
+    {
+     "id": "heavy_earned_04",
+     "text": "You've earned today's scout reveal."
+    },
+    {
+     "id": "heavy_earned_05",
+     "text": "The third session puts a new piece in the collection."
+    },
+    {
+     "id": "heavy_earned_06",
+     "text": "Today's heavy survey is complete."
+    },
+    {
+     "id": "heavy_earned_07",
+     "text": "Three completed sessions opened this reward."
+    },
+    {
+     "id": "heavy_earned_08",
+     "text": "I'll mark today with the heavy-day symbol."
+    },
+    {
+     "id": "heavy_earned_09",
+     "text": "Your third survey brought something back."
+    },
+    {
+     "id": "heavy_earned_10",
+     "text": "The fragment goes in your drawer."
+    },
+    {
+     "id": "heavy_earned_11",
+     "text": "That extra work is recorded on the map."
+    },
+    {
+     "id": "heavy_earned_12",
+     "text": "The reward is saved. You can close the map here."
+    }
+   ]
+  },
+  "rank_up": {
+   "trigger": "A higher persistent rank was earned",
+   "lines": [
+    {
+     "id": "rank_up_01",
+     "text": "Your new rank is on the map."
+    },
+    {
+     "id": "rank_up_02",
+     "text": "Time to update the field badge."
+    },
+    {
+     "id": "rank_up_03",
+     "text": "A new rank for the work already logged."
+    },
+    {
+     "id": "rank_up_04",
+     "text": "That badge took more than one visit."
+    },
+    {
+     "id": "rank_up_05",
+     "text": "The rank marker moves up today."
+    },
+    {
+     "id": "rank_up_06",
+     "text": "You've earned the next title."
+    },
+    {
+     "id": "rank_up_07",
+     "text": "This is a permanent line in your survey record."
+    },
+    {
+     "id": "rank_up_08",
+     "text": "Your earlier lessons helped earn this rank."
+    },
+    {
+     "id": "rank_up_09",
+     "text": "A new badge fits beside your name."
+    },
+    {
+     "id": "rank_up_10",
+     "text": "The title changed with that completion."
+    },
+    {
+     "id": "rank_up_11",
+     "text": "Your field record now carries a higher rank."
+    },
+    {
+     "id": "rank_up_12",
+     "text": "Rank advanced. The next route is yours to choose."
+    }
+   ]
+  },
+  "artifact_found": {
+   "trigger": "New artifact actually committed to collection",
+   "lines": [
+    {
+     "id": "artifact_found_01",
+     "text": "The drawer has a new exhibit."
+    },
+    {
+     "id": "artifact_found_02",
+     "text": "A small piece of the lesson came home with you."
+    },
+    {
+     "id": "artifact_found_03",
+     "text": "Turn it over. There's a story on the back."
+    },
+    {
+     "id": "artifact_found_04",
+     "text": "That discovery has its own place in the collection."
+    },
+    {
+     "id": "artifact_found_05",
+     "text": "New artifact catalogued."
+    },
+    {
+     "id": "artifact_found_06",
+     "text": "I've saved the label beside the object."
+    },
+    {
+     "id": "artifact_found_07",
+     "text": "Take a closer look whenever you like."
+    },
+    {
+     "id": "artifact_found_08",
+     "text": "The collection has gained one object."
+    },
+    {
+     "id": "artifact_found_09",
+     "text": "A new find for the field case."
+    },
+    {
+     "id": "artifact_found_10",
+     "text": "This one gets a fresh catalogue entry."
+    },
+    {
+     "id": "artifact_found_11",
+     "text": "There's a short note beside your new find."
+    },
+    {
+     "id": "artifact_found_12",
+     "text": "You can revisit this object from the map."
+    }
+   ]
+  },
+  "morning": {
+   "trigger": "First eligible local morning greeting",
+   "lines": [
+    {
+     "id": "morning_01",
+     "text": "Morning. Pick a small patch of map."
+    },
+    {
+     "id": "morning_02",
+     "text": "Your first route of the morning is ready."
+    },
+    {
+     "id": "morning_03",
+     "text": "A short survey before the day fills up?"
+    },
+    {
+     "id": "morning_04",
+     "text": "Good morning from the map table."
+    },
+    {
+     "id": "morning_05",
+     "text": "One clue to start the morning."
+    },
+    {
+     "id": "morning_06",
+     "text": "The morning path begins here."
+    },
+    {
+     "id": "morning_07",
+     "text": "A little time is enough for today's mark."
+    },
+    {
+     "id": "morning_08",
+     "text": "The compass is ready for a morning outing."
+    },
+    {
+     "id": "morning_09",
+     "text": "Start the day with whichever territory interests you."
+    },
+    {
+     "id": "morning_10",
+     "text": "Here's an easy place to begin this morning."
+    },
+    {
+     "id": "morning_11",
+     "text": "Morning light suits a fresh map."
+    },
+    {
+     "id": "morning_12",
+     "text": "One lesson will cover the day's goal."
+    }
+   ]
+  },
+  "midday": {
+   "trigger": "First eligible local midday greeting",
+   "lines": [
+    {
+     "id": "midday_01",
+     "text": "There's room for a short midday survey."
+    },
+    {
+     "id": "midday_02",
+     "text": "Back at the map table for a moment?"
+    },
+    {
+     "id": "midday_03",
+     "text": "One small route fits a lunch break."
+    },
+    {
+     "id": "midday_04",
+     "text": "A midday clue is waiting here."
+    },
+    {
+     "id": "midday_05",
+     "text": "Choose a territory for this stop."
+    },
+    {
+     "id": "midday_06",
+     "text": "The afternoon map opens on your path."
+    },
+    {
+     "id": "midday_07",
+     "text": "A quick visit works just fine."
+    },
+    {
+     "id": "midday_08",
+     "text": "Got a moment for a clue?"
+    },
+    {
+     "id": "midday_09",
+     "text": "You can finish a single route here."
+    },
+    {
+     "id": "midday_10",
+     "text": "A little space in the middle of the day."
+    },
+    {
+     "id": "midday_11",
+     "text": "This stop can be brief."
+    },
+    {
+     "id": "midday_12",
+     "text": "The next survey starts when you tap."
+    }
+   ]
+  },
+  "evening": {
+   "trigger": "First eligible local evening greeting",
+   "lines": [
+    {
+     "id": "evening_01",
+     "text": "One quiet survey to close the day?"
+    },
+    {
+     "id": "evening_02",
+     "text": "The evening map is open."
+    },
+    {
+     "id": "evening_03",
+     "text": "There's a short route if you want one."
+    },
+    {
+     "id": "evening_04",
+     "text": "A good evening for a story campaign."
+    },
+    {
+     "id": "evening_05",
+     "text": "I'll keep the commentary light tonight."
+    },
+    {
+     "id": "evening_06",
+     "text": "Your evening visit can be one lesson long."
+    },
+    {
+     "id": "evening_07",
+     "text": "Settle on a territory that looks interesting."
+    },
+    {
+     "id": "evening_08",
+     "text": "The map is ready for a late visit."
+    },
+    {
+     "id": "evening_09",
+     "text": "A quick return to familiar ground?"
+    },
+    {
+     "id": "evening_10",
+     "text": "There's a single clue at the trailhead."
+    },
+    {
+     "id": "evening_11",
+     "text": "Choose a lesson or leave it for another day."
+    },
+    {
+     "id": "evening_12",
+     "text": "Evening. Your place is marked."
+    }
+   ]
+  },
+  "region_relit": {
+   "trigger": "A due region became current after successful review",
+   "lines": [
+    {
+     "id": "region_relit_01",
+     "text": "That region is bright again."
+    },
+    {
+     "id": "region_relit_02",
+     "text": "You brought this corner back from memory."
+    },
+    {
+     "id": "region_relit_03",
+     "text": "The outline is clear after that review."
+    },
+    {
+     "id": "region_relit_04",
+     "text": "A familiar region, freshly recalled."
+    },
+    {
+     "id": "region_relit_05",
+     "text": "That was enough to relight this patch."
+    },
+    {
+     "id": "region_relit_06",
+     "text": "The color has returned to your map."
+    },
+    {
+     "id": "region_relit_07",
+     "text": "Your answer refreshed the region marker."
+    },
+    {
+     "id": "region_relit_08",
+     "text": "One recalled idea put the light back here."
+    },
+    {
+     "id": "region_relit_09",
+     "text": "That review restored the region's edge."
+    },
+    {
+     "id": "region_relit_10",
+     "text": "The region is marked current again."
+    },
+    {
+     "id": "region_relit_11",
+     "text": "Your old route is easier to see now."
+    },
+    {
+     "id": "region_relit_12",
+     "text": "The map records a successful return."
+    }
+   ]
+  },
+  "boss_arrival": {
+   "trigger": "Playable checkpoint preview",
+   "lines": [
+    {
+     "id": "boss_arrival_01",
+     "text": "A checkpoint ahead. Read the situation first."
+    },
+    {
+     "id": "boss_arrival_02",
+     "text": "This one asks for a decision."
+    },
+    {
+     "id": "boss_arrival_03",
+     "text": "The next case uses ideas you've already met."
+    },
+    {
+     "id": "boss_arrival_04",
+     "text": "The checkpoint has a clear finish line."
+    },
+    {
+     "id": "boss_arrival_05",
+     "text": "A short scenario waits at the unit boundary."
+    },
+    {
+     "id": "boss_arrival_06",
+     "text": "Read the brief, then choose your move."
+    },
+    {
+     "id": "boss_arrival_07",
+     "text": "Here is where the pieces meet."
+    },
+    {
+     "id": "boss_arrival_08",
+     "text": "You can preview the objective before you start."
+    },
+    {
+     "id": "boss_arrival_09",
+     "text": "A case file marks the end of this unit."
+    },
+    {
+     "id": "boss_arrival_10",
+     "text": "Bring what you know to one practical choice."
+    },
+    {
+     "id": "boss_arrival_11",
+     "text": "This checkpoint will keep its place."
+    },
+    {
+     "id": "boss_arrival_12",
+     "text": "Your unit ends with a small test of judgment."
+    }
+   ]
+  },
+  "boss_clear": {
+   "trigger": "Checkpoint newly cleared",
+   "lines": [
+    {
+     "id": "boss_clear_01",
+     "text": "Checkpoint cleared. The landmark is yours."
+    },
+    {
+     "id": "boss_clear_02",
+     "text": "That decision completes the case."
+    },
+    {
+     "id": "boss_clear_03",
+     "text": "You've finished the unit's practical test."
+    },
+    {
+     "id": "boss_clear_04",
+     "text": "The unit landmark is open."
+    },
+    {
+     "id": "boss_clear_05",
+     "text": "Case closed. Your reasoning held up."
+    },
+    {
+     "id": "boss_clear_06",
+     "text": "You've passed the checkpoint on this route."
+    },
+    {
+     "id": "boss_clear_07",
+     "text": "The case record is complete."
+    },
+    {
+     "id": "boss_clear_08",
+     "text": "That final choice opens the landmark."
+    },
+    {
+     "id": "boss_clear_09",
+     "text": "A unit's worth of ideas came together there."
+    },
+    {
+     "id": "boss_clear_10",
+     "text": "The scenario is complete and saved."
+    },
+    {
+     "id": "boss_clear_11",
+     "text": "You've marked the unit boundary."
+    },
+    {
+     "id": "boss_clear_12",
+     "text": "The landmark stays on your map."
+    }
+   ]
+  },
+  "content_end": {
+   "trigger": "All currently installed guided lessons in this territory completed",
+   "lines": [
+    {
+     "id": "content_end_01",
+     "text": "You've reached the edge of the published route."
+    },
+    {
+     "id": "content_end_02",
+     "text": "The field notes are ready for another look."
+    },
+    {
+     "id": "content_end_03",
+     "text": "Every available lesson in this territory is charted."
+    },
+    {
+     "id": "content_end_04",
+     "text": "The last published hex is yours."
+    },
+    {
+     "id": "content_end_05",
+     "text": "There's room beyond this map for a later expedition."
+    },
+    {
+     "id": "content_end_06",
+     "text": "Your completed territory is open to revisit."
+    },
+    {
+     "id": "content_end_07",
+     "text": "Review is available from the map edge."
+    },
+    {
+     "id": "content_end_08",
+     "text": "The current route ends here."
+    },
+    {
+     "id": "content_end_09",
+     "text": "You've surveyed the whole available stretch."
+    },
+    {
+     "id": "content_end_10",
+     "text": "The route is complete for this edition."
+    },
+    {
+     "id": "content_end_11",
+     "text": "You can take another look at an earlier lesson."
+    },
+    {
+     "id": "content_end_12",
+     "text": "The next new hex belongs to a future map."
+    }
+   ]
+  },
+  "checkpoint_retry": {
+   "trigger": "Checkpoint attempt not cleared",
+   "lines": [
+    {
+     "id": "checkpoint_retry_01",
+     "text": "You fixed every miss. The next case uses different numbers."
+    },
+    {
+     "id": "checkpoint_retry_02",
+     "text": "One more first-try answer clears it. Fresh case is ready."
+    },
+    {
+     "id": "checkpoint_retry_03",
+     "text": "The repairs count. The clear needs two on the first pass."
+    },
+    {
+     "id": "checkpoint_retry_04",
+     "text": "Close. A new case tests the same three ideas."
+    },
+    {
+     "id": "checkpoint_retry_05",
+     "text": "Same skills, new file. Want another look?"
+    },
+    {
+     "id": "checkpoint_retry_06",
+     "text": "You know where it turned. Try the other version."
+    },
+    {
+     "id": "checkpoint_retry_07",
+     "text": "Two first-try answers is the bar. You're one away."
+    },
+    {
+     "id": "checkpoint_retry_08",
+     "text": "The case stays open. Retries are free."
+    },
+    {
+     "id": "checkpoint_retry_09",
+     "text": "Nothing lost. The alternate case is waiting."
+    },
+    {
+     "id": "checkpoint_retry_10",
+     "text": "Read the brief slower this time. The numbers change."
+    },
+    {
+     "id": "checkpoint_retry_11",
+     "text": "Every miss is fixed. Now get them on the first pass."
+    },
+    {
+     "id": "checkpoint_retry_12",
+     "text": "Different case, same finish line."
+    }
+   ]
+  }
+ },
+ "discoveryTopics": [
+  {
+   "id": "d01",
+   "title": "The watch that never ticks twice",
+   "interest": "Spring Drive watches",
+   "hook": "What controls the glide wheel if there is no conventional escapement?"
+  },
+  {
+   "id": "d02",
+   "title": "A clock carried out to sea",
+   "interest": "Watches and exploration history",
+   "hook": "How could a navigator turn a time difference into longitude?"
+  },
+  {
+   "id": "d03",
+   "title": "One watch, two local times",
+   "interest": "Railway history and watches",
+   "hook": "What would two minute hands have meant to a traveler before standardized timetables?"
+  },
+  {
+   "id": "d04",
+   "title": "The extra second on a clock",
+   "interest": "Precision timekeeping",
+   "hook": "Why might a clock tied to Earth's rotation disagree with an atomic one?"
+  },
+  {
+   "id": "d05",
+   "title": "A race course measured by bicycle",
+   "interest": "Road racing",
+   "hook": "What line does a course measurer ride when a runner can choose any legal path?"
+  },
+  {
+   "id": "d06",
+   "title": "Why the track start is staggered",
+   "interest": "Track racing",
+   "hook": "How much farther does the outside lane travel around a bend?"
+  },
+  {
+   "id": "d07",
+   "title": "Why an elevation profile needs a scale",
+   "interest": "Marathons and maps",
+   "hook": "Can two race profiles look equally steep when their vertical scales differ?"
+  },
+  {
+   "id": "d08",
+   "title": "The wheel that reports watts",
+   "interest": "Cycling power data",
+   "hook": "How do torque and angular speed combine into the number on a head unit?"
+  },
+  {
+   "id": "d09",
+   "title": "Why a gear inch is a length",
+   "interest": "Cycling and mechanical design",
+   "hook": "Can two bikes roll the same distance per crank revolution with different chainrings?"
+  },
+  {
+   "id": "d10",
+   "title": "The tide under a swim start",
+   "interest": "Triathlon and maps",
+   "hook": "How do a tide-height chart and a current prediction answer different race-morning questions?"
+  },
+  {
+   "id": "d11",
+   "title": "The street that stores a summer afternoon",
+   "interest": "Utility procurement",
+   "hook": "Can a chilled-water tank move cooling demand into a different hour?"
+  },
+  {
+   "id": "d12",
+   "title": "A spare that goes by rail",
+   "interest": "Grid equipment and freight",
+   "hook": "Which transport checks matter before a large spare can actually cover a second substation?"
+  },
+  {
+   "id": "d13",
+   "title": "The quiet life of a utility easement",
+   "interest": "Grid planning and history",
+   "hook": "What can an old right-of-way document tell a buyer about a proposed route?"
+  },
+  {
+   "id": "d14",
+   "title": "Reading the settlement point",
+   "interest": "Energy market contracts",
+   "hook": "How can a generator and a nearby buyer face different price references?"
+  },
+  {
+   "id": "d15",
+   "title": "A ship waiting on freshwater",
+   "interest": "Oil and gas logistics",
+   "hook": "How can a rainfall shortage affect a maritime route even when the ocean is full?"
+  },
+  {
+   "id": "d16",
+   "title": "A barrel without a fixed weight",
+   "interest": "Oil benchmarks",
+   "hook": "Why can two 42-gallon barrels contain different masses of crude?"
+  },
+  {
+   "id": "d17",
+   "title": "The map drawn for insurers",
+   "interest": "History and infrastructure",
+   "hook": "What did a Sanborn map record about a street that a road map leaves out?"
+  },
+  {
+   "id": "d18",
+   "title": "A chart with no modern grid",
+   "interest": "Cartography and history",
+   "hook": "How did portolan charts organize the information a sailor needed?"
+  },
+  {
+   "id": "d19",
+   "title": "A passport made of metal",
+   "interest": "Medieval history",
+   "hook": "What kind of authority could a traveler carry before a photo passport?"
+  },
+  {
+   "id": "d20",
+   "title": "A date hidden in a cargo",
+   "interest": "Archaeology and supply chains",
+   "hook": "How can one securely dated object narrow the possible date of a wreck?"
+  },
+  {
+   "id": "d21",
+   "title": "The pocket notebook as a primary source",
+   "interest": "Biography and reading",
+   "hook": "What can a contemporary diary establish that a later memoir has to reconstruct?"
+  },
+  {
+   "id": "d22",
+   "title": "A book with different copies",
+   "interest": "Reading and print history",
+   "hook": "How could copies from one early printed edition end up visibly different?"
+  },
+  {
+   "id": "d23",
+   "title": "The footnote that changes the story",
+   "interest": "History reading",
+   "hook": "What happens when you trace a confident sentence back to the witness it cites?"
+  },
+  {
+   "id": "d24",
+   "title": "A story told by its omissions",
+   "interest": "Short science fiction",
+   "hook": "How can a short story establish the rules of a world through one mundane object?"
+  },
+  {
+   "id": "d25",
+   "title": "Reading a ship's manifest twice",
+   "interest": "History and commodity trading",
+   "hook": "Which entries describe ownership, which describe freight, and which say nothing about either?"
+  },
+  {
+   "id": "d26",
+   "title": "The person who stays in lunar orbit",
+   "interest": "Space history and science fiction",
+   "hook": "How does the Apollo 11 timeline read from Michael Collins's seat?"
+  },
+  {
+   "id": "d27",
+   "title": "Power and water in the same spacecraft",
+   "interest": "Houston space history and electricity",
+   "hook": "How could one Apollo subsystem help supply both?"
+  },
+  {
+   "id": "d28",
+   "title": "A roomful of console specialists",
+   "interest": "Houston and project delivery",
+   "hook": "How did mission control split a single flight decision across specialist roles?"
+  },
+  {
+   "id": "d29",
+   "title": "Why a harbor uses a different zero",
+   "interest": "Houston shipping and maps",
+   "hook": "What changes when a depth is reported against a tidal datum?"
+  },
+  {
+   "id": "d30",
+   "title": "How an atlas chooses its center",
+   "interest": "Cartography and world history",
+   "hook": "What does a mapmaker reveal by putting one city in the middle of the page?"
+  }
+ ]
+}
