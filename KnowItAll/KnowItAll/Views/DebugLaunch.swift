@@ -95,6 +95,13 @@ enum DebugLaunch {
                 log += "no window: hosted the root view\n"
             }
             if let window, !window.isVisible { window.makeKeyAndOrderFront(nil) }
+            // A lesson opens as a sheet: picture the sheet, which is what's on screen.
+            if let sheet = window?.attachedSheet ?? NSApp.windows.first(where: {
+                $0.isVisible && $0.sheetParent != nil && $0.frame.width > 200
+            }) {
+                window = sheet
+                log += "using the sheet\n"
+            }
             var wrote = false
             if let view = window?.contentView, view.bounds.width > 0 {
                 view.layoutSubtreeIfNeeded()
@@ -136,8 +143,15 @@ enum DebugLaunch {
     static func seedIfAsked(_ model: AppModel) {
         #if DEBUG
         guard let raw = value(after: "-kiaSeed"), let n = Int(raw), n > 0, model.state.lessons.isEmpty else { return }
+        var combo = 0
         for i in 0..<n {
             guard let lesson = model.nextLesson else { break }
+            // A believable run of answers too, so combo and accuracy aren't blank.
+            for q in 0..<5 {
+                let correct = (i * 5 + q) % 7 != 6
+                combo = correct ? combo + 1 : 0
+                model.logAnswer(correct: correct, combo: combo)
+            }
             _ = model.complete(lesson: lesson, accuracy: i % 3 == 2 ? 0.75 : 1, xp: 30 + 2 * i,
                                bestCombo: 4 + i, wasReview: false, receipt: "kia-seed-\(i)")
         }
