@@ -66,6 +66,8 @@ Light-mode white on teal and coral only passes as large text (17 pt heavy and up
 
 ### Washes
 
+`gloss` is white at 22%, the enamel highlight on nodes and badges.
+
 `goldWash`, `tealWash`, `coralWash` at 14% and `skyWash` at 13% of the accent. Use them behind selected, correct and wrong states, and always pair them with a full-strength border so the state never depends on the tint alone.
 
 ## Type
@@ -170,9 +172,11 @@ Durations in seconds and springs as `response / damping`.
 | `relight` | easeInOut 0.6 | Map tile color change |
 | `idleLoop` | easeInOut 1.6, autoreverse | Atlas bob |
 | `pulseLoop` | easeInOut 0.9, autoreverse | Current node pulse |
+| `travelLoop` | easeInOut 1.4, repeating | Traveler dot on the bridge route |
 
 Choreography:
 
+- **Path return:** after a lesson closes, the path scrolls to the node you just played (0.3 s), the node pops with `celebrate` plus a ring pulse and sparkle burst (0.85 s), then the path glides on to the new current node (1.9 s). Locked nodes shake once when tapped.
 - **Lesson card change:** current card leaves to the leading edge, next enters from the trailing edge, `gentle`.
 - **Answer feedback:** feedback bar rises from the bottom, `snappy`. Correct pops the checkmark with `bouncy`. Wrong shakes the chosen tile 3 times over 0.3 s.
 - **Results:** headline and confetti at 0, stat tiles at 0.35 s, XP count-up over about 0.8 s, then each reward row 0.35 s apart, then Atlas, then the button. Artifacts flip in over `reveal`.
@@ -215,6 +219,9 @@ Never fire two haptics within 100 ms of each other. A reward row and an artifact
 | `Panel` | Generic card | `surface`, `hairline` border, `panel` radius, `l` padding |
 | `cardSurface()` | Any custom card | Same chrome with overridable radius, fill and border |
 | `IconBadge` | Symbol on a colored disc or square | Hidden from VoiceOver; label the row instead |
+| `PressableCardStyle` | A whole card that is one button (due skills, campaigns) | Regular border, `Depth.button` ledge, drops on press |
+| `ShakeEffect` | Wrong answer, locked node | Animate `animatableData` by 1 for one shake |
+| `SparkleBurst`, `RingPulse` | Node charted, rewards | Fire on a trigger counter; no-ops under Reduce Motion |
 | `AtlasBubble` | Atlas plus speech | `callout` text on `surfaceRaised` |
 | `.eyebrow()` | Section labels | `eyebrow` type in `inkSoft` or an accent text token |
 
@@ -232,3 +239,20 @@ Never fire two haptics within 100 ms of each other. A reward row and an artifact
 - Direct, warm, slightly teasing. Atlas talks like a friend who has been there, not like a brochure.
 - Buttons are verbs: Start, Check, Continue, Relight it.
 - Sentence case everywhere; uppercase only through `.eyebrow()` and the button style.
+
+## Path
+
+The path is the home screen, so it has to feel alive without being busy.
+
+| Node state | Fill / ledge | Symbol | Extra |
+|---|---|---|---|
+| Locked | `locked` / `line` | lock, `inkSoft` | Label reads "???". Tap shakes it |
+| Current | `teal` / `tealDeep` | lesson icon, `onTeal` | Pulsing ring, bobbing Start tag, Atlas perched beside it |
+| Done | `gold` / `goldDeep` | checkmark, `onGold` | Star badge when the best run was flawless |
+| Faded | `gold` 45% | arrow.clockwise, `onGold` | Gold ring around it shows how much is still remembered |
+| Scouted | `sky` / `skyDeep` | lesson icon, `onSky` | Dashed sky ring |
+
+- Nodes sit on a trail: solid gold into every charted node, dotted `line` beyond.
+- Unit banners carry the unit number, a progress ring and three phases: upcoming (quiet), active (teal), complete (gold).
+- Checkpoints are hexagonal gates, echoing Atlas. Open gates breathe with a sky glow; cleared gates turn gold and show their landmark.
+- When the current node scrolls off screen, a round teal jump button appears bottom right and points toward it.

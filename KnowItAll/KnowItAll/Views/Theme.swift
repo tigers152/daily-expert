@@ -53,8 +53,10 @@ enum Theme {
     static let coralWash = coral.opacity(0.14)
     static let skyWash = sky.opacity(0.13)
 
-    // Shadow and scrim
+    // Shadow, gloss and scrim
     static let shadow = Color.black.opacity(0.12)
+    /// The highlight that makes nodes and badges look like enamel.
+    static let gloss = Color.white.opacity(0.22)
     static let scrim = Color.black.opacity(0.35)
 
     static func dynamic(light: UInt32, dark: UInt32) -> Color {
@@ -257,6 +259,7 @@ enum Motion {
     // Loops. Never start these when Reduce Motion is on.
     static let idleLoop = Animation.easeInOut(duration: 1.6).repeatForever(autoreverses: true)
     static let pulseLoop = Animation.easeInOut(duration: 0.9).repeatForever(autoreverses: true)
+    static let travelLoop = Animation.easeInOut(duration: 1.4).repeatForever(autoreverses: false)
 
     /// The Reduce Motion substitute: movement becomes a short crossfade.
     static func pick(_ animation: Animation, reduce: Bool) -> Animation {
@@ -371,6 +374,27 @@ struct QuietButtonStyle: ButtonStyle {
             .frame(minWidth: Hit.min, minHeight: Hit.min)
             .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.6 : 1)
+    }
+}
+
+/// A whole card that presses like a button: border, ledge, drop on press.
+struct PressableCardStyle: ButtonStyle {
+    var fill: Color = Theme.surface
+    var border: Color = Theme.line
+    var ledge: Color = Theme.line
+    var radius: CGFloat = Radius.panel
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .fill(fill)
+                    .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(border, lineWidth: Stroke.regular))
+                    .ledge(ledge, depth: configuration.isPressed ? 0 : Depth.button)
+            )
+            .offset(y: configuration.isPressed ? Depth.button : 0)
+            .contentShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .motion(Motion.press, value: configuration.isPressed)
     }
 }
 
