@@ -11,6 +11,10 @@ struct PathView: View {
     @State private var celebrateID: String?
     /// Which way the current node is when it's off screen; nil when it's visible.
     @State private var jumpEdge: VerticalEdge?
+    /// First-run introduction. Stored per device; skipped for anyone who already has progress.
+    @AppStorage("onboarding.done") private var onboardingDone = false
+    @State private var showOnboarding = false
+    @State private var startAfterOnboarding = false
 
     static let space = "pathViewport"
 
@@ -37,6 +41,13 @@ struct PathView: View {
                 model.rollDayIfNeeded()
                 greeting = model.greeting()
                 scrollToCurrent(proxy)
+                if !onboardingDone {
+                    if model.state.lessons.isEmpty && model.state.xp == 0 {
+                        showOnboarding = true
+                    } else {
+                        onboardingDone = true
+                    }
+                }
             }
             #if os(iOS)
             .fullScreenCover(item: $activeLesson, onDismiss: { returned(proxy) }) { active in
@@ -52,6 +63,13 @@ struct PathView: View {
             #endif
         }
         .sheet(isPresented: $showFocus) { FocusSheet().typeCap() }
+        #if os(iOS)
+        .fullScreenCover(isPresented: $showOnboarding, onDismiss: afterOnboarding) { onboarding }
+        #else
+        .sheet(isPresented: $showOnboarding, onDismiss: afterOnboarding) {
+            onboarding.frame(minWidth: Space.column, minHeight: 640)
+        }
+        #endif
         .typeCap()
     }
 
@@ -109,6 +127,22 @@ struct PathView: View {
         if model.unitComplete(unit) { return .complete }
         let open = unit.lessons.contains { model.nodeState($0, in: territory) != .locked }
         return open ? .active : .upcoming
+    }
+
+    private var onboarding: some View {
+        OnboardingView { start in
+            startAfterOnboarding = start
+            onboardingDone = true
+            showOnboarding = false
+        }
+        .typeCap()
+    }
+
+    private func afterOnboarding() {
+        guard startAfterOnboarding else { return }
+        startAfterOnboarding = false
+        // Let the cover finish leaving before the lesson cover arrives.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { startNext() }
     }
 
     private func startNext() {

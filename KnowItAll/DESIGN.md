@@ -352,3 +352,20 @@ Tap anywhere to skip to the end. With VoiceOver on, the screen starts finished. 
 - **Artifact sheet.** The medallion lands with `celebrate` over slowly turning rays, then the name, how it's earned, the date it was found, and its lore.
 - **Activity grid.** One VoiceOver summary (active days, total XP, today) instead of 35 separate cells.
 - **Reduce Motion.** No fog drift, ring pulses, sparkles, flicker, sheen or roll-up. Regions still change color, as a crossfade.
+
+## Onboarding
+
+Shown once, from the Path, the first time the app opens with no progress (`@AppStorage("onboarding.done")`). Anyone who already has XP or a charted lesson skips it automatically.
+
+| Page | Illustration | Copy |
+|---|---|---|
+| Hello | Atlas (120 pt) cheers over turning rays | "Hi, I'm Atlas" |
+| Lessons | Three nodes on a dotted trail: done, current (pulsing), locked | "A few minutes at a time" |
+| Streak | Flame, shield and fragment badges drop in 0.15 s apart | "Keep the flame lit" |
+| Map | A hex cluster relights tile by tile, Atlas teasing beside it | "The fog is waiting" |
+
+Swipe or tap Next. Pages slide in the direction you're going, with a gold capsule page indicator and `Haptic.select` on each page. Skip closes it. The last button, "Start my first lesson", closes it and opens the first lesson 0.35 s later. Under Reduce Motion, pages crossfade and the illustrations hold still.
+
+## App icon
+
+Atlas's face (excited eyes, open smile, blush, compass needle) over a soft gold glow on the night chart. It's drawn by `KnowItAll/design/make_icon.py` from AtlasView's proportions, so the icon and the in-app character match. Re-run the script after any change to Atlas's look. macOS sizes sit on a rounded plate with margin and shadow.
