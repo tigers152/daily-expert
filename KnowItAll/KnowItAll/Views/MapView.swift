@@ -25,6 +25,7 @@ struct MapView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Theme.background.ignoresSafeArea())
+        .sensoryFeedback(Haptic.tap, trigger: selected?.id) { _, new in new != nil }
         .sheet(item: $selected) { lesson in
             RegionSheet(lesson: lesson) {
                 selected = nil
@@ -32,7 +33,7 @@ struct MapView: View {
                     activeLesson = ActiveLesson(lesson: lesson, review: model.record(lesson) != nil)
                 }
             }
-            .presentationDetents([.medium])
+            .presentationDetents([.medium, .large])
         }
         #if os(iOS)
         .fullScreenCover(item: $activeLesson) { LessonView(lesson: $0.lesson, review: $0.review) }
@@ -56,21 +57,46 @@ struct HexCell: Identifiable {
     let row: Int
     let lesson: Lesson?
     let unitIndex: Int
+    /// Position of this tile within its lesson's cluster, for the 40 ms relight stagger.
+    var order: Int = 0
 }
 
+/// One territory's map.
+///
+/// The map remembers the state it last showed for each lesson (`shown`). When it comes on screen,
+/// or the model changes while it's visible, regions whose state moved are relit one at a time:
+/// tiles sweep from fog to color 40 ms apart, then a ring and a sparkle mark the region.
 struct TerritoryMap: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let territory: Territory
     @Binding var selected: Lesson?
     let cols = 7
     let tilesPerLesson = 4
 
+    @State private var shown: [String: NodeState] = [:]
+    @State private var pulses: [String: Int] = [:]
+    @State private var relights = 0
+    @State private var visible = false
+
+    private var actual: [String: NodeState] {
+        var result: [String: NodeState] = [:]
+        for lesson in territory.allLessons {
+            result[lesson.id] = model.nodeState(lesson, in: territory)
+        }
+        return result
+    }
+
+    private func state(of lesson: Lesson) -> NodeState {
+        shown[lesson.id] ?? model.nodeState(lesson, in: territory)
+    }
+
     private var cells: [HexCell] {
         var result: [HexCell] = []
-        var lessonTiles: [(Lesson, Int)] = []
+        var lessonTiles: [(Lesson, Int, Int)] = []
         for (u, unit) in territory.units.enumerated() {
             for lesson in unit.lessons {
-                for _ in 0..<tilesPerLesson { lessonTiles.append((lesson, u)) }
+                for k in 0..<tilesPerLesson { lessonTiles.append((lesson, u, k)) }
             }
         }
         // One fog row above, then the territory snaking row by row, then a fog row below.
@@ -83,7 +109,8 @@ struct TerritoryMap: View {
             let ordered: [Int] = (row % 2 == 0) ? Array(colOrder.reversed()) : colOrder
             for col in ordered {
                 if inBody && i < lessonTiles.count {
-                    result.append(HexCell(id: row * 100 + col, col: col, row: row, lesson: lessonTiles[i].0, unitIndex: lessonTiles[i].1))
+                    let tile = lessonTiles[i]
+                    result.append(HexCell(id: row * 100 + col, col: col, row: row, lesson: tile.0, unitIndex: tile.1, order: tile.2))
                     i += 1
                 } else {
                     result.append(HexCell(id: row * 100 + col, col: col, row: row, lesson: nil, unitIndex: -1))
@@ -93,13 +120,22 @@ struct TerritoryMap: View {
         return result
     }
 
+    private var chartedCount: Int {
+        territory.allLessons.filter { model.record($0) != nil }.count
+    }
+
     var body: some View {
+        let cells = self.cells
         Panel(padding: Space.l) {
             VStack(alignment: .leading, spacing: Space.m) {
-                HStack {
+                HStack(alignment: .firstTextBaseline) {
                     Image(systemName: territory.icon).foregroundStyle(Theme.tealText).accessibilityHidden(true)
-                    Text(territory.name).font(Typo.headline).foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
+                    VStack(alignment: .leading, spacing: Space.xxs) {
+                        Text(territory.name).font(Typo.headline).foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Text("\(chartedCount) of \(territory.allLessons.count) charted")
+                            .font(Typo.caption).foregroundStyle(Theme.inkSoft)
+                    }
                     Spacer()
                     Text(model.rank(territory).title).eyebrow(Theme.tealText)
                 }
@@ -107,19 +143,80 @@ struct TerritoryMap: View {
                     let r = hexRadius(width: geo.size.width)
                     ZStack(alignment: .topLeading) {
                         ForEach(cells) { cell in
-                            HexTile(cell: cell, radius: r, territory: territory) {
-                                if let l = cell.lesson, model.nodeState(l, in: territory) != .locked { selected = l }
+                            HexTile(cell: cell, radius: r, state: cell.lesson.map { state(of: $0) }) {
+                                if let l = cell.lesson, state(of: l) != .locked { selected = l }
                             }
                             .position(center(cell, r: r))
                         }
-                        ForEach(labelPositions(r: r), id: \.0.id) { lesson, point in
-                            RegionLabel(lesson: lesson, territory: territory)
-                                .position(point)
-                                .allowsHitTesting(false)
+                        FogDrift(radius: r)
+                            .frame(width: geo.size.width, height: geo.size.height)
+                            .mask {
+                                ZStack(alignment: .topLeading) {
+                                    ForEach(cells.filter(isFog)) { cell in
+                                        HexShape()
+                                            .frame(width: sqrt(3.0) * r, height: 2 * r)
+                                            .position(center(cell, r: r))
+                                    }
+                                }
+                                .frame(width: geo.size.width, height: geo.size.height)
+                            }
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                        ForEach(labelPositions(cells, r: r), id: \.0.id) { lesson, point in
+                            ZStack {
+                                RingPulse(trigger: pulses[lesson.id] ?? 0, color: Theme.gold, size: r * 3)
+                                SparkleBurst(trigger: pulses[lesson.id] ?? 0, color: Theme.gold, radius: r * 1.6)
+                                RegionLabel(lesson: lesson, state: state(of: lesson)) {
+                                    if state(of: lesson) != .locked { selected = lesson }
+                                }
+                            }
+                            .position(point)
                         }
                     }
                 }
                 .aspectRatio(mapAspect, contentMode: .fit)
+            }
+        }
+        .sensoryFeedback(Haptic.reveal, trigger: relights)
+        .onAppear {
+            visible = true
+            if shown.isEmpty {
+                shown = actual
+            } else {
+                relight()
+            }
+        }
+        .onDisappear { visible = false }
+        .onChange(of: actual) { _, _ in
+            if visible { relight() }
+        }
+    }
+
+    private func isFog(_ cell: HexCell) -> Bool {
+        guard let lesson = cell.lesson else { return true }
+        return state(of: lesson) == .locked
+    }
+
+    /// Move each changed region from its old state to its new one, one region at a time.
+    private func relight() {
+        let target = actual
+        let changed = territory.allLessons.filter { shown[$0.id] != target[$0.id] }
+        guard !changed.isEmpty else { return }
+        let start = reduceMotion ? 0 : 0.35
+        let gap = reduceMotion ? 0 : 0.3
+        for (k, lesson) in changed.enumerated() {
+            let old = shown[lesson.id]
+            let new = target[lesson.id]
+            DispatchQueue.main.asyncAfter(deadline: .now() + start + Double(k) * gap) {
+                shown[lesson.id] = new
+                let brightened = (new == .done || new == .current || new == .scouted)
+                    && (old == .locked || old == .faded || old == .scouted || old == .current)
+                if brightened && !reduceMotion {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + Double(tilesPerLesson) * 0.04 + 0.2) {
+                        pulses[lesson.id, default: 0] += 1
+                        relights += 1
+                    }
+                }
             }
         }
     }
@@ -147,7 +244,7 @@ struct TerritoryMap: View {
         return CGPoint(x: x, y: y)
     }
 
-    private func labelPositions(r: CGFloat) -> [(Lesson, CGPoint)] {
+    private func labelPositions(_ cells: [HexCell], r: CGFloat) -> [(Lesson, CGPoint)] {
         var groups: [String: (Lesson, [CGPoint])] = [:]
         for c in cells {
             guard let l = c.lesson else { continue }
@@ -176,12 +273,52 @@ struct HexShape: Shape {
     }
 }
 
+/// Soft wisps drifting across the fog tiles. The map masks it to fog, so charted land stays crisp.
+struct FogDrift: View {
+    let radius: CGFloat
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var drift = false
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            ZStack {
+                ForEach(0..<4, id: \.self) { i in
+                    Ellipse()
+                        .fill(Theme.surfaceRaised.opacity(0.55))
+                        .frame(width: w * 0.45, height: radius * 2.2)
+                        .blur(radius: radius * 0.8)
+                        .position(x: wispX(i, width: w), y: h * (0.12 + 0.26 * CGFloat(i)))
+                }
+            }
+        }
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(Motion.fogLoop) { drift = true }
+        }
+    }
+
+    /// Even wisps drift right while odd ones drift left, so the fog churns instead of sliding.
+    private func wispX(_ i: Int, width: CGFloat) -> CGFloat {
+        let even = i % 2 == 0
+        let home: CGFloat = even ? 0.25 : 0.7
+        let travel: CGFloat = even ? 0.12 : -0.12
+        let side: CGFloat = drift ? 1 : -1
+        return width * (home + side * travel)
+    }
+}
+
 struct HexTile: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(AppModel.self) private var model
     let cell: HexCell
     let radius: CGFloat
-    let territory: Territory
+    /// The state the map is showing for this tile's lesson. Nil for open fog.
+    let state: NodeState?
     var onTap: () -> Void
+
+    @State private var pulse = false
 
     private static let unitColors: [Color] = [Theme.teal, Theme.sky, Theme.gold, Theme.coral]
 
@@ -191,20 +328,37 @@ struct HexTile: View {
             HexShape()
                 .fill(style.fill)
                 .overlay(HexShape().stroke(style.stroke, lineWidth: style.lineWidth))
+                .overlay {
+                    if state == .current {
+                        HexShape()
+                            .stroke(Theme.teal, lineWidth: Stroke.bold)
+                            .opacity(pulse ? 0.25 : 1)
+                    }
+                }
                 .frame(width: sqrt(3.0) * radius - 2, height: 2 * radius - 2)
+                .scaleEffect(style.fillKey == "fog" || style.fillKey == "locked" ? 0.96 : 1)
         }
         .buttonStyle(.plain)
         .disabled(cell.lesson == nil)
-        .motion(Motion.relight, value: style.fillKey)
+        // Tiles are drawn for sighted users; VoiceOver uses one element per region (RegionLabel).
+        .accessibilityHidden(true)
+        .animation(reduceMotion ? Motion.fade : Motion.relight.delay(Double(cell.order) * 0.04), value: style.fillKey)
+        .onAppear { startPulse() }
+        .onChange(of: state) { _, _ in startPulse() }
+    }
+
+    private func startPulse() {
+        guard state == .current, !pulse, !reduceMotion else { return }
+        withAnimation(Motion.pulseLoop) { pulse = true }
     }
 
     private var tileStyle: (fill: Color, stroke: Color, lineWidth: CGFloat, fillKey: String) {
-        guard let lesson = cell.lesson else {
-            let shade = Double((cell.col * 7 + cell.row * 13) % 5) * 0.06
+        let shade = Double((cell.col * 7 + cell.row * 13) % 5) * 0.06
+        guard let lesson = cell.lesson, let state else {
             return (Theme.fog.opacity(0.55 + shade), Theme.background, 1, "fog")
         }
         let color = Self.unitColors[cell.unitIndex % Self.unitColors.count]
-        switch model.nodeState(lesson, in: territory) {
+        switch state {
         case .done:
             let retention = model.record(lesson)?.retention() ?? 1
             return (color.opacity(0.55 + 0.45 * retention), Theme.background, Stroke.hairline, "done\(Int(retention * 10))")
@@ -215,38 +369,69 @@ struct HexTile: View {
         case .scouted:
             return (Theme.skyWash, Theme.sky, Stroke.regular, "scouted")
         case .locked:
-            let shade = Double((cell.col * 7 + cell.row * 13) % 5) * 0.06
             return (Theme.fog.opacity(0.8 + shade * 0.5), Theme.background, 1, "locked")
         }
     }
 }
 
+/// The name chip over a region. Chips sit on `surfaceRaised` so text never depends on the tile color.
+/// For VoiceOver this is the region: one element with its state and an action to open it.
 struct RegionLabel: View {
-    @Environment(AppModel.self) private var model
     let lesson: Lesson
-    let territory: Territory
+    let state: NodeState
+    var onOpen: () -> Void
 
     var body: some View {
-        let state = model.nodeState(lesson, in: territory)
         Group {
             switch state {
             case .locked:
-                Image(systemName: "cloud.fog.fill").foregroundStyle(Theme.inkSoft.opacity(0.6))
+                Image(systemName: "cloud.fog.fill")
+                    .font(Typo.caption)
+                    .foregroundStyle(Theme.inkSoft.opacity(0.7))
             case .current:
-                Label(lesson.title, systemImage: "flag.fill").foregroundStyle(Theme.tealText)
+                chip("flag.fill", Theme.tealText, Theme.teal)
             case .scouted:
-                Label(lesson.title, systemImage: "binoculars.fill").foregroundStyle(Theme.skyText)
+                chip("binoculars.fill", Theme.skyText, Theme.sky)
             case .faded:
-                Label(lesson.title, systemImage: "arrow.clockwise").foregroundStyle(Theme.ink.opacity(0.7))
+                chip("arrow.clockwise", Theme.coralText, Theme.coral.opacity(0.6))
             case .done:
-                Text(lesson.title).foregroundStyle(.white)
+                chip("checkmark", Theme.tealText, Theme.line)
             }
+        }
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(state == .locked ? "Fogged region" : lesson.title)
+        .accessibilityValue(stateText)
+        .accessibilityAddTraits(state == .locked ? [] : .isButton)
+        .accessibilityAction { if state != .locked { onOpen() } }
+    }
+
+    private func chip(_ symbol: String, _ iconColor: Color, _ border: Color) -> some View {
+        HStack(spacing: Space.xxs) {
+            Image(systemName: symbol).foregroundStyle(iconColor)
+            Text(lesson.title).foregroundStyle(Theme.ink)
         }
         .font(Typo.micro)
         .lineLimit(1)
         .minimumScaleFactor(0.7)
-        .frame(maxWidth: 110)
-        .shadow(color: state == .done ? .black.opacity(0.25) : .clear, radius: 1, y: 1)
+        .padding(.horizontal, Space.s)
+        .padding(.vertical, Space.xxs)
+        .background(
+            Capsule().fill(Theme.surfaceRaised.opacity(0.94))
+                .overlay(Capsule().strokeBorder(border, lineWidth: 1))
+        )
+        .frame(maxWidth: 128)
+        .floatShadow()
+    }
+
+    private var stateText: String {
+        switch state {
+        case .locked: "Finish earlier lessons to chart it"
+        case .current: "Up next"
+        case .scouted: "Scouted, ready to explore"
+        case .faded: "Fading, review to relight it"
+        case .done: "Charted"
+        }
     }
 }
 
@@ -279,51 +464,56 @@ struct RegionSheet: View {
 
     var body: some View {
         let rec = model.record(lesson)
-        VStack(alignment: .leading, spacing: Space.l) {
-            HStack(spacing: Space.m) {
-                IconBadge(symbol: lesson.icon, fill: Theme.teal, foreground: Theme.onTeal, size: 48)
-                VStack(alignment: .leading, spacing: Space.xxs) {
-                    Text(lesson.title).font(Typo.title2).foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(statusText(rec)).font(Typo.footnote).foregroundStyle(Theme.inkSoft)
+        ScrollView {
+            VStack(alignment: .leading, spacing: Space.l) {
+                HStack(spacing: Space.m) {
+                    IconBadge(symbol: lesson.icon, fill: Theme.teal, foreground: Theme.onTeal, size: 48)
+                    VStack(alignment: .leading, spacing: Space.xxs) {
+                        Text(lesson.title).font(Typo.title2).foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(statusText(rec)).font(Typo.footnote).foregroundStyle(Theme.inkSoft)
+                    }
                 }
-            }
-            if let rec {
-                VStack(alignment: .leading, spacing: Space.s) {
-                    Text("Lesson memory").eyebrow()
-                    ProgressView(value: rec.retention()).tint(rec.isFaded ? Theme.coral : Theme.teal)
-                        .accessibilityLabel("Lesson memory")
-                        .accessibilityValue("\(Int((rec.retention() * 100).rounded())) percent")
-                    Text("Next fade in about \(Int(rec.halfLifeDays.rounded())) day\(rec.halfLifeDays < 1.5 ? "" : "s") after each review. Strong reviews stretch it.")
-                        .font(Typo.caption).foregroundStyle(Theme.inkSoft)
-                        .fixedSize(horizontal: false, vertical: true)
+                if let rec {
+                    VStack(alignment: .leading, spacing: Space.s) {
+                        Text("Lesson memory").eyebrow()
+                        MemoryBar(value: rec.retention(), fading: rec.isFaded)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel("Lesson memory")
+                            .accessibilityValue("\(Int((rec.retention() * 100).rounded())) percent")
+                        Text("Next fade in about \(Int(rec.halfLifeDays.rounded())) day\(rec.halfLifeDays < 1.5 ? "" : "s") after each review. Strong reviews stretch it.")
+                            .font(Typo.caption).foregroundStyle(Theme.inkSoft)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
-            }
-            if rec != nil, !lesson.objectiveIDs.isEmpty {
-                VStack(alignment: .leading, spacing: Space.s) {
-                    Text("Skills").eyebrow()
-                    ForEach(lesson.objectiveIDs.sorted(), id: \.self) { oid in
-                        if let status = model.objectiveStatus(oid) {
-                            HStack(alignment: .firstTextBaseline, spacing: Space.s) {
-                                Circle().fill(model.state.objectives[oid]?.isDue(on: DayKey.today) == true ? Theme.coral : Theme.teal)
-                                    .frame(width: 8, height: 8)
-                                    .accessibilityHidden(true)
-                                Text(ObjectiveName.display(oid)).font(Typo.footnoteBold).foregroundStyle(Theme.ink)
-                                Spacer(minLength: Space.xs)
-                                Text(status).font(Typo.caption).foregroundStyle(Theme.inkSoft)
-                                    .multilineTextAlignment(.trailing)
+                if rec != nil, !lesson.objectiveIDs.isEmpty {
+                    VStack(alignment: .leading, spacing: Space.s) {
+                        Text("Skills").eyebrow()
+                        ForEach(lesson.objectiveIDs.sorted(), id: \.self) { oid in
+                            if let status = model.objectiveStatus(oid) {
+                                let due = model.state.objectives[oid]?.isDue(on: DayKey.today) == true
+                                HStack(alignment: .firstTextBaseline, spacing: Space.s) {
+                                    Image(systemName: due ? "clock.fill" : "checkmark.circle.fill")
+                                        .font(Typo.caption)
+                                        .foregroundStyle(due ? Theme.coralText : Theme.tealText)
+                                        .accessibilityHidden(true)
+                                    Text(ObjectiveName.display(oid)).font(Typo.footnoteBold).foregroundStyle(Theme.ink)
+                                    Spacer(minLength: Space.xs)
+                                    Text(status).font(Typo.caption).foregroundStyle(Theme.inkSoft)
+                                        .multilineTextAlignment(.trailing)
+                                }
+                                .accessibilityElement(children: .combine)
                             }
-                            .accessibilityElement(children: .combine)
                         }
                     }
                 }
+                AtlasBubble(line: AtlasLine(text: lesson.hook, mood: .happy), size: 44)
+                Button(rec == nil ? "Explore" : "Review", action: onStart)
+                    .buttonStyle(ChunkyButtonStyle.teal)
+                    .padding(.top, Space.s)
             }
-            AtlasBubble(line: AtlasLine(text: lesson.hook, mood: .happy), size: 44)
-            Spacer()
-            Button(rec == nil ? "Explore" : "Review", action: onStart)
-                .buttonStyle(ChunkyButtonStyle.teal)
+            .padding(Space.xxl)
         }
-        .padding(Space.xxl)
         .background(Theme.background.ignoresSafeArea())
     }
 
@@ -331,5 +521,32 @@ struct RegionSheet: View {
         guard let rec else { return "Uncharted" }
         let pct = Int((rec.retention() * 100).rounded())
         return "Charted \(rec.completions)x · \(pct)% remembered"
+    }
+}
+
+/// Chunky memory meter: teal while healthy, coral once the lesson is fading. Fills on appear.
+struct MemoryBar: View {
+    let value: Double
+    let fading: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown: Double = 0
+
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Theme.line)
+                Capsule()
+                    .fill(fading ? Theme.coral : Theme.teal)
+                    .frame(width: max(12, geo.size.width * CGFloat(min(max(shown, 0), 1))))
+                    .overlay(alignment: .top) {
+                        Capsule().fill(Theme.gloss).frame(height: 3).padding(.horizontal, Space.xs).padding(.top, 2)
+                    }
+            }
+        }
+        .frame(height: 12)
+        .onAppear {
+            guard !reduceMotion else { shown = value; return }
+            withAnimation(.easeOut(duration: Motion.slow).delay(0.15)) { shown = value }
+        }
     }
 }

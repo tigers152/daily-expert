@@ -188,6 +188,8 @@ Durations in seconds and springs as `response / damping`.
 | `zDriftPeriod` | 2.4 s, clock-driven | Sleepy Zs rise and fade, a third of a period apart |
 | `pulseLoop` | easeInOut 0.9, autoreverse | Current node pulse |
 | `travelLoop` | easeInOut 1.4, repeating | Traveler dot on the bridge route |
+| `fogLoop` | easeInOut 9, autoreverse | Fog wisps drifting over unexplored map tiles |
+| `sheenLoop` | easeInOut 3.2 after a 1.4 s pause, repeating | Light sweeping across owned artifacts on the shelf |
 
 Choreography:
 
@@ -213,12 +215,12 @@ iPhone only. macOS ignores these, which is fine. Every haptic comes from `Haptic
 
 | Event | Token | Feedback |
 |---|---|---|
-| Tap a path node, open a card | `tap` | impact, medium |
+| Tap a path node, open a card, open a map region or an artifact | `tap` | impact, medium |
 | Choose an option, place an order chip, select a match tile | `select` | selection |
 | Correct answer, match pair found | `correct` | success |
 | Wrong answer, match miss | `wrong` | error |
 | Combo multiplier steps up (3, 6, 10) | `milestone` | impact, heavy |
-| Each reward row lands | `reveal` | impact, light |
+| Each reward row lands, a map region relights | `reveal` | impact, light |
 | XP count-up finishes | `tick` | increase |
 | Artifact found, landmark charted, heavy day | `reward` | success |
 | Leave-lesson and reset confirmations | `warning` | warning |
@@ -328,3 +330,21 @@ The dopamine screen. Every reward gets its own beat, its own motion and its own 
 | Artifact | Spinning sunburst, gold medallion flips in over `reveal`, sparkle burst, then name and lore |
 
 Tap anywhere to skip to the end. With VoiceOver on, the screen starts finished. With Reduce Motion on, the beats still arrive in order, as fades, with no confetti, rays, flips or count-up.
+
+## Map
+
+- **Tiles.** Each lesson owns four hex tiles in its unit's color. Charted tiles get brighter the more you remember (55% to 100% opacity by retention). Fading tiles are pale with a colored outline. The current region has a pulsing teal outline (`pulseLoop`). Scouted regions are a sky wash. Fog is `fog` with a little per-tile shade so it doesn't look flat, inset 4% so the charted land reads as raised.
+- **Fog.** Soft wisps drift across the fog (`fogLoop`), masked to fog tiles only, so charted land stays crisp.
+- **Relight.** The map remembers what it last showed. When you come back to it, or the model changes while it's on screen, each changed region relights in turn, 0.3 s apart after a 0.35 s pause. Inside a region the four tiles sweep to their new color 40 ms apart with `relight`. A region that brightened (fog to charted, faded to charted, up next) then gets a gold ring pulse, a sparkle burst and `Haptic.reveal`.
+- **Labels.** Region names sit on a `surfaceRaised` chip with an `ink` title and a state icon (flag, binoculars, refresh, check), so text never depends on the tile color underneath. That replaced white text on light tiles, which failed contrast.
+- **VoiceOver.** Tiles are hidden. Each region is one element: its name (or "Fogged region"), its state as the value, and an action that opens it.
+- **Region sheet.** Opens at medium and can grow to large. It has a chunky memory bar that fills on appear (teal, or coral when fading) and the skills with a due-or-healthy icon, not just a colored dot.
+
+## Field Book
+
+- **Streak card.** The hero stat: a coral flame badge that flickers gently (`idleLoop`), the streak in `statHero` rolling up from zero, your longest streak, and the shield rack. Grey and still at zero.
+- **Stats.** Total XP, regions charted, best combo and accuracy. Each number rolls up with a numeric content transition the first time it appears. Two columns, or one at accessibility text sizes.
+- **Artifact shelf.** Four artifacts to a gold-wood plank (two at accessibility sizes), with fragment progress toward the next chest on top. Owned artifacts are gold medallions with a ledge; a band of light sweeps across each one every few seconds, staggered along the shelf. Undiscovered ones are fogged circles with a dashed outline and a question mark. Each tells you how it's earned.
+- **Artifact sheet.** The medallion lands with `celebrate` over slowly turning rays, then the name, how it's earned, the date it was found, and its lore.
+- **Activity grid.** One VoiceOver summary (active days, total XP, today) instead of 35 separate cells.
+- **Reduce Motion.** No fog drift, ring pulses, sparkles, flicker, sheen or roll-up. Regions still change color, as a crossfade.
