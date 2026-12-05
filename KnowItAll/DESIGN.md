@@ -170,6 +170,7 @@ Durations in seconds and springs as `response / damping`.
 | `fade` | easeInOut 0.2 | The Reduce Motion substitute |
 | `scroll` | easeInOut 0.5 | Programmatic scroll to the current node |
 | `relight` | easeInOut 0.6 | Map tile color change |
+| `spinLoop` | linear 24, repeating | Sunburst rays behind heroes and artifacts |
 | `idleLoop` | easeInOut 1.6, autoreverse | Atlas bob |
 | `pulseLoop` | easeInOut 0.9, autoreverse | Current node pulse |
 | `travelLoop` | easeInOut 1.4, repeating | Traveler dot on the bridge route |
@@ -179,7 +180,7 @@ Choreography:
 - **Path return:** after a lesson closes, the path scrolls to the node you just played (0.3 s), the node pops with `celebrate` plus a ring pulse and sparkle burst (0.85 s), then the path glides on to the new current node (1.9 s). Locked nodes shake once when tapped.
 - **Lesson card change:** current card leaves to the leading edge, next enters from the trailing edge, `gentle`.
 - **Answer feedback:** feedback bar rises from the bottom, `snappy`. Correct pops the checkmark with `bouncy`. Wrong shakes the chosen tile 3 times over 0.3 s.
-- **Results:** headline and confetti at 0, stat tiles at 0.35 s, XP count-up over about 0.8 s, then each reward row 0.35 s apart, then Atlas, then the button. Artifacts flip in over `reveal`.
+- **Results:** see the Results section.
 - **Map relight:** tiles fade from fog to color with `relight`, staggered 40 ms per tile within a region.
 
 ### Reduce Motion
@@ -265,3 +266,23 @@ The path is the home screen, so it has to feel alive without being busy.
 - **Feedback bar.** Rises from the bottom over a 2 pt accent rule. Correct: teal check badge, a headline that heats with the combo (Correct, Nice streak, On fire, Unstoppable; Fixed it on a second chance) and a gold "+N XP" chip. Wrong: coral x badge, the explanation, Atlas, and where the question comes back.
 - **Combo.** The flame heats from `inkSoft` to gold at 3 (1.5x) to coral at 6 (2x) and pulses at 10 (3x). When the multiplier steps up, the badge pops, a "1.5x XP" note floats under it, and `Haptic.milestone` fires 0.25 s after the correct-answer haptic. The progress bar turns gold while a combo is running.
 - **Checkpoint.** The combo badge is replaced by three first-try pips (check, x, dashed circle). The checkpoint result shows the gate, the pips and either the landmark or "Close. Try a fresh case".
+
+## Results
+
+The dopamine screen. Every reward gets its own beat, its own motion and its own haptic.
+
+1. **0 s, hero.** Sunburst rays fade in, confetti fires (`Haptic.reward`), Atlas (or the gold gate on a landmark clear) springs in with `celebrate`. Headline in `hero` type, `goldText`: "Landmark charted", "Heavy day", "Flawless" or "Region charted", in that priority.
+2. **0.35 s, XP.** `statHero` number counts up over 0.8 s on an ease-out cubic, then the star bounces and `Haptic.tick` fires. Accuracy and best combo tiles sit under it.
+3. **Beats, 0.38 s apart (0.55 s for big ones).** Streak, shield used, heavy day, shield, fragment, heavy-day preview, scouted, rank up, artifacts. Each rises in with `celebrate` and `Haptic.reveal`. Big beats (heavy day, rank up, artifact) fire confetti and `Haptic.reward` instead.
+4. **Atlas** has the last word, then the Continue button appears.
+
+| Beat | Treatment |
+|---|---|
+| Heavy day | Gold gradient card, three flames light 0.18 s apart |
+| Shield | The shield rack; the new shield drops into its slot |
+| Fragment | Three puzzle slots; the new piece spins and lands. On the third, "Chest opened" leads into the artifact |
+| Heavy-day preview | Two lit flames and one outline, gold border |
+| Rank up | Teal badge with a sparkle burst |
+| Artifact | Spinning sunburst, gold medallion flips in over `reveal`, sparkle burst, then name and lore |
+
+Tap anywhere to skip to the end. With VoiceOver on, the screen starts finished. With Reduce Motion on, the beats still arrive in order, as fades, with no confetti, rays, flips or count-up.

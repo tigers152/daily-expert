@@ -260,6 +260,7 @@ enum Motion {
     static let idleLoop = Animation.easeInOut(duration: 1.6).repeatForever(autoreverses: true)
     static let pulseLoop = Animation.easeInOut(duration: 0.9).repeatForever(autoreverses: true)
     static let travelLoop = Animation.easeInOut(duration: 1.4).repeatForever(autoreverses: false)
+    static let spinLoop = Animation.linear(duration: 24).repeatForever(autoreverses: false)
 
     /// The Reduce Motion substitute: movement becomes a short crossfade.
     static func pick(_ animation: Animation, reduce: Bool) -> Animation {

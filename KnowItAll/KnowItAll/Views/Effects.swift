@@ -71,3 +71,44 @@ struct RingPulse: View {
             }
     }
 }
+
+/// Slowly turning rays behind a hero or a reward. Still under Reduce Motion.
+struct Sunburst: View {
+    var color: Color = Theme.gold
+    var rays: Int = 12
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var spin = false
+
+    var body: some View {
+        ZStack {
+            ForEach(0..<rays, id: \.self) { i in
+                RayShape()
+                    .fill(color.opacity(0.16))
+                    .rotationEffect(.degrees(Double(i) / Double(rays) * 360))
+            }
+        }
+        .rotationEffect(.degrees(spin ? 360 : 0))
+        .mask { RadialGradient(colors: [.black, .clear], center: .center, startRadius: 10, endRadius: 150) }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(Motion.spinLoop) { spin = true }
+        }
+    }
+}
+
+/// A thin wedge from the center to the top edge.
+struct RayShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        let c = CGPoint(x: rect.midX, y: rect.midY)
+        let length = min(rect.width, rect.height) / 2
+        let half = Double.pi / 30
+        p.move(to: c)
+        p.addLine(to: CGPoint(x: c.x + length * CGFloat(sin(-half)), y: c.y - length * CGFloat(cos(-half))))
+        p.addLine(to: CGPoint(x: c.x + length * CGFloat(sin(half)), y: c.y - length * CGFloat(cos(half))))
+        p.closeSubpath()
+        return p
+    }
+}
