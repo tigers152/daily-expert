@@ -1,0 +1,59 @@
+# Back at the Mac: handoff
+
+What happened while nobody had a Mac, what's proven, and what still needs a real device.
+
+## Merge order
+
+| PR | What | Depends on |
+|---|---|---|
+| #11 | Engine: LessonSession init order (blocks every build) | nothing |
+| #8 | Atlas app icon, first-run onboarding, design gallery | nothing |
+| #9 | Original UI sounds | #8 |
+| #10 | CI build, screenshots, crash checks, build fixes | #9, and #11 |
+| #12 | Polish: icon dark and tinted variants, keyboard shortcuts, this file | #10 |
+
+Each PR branch already contains the ones above it, so merging in this order is conflict free.
+
+## Proven in the cloud (GitHub Actions, macOS 15, Xcode 16.4)
+
+- The app **compiles for the iOS Simulator and for macOS** with zero errors and zero warnings.
+- **Screenshots** of every main screen (light, dark, accessibility XXL text, iPad, Mac) are taken in a real simulator on every PR into `native-app`. They are embedded in the PR's build report comment and stored on the `ci-screenshots` branch under `pr-<number>/`.
+- **Crash check:** every screenshot launch verifies the app is still running, and the comment lists any crash with the top of the crashing thread.
+
+## Still needs a real device
+
+Only these can't be checked in the cloud:
+
+- [ ] **Sound.** Listen to all eight (Field Book > Settings > Sounds toggles them). If one grates, change the numbers in `design/make_sounds.py`, re-run it and rebuild.
+- [ ] **Haptics.** Answer right, answer wrong, step up a combo (3 in a row), finish a lesson.
+- [ ] **Feel of the motion.** Path return choreography, Atlas cheer and wince, results beats, map relight. Look for anything that feels slow or busy.
+- [ ] **VoiceOver** on a real phone: answer a question and hear the result; swipe the map regions.
+- [ ] **Silent switch** mutes sounds; music from another app keeps playing.
+- [ ] **Signing.** Set the Development Team in Xcode (it's blank), then run on your phone.
+- [ ] **Icon** on the home screen in light, dark and tinted modes.
+
+## Running the screenshot launches yourself
+
+Debug builds accept launch arguments (Xcode: Product > Scheme > Edit Scheme > Run > Arguments):
+
+| Argument | Opens |
+|---|---|
+| `-kiaSkipOnboarding` | Skips first-run onboarding |
+| `-kiaScreen path` / `map` / `fieldbook` | That tab |
+| `-kiaScreen lesson` | The next lesson |
+| `-kiaScreen lesson -kiaAnswer right` (or `wrong`) | Answers the first question, to show the feedback bar |
+| `-kiaScreen results` | Results with a sample heavy day (every reward) |
+| `-kiaScreen onboarding` / `gallery` | Onboarding, or the design gallery |
+
+Release builds ignore all of them.
+
+## Regenerating assets
+
+- Icon (all sizes, plus dark and tinted): `python3 KnowItAll/design/make_icon.py` (needs Pillow)
+- Sounds: `python3 KnowItAll/design/make_sounds.py` (needs numpy)
+
+## Where things are
+
+- `DESIGN.md`: the design system (tokens, motion, haptics, sound, keyboard, every screen's choreography).
+- `KnowItAll/Views/DesignGallery.swift`: Xcode previews of Atlas, colors, type and buttons in light, dark and large text.
+- `.github/workflows/build.yml`: the cloud build and screenshots.
