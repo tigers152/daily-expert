@@ -34,12 +34,14 @@ struct MapView: View {
                 }
             }
             .presentationDetents([.medium, .large])
+            .typeCap()
         }
         #if os(iOS)
-        .fullScreenCover(item: $activeLesson) { LessonView(lesson: $0.lesson, review: $0.review) }
+        .fullScreenCover(item: $activeLesson) { LessonView(lesson: $0.lesson, review: $0.review).typeCap() }
         #else
-        .sheet(item: $activeLesson) { LessonView(lesson: $0.lesson, review: $0.review).frame(minWidth: Space.column, minHeight: 720) }
+        .sheet(item: $activeLesson) { LessonView(lesson: $0.lesson, review: $0.review).frame(minWidth: Space.column, minHeight: 720).typeCap() }
         #endif
+        .typeCap()
     }
 
     private var mapLine: String {
@@ -437,7 +439,7 @@ struct RegionLabel: View {
 
 struct Legend: View {
     var body: some View {
-        HStack(spacing: Space.l) {
+        FlowLayout(spacing: Space.l) {
             item(Theme.teal, "Charted")
             item(Theme.teal.opacity(0.3), "Fading")
             item(Theme.sky.opacity(0.4), "Scouted")

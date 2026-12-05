@@ -9,6 +9,7 @@ struct KnowItAllApp: App {
             RootView()
                 .environment(model)
                 .tint(Theme.teal)
+                .typeCap()
         }
         #if os(macOS)
         .defaultSize(width: 1100, height: 820)

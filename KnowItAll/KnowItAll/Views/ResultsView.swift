@@ -218,7 +218,7 @@ struct ResultsView: View {
             .accessibilityLabel("XP earned")
             .accessibilityValue("\(outcome.xpEarned)")
 
-            HStack(spacing: Space.m) {
+            AdaptiveStack(spacing: Space.m) {
                 ResultTile(title: "Accuracy", value: "\(Int((outcome.accuracy * 100).rounded()))%", symbol: "scope", color: Theme.teal, ink: Theme.onTeal)
                 ResultTile(title: "Best combo", value: "\(outcome.bestCombo)", symbol: "flame.fill", color: Theme.coral, ink: Theme.onCoral)
             }

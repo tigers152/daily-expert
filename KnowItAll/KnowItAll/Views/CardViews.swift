@@ -80,6 +80,8 @@ struct OptionTile: View {
     var leading: String? = nil
     /// Bump to throw sparkles off the status icon.
     var cheer: Int = 0
+    /// The number badge grows with the text so "1" never overflows at large sizes.
+    @ScaledMetric(relativeTo: .footnote) private var badgeSize: CGFloat = 28
 
     var body: some View {
         HStack(spacing: Space.m) {
@@ -87,7 +89,7 @@ struct OptionTile: View {
                 Text(leading)
                     .font(Typo.footnoteBold)
                     .foregroundStyle(badgeInk)
-                    .frame(width: 28, height: 28)
+                    .frame(width: badgeSize, height: badgeSize)
                     .background(RoundedRectangle(cornerRadius: Radius.chip, style: .continuous).strokeBorder(border, lineWidth: Stroke.regular))
                     .accessibilityHidden(true)
             }
