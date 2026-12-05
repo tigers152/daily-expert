@@ -10,9 +10,10 @@ What happened while nobody had a Mac, what's proven, and what still needs a real
 | #8 | Atlas app icon, first-run onboarding, design gallery | nothing |
 | #9 | Original UI sounds | #8 |
 | #10 | CI build, screenshots, crash checks, build fixes | #9, and #11 |
-| #12 | Polish: icon dark and tinted variants, keyboard shortcuts, this file | #10 |
+| #12 | Engine: content validator (other Claude; its own workflow, no overlap) | nothing |
+| #13 | Polish: icon dark and tinted variants, keyboard shortcuts, confetti fix, this file | #10 |
 
-Each PR branch already contains the ones above it, so merging in this order is conflict free.
+The design branches each contain the ones above them, so merging in this order is conflict free. #12 is independent and can merge any time.
 
 ## Proven in the cloud (GitHub Actions, macOS 15, Xcode 16.4)
 
