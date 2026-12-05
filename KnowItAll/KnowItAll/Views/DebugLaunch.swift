@@ -9,7 +9,7 @@ import AppKit
 /// by a user. Example: `xcrun simctl launch booted <bundle> -kiaScreen map -kiaSkipOnboarding`.
 enum DebugLaunch {
     enum Screen: String, Identifiable {
-        case path, map, fieldbook, lesson, results, onboarding, gallery
+        case path, map, fieldbook, lesson, checkpoint, results, onboarding, gallery
         var id: String { rawValue }
     }
 

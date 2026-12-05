@@ -30,6 +30,7 @@ Only these can't be checked in the cloud:
 - [ ] **Silent switch** mutes sounds; music from another app keeps playing.
 - [ ] **Signing.** Set the Development Team in Xcode (it's blank), then run on your phone.
 - [ ] **Icon** on the home screen in light, dark and tinted modes.
+- [ ] **Mac lesson sheet.** The CI snapshot of the lesson sheet draws its lower half blank (an offscreen-drawing limit, most likely). Open a lesson on the Mac and check the feedback bar shows.
 - [ ] **Mac window opens.** On the CI runner the Mac app launched active but with no window (the debug snapshot works around it). Almost certainly the headless runner, but confirm a window appears when you run the Mac target, and after quitting with the window closed.
 
 ## Running the screenshot launches yourself
@@ -41,6 +42,7 @@ Debug builds accept launch arguments (Xcode: Product > Scheme > Edit Scheme > Ru
 | `-kiaSkipOnboarding` | Skips first-run onboarding |
 | `-kiaScreen path` / `map` / `fieldbook` | That tab |
 | `-kiaScreen lesson` | The next lesson |
+| `-kiaScreen checkpoint` | The first checkpoint's intro |
 | `-kiaScreen lesson -kiaAnswer right` (or `wrong`) | Answers the first question, to show the feedback bar |
 | `-kiaScreen results` | Results with a sample heavy day (every reward) |
 | `-kiaScreen onboarding` / `gallery` | Onboarding, or the design gallery |

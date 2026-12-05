@@ -157,6 +157,7 @@ jobs:
           shoot "gallery" 5 -kiaSkipOnboarding -kiaScreen gallery
           shoot "lesson-right" 8 -kiaSkipOnboarding -kiaScreen lesson -kiaAnswer right
           shoot "lesson-wrong" 8 -kiaSkipOnboarding -kiaScreen lesson -kiaAnswer wrong
+          shoot "checkpoint" 7 -kiaSkipOnboarding -kiaScreen checkpoint
           run_set ""
           xcrun simctl ui "$UDID" appearance dark
           run_set "-dark"

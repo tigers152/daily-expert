@@ -160,6 +160,13 @@ struct PathView: View {
         switch screen {
         case .onboarding: showOnboarding = true
         case .lesson: DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { startNext() }
+        case .checkpoint:
+            // Same entry as tapping a checkpoint node, locked or not: the intro and its rules.
+            if let cp = model.checkpoints.first {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                    activeLesson = ActiveLesson(lesson: cp.lesson, review: false, checkpoint: cp)
+                }
+            }
         case .results, .gallery: debugCover = screen
         case .path, .map, .fieldbook: break
         }
