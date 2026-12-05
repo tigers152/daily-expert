@@ -8,8 +8,9 @@ struct MapView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                Text("Your Map").font(.display(30, weight: .heavy)).foregroundStyle(Theme.ink).padding(.top, 8)
+            VStack(alignment: .leading, spacing: Space.l) {
+                Text("Your Map").font(Typo.title).foregroundStyle(Theme.ink).padding(.top, Space.s)
+                    .accessibilityAddTraits(.isHeader)
                 AtlasBubble(line: AtlasLine(text: mapLine, mood: .thinking), size: 48)
 
                 ForEach(model.territories) { territory in
@@ -18,9 +19,9 @@ struct MapView: View {
 
                 Legend()
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 40)
-            .frame(maxWidth: 620)
+            .padding(.horizontal, Space.page)
+            .padding(.bottom, Space.huge)
+            .frame(maxWidth: Space.columnWide)
             .frame(maxWidth: .infinity)
         }
         .background(Theme.background.ignoresSafeArea())
@@ -36,7 +37,7 @@ struct MapView: View {
         #if os(iOS)
         .fullScreenCover(item: $activeLesson) { LessonView(lesson: $0.lesson, review: $0.review) }
         #else
-        .sheet(item: $activeLesson) { LessonView(lesson: $0.lesson, review: $0.review).frame(minWidth: 560, minHeight: 720) }
+        .sheet(item: $activeLesson) { LessonView(lesson: $0.lesson, review: $0.review).frame(minWidth: Space.column, minHeight: 720) }
         #endif
     }
 
@@ -93,15 +94,14 @@ struct TerritoryMap: View {
     }
 
     var body: some View {
-        Panel(padding: 14) {
-            VStack(alignment: .leading, spacing: 12) {
+        Panel(padding: Space.l) {
+            VStack(alignment: .leading, spacing: Space.m) {
                 HStack {
-                    Image(systemName: territory.icon).foregroundStyle(Theme.teal)
-                    Text(territory.name).font(.display(18)).foregroundStyle(Theme.ink)
+                    Image(systemName: territory.icon).foregroundStyle(Theme.tealText).accessibilityHidden(true)
+                    Text(territory.name).font(Typo.headline).foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
                     Spacer()
-                    Text(model.rank(territory).title.uppercased())
-                        .font(.system(size: 12, weight: .black, design: .rounded)).tracking(1)
-                        .foregroundStyle(Theme.teal)
+                    Text(model.rank(territory).title).eyebrow(Theme.tealText)
                 }
                 GeometryReader { geo in
                     let r = hexRadius(width: geo.size.width)
@@ -195,7 +195,7 @@ struct HexTile: View {
         }
         .buttonStyle(.plain)
         .disabled(cell.lesson == nil)
-        .animation(.easeInOut(duration: 0.6), value: style.fillKey)
+        .motion(Motion.relight, value: style.fillKey)
     }
 
     private var tileStyle: (fill: Color, stroke: Color, lineWidth: CGFloat, fillKey: String) {
@@ -207,13 +207,13 @@ struct HexTile: View {
         switch model.nodeState(lesson, in: territory) {
         case .done:
             let retention = model.record(lesson)?.retention() ?? 1
-            return (color.opacity(0.55 + 0.45 * retention), Theme.background, 1.5, "done\(Int(retention * 10))")
+            return (color.opacity(0.55 + 0.45 * retention), Theme.background, Stroke.hairline, "done\(Int(retention * 10))")
         case .faded:
-            return (color.opacity(0.28), color.opacity(0.6), 1.5, "faded")
+            return (color.opacity(0.28), color.opacity(0.6), Stroke.hairline, "faded")
         case .current:
-            return (Theme.surfaceRaised, Theme.teal, 2.5, "current")
+            return (Theme.surfaceRaised, Theme.teal, Stroke.bold, "current")
         case .scouted:
-            return (Theme.sky.opacity(0.15), Theme.sky, 2, "scouted")
+            return (Theme.skyWash, Theme.sky, Stroke.regular, "scouted")
         case .locked:
             let shade = Double((cell.col * 7 + cell.row * 13) % 5) * 0.06
             return (Theme.fog.opacity(0.8 + shade * 0.5), Theme.background, 1, "locked")
@@ -233,16 +233,16 @@ struct RegionLabel: View {
             case .locked:
                 Image(systemName: "cloud.fog.fill").foregroundStyle(Theme.inkSoft.opacity(0.6))
             case .current:
-                Label(lesson.title, systemImage: "flag.fill").foregroundStyle(Theme.teal)
+                Label(lesson.title, systemImage: "flag.fill").foregroundStyle(Theme.tealText)
             case .scouted:
-                Label(lesson.title, systemImage: "binoculars.fill").foregroundStyle(Theme.sky)
+                Label(lesson.title, systemImage: "binoculars.fill").foregroundStyle(Theme.skyText)
             case .faded:
                 Label(lesson.title, systemImage: "arrow.clockwise").foregroundStyle(Theme.ink.opacity(0.7))
             case .done:
                 Text(lesson.title).foregroundStyle(.white)
             }
         }
-        .font(.system(size: 10, weight: .heavy, design: .rounded))
+        .font(Typo.micro)
         .lineLimit(1)
         .minimumScaleFactor(0.7)
         .frame(maxWidth: 110)
@@ -252,18 +252,20 @@ struct RegionLabel: View {
 
 struct Legend: View {
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: Space.l) {
             item(Theme.teal, "Charted")
             item(Theme.teal.opacity(0.3), "Fading")
             item(Theme.sky.opacity(0.4), "Scouted")
             item(Theme.fog, "Fog")
         }
-        .font(.system(size: 12, weight: .semibold, design: .rounded))
+        .font(Typo.caption)
         .foregroundStyle(Theme.inkSoft)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Legend: charted, fading, scouted, fog")
     }
 
     private func item(_ c: Color, _ t: String) -> some View {
-        HStack(spacing: 5) {
+        HStack(spacing: Space.xs) {
             HexShape().fill(c).frame(width: 14, height: 16)
             Text(t)
         }
@@ -277,34 +279,38 @@ struct RegionSheet: View {
 
     var body: some View {
         let rec = model.record(lesson)
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 12) {
-                Image(systemName: lesson.icon).font(.system(size: 22, weight: .bold)).foregroundStyle(.white)
-                    .frame(width: 48, height: 48).background(Circle().fill(Theme.teal))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(lesson.title).font(.display(22, weight: .heavy)).foregroundStyle(Theme.ink)
-                    Text(statusText(rec)).font(.system(size: 13, weight: .semibold, design: .rounded)).foregroundStyle(Theme.inkSoft)
+        VStack(alignment: .leading, spacing: Space.l) {
+            HStack(spacing: Space.m) {
+                IconBadge(symbol: lesson.icon, fill: Theme.teal, foreground: Theme.onTeal, size: 48)
+                VStack(alignment: .leading, spacing: Space.xxs) {
+                    Text(lesson.title).font(Typo.title2).foregroundStyle(Theme.ink)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(statusText(rec)).font(Typo.footnote).foregroundStyle(Theme.inkSoft)
                 }
             }
             if let rec {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("LESSON MEMORY").font(.system(size: 11, weight: .black, design: .rounded)).tracking(1).foregroundStyle(Theme.inkSoft)
+                VStack(alignment: .leading, spacing: Space.s) {
+                    Text("Lesson memory").eyebrow()
                     ProgressView(value: rec.retention()).tint(rec.isFaded ? Theme.coral : Theme.teal)
+                        .accessibilityLabel("Lesson memory")
+                        .accessibilityValue("\(Int((rec.retention() * 100).rounded())) percent")
                     Text("Next fade in about \(Int(rec.halfLifeDays.rounded())) day\(rec.halfLifeDays < 1.5 ? "" : "s") after each review. Strong reviews stretch it.")
-                        .font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.inkSoft)
+                        .font(Typo.caption).foregroundStyle(Theme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             if rec != nil, !lesson.objectiveIDs.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("SKILLS").font(.system(size: 11, weight: .black, design: .rounded)).tracking(1).foregroundStyle(Theme.inkSoft)
+                VStack(alignment: .leading, spacing: Space.s) {
+                    Text("Skills").eyebrow()
                     ForEach(lesson.objectiveIDs.sorted(), id: \.self) { oid in
                         if let status = model.objectiveStatus(oid) {
-                            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            HStack(alignment: .firstTextBaseline, spacing: Space.s) {
                                 Circle().fill(model.state.objectives[oid]?.isDue(on: DayKey.today) == true ? Theme.coral : Theme.teal)
                                     .frame(width: 8, height: 8)
-                                Text(ObjectiveName.display(oid)).font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Theme.ink)
-                                Spacer(minLength: 4)
-                                Text(status).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.inkSoft)
+                                    .accessibilityHidden(true)
+                                Text(ObjectiveName.display(oid)).font(Typo.footnoteBold).foregroundStyle(Theme.ink)
+                                Spacer(minLength: Space.xs)
+                                Text(status).font(Typo.caption).foregroundStyle(Theme.inkSoft)
                                     .multilineTextAlignment(.trailing)
                             }
                             .accessibilityElement(children: .combine)
@@ -315,9 +321,9 @@ struct RegionSheet: View {
             AtlasBubble(line: AtlasLine(text: lesson.hook, mood: .happy), size: 44)
             Spacer()
             Button(rec == nil ? "Explore" : "Review", action: onStart)
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.teal, shadow: Theme.tealDeep))
+                .buttonStyle(ChunkyButtonStyle.teal)
         }
-        .padding(22)
+        .padding(Space.xxl)
         .background(Theme.background.ignoresSafeArea())
     }
 

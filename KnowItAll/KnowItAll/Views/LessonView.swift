@@ -7,6 +7,7 @@ struct LessonView: View {
     var reviewScope: [Lesson]? = nil
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var session: LessonSession?
     @State private var outcome: LessonOutcome?
     @State private var showHook = true
@@ -18,14 +19,14 @@ struct LessonView: View {
             Theme.background.ignoresSafeArea()
             if let cpOutcome, let checkpoint, !(cpOutcome.firstClear && outcome != nil) {
                 CheckpointResultView(checkpoint: checkpoint, outcome: cpOutcome, onRetry: retryCheckpoint) { dismiss() }
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .transition(.motion(.move(edge: .bottom).combined(with: .opacity), reduce: reduceMotion))
             } else if let outcome {
                 ResultsView(lesson: lesson, outcome: outcome) { dismiss() }
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .transition(.motion(.move(edge: .bottom).combined(with: .opacity), reduce: reduceMotion))
             } else if let session {
                 if showHook {
-                    HookView(lesson: lesson, review: review, checkpointTitle: checkpoint == nil ? nil : "CHECKPOINT") {
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { showHook = false }
+                    HookView(lesson: lesson, review: review, checkpointTitle: checkpoint == nil ? nil : "Checkpoint") {
+                        withMotion(Motion.gentle, reduce: reduceMotion) { showHook = false }
                     }
                     .transition(.opacity)
                 } else {
@@ -53,27 +54,29 @@ struct LessonView: View {
         } message: {
             Text("Progress in this lesson won't be saved.")
         }
+        .sensoryFeedback(Haptic.warning, trigger: confirmQuit) { _, new in new }
     }
 
     @ViewBuilder
     private func player(_ session: LessonSession) -> some View {
         VStack(spacing: 0) {
             TopBar(session: session) { confirmQuit = true }
-                .padding(.horizontal, 16)
-                .padding(.top, 10)
+                .padding(.horizontal, Space.page)
+                .padding(.top, Space.m)
 
             if let current = session.current {
                 ScrollView {
                     CardHost(presented: current, session: session)
                         .id(current.id)
-                        .padding(.horizontal, 18)
-                        .padding(.top, 18)
-                        .padding(.bottom, 24)
-                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                                removal: .move(edge: .leading).combined(with: .opacity)))
+                        .padding(.horizontal, Space.xl)
+                        .padding(.top, Space.xl)
+                        .padding(.bottom, Space.xxl)
+                        .transition(.motion(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                        removal: .move(edge: .leading).combined(with: .opacity)),
+                                            reduce: reduceMotion))
                 }
                 .scrollBounceBehavior(.basedOnSize)
-                .frame(maxWidth: 620)
+                .frame(maxWidth: Space.columnWide)
                 .frame(maxWidth: .infinity)
 
                 FeedbackBar(session: session) { advance(session) }
@@ -81,20 +84,20 @@ struct LessonView: View {
         }
         .sensoryFeedback(trigger: session.feedback) { _, new in
             switch new {
-            case .correct: .success
-            case .wrong: .error
+            case .correct: Haptic.correct
+            case .wrong: Haptic.wrong
             case .none: nil
             }
         }
     }
 
     private func advance(_ session: LessonSession) {
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.86)) {
+        withMotion(Motion.gentle, reduce: reduceMotion) {
             session.advance()
         }
         if session.isFinished, let checkpoint {
             let r = model.finishCheckpoint(checkpoint, firstTry: session.firstTryCorrect, receipt: session.receipt)
-            withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) {
+            withMotion(Motion.gentle, reduce: reduceMotion) {
                 cpOutcome = r
                 outcome = r.lessonOutcome
             }
@@ -103,7 +106,7 @@ struct LessonView: View {
         if session.isFinished {
             let result = model.complete(lesson: lesson, accuracy: session.accuracy, xp: session.xp,
                                         bestCombo: session.bestCombo, wasReview: review, receipt: session.receipt)
-            withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) { outcome = result }
+            withMotion(Motion.gentle, reduce: reduceMotion) { outcome = result }
         }
     }
 
@@ -116,7 +119,7 @@ struct LessonView: View {
 
     private func retryCheckpoint() {
         guard let checkpoint else { return }
-        withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) {
+        withMotion(Motion.gentle, reduce: reduceMotion) {
             cpOutcome = nil
             outcome = nil
             showHook = false
@@ -134,34 +137,31 @@ struct CheckpointResultView: View {
     var onDone: () -> Void
 
     var body: some View {
-        VStack(spacing: 22) {
+        VStack(spacing: Space.xxl) {
             Spacer()
-            Image(systemName: outcome.cleared ? "flag.checkered" : "arrow.triangle.2.circlepath")
-                .font(.system(size: 44, weight: .bold)).foregroundStyle(.white)
-                .frame(width: 104, height: 104)
-                .background(Circle().fill(outcome.cleared ? Theme.gold : Theme.sky))
-                .accessibilityHidden(true)
-            VStack(spacing: 8) {
-                Text("\(outcome.firstTry) of 3 on the first try")
-                    .font(.system(size: 13, weight: .black, design: .rounded)).tracking(1.2)
-                    .foregroundStyle(Theme.inkSoft)
+            IconBadge(symbol: outcome.cleared ? "flag.checkered" : "arrow.triangle.2.circlepath",
+                      fill: outcome.cleared ? Theme.gold : Theme.sky,
+                      foreground: outcome.cleared ? Theme.onGold : Theme.onSky,
+                      size: 104, font: Typo.iconXL)
+            VStack(spacing: Space.s) {
+                Text("\(outcome.firstTry) of 3 on the first try").eyebrow()
                 Text(outcome.cleared ? checkpoint.meta.landmark : "Close. Try a fresh case")
-                    .font(.display(30, weight: .heavy)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
+                    .font(Typo.title).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
             }
+            .accessibilityElement(children: .combine)
             AtlasBubble(line: outcome.atlas ?? AtlasLine(text: outcome.cleared ? checkpoint.lesson.outro : "You fixed every miss. Two right on the first try clears it, and the next case uses different numbers.",
                                         mood: outcome.cleared ? .excited : .thinking), size: 60)
             Spacer()
             if !outcome.cleared {
-                Button("Try a fresh case", action: onRetry).buttonStyle(ChunkyButtonStyle(fill: Theme.sky, shadow: Theme.tealDeep))
+                Button("Try a fresh case", action: onRetry).buttonStyle(ChunkyButtonStyle.sky)
             } else {
-                Button("Practice a fresh case", action: onRetry).buttonStyle(ChunkyButtonStyle(fill: Theme.surfaceRaised, shadow: Theme.line))
-                    .foregroundStyle(Theme.ink)
+                Button("Practice a fresh case", action: onRetry).buttonStyle(ChunkyButtonStyle.quiet)
             }
             Button(outcome.cleared ? "Back to the map" : "Back to map", action: onDone)
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.teal, shadow: Theme.tealDeep))
+                .buttonStyle(ChunkyButtonStyle.teal)
         }
-        .padding(24)
-        .frame(maxWidth: 560)
+        .padding(Space.xxl)
+        .frame(maxWidth: Space.column)
     }
 }
 
@@ -174,28 +174,30 @@ struct HookView: View {
     var onGo: () -> Void
 
     var body: some View {
-        VStack(spacing: 26) {
+        VStack(spacing: Space.xxl) {
             Spacer()
             Image(systemName: lesson.icon)
-                .font(.system(size: 44, weight: .bold))
-                .foregroundStyle(.white)
+                .font(Typo.iconXL)
+                .foregroundStyle(review ? Theme.onGold : Theme.onTeal)
                 .frame(width: 104, height: 104)
-                .background(Circle().fill(review ? Theme.gold : Theme.teal).shadow(color: review ? Theme.goldDeep : Theme.tealDeep, radius: 0, y: 6))
-            VStack(spacing: 8) {
-                Text(checkpointTitle ?? (review ? "REVIEW" : "NEW GROUND"))
-                    .font(.system(size: 13, weight: .black, design: .rounded)).tracking(1.5)
-                    .foregroundStyle(review ? Theme.goldDeep : Theme.teal)
-                Text(lesson.title).font(.display(32, weight: .heavy)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
+                .background(Circle().fill(review ? Theme.gold : Theme.teal).ledge(review ? Theme.goldDeep : Theme.tealDeep, depth: Depth.node))
+                .accessibilityHidden(true)
+            VStack(spacing: Space.s) {
+                Text(checkpointTitle ?? (review ? "Review" : "New ground"))
+                    .eyebrow(review ? Theme.goldText : Theme.tealText)
+                Text(lesson.title).font(Typo.title).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
             AtlasBubble(line: AtlasLine(text: review && !lesson.cards.isEmpty ? "This one's fading. Quick questions, fresh order. Let's relight it." : lesson.hook,
                                         mood: review ? .thinking : .excited), size: 60)
-                .padding(.horizontal, 8)
+                .padding(.horizontal, Space.s)
             Spacer()
             Button(review ? "Relight it" : "Let's go", action: onGo)
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.teal, shadow: Theme.tealDeep))
+                .buttonStyle(ChunkyButtonStyle.teal)
         }
-        .padding(24)
-        .frame(maxWidth: 560)
+        .padding(Space.xxl)
+        .frame(maxWidth: Space.column)
     }
 }
 
@@ -206,9 +208,11 @@ struct TopBar: View {
     var onClose: () -> Void
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: Space.m) {
             Button(action: onClose) {
-                Image(systemName: "xmark").font(.system(size: 18, weight: .bold)).foregroundStyle(Theme.inkSoft)
+                Image(systemName: "xmark").font(Typo.iconM).foregroundStyle(Theme.inkSoft)
+                    .frame(width: Hit.min, height: Hit.min)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Close lesson")
@@ -221,10 +225,13 @@ struct TopBar: View {
                         .overlay(alignment: .top) {
                             Capsule().fill(.white.opacity(0.3)).frame(height: 4).padding(.horizontal, 6).padding(.top, 3)
                         }
-                        .animation(.spring(response: 0.45, dampingFraction: 0.8), value: session.progress)
+                        .motion(Motion.snappy, value: session.progress)
                 }
             }
             .frame(height: 16)
+            .accessibilityElement()
+            .accessibilityLabel("Lesson progress")
+            .accessibilityValue("\(Int((session.progress * 100).rounded())) percent")
 
             ComboBadge(combo: session.combo, multiplier: session.multiplier)
         }
@@ -236,18 +243,20 @@ struct ComboBadge: View {
     let multiplier: Double
 
     var body: some View {
-        HStack(spacing: 3) {
+        HStack(spacing: Space.xs) {
             Image(systemName: "flame.fill")
                 .foregroundStyle(combo >= 3 ? Theme.coral : Theme.inkSoft)
                 .symbolEffect(.bounce, value: combo)
             Text(combo >= 3 ? multiplierText : "\(combo)")
-                .font(.display(15, weight: .heavy))
-                .foregroundStyle(combo >= 3 ? Theme.coral : Theme.inkSoft)
+                .font(Typo.statSmall)
+                .foregroundStyle(combo >= 3 ? Theme.coralText : Theme.inkSoft)
                 .contentTransition(.numericText())
         }
         .frame(minWidth: 52, alignment: .trailing)
-        .animation(.spring, value: combo)
+        .motion(Motion.bouncy, value: combo)
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("Combo \(combo)")
+        .accessibilityValue(combo >= 3 ? "\(multiplierText) XP" : "")
     }
 
     private var multiplierText: String {
@@ -263,45 +272,45 @@ struct FeedbackBar: View {
 
     var body: some View {
         let isConcept = session.current?.card.kind == .concept
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Space.m) {
             switch session.feedback {
             case .correct(let line):
                 Label("Correct", systemImage: "checkmark.circle.fill")
-                    .font(.display(19, weight: .heavy)).foregroundStyle(Theme.tealDeep)
+                    .font(Typo.title3).foregroundStyle(Theme.tealText)
                 if let line { AtlasBubble(line: line, size: 44) }
-                Button("Continue", action: onContinue).buttonStyle(ChunkyButtonStyle(fill: Theme.teal, shadow: Theme.tealDeep))
+                Button("Continue", action: onContinue).buttonStyle(ChunkyButtonStyle.teal)
             case .wrong(let explain, let line):
                 Label("Not quite", systemImage: "xmark.circle.fill")
-                    .font(.display(19, weight: .heavy)).foregroundStyle(Theme.coralDeep)
+                    .font(Typo.title3).foregroundStyle(Theme.coralText)
                 if !explain.isEmpty {
                     Text(explain)
-                        .font(.system(size: 16, weight: .medium, design: .rounded))
+                        .font(Typo.body)
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let line { AtlasBubble(line: line, size: 40) }
                 Text(session.isCheckpoint ? "Fix it now. It comes straight back." : "It comes back at the end of the lesson.")
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .font(Typo.caption)
                     .foregroundStyle(Theme.inkSoft)
-                Button("Got it", action: onContinue).buttonStyle(ChunkyButtonStyle(fill: Theme.coral, shadow: Theme.coralDeep))
+                Button("Got it", action: onContinue).buttonStyle(ChunkyButtonStyle.coral)
             case .none:
                 if isConcept {
-                    Button("Continue", action: onContinue).buttonStyle(ChunkyButtonStyle(fill: Theme.teal, shadow: Theme.tealDeep))
+                    Button("Continue", action: onContinue).buttonStyle(ChunkyButtonStyle.teal)
                 }
             }
         }
-        .padding(.horizontal, 18)
-        .padding(.top, session.feedback == .none ? 8 : 16)
-        .padding(.bottom, 18)
+        .padding(.horizontal, Space.xl)
+        .padding(.top, session.feedback == .none ? Space.s : Space.l)
+        .padding(.bottom, Space.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(background.ignoresSafeArea(edges: .bottom))
-        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: session.feedback)
+        .motion(Motion.snappy, value: session.feedback)
     }
 
     private var background: Color {
         switch session.feedback {
-        case .correct: Theme.teal.opacity(0.14)
-        case .wrong: Theme.coral.opacity(0.14)
+        case .correct: Theme.tealWash
+        case .wrong: Theme.coralWash
         case .none: Color.clear
         }
     }
@@ -316,17 +325,17 @@ struct CardHost: View {
     private var locked: Bool { session.feedback != .none }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: Space.l) {
             if session.isReview, let role = session.role(of: presented.card), !presented.isRetry {
                 Label(role == .due ? "Due skill" : "Practice", systemImage: role == .due ? "clock.badge.checkmark" : "figure.run")
-                    .font(.system(size: 12, weight: .heavy, design: .rounded))
-                    .foregroundStyle(role == .due ? Theme.teal : Theme.inkSoft)
+                    .font(Typo.caption)
+                    .foregroundStyle(role == .due ? Theme.tealText : Theme.inkSoft)
                     .accessibilityLabel(role == .due ? "Due skill, this answer updates your mastery" : "Practice, this answer doesn't change your schedule")
             }
             if presented.isRetry {
                 Label("Second chance", systemImage: "arrow.uturn.backward.circle.fill")
-                    .font(.system(size: 13, weight: .heavy, design: .rounded))
-                    .foregroundStyle(Theme.coral)
+                    .font(Typo.footnoteBold)
+                    .foregroundStyle(Theme.coralText)
             }
             switch presented.card.kind {
             case .concept:

@@ -7,18 +7,19 @@ struct ProfileView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: Space.l) {
+                HStack(spacing: Space.l) {
                     AtlasView(mood: .proud, size: 70)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Field Book").font(.display(28, weight: .heavy)).foregroundStyle(Theme.ink)
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        Text("Field Book").font(Typo.title).foregroundStyle(Theme.ink)
+                            .accessibilityAddTraits(.isHeader)
                         Text("Everything you and Atlas have charted")
-                            .font(.system(size: 14, weight: .medium, design: .rounded)).foregroundStyle(Theme.inkSoft)
+                            .font(Typo.footnote).foregroundStyle(Theme.inkSoft)
                     }
                 }
-                .padding(.top, 8)
+                .padding(.top, Space.s)
 
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: Space.m), GridItem(.flexible(), spacing: Space.m)], spacing: Space.m) {
                     StatCard(symbol: "flame.fill", color: Theme.coral, value: "\(model.displayStreak)", label: "Day streak")
                     StatCard(symbol: "trophy.fill", color: Theme.gold, value: "\(model.state.longestStreak)", label: "Longest streak")
                     StatCard(symbol: "star.fill", color: Theme.gold, value: "\(model.state.xp)", label: "Total XP")
@@ -43,34 +44,38 @@ struct ProfileView: View {
                 }
 
                 SectionTitle("Artifacts  \(model.state.artifacts.count)/\(Artifact.all.count)")
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Space.m), count: 4), spacing: Space.m) {
                     ForEach(Artifact.all) { a in
                         let owned = model.state.artifacts[a.id] != nil
                         Button { openArtifact = a } label: {
-                            VStack(spacing: 6) {
+                            VStack(spacing: Space.s) {
                                 Image(systemName: owned ? a.symbol : "questionmark")
-                                    .font(.system(size: 22, weight: .bold))
+                                    .font(Typo.iconM)
                                     .foregroundStyle(owned ? Theme.gold : Theme.inkSoft.opacity(0.6))
                                     .frame(width: 56, height: 56)
-                                    .background(Circle().fill(owned ? Theme.gold.opacity(0.15) : Theme.fog.opacity(0.6)))
-                                    .overlay(Circle().stroke(owned ? Theme.gold : Theme.line, lineWidth: 2))
+                                    .background(Circle().fill(owned ? Theme.goldWash : Theme.fog.opacity(0.6)))
+                                    .overlay(Circle().strokeBorder(owned ? Theme.gold : Theme.line, lineWidth: Stroke.regular))
                                 Text(owned ? a.name : "???")
-                                    .font(.system(size: 10, weight: .bold, design: .rounded))
+                                    .font(Typo.micro)
                                     .foregroundStyle(owned ? Theme.ink : Theme.inkSoft)
                                     .lineLimit(2).multilineTextAlignment(.center)
                             }
                         }
                         .buttonStyle(.plain)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(owned ? a.name : "Undiscovered artifact")
+                        .accessibilityHint(owned ? "Shows its story" : a.howEarned)
                     }
                 }
 
                 Button("Reset all progress", role: .destructive) { confirmReset = true }
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
-                    .padding(.top, 20)
+                    .font(Typo.footnoteBold)
+                    .frame(minHeight: Hit.min)
+                    .padding(.top, Space.xl)
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 40)
-            .frame(maxWidth: 620)
+            .padding(.horizontal, Space.page)
+            .padding(.bottom, Space.huge)
+            .frame(maxWidth: Space.columnWide)
             .frame(maxWidth: .infinity)
         }
         .background(Theme.background.ignoresSafeArea())
@@ -83,6 +88,7 @@ struct ProfileView: View {
         } message: {
             Text("XP, streaks, map and artifacts all go back to zero.")
         }
+        .sensoryFeedback(Haptic.warning, trigger: confirmReset) { _, new in new }
     }
 
     private var accuracyText: String {
@@ -95,10 +101,10 @@ struct SectionTitle: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text.uppercased())
-            .font(.system(size: 13, weight: .black, design: .rounded)).tracking(1.2)
-            .foregroundStyle(Theme.inkSoft)
-            .padding(.top, 8)
+        Text(text)
+            .eyebrow()
+            .padding(.top, Space.s)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -109,17 +115,20 @@ struct StatCard: View {
     let label: String
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: symbol).font(.system(size: 20, weight: .bold)).foregroundStyle(color)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(value).font(.display(20, weight: .heavy)).foregroundStyle(Theme.ink)
-                Text(label).font(.system(size: 12, weight: .semibold, design: .rounded)).foregroundStyle(Theme.inkSoft)
+        HStack(spacing: Space.m) {
+            Image(systemName: symbol).font(Typo.iconM).foregroundStyle(color)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: Space.xxs) {
+                Text(value).font(Typo.stat).foregroundStyle(Theme.ink)
+                Text(label).font(Typo.caption).foregroundStyle(Theme.inkSoft)
             }
             Spacer(minLength: 0)
         }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surface)
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1.5)))
+        .padding(Space.l)
+        .cardSurface()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(value)
     }
 }
 
@@ -130,27 +139,29 @@ struct RankRow: View {
     var body: some View {
         let rank = model.rank(territory)
         let score = model.rankScore(territory)
-        Panel(padding: 14) {
-            VStack(alignment: .leading, spacing: 10) {
+        Panel(padding: Space.l) {
+            VStack(alignment: .leading, spacing: Space.m) {
                 HStack {
-                    Image(systemName: rank.symbol).foregroundStyle(Theme.teal)
-                    Text(territory.name).font(.display(16)).foregroundStyle(Theme.ink)
+                    Image(systemName: rank.symbol).foregroundStyle(Theme.tealText).accessibilityHidden(true)
+                    Text(territory.name).font(Typo.headline).foregroundStyle(Theme.ink)
                     Spacer()
-                    Text(rank.title).font(.display(15, weight: .heavy)).foregroundStyle(Theme.teal)
+                    Text(rank.title).font(Typo.headline).foregroundStyle(Theme.tealText)
                 }
-                HStack(spacing: 4) {
+                HStack(spacing: Space.xs) {
                     ForEach(Rank.allCases, id: \.rawValue) { r in
                         Capsule()
                             .fill(score >= r.threshold && (r != .recruit || score > 0) ? Theme.teal : Theme.line)
                             .frame(height: 8)
                     }
                 }
+                .accessibilityHidden(true)
                 if let next = rank.next {
                     Text("Next: \(next.title). Chart more regions and keep them from fading.")
-                        .font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.inkSoft)
+                        .font(Typo.caption).foregroundStyle(Theme.inkSoft)
                 }
             }
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -161,22 +172,22 @@ struct ActivityGrid: View {
     var body: some View {
         let days: [Date] = (0..<35).reversed().compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: .now) }
         let maxXP = max(1, days.map { model.state.xpByDay[DayKey.key($0)] ?? 0 }.max() ?? 1)
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 7), spacing: 6) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Space.s), count: 7), spacing: Space.s) {
             ForEach(days, id: \.self) { d in
                 let xp = model.state.xpByDay[DayKey.key(d)] ?? 0
-                RoundedRectangle(cornerRadius: 5, style: .continuous)
+                RoundedRectangle(cornerRadius: Radius.hair, style: .continuous)
                     .fill(xp == 0 ? Theme.line : Theme.gold.opacity(0.3 + 0.7 * Double(xp) / Double(maxXP)))
                     .aspectRatio(1, contentMode: .fit)
                     .overlay {
                         if Calendar.current.isDateInToday(d) {
-                            RoundedRectangle(cornerRadius: 5, style: .continuous).stroke(Theme.ink, lineWidth: 1.5)
+                            RoundedRectangle(cornerRadius: Radius.hair, style: .continuous).strokeBorder(Theme.ink, lineWidth: Stroke.hairline)
                         }
                     }
-                    .accessibilityLabel("\(DayKey.key(d)): \(xp) XP")
+                    .accessibilityLabel("\(d.formatted(date: .abbreviated, time: .omitted)): \(xp) XP")
             }
         }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surface))
+        .padding(Space.l)
+        .background(RoundedRectangle(cornerRadius: Radius.card, style: .continuous).fill(Theme.surface))
     }
 }
 
@@ -185,21 +196,21 @@ struct ArtifactSheet: View {
     let owned: Bool
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Space.l) {
             Image(systemName: owned ? artifact.symbol : "questionmark")
-                .font(.system(size: 40, weight: .bold))
+                .font(Typo.iconXL)
                 .foregroundStyle(owned ? Theme.gold : Theme.inkSoft)
                 .frame(width: 96, height: 96)
-                .background(Circle().fill(owned ? Theme.gold.opacity(0.15) : Theme.fog))
-            Text(owned ? artifact.name : "Undiscovered").font(.display(22, weight: .heavy)).foregroundStyle(Theme.ink)
-            Text(artifact.howEarned.uppercased())
-                .font(.system(size: 12, weight: .black, design: .rounded)).tracking(1).foregroundStyle(Theme.goldDeep)
+                .background(Circle().fill(owned ? Theme.goldWash : Theme.fog))
+                .accessibilityHidden(true)
+            Text(owned ? artifact.name : "Undiscovered").font(Typo.title2).foregroundStyle(Theme.ink)
+            Text(artifact.howEarned).eyebrow(Theme.goldText)
             if owned {
-                Text(artifact.lore).font(.story(17)).foregroundStyle(Theme.inkSoft).multilineTextAlignment(.center)
+                Text(artifact.lore).font(Typo.story).foregroundStyle(Theme.inkSoft).multilineTextAlignment(.center)
             }
             Spacer()
         }
-        .padding(28)
+        .padding(Space.xxl)
         .frame(maxWidth: .infinity)
         .background(Theme.background.ignoresSafeArea())
     }
@@ -208,26 +219,23 @@ struct ArtifactSheet: View {
 /// A topic Atlas thinks Buck would care about. Accepting queues it for lesson production.
 struct DiscoveryCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let topic: DiscoveryTopic
 
     var body: some View {
-        Panel(padding: 14) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(topic.interest.uppercased())
-                    .font(.system(size: 11, weight: .black, design: .rounded)).tracking(1)
-                    .foregroundStyle(Theme.goldDeep)
-                Text(topic.title).font(.display(17)).foregroundStyle(Theme.ink)
-                Text(topic.hook).font(.story(15)).foregroundStyle(Theme.inkSoft)
+        Panel(padding: Space.l) {
+            VStack(alignment: .leading, spacing: Space.s) {
+                Text(topic.interest).eyebrow(Theme.goldText)
+                Text(topic.title).font(Typo.headline).foregroundStyle(Theme.ink)
+                Text(topic.hook).font(Typo.storySmall).foregroundStyle(Theme.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 10) {
-                    Button("Add to my map") { withAnimation { model.accept(topic) } }
-                        .buttonStyle(ChunkyButtonStyle(fill: Theme.teal, shadow: Theme.tealDeep))
-                    Button("Not now") { withAnimation { model.dismiss(topic) } }
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
-                        .foregroundStyle(Theme.inkSoft)
-                        .frame(maxWidth: 110)
+                HStack(spacing: Space.m) {
+                    Button("Add to my map") { withMotion(Motion.snappy, reduce: reduceMotion) { model.accept(topic) } }
+                        .buttonStyle(ChunkyButtonStyle.teal)
+                    Button("Not now") { withMotion(Motion.snappy, reduce: reduceMotion) { model.dismiss(topic) } }
+                        .buttonStyle(QuietButtonStyle())
                 }
-                .padding(.top, 4)
+                .padding(.top, Space.xs)
             }
         }
     }
