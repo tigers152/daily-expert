@@ -197,9 +197,13 @@ jobs:
             # The app draws its own window to a PNG (-kiaSnapshot): screencapture on the runner
             # has no Screen Recording permission and only sees the desktop.
             open -n "$APP" --args "$@" -kiaSnapshot "$PWD/shots/$name.png"
-            sleep 9
+            sleep 14
             if pgrep -x KnowItAll >/dev/null; then
               [ -f "shots/$name.png" ] || screencapture -x "shots/$name.png" || true
+              if [ -f "shots/$name.png.log" ]; then
+                { echo "**$name**"; echo '```'; cat "shots/$name.png.log"; echo '```'; } >> macdiag.txt
+                rm -f "shots/$name.png.log"
+              fi
             else
               echo "- **$name** (macOS, $*): the app was not running after 7s (crash or exit)." >> crashes.txt
             fi
@@ -240,6 +244,14 @@ jobs:
               echo "### Crashes: none (every launch was still running when its screenshot was taken)"
             fi
             echo ""
+            if [ -s macdiag.txt ]; then
+              echo "<details><summary>macOS snapshot log</summary>"
+              echo ""
+              cat macdiag.txt
+              echo ""
+              echo "</details>"
+              echo ""
+            fi
             echo "### Screenshots (iPhone, iPad and Mac, ${GITHUB_SHA::7})"
             echo ""
             echo "| | | |"

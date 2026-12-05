@@ -456,9 +456,11 @@ extension View {
         #if os(iOS)
         overlay(alignment: .top) {
             VStack(spacing: 0) {
+                // Order matters: the color ignores the safe area inside a zero-height frame, so
+                // it grows up behind the status bar while taking no room in the stack.
                 Theme.background
-                    .frame(height: 0)
                     .ignoresSafeArea(edges: .top)
+                    .frame(height: 0)
                 LinearGradient(colors: [Theme.background, Theme.background.opacity(0)],
                                startPoint: .top, endPoint: .bottom)
                     .frame(height: Space.m)

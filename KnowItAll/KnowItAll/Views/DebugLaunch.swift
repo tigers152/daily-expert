@@ -64,16 +64,46 @@ enum DebugLaunch {
     static func snapshotIfAsked() {
         #if DEBUG && os(macOS)
         guard let path = value(after: "-kiaSnapshot") else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-            guard let view = NSApp.windows.first(where: { $0.isVisible && $0.contentView != nil })?.contentView,
-                  let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
-            view.cacheDisplay(in: view.bounds, to: rep)
-            if let png = rep.representation(using: .png, properties: [:]) {
-                try? png.write(to: URL(fileURLWithPath: path))
-            }
-        }
+        snapshot(to: path, attempt: 1)
         #endif
     }
+
+    #if DEBUG && os(macOS)
+    /// Tries three times, three seconds apart, and leaves `<path>.log` saying what it saw,
+    /// so CI can tell "no window" from "window drew blank".
+    private static func snapshot(to path: String, attempt: Int) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+            var log = "attempt \(attempt), active: \(NSApp.isActive)\n"
+            for w in NSApp.windows {
+                log += "window \(type(of: w)) visible: \(w.isVisible) onScreen: \(w.isOnActiveSpace) frame: \(w.frame) content: \(w.contentView.map { "\(type(of: $0))" } ?? "nil")\n"
+            }
+            let window = NSApp.windows.first { $0.isVisible && $0.contentView != nil }
+                ?? NSApp.windows.first { $0.contentView != nil && $0.frame.width > 200 }
+            if let window, !window.isVisible {
+                window.makeKeyAndOrderFront(nil)
+                log += "ordered a hidden window front\n"
+            }
+            var wrote = false
+            if let view = window?.contentView, view.bounds.width > 0,
+               let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+                view.cacheDisplay(in: view.bounds, to: rep)
+                if let png = rep.representation(using: .png, properties: [:]) {
+                    wrote = (try? png.write(to: URL(fileURLWithPath: path))) != nil
+                }
+            }
+            log += "wrote: \(wrote)\n"
+            if let data = log.data(using: .utf8) {
+                let url = URL(fileURLWithPath: path + ".log")
+                if let h = try? FileHandle(forWritingTo: url) {
+                    h.seekToEndOfFile(); h.write(data); try? h.close()
+                } else {
+                    try? data.write(to: url)
+                }
+            }
+            if !wrote && attempt < 3 { snapshot(to: path, attempt: attempt + 1) }
+        }
+    }
+    #endif
 
     /// Tab for RootView to start on: 0 path, 1 map, 2 field book.
     static var initialTab: Int {
