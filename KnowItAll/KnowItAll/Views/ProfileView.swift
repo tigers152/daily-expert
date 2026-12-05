@@ -271,7 +271,9 @@ struct ActivityGrid: View {
         let days: [Date] = (0..<35).reversed().compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: .now) }
         let xps = days.map { model.state.xpByDay[DayKey.key($0)] ?? 0 }
         let maxXP = max(1, xps.max() ?? 1)
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Space.s), count: 7), spacing: Space.s) {
+        // Days stop growing at phone size, so on iPad and Mac the grid stays a compact block
+        // centered in the card instead of 35 big empty tiles.
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(maximum: 40), spacing: Space.s), count: 7), spacing: Space.s) {
             ForEach(Array(days.enumerated()), id: \.element) { i, d in
                 let xp = xps[i]
                 RoundedRectangle(cornerRadius: Radius.hair, style: .continuous)
@@ -284,6 +286,7 @@ struct ActivityGrid: View {
                     }
             }
         }
+        .frame(maxWidth: .infinity)
         .padding(Space.l)
         .background(RoundedRectangle(cornerRadius: Radius.card, style: .continuous).fill(Theme.surface))
         .accessibilityElement(children: .ignore)
