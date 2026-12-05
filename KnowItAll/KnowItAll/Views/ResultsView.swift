@@ -617,8 +617,8 @@ struct ConfettiBurst: View {
                 let colors: [Color] = [Theme.gold, Theme.teal, Theme.coral, Theme.sky]
                 let origin = CGPoint(x: size.width / 2, y: size.height * 0.45)
                 for p in Self.pieces {
-                    let x = origin.x + cos(p.angle) * p.speed * t
-                    let y = origin.y + sin(p.angle) * p.speed * t + 460 * t * t
+                    let x = origin.x + CGFloat(cos(p.angle) * p.speed * t)
+                    let y = origin.y + CGFloat(sin(p.angle) * p.speed * t + 460 * t * t)
                     var piece = ctx
                     piece.opacity = max(0, 1 - t / 2.4)
                     piece.translateBy(x: x, y: y)
