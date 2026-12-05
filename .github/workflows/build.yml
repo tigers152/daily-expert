@@ -204,7 +204,7 @@ jobs:
             # The app draws its own window to a PNG (-kiaSnapshot): screencapture on the runner
             # has no Screen Recording permission and only sees the desktop.
             open -n "$APP" --args "$@" -kiaSnapshot "$PWD/shots/$name.png"
-            sleep 18
+            sleep 24
             if pgrep -x KnowItAll >/dev/null; then
               [ -f "shots/$name.png" ] || screencapture -x "shots/$name.png" || true
               if [ -f "shots/$name.png.log" ]; then

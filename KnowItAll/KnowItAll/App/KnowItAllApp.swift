@@ -9,7 +9,9 @@ struct KnowItAllApp: App {
         DebugLaunch.seedIfAsked(model)  // debug screenshot launches only; a no-op otherwise
         _model = State(initialValue: model)
         // Debug macOS CI only: runs even if no window ever appears, and logs what it finds.
-        DebugLaunch.snapshotIfAsked()
+        DebugLaunch.snapshotIfAsked {
+            AnyView(RootView().environment(model).tint(Theme.teal).typeCap())
+        }
     }
 
     var body: some Scene {

@@ -61,34 +61,48 @@ enum DebugLaunch {
     /// macOS CI: `-kiaSnapshot /path/shot.png` writes the app's own window to a PNG after a
     /// few seconds. The runner's `screencapture` has no Screen Recording permission and only
     /// sees the desktop, but a window can always draw itself. Debug and macOS only.
-    static func snapshotIfAsked() {
+    static func snapshotIfAsked(content: @escaping () -> AnyView) {
         #if DEBUG && os(macOS)
         guard let path = value(after: "-kiaSnapshot") else { return }
-        snapshot(to: path, attempt: 1)
+        snapshot(to: path, attempt: 1, content: content)
         #endif
     }
 
     #if DEBUG && os(macOS)
-    /// Tries three times, three seconds apart, and leaves `<path>.log` saying what it saw,
-    /// so CI can tell "no window" from "window drew blank".
-    private static func snapshot(to path: String, attempt: Int) {
+    /// Tries four times, three seconds apart, and leaves `<path>.log` saying what it saw.
+    /// The CI runner opened no WindowGroup window at all, so with no window it first asks the
+    /// real WindowGroup for one (File > New Window), and as a last resort hosts the root view
+    /// in a window of its own.
+    private static func snapshot(to path: String, attempt: Int, content: @escaping () -> AnyView) {
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
             var log = "attempt \(attempt), active: \(NSApp.isActive), windows: \(NSApp.windows.count), screens: \(NSScreen.screens.map(\.frame))\n"
             for w in NSApp.windows {
-                log += "window \(type(of: w)) visible: \(w.isVisible) onScreen: \(w.isOnActiveSpace) frame: \(w.frame) content: \(w.contentView.map { "\(type(of: $0))" } ?? "nil")\n"
+                log += "window \(type(of: w)) visible: \(w.isVisible) frame: \(w.frame) content: \(w.contentView.map { "\(type(of: $0))" } ?? "nil")\n"
             }
-            let window = NSApp.windows.first { $0.isVisible && $0.contentView != nil }
+            var window = NSApp.windows.first { $0.isVisible && $0.contentView != nil && $0.frame.width > 200 }
                 ?? NSApp.windows.first { $0.contentView != nil && $0.frame.width > 200 }
-            if let window, !window.isVisible {
-                window.makeKeyAndOrderFront(nil)
-                log += "ordered a hidden window front\n"
+            if window == nil && attempt == 1, let item = newWindowItem() {
+                _ = NSApp.sendAction(item.action!, to: item.target, from: item)
+                log += "no window: sent \(item.title)\n"
+            } else if window == nil && attempt >= 3 {
+                let hosted = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1000, height: 700),
+                                      styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
+                hosted.contentView = NSHostingView(rootView: content())
+                hosted.center()
+                hosted.makeKeyAndOrderFront(nil)
+                hosted.isReleasedWhenClosed = false
+                window = hosted
+                log += "no window: hosted the root view\n"
             }
+            if let window, !window.isVisible { window.makeKeyAndOrderFront(nil) }
             var wrote = false
-            if let view = window?.contentView, view.bounds.width > 0,
-               let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
-                view.cacheDisplay(in: view.bounds, to: rep)
-                if let png = rep.representation(using: .png, properties: [:]) {
-                    wrote = (try? png.write(to: URL(fileURLWithPath: path))) != nil
+            if let view = window?.contentView, view.bounds.width > 0 {
+                view.layoutSubtreeIfNeeded()
+                if let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+                    view.cacheDisplay(in: view.bounds, to: rep)
+                    if let png = rep.representation(using: .png, properties: [:]) {
+                        wrote = (try? png.write(to: URL(fileURLWithPath: path))) != nil
+                    }
                 }
             }
             log += "wrote: \(wrote)\n"
@@ -100,8 +114,19 @@ enum DebugLaunch {
                     try? data.write(to: url)
                 }
             }
-            if !wrote && attempt < 4 { snapshot(to: path, attempt: attempt + 1) }
+            if !wrote && attempt < 5 { snapshot(to: path, attempt: attempt + 1, content: content) }
         }
+    }
+
+    /// The WindowGroup's own File > New Window item, found by its Command-N shortcut.
+    private static func newWindowItem() -> NSMenuItem? {
+        for top in NSApp.mainMenu?.items ?? [] {
+            for item in top.submenu?.items ?? [] where item.keyEquivalent == "n"
+                && item.keyEquivalentModifierMask == .command && item.action != nil {
+                return item
+            }
+        }
+        return nil
     }
     #endif
 
