@@ -23,7 +23,8 @@ struct LessonView: View {
                 CheckpointResultView(checkpoint: checkpoint, outcome: cpOutcome, log: firstTryLog, onRetry: retryCheckpoint) { dismiss() }
                     .transition(.motion(.move(edge: .bottom).combined(with: .opacity), reduce: reduceMotion))
             } else if let outcome {
-                ResultsView(lesson: lesson, outcome: outcome) { dismiss() }
+                ResultsView(lesson: lesson, outcome: outcome,
+                            landmark: cpOutcome?.firstClear == true ? checkpoint?.meta.landmark : nil) { dismiss() }
                     .transition(.motion(.move(edge: .bottom).combined(with: .opacity), reduce: reduceMotion))
             } else if let session {
                 if showHook {
