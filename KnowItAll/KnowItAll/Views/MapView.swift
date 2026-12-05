@@ -25,6 +25,7 @@ struct MapView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Theme.background.ignoresSafeArea())
+        .statusBarScrim()
         .sensoryFeedback(Haptic.tap, trigger: selected?.id) { _, new in new != nil }
         .soundEffect(trigger: selected?.id) { _, new in new != nil ? .tap : nil }
         .sheet(item: $selected) { lesson in
@@ -169,11 +170,14 @@ struct TerritoryMap: View {
                             ZStack {
                                 RingPulse(trigger: pulses[lesson.id] ?? 0, color: Theme.gold, size: r * 3)
                                 SparkleBurst(trigger: pulses[lesson.id] ?? 0, color: Theme.gold, radius: r * 1.6)
+                            }
+                            .position(point)
+                            // The chip centers on its region but never runs past the map's edge.
+                            ClampedPosition(point: point) {
                                 RegionLabel(lesson: lesson, state: state(of: lesson)) {
                                     if state(of: lesson) != .locked { selected = lesson }
                                 }
                             }
-                            .position(point)
                         }
                     }
                 }
@@ -380,6 +384,27 @@ struct HexTile: View {
 
 /// The name chip over a region. Chips sit on `surfaceRaised` so text never depends on the tile color.
 /// For VoiceOver this is the region: one element with its state and an action to open it.
+/// Places one view centered on `point`, sliding it sideways just enough to stay inside the
+/// container (minus `inset`). For labels near the map's edge.
+struct ClampedPosition: Layout {
+    var point: CGPoint
+    var inset: CGFloat = Space.xs
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        proposal.replacingUnspecifiedDimensions()
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for view in subviews {
+            let size = view.sizeThatFits(.unspecified)
+            let minX = bounds.minX + inset + size.width / 2
+            let maxX = bounds.maxX - inset - size.width / 2
+            let x = minX <= maxX ? min(max(bounds.minX + point.x, minX), maxX) : bounds.midX
+            view.place(at: CGPoint(x: x, y: bounds.minY + point.y), anchor: .center, proposal: .unspecified)
+        }
+    }
+}
+
 struct RegionLabel: View {
     let lesson: Lesson
     let state: NodeState

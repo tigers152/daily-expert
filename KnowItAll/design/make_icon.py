@@ -163,6 +163,23 @@ def render():
     img = atlas(img)
     return img.resize((1024, 1024), Image.LANCZOS).convert("RGB")
 
+def render_dark():
+    """iOS 18 dark icon: Atlas on a transparent background (the system supplies the dark plate)."""
+    img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    glow = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([N * 0.18, N * 0.22, N * 0.82, N * 0.88], fill=GOLD + (70,))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(110 * S)))
+    img = atlas(img)
+    return img.resize((1024, 1024), Image.LANCZOS)
+
+def render_tinted(dark):
+    """iOS 18 tinted icon: a grayscale image the system colors with the user's tint."""
+    gray = dark.convert("LA")
+    # Lift the mid tones so the face stays readable once tinted.
+    l, a = gray.split()
+    l = l.point(lambda v: int(40 + v * 0.85))
+    return Image.merge("LA", (l, a)).convert("RGBA")
+
 def mac_icon(full):
     """macOS style: the square artwork in a rounded rect with margin and a soft shadow."""
     canvas = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
@@ -181,6 +198,9 @@ if __name__ == "__main__":
     out = os.path.join(here, "..", "KnowItAll", "Assets.xcassets", "AppIcon.appiconset")
     full = render()
     full.save(os.path.join(out, "icon_1024.png"))
+    dark = render_dark()
+    dark.save(os.path.join(out, "icon_1024_dark.png"))
+    render_tinted(dark).save(os.path.join(out, "icon_1024_tinted.png"))
     mac = mac_icon(full)
     for pts in (16, 32, 128, 256, 512):
         for scale in (1, 2):

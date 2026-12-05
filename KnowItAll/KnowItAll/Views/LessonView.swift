@@ -51,6 +51,13 @@ struct LessonView: View {
             }
             for slot in slots { model.markShown(slot.card) }
             session = s
+            #if DEBUG
+            if let correct = DebugLaunch.autoAnswer {
+                // Past the intro first: the answer happens in the player, which the hook covers.
+                showHook = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { DebugLaunch.drive(s, correct: correct) }
+            }
+            #endif
         }
         .confirmationDialog("Leave this lesson?", isPresented: $confirmQuit, titleVisibility: .visible) {
             Button("Leave", role: .destructive) { dismiss() }
@@ -293,8 +300,29 @@ struct HookView: View {
     private var isCheckpoint: Bool { checkpointTitle != nil }
 
     var body: some View {
+        VStack(spacing: Space.l) {
+            // Centered when it fits; scrolls at large text sizes so the button never gets pushed off.
+            GeometryReader { geo in
+                ScrollView {
+                    intro
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: geo.size.height)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+            }
+            Button(isCheckpoint ? "Open the case" : (review ? "Relight it" : "Let's go"), action: onGo)
+                .buttonStyle(isCheckpoint ? ChunkyButtonStyle.sky : ChunkyButtonStyle.teal)
+                .keyboardShortcut(.defaultAction)
+        }
+        .padding(.horizontal, Space.xxl)
+        .padding(.bottom, Space.xxl)
+        .frame(maxWidth: Space.column)
+        .onAppear { shown = true }
+    }
+
+    private var intro: some View {
         VStack(spacing: Space.xxl) {
-            Spacer()
+            Spacer(minLength: 0)
             Group {
                 if isCheckpoint {
                     GateBadge(symbol: lesson.icon)
@@ -343,13 +371,9 @@ struct HookView: View {
                 .padding(.horizontal, Space.s)
                 .opacity(shown ? 1 : 0)
                 .animation(Motion.pick(Motion.gentle.delay(0.32), reduce: reduceMotion), value: shown)
-            Spacer()
-            Button(isCheckpoint ? "Open the case" : (review ? "Relight it" : "Let's go"), action: onGo)
-                .buttonStyle(isCheckpoint ? ChunkyButtonStyle.sky : ChunkyButtonStyle.teal)
+            Spacer(minLength: 0)
         }
-        .padding(Space.xxl)
-        .frame(maxWidth: Space.column)
-        .onAppear { shown = true }
+        .padding(.vertical, Space.xxl)
     }
 
     private func rule(_ symbol: String, _ text: String) -> some View {
@@ -379,6 +403,7 @@ struct TopBar: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .keyboardShortcut(.cancelAction)
             .accessibilityLabel("Close lesson")
 
             GeometryReader { geo in
@@ -510,6 +535,7 @@ struct FeedbackBar: View {
                 if isConcept {
                     Button("Continue", action: onContinue)
                         .buttonStyle(ChunkyButtonStyle.teal)
+                        .keyboardShortcut(.defaultAction)
                         .padding(.horizontal, Space.xl)
                         .padding(.top, Space.s)
                         .padding(.bottom, Space.xl)
@@ -593,6 +619,7 @@ struct FeedbackBar: View {
             }
             Button(correct ? "Continue" : "Got it", action: onContinue)
                 .buttonStyle(correct ? ChunkyButtonStyle.teal : ChunkyButtonStyle.coral)
+                .keyboardShortcut(.defaultAction)
         }
         .padding(.horizontal, Space.xl)
         .padding(.top, Space.l)
