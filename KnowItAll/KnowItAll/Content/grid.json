@@ -4498,6 +4498,273 @@
      ]
     }
    ]
+  },
+  {
+   "id": "capacity-planning",
+   "title": "What the system is planned to carry",
+   "blurb": "MW, MWh and the loss of one element",
+   "lessons": [
+    {
+     "id": "g37",
+     "title": "The plant that mostly waits",
+     "icon": "chart.bar.fill",
+     "hook": "A 100 MW peaking plant sounds like 100 MW all the time. Over a month it may barely run. What does the nameplate promise, and what does the meter say?",
+     "outro": "Capacity is the rate a plant can run. Capacity factor tells you how much of that it used.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A rate and a quantity",
+       "body": "A megawatt measures capacity, the rate of output. A megawatt-hour measures the energy produced over time. A 1 MW generator at full capacity for one hour produces 1 MWh, and at half capacity for one hour it produces 0.5 MWh.",
+       "source": {
+        "label": "EIA, capacity and generation FAQ",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=101&t=3"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A 100 MW generator runs at full output for 3 hours. How much energy does it produce?",
+       "options": [
+        "100 MWh",
+        "33 MWh",
+        "300 MW",
+        "300 MWh"
+       ],
+       "answer": 3,
+       "explain": "Energy is the rate times the time. 100 MW for 3 hours is 300 MWh.",
+       "objectiveId": "grid.capacity.units",
+       "questionId": "g37.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "How often it really runs",
+       "body": "Capacity factor compares a generator's actual output with the maximum it could have produced over the same period, expressed as a percentage. EIA publishes average capacity factors by type of generator.",
+       "source": {
+        "label": "EIA, capacity and generation FAQ",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=101&t=3"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A 100 MW plant could produce at most 72,000 MWh in a 30-day month. It produced 18,000 MWh. What was its capacity factor?",
+       "options": [
+        "18%",
+        "75%",
+        "25%",
+        "400%"
+       ],
+       "answer": 2,
+       "explain": "Divide actual output by the maximum possible output. 18,000 divided by 72,000 is 25%.",
+       "objectiveId": "grid.capacity.factor",
+       "questionId": "g37.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "A low number is not a defect",
+       "body": "EIA notes that some generators run only for short periods, by design or economics. Peaking plants are one example and can sit idle for long stretches. A low capacity factor reports how much a plant ran, not whether it works.",
+       "source": {
+        "label": "EIA, capacity and generation FAQ",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=101&t=3"
+       }
+      },
+      {
+       "kind": "tf",
+       "statement": "A plant with a 5% capacity factor must be broken.",
+       "answer": false,
+       "explain": "Peaking plants are built to run only when called. The ratio reports use, not condition.",
+       "objectiveId": "grid.capacity.factor",
+       "questionId": "g37.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "When you compare resources, put nameplate MW beside expected MWh. Two plants with the same MW can deliver very different energy.",
+       "source": {
+        "label": "EIA, capacity and generation FAQ",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=101&t=3"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Which unit measures energy produced over time?",
+       "options": [
+        "MW",
+        "Hz",
+        "MWh",
+        "kV"
+       ],
+       "answer": 2,
+       "explain": "A megawatt-hour is a rate of one megawatt held for one hour.",
+       "objectiveId": "grid.capacity.units",
+       "questionId": "g37.r1"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each term to its meaning",
+       "pairs": [
+        [
+         "MW",
+         "Capacity, the rate of output"
+        ],
+        [
+         "MWh",
+         "Energy produced over time"
+        ],
+        [
+         "Capacity factor",
+         "Actual output divided by maximum possible output"
+        ]
+       ],
+       "explain": "Two of these are units and one is a ratio of actual to possible output.",
+       "objectiveId": "grid.capacity.factor",
+       "questionId": "g37.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A 50 MW plant runs at half output for 4 hours. How much energy does it produce?",
+       "options": [
+        "200 MWh",
+        "12.5 MWh",
+        "25 MWh",
+        "100 MWh"
+       ],
+       "answer": 3,
+       "explain": "Half of 50 MW is 25 MW. 25 MW for 4 hours is 100 MWh.",
+       "objectiveId": "grid.capacity.units",
+       "questionId": "g37.r3"
+      }
+     ]
+    },
+    {
+     "id": "g38",
+     "title": "One element out",
+     "icon": "arrow.triangle.branch",
+     "hook": "A planner studies next summer's grid on a computer. Then she takes one transformer out of the model and asks whether everything still stays within its limits. NERC has a name for each version of that test.",
+     "outro": "Planning starts with the normal system and then removes pieces, one case at a time. A failed study leads to a plan.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Plan with something missing",
+       "body": "NERC's transmission planning standard, TPL-001, has each Transmission Planner and Planning Coordinator prepare an annual Planning Assessment. Table 1 lists the events to study, starting with P0, the normal system with nothing out.",
+       "source": {
+        "label": "NERC, TPL-001-5.1",
+        "url": "https://www.nerc.com/pa/Stand/Reliability%20Standards/TPL-001-5.1.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which case is P0 in Table 1?",
+       "options": [
+        "Loss of one transformer",
+        "The normal system with no contingency",
+        "Loss of two adjacent circuits on a common structure",
+        "A fault with a stuck breaker"
+       ],
+       "answer": 1,
+       "explain": "P0 is the normal system with no event.",
+       "objectiveId": "grid.planning.categories",
+       "questionId": "g38.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "One piece out",
+       "body": "P1 is a single contingency on the normal system. It covers the loss of one generator, one transmission circuit, one transformer or one shunt device, and also a single pole of a DC line.",
+       "source": {
+        "label": "NERC, TPL-001-5.1",
+        "url": "https://www.nerc.com/pa/Stand/Reliability%20Standards/TPL-001-5.1.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which event is a P1 single contingency?",
+       "options": [
+        "Loss of two adjacent circuits on a common structure",
+        "A fault cleared late because a protection component failed",
+        "Loss of one circuit, then after adjustments loss of a second",
+        "Loss of one transformer"
+       ],
+       "answer": 3,
+       "explain": "P1 removes one element. The other choices describe P7, P5 and P6.",
+       "objectiveId": "grid.planning.categories",
+       "questionId": "g38.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "When the study fails",
+       "body": "If the analysis shows the system cannot meet the performance requirements, the Planning Assessment must include Corrective Action Plans that address how they will be met.",
+       "source": {
+        "label": "NERC, TPL-001-5.1",
+        "url": "https://www.nerc.com/pa/Stand/Reliability%20Standards/TPL-001-5.1.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "statement": "If a P1 study finds the system cannot meet its performance requirements, the planner can note the result and move on.",
+       "answer": false,
+       "explain": "The Planning Assessment must include a Corrective Action Plan that addresses how the requirements will be met.",
+       "objectiveId": "grid.planning.corrective",
+       "questionId": "g38.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "When a project cites a contingency study, ask which Table 1 category drove the need and whether a Corrective Action Plan names the equipment.",
+       "source": {
+        "label": "NERC, TPL-001-5.1",
+        "url": "https://www.nerc.com/pa/Stand/Reliability%20Standards/TPL-001-5.1.pdf"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "match",
+       "prompt": "Match each Table 1 label to the event it describes",
+       "pairs": [
+        [
+         "P0",
+         "Normal system with nothing out"
+        ],
+        [
+         "P1",
+         "Loss of one generator, circuit, transformer or shunt device"
+        ],
+        [
+         "P7",
+         "Loss of two adjacent circuits on a common structure"
+        ]
+       ],
+       "explain": "The number grows as the event involves more than one failure.",
+       "objectiveId": "grid.planning.categories",
+       "questionId": "g38.r1"
+      },
+      {
+       "kind": "tf",
+       "statement": "P6 describes the loss of one element followed, after system adjustments, by the loss of another.",
+       "answer": true,
+       "explain": "P6 is two overlapping single losses, one after the other.",
+       "objectiveId": "grid.planning.categories",
+       "questionId": "g38.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A planning study shows Table 1 performance is not met. What must the Planning Assessment include?",
+       "options": [
+        "A request to delay the study",
+        "A Corrective Action Plan",
+        "A waiver of the requirement",
+        "A new Table 1 category"
+       ],
+       "answer": 1,
+       "explain": "The assessment must show how the requirements will be met.",
+       "objectiveId": "grid.planning.corrective",
+       "questionId": "g38.r3"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
