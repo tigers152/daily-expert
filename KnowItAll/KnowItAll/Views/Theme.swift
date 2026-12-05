@@ -449,6 +449,29 @@ struct AdaptiveStack<Content: View>: View {
     }
 }
 
+extension View {
+    /// A strip of the page color behind the status bar that fades out just below it, so
+    /// scrolled cards never sit half-legible under the clock. iOS only; macOS has no status bar.
+    func statusBarScrim() -> some View {
+        #if os(iOS)
+        overlay(alignment: .top) {
+            VStack(spacing: 0) {
+                Theme.background
+                    .frame(height: 0)
+                    .ignoresSafeArea(edges: .top)
+                LinearGradient(colors: [Theme.background, Theme.background.opacity(0)],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: Space.m)
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+        #else
+        self
+        #endif
+    }
+}
+
 /// Spoken feedback for VoiceOver users when something changes without focus moving.
 enum Announce {
     static func say(_ text: String) {

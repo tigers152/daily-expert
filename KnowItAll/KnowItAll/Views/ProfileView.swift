@@ -82,6 +82,7 @@ struct ProfileView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Theme.background.ignoresSafeArea())
+        .statusBarScrim()
         .sensoryFeedback(Haptic.tap, trigger: openArtifact?.id) { _, new in new != nil }
         .soundEffect(trigger: openArtifact?.id) { _, new in new != nil ? .tap : nil }
         .sheet(item: $openArtifact) { a in

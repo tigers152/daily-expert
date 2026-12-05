@@ -53,6 +53,8 @@ struct LessonView: View {
             session = s
             #if DEBUG
             if let correct = DebugLaunch.autoAnswer {
+                // Past the intro first: the answer happens in the player, which the hook covers.
+                showHook = false
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { DebugLaunch.drive(s, correct: correct) }
             }
             #endif

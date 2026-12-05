@@ -194,10 +194,12 @@ jobs:
             local name="$1"; shift
             pkill -x KnowItAll || true
             sleep 1
-            open -n "$APP" --args "$@"
-            sleep 7
+            # The app draws its own window to a PNG (-kiaSnapshot): screencapture on the runner
+            # has no Screen Recording permission and only sees the desktop.
+            open -n "$APP" --args "$@" -kiaSnapshot "$PWD/shots/$name.png"
+            sleep 9
             if pgrep -x KnowItAll >/dev/null; then
-              screencapture -x "shots/$name.png" || true
+              [ -f "shots/$name.png" ] || screencapture -x "shots/$name.png" || true
             else
               echo "- **$name** (macOS, $*): the app was not running after 7s (crash or exit)." >> crashes.txt
             fi
@@ -238,7 +240,7 @@ jobs:
               echo "### Crashes: none (every launch was still running when its screenshot was taken)"
             fi
             echo ""
-            echo "### Screenshots (iPhone simulator, ${GITHUB_SHA::7})"
+            echo "### Screenshots (iPhone, iPad and Mac, ${GITHUB_SHA::7})"
             echo ""
             echo "| | | |"
             echo "|---|---|---|"
@@ -248,7 +250,8 @@ jobs:
               n=$((n+1))
               if [ $((n % 3)) -eq 0 ]; then echo "$row|"; row=""; fi
             done
-            [ -n "$row" ] && echo "$row|"
+            # An if, not `[ ] && echo`: a test that fails on the last line fails the step under bash -e.
+            if [ -n "$row" ]; then echo "$row|"; fi
           } >> report.md
 
       - name: Comment on the pull request

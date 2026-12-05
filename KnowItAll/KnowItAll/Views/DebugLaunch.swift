@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(macOS)
+import AppKit
+#endif
 
 /// Launch arguments CI uses to open a specific screen for screenshots.
 ///
@@ -54,6 +57,23 @@ enum DebugLaunch {
         session.submit(correct: correct)
     }
     #endif
+
+    /// macOS CI: `-kiaSnapshot /path/shot.png` writes the app's own window to a PNG after a
+    /// few seconds. The runner's `screencapture` has no Screen Recording permission and only
+    /// sees the desktop, but a window can always draw itself. Debug and macOS only.
+    static func snapshotIfAsked() {
+        #if DEBUG && os(macOS)
+        guard let path = value(after: "-kiaSnapshot") else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+            guard let view = NSApp.windows.first(where: { $0.isVisible && $0.contentView != nil })?.contentView,
+                  let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
+            view.cacheDisplay(in: view.bounds, to: rep)
+            if let png = rep.representation(using: .png, properties: [:]) {
+                try? png.write(to: URL(fileURLWithPath: path))
+            }
+        }
+        #endif
+    }
 
     /// Tab for RootView to start on: 0 path, 1 map, 2 field book.
     static var initialTab: Int {

@@ -45,5 +45,6 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.rollDayIfNeeded() }
         }
+        .onAppear { DebugLaunch.snapshotIfAsked() }
     }
 }

@@ -25,6 +25,7 @@ struct MapView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Theme.background.ignoresSafeArea())
+        .statusBarScrim()
         .sensoryFeedback(Haptic.tap, trigger: selected?.id) { _, new in new != nil }
         .soundEffect(trigger: selected?.id) { _, new in new != nil ? .tap : nil }
         .sheet(item: $selected) { lesson in

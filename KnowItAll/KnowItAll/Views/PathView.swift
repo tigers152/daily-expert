@@ -36,6 +36,7 @@ struct PathView: View {
                 .sheet(item: $debugCover) { debugView($0).frame(minWidth: Space.column, minHeight: 720) }
                 #endif
                 .background(Theme.background.ignoresSafeArea())
+                .statusBarScrim()
                 .onPreferenceChange(CurrentNodeFrameKey.self) { frame in
                     nodeFrame = frame
                     viewportHeight = viewport.size.height
