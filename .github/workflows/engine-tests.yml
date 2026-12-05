@@ -1,0 +1,57 @@
+name: Engine tests
+
+# Runs the unit tests for Engine/ and Models/ through the Swift package at KnowItAll/Package.swift.
+# No simulator needed, so this is faster than the full app build in build.yml.
+on:
+  pull_request:
+    branches: [native-app]
+    paths:
+      - "KnowItAll/KnowItAll/Engine/**"
+      - "KnowItAll/KnowItAll/Models/**"
+      - "KnowItAll/KnowItAll/Content/**"
+      - "KnowItAll/Tests/**"
+      - "KnowItAll/Package.swift"
+      - ".github/workflows/engine-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - name: Run tests
+        working-directory: KnowItAll
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tee test.log
+      - name: Summarize failures
+        if: failure()
+        working-directory: KnowItAll
+        run: |
+          {
+            echo "## Engine tests failed"
+            echo '```'
+            grep -E "error:|failed|Fatal error" test.log | sed -E "s#${GITHUB_WORKSPACE}/##" | sort -u | head -80
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on the pull request
+        if: always() && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: KnowItAll
+        run: |
+          {
+            echo "## Engine tests: ${{ job.status }}"
+            echo '```'
+            grep -E "error:|Executed [0-9]+ tests|failed" test.log | sed -E "s#${GITHUB_WORKSPACE}/##" | sort -u | head -60
+            echo '```'
+          } > comment.md
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body-file comment.md
