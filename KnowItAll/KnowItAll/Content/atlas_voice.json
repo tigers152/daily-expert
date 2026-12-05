@@ -82,6 +82,30 @@
     {
      "id": "correct_identify_12",
      "text": "That answer fits the clue."
+    },
+    {
+     "id": "correct_identify_13",
+     "text": "That label was the right one."
+    },
+    {
+     "id": "correct_identify_14",
+     "text": "Clean read of the clue."
+    },
+    {
+     "id": "correct_identify_15",
+     "text": "You found the term the map was hiding."
+    },
+    {
+     "id": "correct_identify_16",
+     "text": "Marked and confirmed."
+    },
+    {
+     "id": "correct_identify_17",
+     "text": "The wording pointed straight at it."
+    },
+    {
+     "id": "correct_identify_18",
+     "text": "That one goes in ink."
     }
    ]
   },
@@ -135,6 +159,30 @@
     {
      "id": "correct_evidence_12",
      "text": "That detail changes how I read the whole page."
+    },
+    {
+     "id": "correct_evidence_13",
+     "text": "Good call on how far the evidence reaches."
+    },
+    {
+     "id": "correct_evidence_14",
+     "text": "That claim stays inside its borders."
+    },
+    {
+     "id": "correct_evidence_15",
+     "text": "You kept the scope honest."
+    },
+    {
+     "id": "correct_evidence_16",
+     "text": "The data supports exactly that much."
+    },
+    {
+     "id": "correct_evidence_17",
+     "text": "Nicely bounded."
+    },
+    {
+     "id": "correct_evidence_18",
+     "text": "That conclusion fits the survey."
     }
    ]
   },
@@ -188,6 +236,30 @@
     {
      "id": "correct_quantity_12",
      "text": "The arithmetic agrees with the story."
+    },
+    {
+     "id": "correct_quantity_13",
+     "text": "The units line up."
+    },
+    {
+     "id": "correct_quantity_14",
+     "text": "Your arithmetic holds up on my map."
+    },
+    {
+     "id": "correct_quantity_15",
+     "text": "Numbers and labels agree."
+    },
+    {
+     "id": "correct_quantity_16",
+     "text": "That figure survives a second look."
+    },
+    {
+     "id": "correct_quantity_17",
+     "text": "Right unit, right period."
+    },
+    {
+     "id": "correct_quantity_18",
+     "text": "The calculation lands where I expected."
     }
    ]
   },
@@ -241,6 +313,30 @@
     {
      "id": "correct_relation_12",
      "text": "That's the right path through the evidence."
+    },
+    {
+     "id": "correct_relation_13",
+     "text": "The pieces connect the way they should."
+    },
+    {
+     "id": "correct_relation_14",
+     "text": "That sequence holds together."
+    },
+    {
+     "id": "correct_relation_15",
+     "text": "Those two belong side by side."
+    },
+    {
+     "id": "correct_relation_16",
+     "text": "Right link, right direction."
+    },
+    {
+     "id": "correct_relation_17",
+     "text": "The route runs in that order."
+    },
+    {
+     "id": "correct_relation_18",
+     "text": "Neat. The dependency is clear."
     }
    ]
   },
@@ -453,6 +549,30 @@
     {
      "id": "miss_close_12",
      "text": "Which option answers the question as written?"
+    },
+    {
+     "id": "miss_close_13",
+     "text": "Close neighbor. Check the one next to it."
+    },
+    {
+     "id": "miss_close_14",
+     "text": "Reread the question once, slowly."
+    },
+    {
+     "id": "miss_close_15",
+     "text": "That answer belongs on a nearby page."
+    },
+    {
+     "id": "miss_close_16",
+     "text": "Let's look at what the clue actually asks."
+    },
+    {
+     "id": "miss_close_17",
+     "text": "One word in the question carries the weight."
+    },
+    {
+     "id": "miss_close_18",
+     "text": "Almost the right landmark."
     }
    ]
   },
@@ -506,6 +626,30 @@
     {
      "id": "miss_units_12",
      "text": "Leave the number alone a moment. What is being counted?"
+    },
+    {
+     "id": "miss_units_13",
+     "text": "Check the unit on that figure."
+    },
+    {
+     "id": "miss_units_14",
+     "text": "Which period is this number measured over?"
+    },
+    {
+     "id": "miss_units_15",
+     "text": "Rate or total? The map marks the difference."
+    },
+    {
+     "id": "miss_units_16",
+     "text": "Look at the denominator again."
+    },
+    {
+     "id": "miss_units_17",
+     "text": "The units are asking for a second look."
+    },
+    {
+     "id": "miss_units_18",
+     "text": "Same number, different unit. Try again."
     }
    ]
   },
@@ -559,6 +703,30 @@
     {
      "id": "miss_sequence_12",
      "text": "Move back to the last confirmed event."
+    },
+    {
+     "id": "miss_sequence_13",
+     "text": "Try the first step again and work forward."
+    },
+    {
+     "id": "miss_sequence_14",
+     "text": "Something came earlier than you placed it."
+    },
+    {
+     "id": "miss_sequence_15",
+     "text": "Which event had to happen first?"
+    },
+    {
+     "id": "miss_sequence_16",
+     "text": "The timeline has one swap in it."
+    },
+    {
+     "id": "miss_sequence_17",
+     "text": "Follow the dependencies back to the start."
+    },
+    {
+     "id": "miss_sequence_18",
+     "text": "Order matters here. Start from the beginning."
     }
    ]
   },
@@ -612,6 +780,30 @@
     {
      "id": "miss_scope_12",
      "text": "One witness gives us one vantage point."
+    },
+    {
+     "id": "miss_scope_13",
+     "text": "That claim covers more ground than the evidence does."
+    },
+    {
+     "id": "miss_scope_14",
+     "text": "Narrow it to what the source actually says."
+    },
+    {
+     "id": "miss_scope_15",
+     "text": "Does that apply to everyone, or just this case?"
+    },
+    {
+     "id": "miss_scope_16",
+     "text": "Check the edges of that statement."
+    },
+    {
+     "id": "miss_scope_17",
+     "text": "The word all is carrying a lot there."
+    },
+    {
+     "id": "miss_scope_18",
+     "text": "The survey covers less territory than that."
     }
    ]
   },
@@ -771,6 +963,30 @@
     {
      "id": "comeback_12",
      "text": "There's a familiar landmark just ahead."
+    },
+    {
+     "id": "comeback_13",
+     "text": "Welcome back. The trail kept its shape."
+    },
+    {
+     "id": "comeback_14",
+     "text": "The map is as you left it."
+    },
+    {
+     "id": "comeback_15",
+     "text": "Pick up wherever suits you."
+    },
+    {
+     "id": "comeback_16",
+     "text": "Good to see the compass moving again."
+    },
+    {
+     "id": "comeback_17",
+     "text": "Nothing moved while you were away, except the pencil."
+    },
+    {
+     "id": "comeback_18",
+     "text": "A short stop is a fine way back."
     }
    ]
   },
@@ -1142,6 +1358,30 @@
     {
      "id": "morning_12",
      "text": "One lesson will cover the day's goal."
+    },
+    {
+     "id": "morning_13",
+     "text": "Good morning. The map is unrolled."
+    },
+    {
+     "id": "morning_14",
+     "text": "A fresh page for the morning."
+    },
+    {
+     "id": "morning_15",
+     "text": "Coffee optional. Curiosity helps."
+    },
+    {
+     "id": "morning_16",
+     "text": "The morning survey is open."
+    },
+    {
+     "id": "morning_17",
+     "text": "Morning. One stop is enough to start."
+    },
+    {
+     "id": "morning_18",
+     "text": "Pencil sharpened and ready."
     }
    ]
   },
@@ -1195,6 +1435,30 @@
     {
      "id": "midday_12",
      "text": "The next survey starts when you tap."
+    },
+    {
+     "id": "midday_13",
+     "text": "Midday. A good time for one stop."
+    },
+    {
+     "id": "midday_14",
+     "text": "The map keeps well over lunch."
+    },
+    {
+     "id": "midday_15",
+     "text": "Short on time? One lesson fits."
+    },
+    {
+     "id": "midday_16",
+     "text": "Afternoon light is good for reading terrain."
+    },
+    {
+     "id": "midday_17",
+     "text": "Here is a quick stop between things."
+    },
+    {
+     "id": "midday_18",
+     "text": "The trail is quiet right now."
     }
    ]
   },
@@ -1248,6 +1512,30 @@
     {
      "id": "evening_12",
      "text": "Evening. Your place is marked."
+    },
+    {
+     "id": "evening_13",
+     "text": "Good evening. The map is still open."
+    },
+    {
+     "id": "evening_14",
+     "text": "One last stop before dark, if you like."
+    },
+    {
+     "id": "evening_15",
+     "text": "The lamp is lit."
+    },
+    {
+     "id": "evening_16",
+     "text": "Evening survey, no hurry."
+    },
+    {
+     "id": "evening_17",
+     "text": "A quiet lesson to close out the day."
+    },
+    {
+     "id": "evening_18",
+     "text": "The trail looks good in this light."
     }
    ]
   },
