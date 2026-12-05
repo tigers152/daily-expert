@@ -45,6 +45,7 @@ jobs:
           xcodebuild -project KnowItAll/KnowItAll.xcodeproj -target KnowItAll \
             -sdk macosx -configuration Debug \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ONLY_ACTIVE_ARCH=YES \
+            SYMROOT="$PWD/build" \
             build 2>&1 | tee mac.log
 
       - name: Summarize
@@ -94,27 +95,54 @@ jobs:
           set -x
           APP="$PWD/build/Debug-iphonesimulator/KnowItAll.app"
           BID=com.buckbaker.knowitall
-          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          find_device() {
+            xcrun simctl list devices available -j | python3 -c '
           import json, sys
           d = json.load(sys.stdin)["devices"]
-          names = ["iPhone 16", "iPhone 16 Pro", "iPhone 15"]
-          for n in names:
+          for n in sys.argv[1:]:
               for runtime, devs in d.items():
                   if "iOS" in runtime:
                       for x in devs:
                           if x["name"] == n:
                               print(x["udid"]); sys.exit()
-          ')
-          xcrun simctl boot "$UDID"
-          xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
-          xcrun simctl install "$UDID" "$APP"
+          ' "$@"
+          }
+          prepare() {
+            xcrun simctl boot "$1"
+            xcrun simctl bootstatus "$1" -b
+            xcrun simctl status_bar "$1" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+            xcrun simctl install "$1" "$APP"
+          }
+          UDID=$(find_device "iPhone 16" "iPhone 16 Pro" "iPhone 15")
+          prepare "$UDID"
           mkdir -p shots
+          : > crashes.txt
           shoot() {
             local name="$1" wait="$2"; shift 2
             xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true
             xcrun simctl launch "$UDID" "$BID" "$@"
             sleep "$wait"
+            # Crash check: the app must still be running when we take the picture.
+            if ! xcrun simctl spawn "$UDID" launchctl list | grep -q "$BID"; then
+              echo "- **$name** ($*): the app was not running after ${wait}s (crash or exit)." >> crashes.txt
+              local ips=$(ls -t ~/Library/Logs/DiagnosticReports/KnowItAll*.ips 2>/dev/null | head -1)
+              if [ -n "$ips" ]; then
+                echo '  ```' >> crashes.txt
+                python3 - "$ips" >> crashes.txt <<'PY' || head -60 "$ips" >> crashes.txt
+          import json, sys
+          raw = open(sys.argv[1]).read().split("\n", 1)
+          body = json.loads(raw[1])
+          ex = body.get("exception", {})
+          print("  exception:", ex.get("type"), ex.get("signal"), body.get("termination", {}).get("indicator", ""))
+          thread = next((t for t in body.get("threads", []) if t.get("triggered")), None)
+          images = body.get("usedImages", [])
+          for f in (thread or {}).get("frames", [])[:14]:
+              img = images[f["imageIndex"]]["name"] if f.get("imageIndex") is not None and f["imageIndex"] < len(images) else "?"
+              print("  ", img, f.get("symbol", "?"), f.get("sourceFile", ""), f.get("sourceLine", ""))
+          PY
+                echo '  ```' >> crashes.txt
+              fi
+            fi
             xcrun simctl io "$UDID" screenshot "shots/$name.png"
           }
           run_set() {
@@ -127,6 +155,8 @@ jobs:
           }
           shoot "onboarding" 5 -kiaScreen onboarding
           shoot "gallery" 5 -kiaSkipOnboarding -kiaScreen gallery
+          shoot "lesson-right" 8 -kiaSkipOnboarding -kiaScreen lesson -kiaAnswer right
+          shoot "lesson-wrong" 8 -kiaSkipOnboarding -kiaScreen lesson -kiaAnswer wrong
           run_set ""
           xcrun simctl ui "$UDID" appearance dark
           run_set "-dark"
@@ -137,10 +167,48 @@ jobs:
           shoot "lesson-xxl" 7 -kiaSkipOnboarding -kiaScreen lesson
           shoot "fieldbook-xxl" 5 -kiaSkipOnboarding -kiaScreen fieldbook
           shoot "results-xxl" 12 -kiaSkipOnboarding -kiaScreen results
+          xcrun simctl ui "$UDID" content_size large
+          xcrun simctl shutdown "$UDID"
+
+          # iPad
+          IPAD=$(find_device "iPad Pro 13-inch (M4)" "iPad Pro (12.9-inch) (6th generation)" "iPad Air 13-inch (M2)" "iPad (10th generation)")
+          if [ -n "$IPAD" ]; then
+            UDID="$IPAD"
+            prepare "$UDID"
+            shoot "ipad-path" 6 -kiaSkipOnboarding -kiaScreen path
+            shoot "ipad-lesson-right" 8 -kiaSkipOnboarding -kiaScreen lesson -kiaAnswer right
+            shoot "ipad-results" 12 -kiaSkipOnboarding -kiaScreen results
+            shoot "ipad-map" 6 -kiaSkipOnboarding -kiaScreen map
+            shoot "ipad-fieldbook" 6 -kiaSkipOnboarding -kiaScreen fieldbook
+          fi
           ls -la shots
+          cat crashes.txt
+
+      - name: Screenshots on macOS
+        if: steps.mac.outcome == 'success'
+        continue-on-error: true
+        run: |
+          APP="$PWD/build/Debug/KnowItAll.app"
+          mkdir -p shots
+          mshot() {
+            local name="$1"; shift
+            pkill -x KnowItAll || true
+            sleep 1
+            open -n "$APP" --args "$@"
+            sleep 7
+            if pgrep -x KnowItAll >/dev/null; then
+              screencapture -x "shots/$name.png" || true
+            else
+              echo "- **$name** (macOS, $*): the app was not running after 7s (crash or exit)." >> crashes.txt
+            fi
+          }
+          mshot "mac-path" -kiaSkipOnboarding -kiaScreen path
+          mshot "mac-lesson-right" -kiaSkipOnboarding -kiaScreen lesson -kiaAnswer right
+          mshot "mac-fieldbook" -kiaSkipOnboarding -kiaScreen fieldbook
+          pkill -x KnowItAll || true
 
       - name: Publish screenshots
-        if: steps.shots.outcome == 'success' && github.event_name == 'pull_request'
+        if: always() && github.event_name == 'pull_request' && hashFiles('shots/*.png') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -155,6 +223,14 @@ jobs:
           (cd pub && git add -A && git commit -q -m "Screenshots for PR #$PR at ${GITHUB_SHA::7}" && git push -q origin ci-screenshots)
           RAW="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ci-screenshots/pr-$PR"
           {
+            echo ""
+            if [ -s crashes.txt ]; then
+              echo "### Crashes"
+              echo ""
+              cat crashes.txt
+            else
+              echo "### Crashes: none (every launch was still running when its screenshot was taken)"
+            fi
             echo ""
             echo "### Screenshots (iPhone simulator, ${GITHUB_SHA::7})"
             echo ""

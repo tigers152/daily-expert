@@ -29,6 +29,32 @@ enum DebugLaunch {
         #endif
     }
 
+    /// With `-kiaScreen lesson`: answer the first question right or wrong, so CI can capture
+    /// the feedback bar and Atlas's reaction. `-kiaAnswer right` or `-kiaAnswer wrong`.
+    static var autoAnswer: Bool? {
+        #if DEBUG
+        switch value(after: "-kiaAnswer") {
+        case "right": return true
+        case "wrong": return false
+        default: return nil
+        }
+        #else
+        return nil
+        #endif
+    }
+
+    #if DEBUG
+    /// Skips concept cards, then answers the first question. Debug only.
+    static func drive(_ session: LessonSession, correct: Bool) {
+        var guardCount = 0
+        while session.current?.card.kind == .concept, guardCount < 20 {
+            session.advance()
+            guardCount += 1
+        }
+        session.submit(correct: correct)
+    }
+    #endif
+
     /// Tab for RootView to start on: 0 path, 1 map, 2 field book.
     static var initialTab: Int {
         switch screen {
