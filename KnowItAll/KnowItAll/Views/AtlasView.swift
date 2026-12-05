@@ -5,6 +5,7 @@ import SwiftUI
 struct AtlasView: View {
     var mood: AtlasMood = .happy
     var size: CGFloat = 64
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var blink = false
     @State private var bob = false
 
@@ -57,9 +58,11 @@ struct AtlasView: View {
         .frame(width: size, height: size * 1.05)
         .offset(y: bob ? -size * 0.03 : size * 0.03)
         .onAppear {
-            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { bob = true }
+            guard !reduceMotion else { return }
+            withAnimation(Motion.idleLoop) { bob = true }
             scheduleBlink()
         }
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("Atlas")
     }
 
@@ -99,9 +102,9 @@ struct AtlasView: View {
 
     private func scheduleBlink() {
         DispatchQueue.main.asyncAfter(deadline: .now() + Double.random(in: 2.5...5)) {
-            withAnimation(.easeInOut(duration: 0.08)) { blink = true }
+            withAnimation(.easeInOut(duration: Motion.instant)) { blink = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.14) {
-                withAnimation(.easeInOut(duration: 0.08)) { blink = false }
+                withAnimation(.easeInOut(duration: Motion.instant)) { blink = false }
                 scheduleBlink()
             }
         }
@@ -144,25 +147,25 @@ struct HalfCircle: Shape {
 struct AtlasBubble: View {
     var line: AtlasLine
     var size: CGFloat = 56
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 10) {
+        HStack(alignment: .bottom, spacing: Space.s) {
             AtlasView(mood: line.mood, size: size)
+                .accessibilityHidden(true)
             Text(line.text)
-                .font(.system(size: 15, weight: .medium, design: .rounded))
+                .font(Typo.callout)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 11)
-                .background(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Theme.surfaceRaised)
-                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
-                )
+                .padding(.horizontal, Space.l)
+                .padding(.vertical, Space.m)
+                .cardSurface(radius: Radius.card, fill: Theme.surfaceRaised)
                 .id(line.text)
-                .transition(.scale(scale: 0.9, anchor: .bottomLeading).combined(with: .opacity))
+                .transition(.motion(.scale(scale: 0.9, anchor: .bottomLeading).combined(with: .opacity), reduce: reduceMotion))
             Spacer(minLength: 0)
         }
-        .animation(.spring(response: 0.35, dampingFraction: 0.75), value: line.text)
+        .motion(Motion.bouncy, value: line.text)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Atlas says: \(line.text)")
     }
 }

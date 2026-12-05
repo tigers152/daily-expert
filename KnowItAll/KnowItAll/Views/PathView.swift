@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PathView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var activeLesson: ActiveLesson?
     @State private var greeting: AtlasLine?
     @State private var showFocus = false
@@ -9,7 +10,7 @@ struct PathView: View {
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
-                VStack(spacing: 22) {
+                VStack(spacing: Space.xxl) {
                     StatsHeader()
                     if let greeting { AtlasBubble(line: greeting) }
                     DailyGoalCard(onStart: startNext)
@@ -18,7 +19,7 @@ struct PathView: View {
                             model.closeBridge()
                             open(active.target)
                         } onDismiss: {
-                            withAnimation { model.closeBridge() }
+                            withMotion(Motion.snappy, reduce: reduceMotion) { model.closeBridge() }
                         }
                     }
 
@@ -46,9 +47,9 @@ struct PathView: View {
                     }
                     ComingSoonCard()
                 }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 40)
-                .frame(maxWidth: 560)
+                .padding(.horizontal, Space.page)
+                .padding(.bottom, Space.huge)
+                .frame(maxWidth: Space.column)
                 .frame(maxWidth: .infinity)
             }
             .background(Theme.background.ignoresSafeArea())
@@ -57,7 +58,11 @@ struct PathView: View {
                 greeting = model.greeting()
                 if let next = model.nextLesson {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                        withAnimation(.easeInOut) { proxy.scrollTo(next.id, anchor: .center) }
+                        if reduceMotion {
+                            proxy.scrollTo(next.id, anchor: .center)
+                        } else {
+                            withAnimation(Motion.scroll) { proxy.scrollTo(next.id, anchor: .center) }
+                        }
                     }
                 }
             }
@@ -70,7 +75,7 @@ struct PathView: View {
         #else
         .sheet(item: $activeLesson) { active in
             LessonView(lesson: active.lesson, review: active.review, checkpoint: active.checkpoint, reviewScope: active.reviewScope)
-                .frame(minWidth: 560, minHeight: 720)
+                .frame(minWidth: Space.column, minHeight: 720)
         }
         #endif
     }
@@ -104,27 +109,22 @@ struct BridgeCard: View {
     var onDismiss: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("ACROSS THE MAP")
-                .font(.system(size: 11, weight: .black, design: .rounded)).tracking(1.2)
-                .foregroundStyle(Theme.sky)
+        VStack(alignment: .leading, spacing: Space.m) {
+            Text("Across the map").eyebrow(Theme.skyText)
             AtlasBubble(line: AtlasLine(text: bridge.line, mood: .teasing), size: 44)
-            HStack(spacing: 10) {
+            HStack(spacing: Space.s) {
                 Button(action: onOpen) {
                     Label(territoryName.isEmpty ? target.title : "\(territoryName): \(target.title)", systemImage: target.icon)
                         .lineLimit(2)
                 }
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.sky, shadow: Theme.tealDeep))
+                .buttonStyle(ChunkyButtonStyle.sky)
                 .accessibilityHint("Opens a lesson in another territory")
                 Button("Not now", action: onDismiss)
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
-                    .foregroundStyle(Theme.inkSoft)
-                    .buttonStyle(.plain)
+                    .buttonStyle(QuietButtonStyle())
             }
         }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 18).fill(Theme.surface))
-        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Theme.sky.opacity(0.5), lineWidth: 2))
+        .padding(Space.l)
+        .cardSurface(radius: Radius.panel, border: Theme.sky.opacity(0.5), lineWidth: Stroke.regular)
     }
 }
 
@@ -136,23 +136,20 @@ struct DueSkillsCard: View {
 
     var body: some View {
         Button(action: onStart) {
-            HStack(spacing: 12) {
-                Image(systemName: "clock.badge.checkmark")
-                    .font(.system(size: 20, weight: .bold)).foregroundStyle(.white)
-                    .frame(width: 44, height: 44)
-                    .background(Circle().fill(Theme.gold))
-                VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: Space.m) {
+                IconBadge(symbol: "clock.badge.checkmark", fill: Theme.gold, foreground: Theme.onGold)
+                VStack(alignment: .leading, spacing: Space.xxs) {
                     Text(due.dueCount == 1 ? "1 skill due" : "\(due.dueCount) skills due")
-                        .font(.display(16, weight: .heavy)).foregroundStyle(Theme.ink)
+                        .font(Typo.headline).foregroundStyle(Theme.ink)
                     Text("Three quick questions, due skills first")
-                        .font(.system(size: 13, weight: .medium, design: .rounded)).foregroundStyle(Theme.inkSoft)
+                        .font(Typo.footnote).foregroundStyle(Theme.inkSoft)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.inkSoft)
+                Image(systemName: "chevron.right").font(Typo.iconS).foregroundStyle(Theme.inkSoft)
+                    .accessibilityHidden(true)
             }
-            .padding(12)
-            .background(RoundedRectangle(cornerRadius: 16).fill(Theme.surface))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.gold.opacity(0.6), lineWidth: 2))
+            .padding(Space.m)
+            .cardSurface(radius: Radius.card, border: Theme.gold.opacity(0.6), lineWidth: Stroke.regular)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -172,26 +169,25 @@ struct CheckpointNode: View {
         let unlocked = model.isUnlocked(checkpoint)
         let cleared = model.isCleared(checkpoint)
         Button(action: onOpen) {
-            HStack(spacing: 14) {
-                Image(systemName: cleared ? "flag.checkered" : (unlocked ? checkpoint.lesson.icon : "lock.fill"))
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 54, height: 54)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(cleared ? Theme.gold : (unlocked ? Theme.sky : Theme.locked)))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(cleared ? checkpoint.meta.landmark.uppercased() : "CHECKPOINT")
-                        .font(.system(size: 11, weight: .black, design: .rounded)).tracking(1.2)
-                        .foregroundStyle(cleared ? Theme.goldDeep : Theme.sky)
-                    Text(checkpoint.meta.title).font(.display(17, weight: .heavy)).foregroundStyle(Theme.ink)
+            HStack(spacing: Space.l) {
+                IconBadge(symbol: cleared ? "flag.checkered" : (unlocked ? checkpoint.lesson.icon : "lock.fill"),
+                          fill: cleared ? Theme.gold : (unlocked ? Theme.sky : Theme.locked),
+                          foreground: cleared ? Theme.onGold : (unlocked ? Theme.onSky : Theme.inkSoft),
+                          size: 54, font: Typo.iconL, shape: .rounded)
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    Text(cleared ? checkpoint.meta.landmark : "Checkpoint")
+                        .eyebrow(cleared ? Theme.goldText : Theme.skyText)
+                    Text(checkpoint.meta.title).font(Typo.headline).foregroundStyle(Theme.ink)
                     Text(unlocked ? "Three decisions. Get two right on the first try. Fix any misses." : "Finish this unit to open it")
-                        .font(.system(size: 13, weight: .medium, design: .rounded)).foregroundStyle(Theme.inkSoft)
+                        .font(Typo.footnote).foregroundStyle(Theme.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
             }
-            .padding(14)
-            .background(RoundedRectangle(cornerRadius: 18).fill(Theme.surface))
-            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(cleared ? Theme.gold : Theme.line, style: StrokeStyle(lineWidth: 2, dash: unlocked ? [] : [6, 5])))
+            .padding(Space.l)
+            .background(RoundedRectangle(cornerRadius: Radius.panel, style: .continuous).fill(Theme.surface))
+            .overlay(RoundedRectangle(cornerRadius: Radius.panel, style: .continuous)
+                .strokeBorder(cleared ? Theme.gold : Theme.line, style: StrokeStyle(lineWidth: Stroke.regular, dash: unlocked ? [] : [6, 5])))
         }
         .buttonStyle(.plain)
         .disabled(!unlocked)
@@ -209,7 +205,7 @@ struct StatsHeader: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Space.s) {
             StatPill(symbol: "flame.fill", value: "\(model.displayStreak)",
                      color: model.goalMetToday ? Theme.coral : Theme.inkSoft, label: "Day streak")
             StatPill(symbol: "shield.lefthalf.filled", value: "\(model.state.shields)",
@@ -219,14 +215,14 @@ struct StatsHeader: View {
             if let t = model.territories.first {
                 let rank = model.rank(t)
                 Image(systemName: rank.symbol)
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(Theme.teal)
-                    .padding(9)
-                    .background(Circle().fill(Theme.teal.opacity(0.15)))
+                    .font(Typo.iconS)
+                    .foregroundStyle(Theme.tealText)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(Theme.tealWash))
                     .accessibilityLabel("Rank \(rank.title)")
             }
         }
-        .padding(.top, 8)
+        .padding(.top, Space.s)
     }
 }
 
@@ -237,14 +233,14 @@ struct StatPill: View {
     var label: String
 
     var body: some View {
-        HStack(spacing: 5) {
-            Image(systemName: symbol).font(.system(size: 15, weight: .bold)).foregroundStyle(color)
-            Text(value).font(.display(16, weight: .heavy)).foregroundStyle(Theme.ink)
+        HStack(spacing: Space.xs) {
+            Image(systemName: symbol).font(Typo.iconS).foregroundStyle(color)
+            Text(value).font(Typo.statSmall).foregroundStyle(Theme.ink)
                 .contentTransition(.numericText())
         }
-        .padding(.horizontal, 11)
-        .padding(.vertical, 7)
-        .background(Capsule().fill(Theme.surface).overlay(Capsule().stroke(Theme.line, lineWidth: 1.5)))
+        .padding(.horizontal, Space.m)
+        .padding(.vertical, Space.s)
+        .background(Capsule().fill(Theme.surface).overlay(Capsule().strokeBorder(Theme.line, lineWidth: Stroke.hairline)))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(label) \(value)")
     }
@@ -258,7 +254,7 @@ struct DailyGoalCard: View {
 
     var body: some View {
         Panel {
-            HStack(spacing: 16) {
+            HStack(spacing: Space.l) {
                 ZStack {
                     Circle().stroke(Theme.line, lineWidth: 7)
                     Circle()
@@ -266,22 +262,24 @@ struct DailyGoalCard: View {
                         .stroke(Theme.gold, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     Image(systemName: model.goalMetToday ? "checkmark" : "target")
-                        .font(.system(size: 18, weight: .black))
+                        .font(Typo.iconM)
                         .foregroundStyle(model.goalMetToday ? Theme.gold : Theme.inkSoft)
                 }
                 .frame(width: 54, height: 54)
+                .accessibilityHidden(true)
 
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: Space.xs) {
                     Text(model.goalMetToday ? "Goal done. Keep exploring?" : "Today's goal: 1 lesson")
-                        .font(.display(17)).foregroundStyle(Theme.ink)
-                    Text(subtitle).font(.system(size: 13, weight: .medium, design: .rounded)).foregroundStyle(Theme.inkSoft)
+                        .font(Typo.headline).foregroundStyle(Theme.ink)
+                    Text(subtitle).font(Typo.footnote).foregroundStyle(Theme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
             }
             if model.nextLesson != nil {
                 Button(model.goalMetToday ? "Keep going" : "Start", action: onStart)
-                    .buttonStyle(ChunkyButtonStyle())
-                    .padding(.top, 12)
+                    .buttonStyle(ChunkyButtonStyle.gold)
+                    .padding(.top, Space.m)
             }
         }
     }
@@ -306,36 +304,35 @@ struct TerritoryHeader: View {
     var body: some View {
         let rank = model.rank(territory)
         let score = model.rankScore(territory)
-        HStack(spacing: 12) {
-            Image(systemName: territory.icon)
-                .font(.system(size: 20, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: 42, height: 42)
-                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.teal))
-            VStack(alignment: .leading, spacing: 4) {
-                Text(territory.name).font(.display(20)).foregroundStyle(Theme.ink)
-                HStack(spacing: 6) {
-                    Text(rank.title).font(.system(size: 12, weight: .heavy, design: .rounded)).foregroundStyle(Theme.teal)
+        HStack(spacing: Space.m) {
+            IconBadge(symbol: territory.icon, fill: Theme.teal, foreground: Theme.onTeal, size: 42, shape: .rounded)
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text(territory.name).font(Typo.title3).foregroundStyle(Theme.ink)
+                HStack(spacing: Space.s) {
+                    Text(rank.title).font(Typo.caption).foregroundStyle(Theme.tealText)
                     if let next = rank.next {
                         ProgressView(value: min(1, max(0, (score - rank.threshold) / (next.threshold - rank.threshold))))
                             .tint(Theme.teal)
                             .frame(width: 70)
-                        Text(next.title).font(.system(size: 12, weight: .medium, design: .rounded)).foregroundStyle(Theme.inkSoft)
+                            .accessibilityHidden(true)
+                        Text(next.title).font(Typo.caption).foregroundStyle(Theme.inkSoft)
                     }
                 }
             }
             Spacer()
             Button { showFocus = true } label: {
                 Label(model.focusTerritoryID == nil ? "Focus" : "Focused", systemImage: "scope")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .padding(.horizontal, 10).padding(.vertical, 6)
-                    .background(Capsule().fill(model.focusTerritoryID == nil ? Theme.surface : Theme.gold.opacity(0.2)))
-                    .overlay(Capsule().stroke(Theme.line, lineWidth: 1.5))
+                    .font(Typo.footnoteBold)
+                    .padding(.horizontal, Space.m).padding(.vertical, Space.s)
+                    .background(Capsule().fill(model.focusTerritoryID == nil ? Theme.surface : Theme.goldWash))
+                    .overlay(Capsule().strokeBorder(Theme.line, lineWidth: Stroke.hairline))
+                    .frame(minHeight: Hit.min)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(Theme.ink)
         }
-        .padding(.top, 8)
+        .padding(.top, Space.s)
     }
 }
 
@@ -344,20 +341,22 @@ struct UnitBanner: View {
     var complete: Bool
 
     var body: some View {
+        let fg = complete ? Theme.onGold : Theme.onTeal
         HStack {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(unit.title).font(.display(18, weight: .heavy)).foregroundStyle(.white)
-                Text(unit.blurb).font(.system(size: 13, weight: .medium, design: .rounded)).foregroundStyle(.white.opacity(0.85))
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text(unit.title).font(Typo.headline).foregroundStyle(fg)
+                Text(unit.blurb).font(Typo.footnote).foregroundStyle(fg.opacity(0.85))
             }
             Spacer()
             Image(systemName: complete ? "checkmark.seal.fill" : "map")
-                .font(.system(size: 22, weight: .bold)).foregroundStyle(.white.opacity(0.9))
+                .font(Typo.iconL).foregroundStyle(fg.opacity(0.9))
+                .accessibilityHidden(true)
         }
-        .padding(16)
+        .padding(Space.l)
         .background(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
+            RoundedRectangle(cornerRadius: Radius.panel, style: .continuous)
                 .fill(complete ? Theme.gold : Theme.teal)
-                .shadow(color: complete ? Theme.goldDeep : Theme.tealDeep, radius: 0, y: 4)
+                .ledge(complete ? Theme.goldDeep : Theme.tealDeep)
         )
     }
 }
@@ -370,7 +369,7 @@ struct WindingPath: View {
     var onTap: (Lesson) -> Void
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: Space.l) {
             ForEach(Array(unit.lessons.enumerated()), id: \.element.id) { i, lesson in
                 let state = model.nodeState(lesson, in: territory)
                 let isNext = model.nextLesson == lesson
@@ -381,7 +380,7 @@ struct WindingPath: View {
                 .id(lesson.id)
             }
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, Space.s)
     }
 }
 
@@ -390,6 +389,7 @@ struct NodeButton: View {
     var state: NodeState
     var isNext: Bool
     var action: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pulse = false
     @State private var tapCount = 0
 
@@ -408,8 +408,17 @@ struct NodeButton: View {
         case .done: Theme.goldDeep
         case .current: Theme.tealDeep
         case .faded: Theme.goldDeep.opacity(0.5)
-        case .scouted: Theme.sky.opacity(0.6)
+        case .scouted: Theme.skyDeep
         case .locked: Theme.line
+        }
+    }
+
+    private var foreground: Color {
+        switch state {
+        case .done, .faded: Theme.onGold
+        case .current: Theme.onTeal
+        case .scouted: Theme.onSky
+        case .locked: Theme.inkSoft
         }
     }
 
@@ -423,14 +432,14 @@ struct NodeButton: View {
     }
 
     var body: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: Space.s) {
             if isNext {
-                Text(state == .faded ? "REVIEW" : "START")
-                    .font(.system(size: 12, weight: .black, design: .rounded))
-                    .foregroundStyle(Theme.teal)
-                    .padding(.horizontal, 10).padding(.vertical, 5)
-                    .background(Capsule().fill(Theme.surfaceRaised).overlay(Capsule().stroke(Theme.line, lineWidth: 1.5)))
+                Text(state == .faded ? "Review" : "Start")
+                    .eyebrow(Theme.tealText)
+                    .padding(.horizontal, Space.m).padding(.vertical, Space.xs)
+                    .background(Capsule().fill(Theme.surfaceRaised).overlay(Capsule().strokeBorder(Theme.line, lineWidth: Stroke.hairline)))
                     .offset(y: pulse ? -3 : 3)
+                    .accessibilityHidden(true)
             }
             Button {
                 tapCount += 1
@@ -445,21 +454,21 @@ struct NodeButton: View {
                     Circle()
                         .fill(fill)
                         .frame(width: 72, height: 72)
-                        .shadow(color: shadow, radius: 0, y: 6)
+                        .ledge(shadow, depth: Depth.node)
                     Image(systemName: symbol)
-                        .font(.system(size: 26, weight: .bold))
-                        .foregroundStyle(state == .locked ? Theme.inkSoft : .white)
+                        .font(Typo.iconL)
+                        .foregroundStyle(foreground)
                 }
             }
             .buttonStyle(NodePressStyle())
-            .sensoryFeedback(.impact(weight: .medium), trigger: tapCount)
+            .sensoryFeedback(Haptic.tap, trigger: tapCount)
             Text(state == .locked ? "???" : lesson.title)
-                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .font(Typo.footnoteBold)
                 .foregroundStyle(state == .locked ? Theme.inkSoft : Theme.ink)
         }
         .onAppear {
-            guard isNext else { return }
-            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { pulse = true }
+            guard isNext, !reduceMotion else { return }
+            withAnimation(Motion.pulseLoop) { pulse = true }
         }
         .accessibilityLabel(state == .locked ? "Locked lesson" : lesson.title)
     }
@@ -468,23 +477,26 @@ struct NodeButton: View {
 struct NodePressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .offset(y: configuration.isPressed ? 5 : 0)
-            .animation(.spring(response: 0.18, dampingFraction: 0.6), value: configuration.isPressed)
+            .offset(y: configuration.isPressed ? Depth.node - 1 : 0)
+            .motion(Motion.press, value: configuration.isPressed)
     }
 }
 
 struct ComingSoonCard: View {
     var body: some View {
         Panel {
-            HStack(spacing: 14) {
-                Image(systemName: "cloud.fog.fill").font(.system(size: 26)).foregroundStyle(Theme.inkSoft)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Beyond the fog").font(.display(16)).foregroundStyle(Theme.ink)
+            HStack(spacing: Space.l) {
+                Image(systemName: "cloud.fog.fill").font(Typo.iconL).foregroundStyle(Theme.inkSoft)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Space.xs) {
+                    Text("Beyond the fog").font(Typo.headline).foregroundStyle(Theme.ink)
                     Text("Atlas and ChatGPT are charting more every week: 145 lessons are mapped across all three territories.")
-                        .font(.system(size: 13, weight: .medium, design: .rounded)).foregroundStyle(Theme.inkSoft)
+                        .font(Typo.footnote).foregroundStyle(Theme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -493,7 +505,7 @@ struct FocusSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Space.l) {
             AtlasBubble(line: AtlasLine(text: "Lock onto one territory and I'll keep every lesson there until you say stop.", mood: .thinking))
             ForEach(model.territories) { t in
                 Button {
@@ -501,22 +513,28 @@ struct FocusSheet: View {
                     dismiss()
                 } label: {
                     HStack {
-                        Image(systemName: t.icon)
-                        Text(t.name).font(.display(17))
+                        Image(systemName: t.icon).accessibilityHidden(true)
+                        Text(t.name).font(Typo.headline)
                         Spacer()
-                        if model.focusTerritoryID == t.id { Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.teal) }
+                        if model.focusTerritoryID == t.id {
+                            Image(systemName: "checkmark.circle.fill").foregroundStyle(Theme.teal)
+                                .accessibilityHidden(true)
+                        }
                     }
-                    .padding(14)
-                    .background(RoundedRectangle(cornerRadius: 14).fill(Theme.surface))
+                    .padding(Space.l)
+                    .frame(minHeight: Hit.min)
+                    .background(RoundedRectangle(cornerRadius: Radius.card, style: .continuous).fill(Theme.surface))
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(model.focusTerritoryID == t.id ? .isSelected : [])
             }
             Button("Blended path") { model.focusTerritoryID = nil; dismiss() }
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.teal, shadow: Theme.tealDeep))
+                .buttonStyle(ChunkyButtonStyle.teal)
             Spacer()
         }
-        .padding(20)
+        .padding(Space.xl)
         .background(Theme.background.ignoresSafeArea())
         .presentationDetents([.medium])
     }
@@ -531,12 +549,10 @@ struct CampaignStrip: View {
     var onOpen: (Lesson) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("STORY CAMPAIGNS")
-                .font(.system(size: 12, weight: .black, design: .rounded)).tracking(1.2)
-                .foregroundStyle(Theme.inkSoft)
+        VStack(alignment: .leading, spacing: Space.s) {
+            Text("Story campaigns").eyebrow()
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
+                HStack(spacing: Space.m) {
                     ForEach(campaigns) { c in
                         CampaignCard(campaign: c, onOpen: onOpen)
                     }
@@ -558,13 +574,13 @@ struct CampaignCard: View {
         Button {
             if let next { onOpen(next) }
         } label: {
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Space.s) {
                 Text(campaign.title)
-                    .font(.display(15, weight: .heavy))
+                    .font(Typo.headline)
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: 4) {
+                HStack(spacing: Space.xs) {
                     ForEach(campaign.lessons, id: \.self) { id in
                         let lesson = model.lesson(id: id)
                         Circle()
@@ -573,17 +589,19 @@ struct CampaignCard: View {
                             .frame(width: 10, height: 10)
                     }
                 }
+                .accessibilityHidden(true)
                 Text(next.map { "Next: \($0.title)" } ?? (done == installed.count && installed.count < campaign.lessons.count ? "More stops coming soon" : "Complete"))
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .font(Typo.caption)
                     .foregroundStyle(Theme.inkSoft)
                     .lineLimit(2)
             }
-            .padding(14)
+            .padding(Space.l)
             .frame(width: 210, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surface)
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1.5)))
+            .cardSurface()
         }
         .buttonStyle(.plain)
         .disabled(next == nil)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue("\(done) of \(campaign.lessons.count) stops done")
     }
 }

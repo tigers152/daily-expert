@@ -1,0 +1,234 @@
+# Know-It-All design system
+
+This is the source of truth for how Know-It-All looks, moves and feels. `KnowItAll/Views/Theme.swift` implements it. When a value changes, change it here first, then in Theme.swift, and never hardcode a size, color, radius, spring or haptic in a view.
+
+The bar: Duolingo polish with Candy Crush pull. Every tap should feel physical, every right answer should feel earned, and every reward should land on its own beat. The app exists to replace a scroll, so it has to be more satisfying than one in under three minutes.
+
+## Principles
+
+1. **Physical.** Pressable things sit on a hard ledge and drop when pressed. Nothing important is flat.
+2. **One beat at a time.** Rewards arrive in sequence, each with its own motion and haptic. Never dump five things at once.
+3. **Atlas is the voice.** Feedback, encouragement and teasing come from Atlas in a speech bubble, not from system alerts.
+4. **Color means something.** Gold is progress and reward. Teal is right and "go". Coral is wrong and streak heat. Sky is elsewhere: scouted, bridged, checkpoint. Don't use an accent for decoration only.
+5. **Calm when asked.** Reduce Motion turns every movement into a crossfade and stops every loop. Nothing is lost, only the movement.
+
+## Color
+
+All colors are dynamic and resolve per appearance. Hex values are sRGB.
+
+### Surfaces and ink
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `background` | `#F6F1E6` | `#10151E` | Screen background (parchment / night chart) |
+| `surface` | `#FFFDF8` | `#1A2130` | Cards, panels, option tiles |
+| `surfaceRaised` | `#FFFFFF` | `#232C3E` | Speech bubbles, floating labels |
+| `line` | `#E4DCCB` | `#2E3850` | Hairlines, idle borders, idle ledges |
+| `fog` | `#D9D2C3` | `#252D3D` | Unexplored map tiles |
+| `locked` | `#CFC7B6` | `#343E55` | Locked nodes, disabled buttons |
+| `ink` | `#1E2A3B` | `#EDE6D6` | Primary text |
+| `inkSoft` | `#556072` | `#A3AAB8` | Secondary text, idle icons |
+
+`inkSoft` moved from `#5C6778` to `#556072` in light mode so it clears 4.5:1 on every light surface, including `locked`.
+
+### Accents
+
+| Token | Light | Dark | Deep (ledge) light / dark |
+|---|---|---|---|
+| `gold` | `#D99A1E` | `#F2B441` | `#A8730C` / `#C48A1F` |
+| `teal` | `#1F9E89` | `#3CC7AE` | `#157565` / `#22927F` |
+| `coral` | `#E0594B` | `#F07A6C` | `#AE3E33` / `#BF5549` |
+| `sky` | `#3A7BD5` | `#6EA4F0` | `#2A5DA8` / `#4A82D0` |
+
+Accent fills are for shapes. They are not safe for small text, so text has its own tokens.
+
+### Accent text (4.5:1 or better on `background` and `surface`)
+
+| Token | Light | Dark |
+|---|---|---|
+| `goldText` | `#8F620A` | `#F2B441` |
+| `tealText` | `#157565` | `#3CC7AE` |
+| `coralText` | `#AE3E33` | `#F07A6C` |
+| `skyText` | `#2F6BC4` | `#6EA4F0` |
+
+### Content on an accent fill
+
+White on light gold is 2.4:1 and white on dark-mode teal is 2.1:1, both failures. So content on a fill uses:
+
+| Token | Light | Dark | Contrast on its fill |
+|---|---|---|---|
+| `onGold` | `#3B2A06` | `#2A1E05` | 5.6:1 / 7.5:1 |
+| `onTeal` | white | `#0B1A17` | 3.3:1 (large bold only) / 8.7:1 |
+| `onCoral` | white | `#1F0B08` | 3.7:1 (large bold only) / 6.7:1 |
+| `onSky` | white | `#0B1424` | 4.2:1 / 7.2:1 |
+
+Light-mode white on teal and coral only passes as large text (17 pt heavy and up) or as a symbol. Keep text on those fills at `button` size or bigger.
+
+### Washes
+
+`goldWash`, `tealWash`, `coralWash` at 14% and `skyWash` at 13% of the accent. Use them behind selected, correct and wrong states, and always pair them with a full-strength border so the state never depends on the tint alone.
+
+## Type
+
+All type is SF Rounded except stories, which use New York (system serif) for the "field journal" voice. On iOS each token rides a system text style, so it scales with Dynamic Type. macOS has no Dynamic Type and smaller text styles, so there each token is fixed at its iOS default size.
+
+| Token | Text style | Size at default | Weight | Use |
+|---|---|---|---|---|
+| `hero` | largeTitle | 34 | heavy | Results headline |
+| `title` | title | 28 | heavy | Screen titles, lesson hook title |
+| `title2` | title2 | 22 | heavy | Question prompts, sheet titles |
+| `title3` | title3 | 20 | bold | Territory names |
+| `headline` | headline | 17 | heavy | Card titles, unit banners |
+| `button` | headline | 17 | heavy, uppercase, +0.6 tracking | Chunky buttons |
+| `option` | body | 17 | semibold | Answer options |
+| `body` | body | 17 | medium | Feedback explanations |
+| `callout` | callout | 16 | medium | Atlas speech |
+| `subhead` | subheadline | 15 | semibold | Match tiles, chips, quiet buttons |
+| `footnote` | footnote | 13 | medium | Subtitles, helper text |
+| `footnoteBold` | footnote | 13 | bold | Node labels |
+| `caption` | caption | 12 | semibold | Legends, small meta |
+| `eyebrow` | caption | 12 | black, uppercase, +1.2 tracking | Section and card labels |
+| `micro` | caption2 | 11 | heavy | Map region labels |
+| `story` | title3 serif | 20 | regular | Concept card body |
+| `storyLarge` | title2 serif | 22 | regular | True or false statement |
+| `storySmall` | callout serif | 16 | regular | Lore, outro, go deeper |
+| `stat` | title2 | 22 | heavy, tabular digits | Result tiles, stat cards |
+| `statSmall` | headline | 16 | heavy, tabular digits | Header pills, combo |
+| `statHero` | largeTitle | 44 | heavy, tabular digits | XP count-up |
+
+Symbol sizes: `iconS` 15, `iconM` 20, `iconL` 26, `iconXL` 44, all bold and scaling with their text style.
+
+Rules: write eyebrow strings in sentence case and let `.eyebrow()` uppercase them, so VoiceOver reads words, not letters. Numbers that change use `.contentTransition(.numericText())`.
+
+## Spacing
+
+4 point grid.
+
+| Token | Points |
+|---|---|
+| `xxs` | 2 |
+| `xs` | 4 |
+| `s` | 8 |
+| `m` | 12 |
+| `l` | 16 |
+| `xl` | 20 |
+| `xxl` | 24 |
+| `xxxl` | 32 |
+| `huge` | 48 |
+
+Page margin is `page` (16). Reading columns cap at `column` (560) for the path and lesson and `columnWide` (620) for the map and Field Book, centered on iPad and Mac. Card insets are `l` (16) for panels and `m` (12) for compact rows. Stacks of cards use `m` (12) between siblings and `xxl` (24) between sections.
+
+## Corner radii
+
+All rounded rectangles use the continuous (squircle) style.
+
+| Token | Points | Use |
+|---|---|---|
+| `hair` | 4 | Activity grid cells |
+| `chip` | 8 | Option number badges |
+| `control` | 12 | Order chips, square icon badges |
+| `card` | 16 | Buttons, option tiles, compact cards |
+| `panel` | 20 | Panels, unit banners, bridge and checkpoint cards |
+| `sheet` | 28 | Reward reveal cards |
+
+## Strokes
+
+`hairline` 1.5 for card borders, `regular` 2 for interactive borders (option tiles, selected states), `bold` 3 for the current node ring and emphasis.
+
+## Depth and shadow
+
+Know-It-All has two kinds of shadow, never mixed on one element.
+
+**Ledge.** A hard, zero-blur shadow straight down in the element's deep color. It reads as a physical button. When pressed, the shadow goes to zero and the element drops by the same amount.
+
+| Token | Points | Use |
+|---|---|---|
+| `Depth.tile` | 3 | Option tiles, order chips, true or false |
+| `Depth.button` | 4 | Chunky buttons, unit banners |
+| `Depth.node` | 6 | Path nodes, hook icon |
+
+**Float.** `floatShadow()`: black at 12%, 12 blur, 6 down. Only for things that hover over content: Atlas speech bubbles on results, reward reveals, toasts.
+
+## Motion
+
+Durations in seconds and springs as `response / damping`.
+
+| Token | Value | Use |
+|---|---|---|
+| `instant` | 0.08 | Blink, tick |
+| `quick` | 0.18 | Color swaps, small fades |
+| `standard` | 0.3 | Most state changes |
+| `slow` | 0.6 | Map relight, fills |
+| `reveal` | 0.9 | Reward card flip |
+| `press` | spring 0.2 / 0.6 | Button and node press |
+| `snappy` | spring 0.3 / 0.82 | Selection, toggles |
+| `bouncy` | spring 0.45 / 0.62 | Badges, pops, Atlas reactions |
+| `gentle` | spring 0.5 / 0.86 | Card and screen changes |
+| `celebrate` | spring 0.6 / 0.55 | Reward reveals |
+| `fade` | easeInOut 0.2 | The Reduce Motion substitute |
+| `scroll` | easeInOut 0.5 | Programmatic scroll to the current node |
+| `relight` | easeInOut 0.6 | Map tile color change |
+| `idleLoop` | easeInOut 1.6, autoreverse | Atlas bob |
+| `pulseLoop` | easeInOut 0.9, autoreverse | Current node pulse |
+
+Choreography:
+
+- **Lesson card change:** current card leaves to the leading edge, next enters from the trailing edge, `gentle`.
+- **Answer feedback:** feedback bar rises from the bottom, `snappy`. Correct pops the checkmark with `bouncy`. Wrong shakes the chosen tile 3 times over 0.3 s.
+- **Results:** headline and confetti at 0, stat tiles at 0.35 s, XP count-up over about 0.8 s, then each reward row 0.35 s apart, then Atlas, then the button. Artifacts flip in over `reveal`.
+- **Map relight:** tiles fade from fog to color with `relight`, staggered 40 ms per tile within a region.
+
+### Reduce Motion
+
+When `accessibilityReduceMotion` is on:
+
+- `withMotion`, `.motion(_:value:)` and `AnyTransition.motion` swap every movement for `fade`. Use them instead of the raw SwiftUI calls.
+- Loops (`idleLoop`, `pulseLoop`, confetti, sparkle) never start.
+- Count-ups jump to the final value. Reward rows still appear in order, as fades, so the sequence keeps its meaning.
+- Shakes and bounces become a color change only.
+- Programmatic scrolling jumps without animating.
+
+## Haptics
+
+iPhone only. macOS ignores these, which is fine. Every haptic comes from `Haptic` in Theme.swift.
+
+| Event | Token | Feedback |
+|---|---|---|
+| Tap a path node, open a card | `tap` | impact, medium |
+| Choose an option, place an order chip, select a match tile | `select` | selection |
+| Correct answer, match pair found | `correct` | success |
+| Wrong answer, match miss | `wrong` | error |
+| Combo multiplier steps up (3, 6, 10) | `milestone` | impact, heavy |
+| Each reward row lands | `reveal` | impact, light |
+| XP count-up finishes | `tick` | increase |
+| Artifact found, landmark charted, heavy day | `reward` | success |
+| Leave-lesson and reset confirmations | `warning` | warning |
+
+Never fire two haptics within 100 ms of each other. A reward row and an artifact reveal on the same beat use `reward` only.
+
+## Components
+
+| Component | Where | Notes |
+|---|---|---|
+| `ChunkyButtonStyle` | Primary actions | Presets `.gold`, `.teal`, `.coral`, `.sky`, `.quiet`. Uppercase `button` type, 44 pt minimum height, `Depth.button` ledge, disabled state uses `locked` fill |
+| `QuietButtonStyle` | Secondary text actions ("Not now") | `subhead`, `inkSoft`, 44 pt hit area |
+| `Panel` | Generic card | `surface`, `hairline` border, `panel` radius, `l` padding |
+| `cardSurface()` | Any custom card | Same chrome with overridable radius, fill and border |
+| `IconBadge` | Symbol on a colored disc or square | Hidden from VoiceOver; label the row instead |
+| `AtlasBubble` | Atlas plus speech | `callout` text on `surfaceRaised` |
+| `.eyebrow()` | Section labels | `eyebrow` type in `inkSoft` or an accent text token |
+
+## Accessibility
+
+- Minimum hit area 44 by 44 points (`Hit.min`) for everything tappable, including quiet buttons and icon-only buttons.
+- Every control has a VoiceOver label in plain words. Icon-only buttons get an explicit label. Decorative symbols are hidden.
+- Composite rows (reward rows, stat pills, nodes) combine into one element with a label, a value and, if tappable, a hint.
+- Dynamic Type is supported up to XXL (`.xxxLarge`) on every screen. Fixed-width layouts (stat pills, result tiles) switch to a vertical layout at accessibility sizes instead of truncating.
+- State never depends on color alone. Correct and wrong carry an icon and a word; map states carry a symbol.
+
+## Copy
+
+- No em dashes or en dashes anywhere a user can read, including accessibility labels. Use a period, a comma or a colon.
+- Direct, warm, slightly teasing. Atlas talks like a friend who has been there, not like a brochure.
+- Buttons are verbs: Start, Check, Continue, Relight it.
+- Sentence case everywhere; uppercase only through `.eyebrow()` and the button style.
