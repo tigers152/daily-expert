@@ -51,6 +51,11 @@ struct LessonView: View {
             }
             for slot in slots { model.markShown(slot.card) }
             session = s
+            #if DEBUG
+            if let correct = DebugLaunch.autoAnswer {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { DebugLaunch.drive(s, correct: correct) }
+            }
+            #endif
         }
         .confirmationDialog("Leave this lesson?", isPresented: $confirmQuit, titleVisibility: .visible) {
             Button("Leave", role: .destructive) { dismiss() }
