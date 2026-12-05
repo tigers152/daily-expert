@@ -68,6 +68,16 @@ Light-mode white on teal and coral only passes as large text (17 pt heavy and up
 
 `gloss` is white at 22%, the enamel highlight on nodes and badges.
 
+### Atlas
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `atlasInk` | `#1E2A3B` | `#1E2A3B` | Pupils, brows, mouth. Fixed: Atlas's face sits on gold in both modes, so it must not flip to light ink in dark mode |
+| `atlasEye` | `#FFFFFF` | `#FFFDF8` | Eye whites, eye shine, the lower half of the compass needle |
+| `atlasBlush` | `coral` at 45% | same | Cheeks on happy, proud, teasing and excited |
+
+`atlasInk` on `gold` is 5.9:1 in light mode and 7.9:1 in dark mode. The face sits in the upper body, clear of the `goldDeep` end of the gradient.
+
 `goldWash`, `tealWash`, `coralWash` at 14% and `skyWash` at 13% of the accent. Use them behind selected, correct and wrong states, and always pair them with a full-strength border so the state never depends on the tint alone.
 
 ## Type
@@ -172,6 +182,10 @@ Durations in seconds and springs as `response / damping`.
 | `relight` | easeInOut 0.6 | Map tile color change |
 | `spinLoop` | linear 24, repeating | Sunburst rays behind heroes and artifacts |
 | `idleLoop` | easeInOut 1.6, autoreverse | Atlas bob |
+| `breatheLoop` | easeInOut 2.2, autoreverse | Atlas breathing (2% vertical stretch) |
+| `needleWobblePeriod` | 2.6 s, clock-driven | Compass needle sway, ±10 degrees (±7 at twice the speed when excited) |
+| `needleSeekPeriod` | 3 s, clock-driven | Needle sweeps a full circle while Atlas is thinking |
+| `zDriftPeriod` | 2.4 s, clock-driven | Sleepy Zs rise and fade, a third of a period apart |
 | `pulseLoop` | easeInOut 0.9, autoreverse | Current node pulse |
 | `travelLoop` | easeInOut 1.4, repeating | Traveler dot on the bridge route |
 
@@ -257,6 +271,34 @@ The path is the home screen, so it has to feel alive without being busy.
 - Unit banners carry the unit number, a progress ring and three phases: upcoming (quiet), active (teal), complete (gold).
 - Checkpoints are hexagonal gates, echoing Atlas. Open gates breathe with a sky glow; cleared gates turn gold and show their landmark.
 - When the current node scrolls off screen, a round teal jump button appears bottom right and points toward it.
+
+## Atlas
+
+Atlas is drawn entirely in SwiftUI shapes in AtlasView.swift: no images, no assets. Every part is a fraction of `size` (the body width), so the character reads the same at 34 pt in the feedback bar and 92 pt on results. The frame is `size` wide and `1.3 × size` tall to fit the needle and the ground shadow.
+
+**Anatomy, back to front:** arms (goldDeep capsules, behind the body), feet, antenna stalk and compass needle (teal north half, white south half, goldDeep pivot), the hex body (gold to goldDeep gradient, two faint chart lines, a 5% goldDeep outline, a gloss highlight), brows, eyes, cheeks, mouth. A ground shadow stays put while Atlas bobs above it.
+
+| Mood | Eyes | Brows | Mouth | Arms | Needle |
+|---|---|---|---|---|---|
+| happy | Open, pupils low | Soft | Smile | Down and out | Sways |
+| proud | Closed arcs (^ ^) | Raised | Wide smile | Low on the hips | Sways |
+| thinking | Open, looking up and right | One raised | Small, off to one side | Right hand to chin | Sweeps a full circle |
+| teasing | Right eye winks | Crooked | Smirk | Right hand half raised | Sways |
+| excited | Big, extra shine | High | Open, coral tongue | Both up | Fast sway |
+| sleepy | Drooping lids | Low | Small "o" | Hanging | Droops 40 degrees, Zs drift |
+
+**Idle.** Bob (`idleLoop`), breathe (`breatheLoop`), needle sway, and a blink every 2.5 to 5 s at random, so a row of Atlases never blinks in sync. Mood changes animate with `bouncy`.
+
+**Reactions** (`AtlasReaction`, passed as `reaction:` and played on appear or on change):
+
+- **Cheer** (right answer): Atlas hops 16% of its size with a slight stretch (0.16 s), the needle spins a full turn (0.5 s), it lands with a springy squash at 0.3 s and settles with `bouncy`. It borrows the excited face for 0.9 s.
+- **Wince** (wrong answer): a 7% squash with `snappy`, two quick head shakes over 0.4 s, squeezed > < eyes, gritted teeth, and the needle knocked 28 degrees. Then back to its mood after 0.9 s.
+
+The feedback bar plays the reaction on Atlas's speech bubble, or on a small 34 pt Atlas beside the headline when there's no line.
+
+**Why the needle and Zs run off a clock.** A repeating SwiftUI animation stops the moment anything else animates the same value. The needle's angle changes with every mood and every cheer, so its sway and sweep come from a `TimelineView` instead, and the reaction offsets and squash sit on their own modifiers so they never cancel the bob or the breathing.
+
+**Reduce Motion.** No bob, breathing, sway, blink, hop or shake. The needle rests at its pose, the Zs sit still, and a reaction only crossfades the expression.
 
 ## Lesson
 

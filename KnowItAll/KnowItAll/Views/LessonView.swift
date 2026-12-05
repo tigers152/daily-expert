@@ -552,6 +552,11 @@ struct FeedbackBar: View {
                         .background(Capsule().fill(Theme.gold))
                         .transition(.motion(.scale(scale: 0.5).combined(with: .opacity), reduce: reduceMotion))
                 }
+                if line == nil {
+                    // No line to say: Atlas still reacts, small, beside the headline.
+                    AtlasView(mood: correct ? .excited : .thinking, size: 34, reaction: correct ? .cheer : .wince)
+                        .accessibilityHidden(true)
+                }
             }
             if let explain, !explain.isEmpty {
                 Text(explain)
@@ -559,7 +564,9 @@ struct FeedbackBar: View {
                     .foregroundStyle(Theme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            if let line { AtlasBubble(line: line, size: 44) }
+            if let line {
+                AtlasBubble(line: line, size: 44, reaction: correct ? .cheer : .wince)
+            }
             if !correct {
                 Label(session.isCheckpoint ? "Fix it now. It comes straight back." : "It comes back at the end of the lesson.",
                       systemImage: "arrow.uturn.backward")

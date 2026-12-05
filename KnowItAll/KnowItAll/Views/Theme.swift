@@ -47,6 +47,11 @@ enum Theme {
     static let onCoral = dynamic(light: 0xFFFFFF, dark: 0x1F0B08)
     static let onSky = dynamic(light: 0xFFFFFF, dark: 0x0B1424)
 
+    // Atlas: the character keeps dark features on a gold body in both modes
+    static let atlasInk = dynamic(light: 0x1E2A3B, dark: 0x1E2A3B)
+    static let atlasEye = dynamic(light: 0xFFFFFF, dark: 0xFFFDF8)
+    static let atlasBlush = coral.opacity(0.45)
+
     // Washes: tinted backgrounds for selected, correct and wrong states
     static let goldWash = gold.opacity(0.14)
     static let tealWash = teal.opacity(0.14)
@@ -261,6 +266,11 @@ enum Motion {
     static let pulseLoop = Animation.easeInOut(duration: 0.9).repeatForever(autoreverses: true)
     static let travelLoop = Animation.easeInOut(duration: 1.4).repeatForever(autoreverses: false)
     static let spinLoop = Animation.linear(duration: 24).repeatForever(autoreverses: false)
+    static let breatheLoop = Animation.easeInOut(duration: 2.2).repeatForever(autoreverses: true)
+    /// Clock-driven periods (seconds) for Atlas parts that must keep moving across mood changes.
+    static let needleWobblePeriod: Double = 2.6
+    static let needleSeekPeriod: Double = 3
+    static let zDriftPeriod: Double = 2.4
 
     /// The Reduce Motion substitute: movement becomes a short crossfade.
     static func pick(_ animation: Animation, reduce: Bool) -> Animation {
