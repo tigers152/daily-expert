@@ -2,9 +2,12 @@ import SwiftUI
 
 @main
 struct KnowItAllApp: App {
-    @State private var model = AppModel()
+    @State private var model: AppModel
 
     init() {
+        let model = AppModel()
+        DebugLaunch.seedIfAsked(model)  // debug screenshot launches only; a no-op otherwise
+        _model = State(initialValue: model)
         // Debug macOS CI only: runs even if no window ever appears, and logs what it finds.
         DebugLaunch.snapshotIfAsked()
     }

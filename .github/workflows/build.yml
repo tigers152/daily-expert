@@ -168,6 +168,13 @@ jobs:
           shoot "fieldbook-xxl" 5 -kiaSkipOnboarding -kiaScreen fieldbook
           shoot "results-xxl" 12 -kiaSkipOnboarding -kiaScreen results
           xcrun simctl ui "$UDID" content_size large
+          # A returning player: -kiaSeed finishes the first lessons and saves, so these go last.
+          shoot "path-progress" 6 -kiaSeed 6 -kiaScreen path
+          shoot "map-progress" 6 -kiaSeed 6 -kiaScreen map
+          shoot "fieldbook-progress" 6 -kiaSeed 6 -kiaScreen fieldbook
+          xcrun simctl ui "$UDID" appearance dark
+          shoot "map-progress-dark" 6 -kiaSeed 6 -kiaScreen map
+          xcrun simctl ui "$UDID" appearance light
           xcrun simctl shutdown "$UDID"
 
           # iPad

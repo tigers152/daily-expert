@@ -105,6 +105,20 @@ enum DebugLaunch {
     }
     #endif
 
+    /// `-kiaSeed N`: finish the first N lessons through the normal completion path, so CI can
+    /// screenshot a returning player (lit map, done nodes, a real Field Book). Only seeds an
+    /// empty save, so repeated launches don't stack. Debug only.
+    static func seedIfAsked(_ model: AppModel) {
+        #if DEBUG
+        guard let raw = value(after: "-kiaSeed"), let n = Int(raw), n > 0, model.state.lessons.isEmpty else { return }
+        for i in 0..<n {
+            guard let lesson = model.nextLesson else { break }
+            _ = model.complete(lesson: lesson, accuracy: i % 3 == 2 ? 0.75 : 1, xp: 30 + 2 * i,
+                               bestCombo: 4 + i, wasReview: false, receipt: "kia-seed-\(i)")
+        }
+        #endif
+    }
+
     /// Tab for RootView to start on: 0 path, 1 map, 2 field book.
     static var initialTab: Int {
         switch screen {
