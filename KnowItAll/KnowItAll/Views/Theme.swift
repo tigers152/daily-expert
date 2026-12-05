@@ -264,6 +264,10 @@ enum Motion {
     // Loops. Never start these when Reduce Motion is on.
     static let idleLoop = Animation.easeInOut(duration: 1.6).repeatForever(autoreverses: true)
     static let pulseLoop = Animation.easeInOut(duration: 0.9).repeatForever(autoreverses: true)
+    /// Fog wisps drifting over unexplored map tiles.
+    static let fogLoop = Animation.easeInOut(duration: 9).repeatForever(autoreverses: true)
+    /// Light sweeping across owned artifacts on the shelf.
+    static let sheenLoop = Animation.easeInOut(duration: 3.2).delay(1.4).repeatForever(autoreverses: false)
     static let travelLoop = Animation.easeInOut(duration: 1.4).repeatForever(autoreverses: false)
     static let spinLoop = Animation.linear(duration: 24).repeatForever(autoreverses: false)
     static let breatheLoop = Animation.easeInOut(duration: 2.2).repeatForever(autoreverses: true)
