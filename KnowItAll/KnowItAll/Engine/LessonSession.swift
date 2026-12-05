@@ -85,14 +85,17 @@ final class LessonSession {
         self.onAnswer = onAnswer
         self.combo = startingCombo
         var cards: [Card]
+        // Collected in locals and assigned after `queue`, since @Observable makes any touch of self illegal until every stored property is set.
+        var roleMap: [String: ReviewRole] = [:]
+        var checkpoint = false
         if let cp = checkpointCards {
             // KIA-023 checkpoint: authored order, three scored decisions, fix-until-correct.
             cards = cp
-            isCheckpoint = true
+            checkpoint = true
         } else if review && !reviewSlots.isEmpty {
             // KIA-022 objective review: three slots, due skills first. One key concept as a warm-up.
             cards = reviewSlots.map(\.card)
-            for s in reviewSlots { roles[s.id] = s.role }
+            for s in reviewSlots { roleMap[s.id] = s.role }
             if let concept = lesson.cards.filter({ $0.kind == .concept && !$0.isFieldNote }).randomElement() {
                 cards.insert(concept, at: 0)
             }
@@ -106,6 +109,8 @@ final class LessonSession {
         }
         self.totalQuestions = cards.filter { $0.kind.isQuestion }.count
         self.queue = cards.map { PresentedCard(card: $0) }
+        self.roles = roleMap
+        self.isCheckpoint = checkpoint
     }
 
     var current: PresentedCard? { index < queue.count ? queue[index] : nil }

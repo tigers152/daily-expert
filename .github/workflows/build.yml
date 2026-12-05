@@ -1,0 +1,180 @@
+name: Build
+
+# Compiles the app for the iOS Simulator and for macOS on a GitHub-hosted Mac,
+# then posts the compiler errors (or a pass) as a comment on the pull request.
+on:
+  pull_request:
+    branches: [native-app]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # screenshots are pushed to the ci-screenshots branch
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: xcodebuild -version
+
+      - name: Build for iOS Simulator
+        id: ios
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild -project KnowItAll/KnowItAll.xcodeproj -target KnowItAll \
+            -sdk iphonesimulator -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ONLY_ACTIVE_ARCH=YES \
+            SYMROOT="$PWD/build" \
+            build 2>&1 | tee ios.log
+
+      - name: Build for macOS
+        id: mac
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild -project KnowItAll/KnowItAll.xcodeproj -target KnowItAll \
+            -sdk macosx -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ONLY_ACTIVE_ARCH=YES \
+            build 2>&1 | tee mac.log
+
+      - name: Summarize
+        if: always()
+        run: |
+          summarize() {
+            local name="$1" log="$2" outcome="$3"
+            echo "### $name: $outcome"
+            if [ -f "$log" ]; then
+              grep -E "^/.*:[0-9]+:[0-9]+: error: " "$log" \
+                | sed -E "s#^${GITHUB_WORKSPACE}/##" | sort -u | head -80 > "$name.errors" || true
+              local count=$(wc -l < "$name.errors" | tr -d ' ')
+              if [ "$count" -gt 0 ]; then
+                echo ""
+                echo "$count error line(s):"
+                echo '```'
+                cat "$name.errors"
+                echo '```'
+              elif [ "$outcome" != "success" ]; then
+                echo ""
+                echo "No compiler errors matched. Last 40 lines of the log:"
+                echo '```'
+                tail -40 "$log"
+                echo '```'
+              fi
+              local warns=$(grep -cE ": warning: " "$log" || true)
+              echo ""
+              echo "Warnings: $warns"
+            fi
+            echo ""
+          }
+          {
+            echo "## Build report for ${GITHUB_SHA::7}"
+            echo ""
+            echo "$(xcodebuild -version | head -1)"
+            echo ""
+            summarize iOS ios.log "${{ steps.ios.outcome }}"
+            summarize macOS mac.log "${{ steps.mac.outcome }}"
+          } > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Screenshots in the iPhone simulator
+        id: shots
+        if: steps.ios.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -x
+          APP="$PWD/build/Debug-iphonesimulator/KnowItAll.app"
+          BID=com.buckbaker.knowitall
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          names = ["iPhone 16", "iPhone 16 Pro", "iPhone 15"]
+          for n in names:
+              for runtime, devs in d.items():
+                  if "iOS" in runtime:
+                      for x in devs:
+                          if x["name"] == n:
+                              print(x["udid"]); sys.exit()
+          ')
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+          shoot() {
+            local name="$1" wait="$2"; shift 2
+            xcrun simctl terminate "$UDID" "$BID" 2>/dev/null || true
+            xcrun simctl launch "$UDID" "$BID" "$@"
+            sleep "$wait"
+            xcrun simctl io "$UDID" screenshot "shots/$name.png"
+          }
+          run_set() {
+            local suffix="$1"
+            shoot "path$suffix" 5 -kiaSkipOnboarding -kiaScreen path
+            shoot "lesson$suffix" 7 -kiaSkipOnboarding -kiaScreen lesson
+            shoot "results$suffix" 12 -kiaSkipOnboarding -kiaScreen results
+            shoot "map$suffix" 5 -kiaSkipOnboarding -kiaScreen map
+            shoot "fieldbook$suffix" 5 -kiaSkipOnboarding -kiaScreen fieldbook
+          }
+          shoot "onboarding" 5 -kiaScreen onboarding
+          shoot "gallery" 5 -kiaSkipOnboarding -kiaScreen gallery
+          run_set ""
+          xcrun simctl ui "$UDID" appearance dark
+          run_set "-dark"
+          shoot "onboarding-dark" 5 -kiaScreen onboarding
+          xcrun simctl ui "$UDID" appearance light
+          xcrun simctl ui "$UDID" content_size accessibility-extra-extra-large
+          shoot "path-xxl" 5 -kiaSkipOnboarding -kiaScreen path
+          shoot "lesson-xxl" 7 -kiaSkipOnboarding -kiaScreen lesson
+          shoot "fieldbook-xxl" 5 -kiaSkipOnboarding -kiaScreen fieldbook
+          shoot "results-xxl" 12 -kiaSkipOnboarding -kiaScreen results
+          ls -la shots
+
+      - name: Publish screenshots
+        if: steps.shots.outcome == 'success' && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR="${{ github.event.pull_request.number }}"
+          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git clone --depth 1 --branch ci-screenshots "$REPO_URL" pub; then
+            mkdir pub && cd pub && git init -b ci-screenshots && git remote add origin "$REPO_URL" && cd ..
+          fi
+          rm -rf "pub/pr-$PR" && mkdir -p "pub/pr-$PR" && cp shots/*.png "pub/pr-$PR/"
+          (cd pub && git add -A && git commit -q -m "Screenshots for PR #$PR at ${GITHUB_SHA::7}" && git push -q origin ci-screenshots)
+          RAW="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ci-screenshots/pr-$PR"
+          {
+            echo ""
+            echo "### Screenshots (iPhone simulator, ${GITHUB_SHA::7})"
+            echo ""
+            echo "| | | |"
+            echo "|---|---|---|"
+            row=""; n=0
+            for f in $(ls shots | sort); do
+              row="$row| **${f%.png}**<br><img src=\"$RAW/$f?v=${GITHUB_SHA::7}\" width=\"240\"> "
+              n=$((n+1))
+              if [ $((n % 3)) -eq 0 ]; then echo "$row|"; row=""; fi
+            done
+            [ -n "$row" ] && echo "$row|"
+          } >> report.md
+
+      - name: Comment on the pull request
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body-file report.md
+
+      - name: Fail if either build failed
+        if: steps.ios.outcome != 'success' || steps.mac.outcome != 'success'
+        run: exit 1

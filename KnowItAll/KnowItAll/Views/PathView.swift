@@ -11,6 +11,13 @@ struct PathView: View {
     @State private var celebrateID: String?
     /// Which way the current node is when it's off screen; nil when it's visible.
     @State private var jumpEdge: VerticalEdge?
+    /// First-run introduction. Stored per device; skipped for anyone who already has progress.
+    @AppStorage("onboarding.done") private var onboardingDone = false
+    @State private var showOnboarding = false
+    @State private var startAfterOnboarding = false
+    /// Debug screenshot launches only (see DebugLaunch).
+    @State private var debugCover: DebugLaunch.Screen?
+    @State private var debugHandled = false
 
     static let space = "pathViewport"
 
@@ -20,6 +27,11 @@ struct PathView: View {
                 ScrollView {
                     pathContent
                 }
+                #if os(iOS)
+                .fullScreenCover(item: $debugCover) { debugView($0) }
+                #else
+                .sheet(item: $debugCover) { debugView($0).frame(minWidth: Space.column, minHeight: 720) }
+                #endif
                 .background(Theme.background.ignoresSafeArea())
                 .onPreferenceChange(CurrentNodeFrameKey.self) { frame in
                     updateJump(frame, height: viewport.size.height)
@@ -37,6 +49,15 @@ struct PathView: View {
                 model.rollDayIfNeeded()
                 greeting = model.greeting()
                 scrollToCurrent(proxy)
+                if DebugLaunch.skipOnboarding { onboardingDone = true }
+                if !onboardingDone {
+                    if model.state.lessons.isEmpty && model.state.xp == 0 {
+                        showOnboarding = true
+                    } else {
+                        onboardingDone = true
+                    }
+                }
+                handleDebugLaunch()
             }
             #if os(iOS)
             .fullScreenCover(item: $activeLesson, onDismiss: { returned(proxy) }) { active in
@@ -52,6 +73,13 @@ struct PathView: View {
             #endif
         }
         .sheet(isPresented: $showFocus) { FocusSheet().typeCap() }
+        #if os(iOS)
+        .fullScreenCover(isPresented: $showOnboarding, onDismiss: afterOnboarding) { onboarding }
+        #else
+        .sheet(isPresented: $showOnboarding, onDismiss: afterOnboarding) {
+            onboarding.frame(minWidth: Space.column, minHeight: 640)
+        }
+        #endif
         .typeCap()
     }
 
@@ -109,6 +137,50 @@ struct PathView: View {
         if model.unitComplete(unit) { return .complete }
         let open = unit.lessons.contains { model.nodeState($0, in: territory) != .locked }
         return open ? .active : .upcoming
+    }
+
+    private var onboarding: some View {
+        OnboardingView { start in
+            startAfterOnboarding = start
+            onboardingDone = true
+            showOnboarding = false
+        }
+        .typeCap()
+    }
+
+    private func handleDebugLaunch() {
+        guard !debugHandled, let screen = DebugLaunch.screen else { return }
+        debugHandled = true
+        switch screen {
+        case .onboarding: showOnboarding = true
+        case .lesson: DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { startNext() }
+        case .results, .gallery: debugCover = screen
+        case .path, .map, .fieldbook: break
+        }
+    }
+
+    @ViewBuilder
+    private func debugView(_ screen: DebugLaunch.Screen) -> some View {
+        #if DEBUG
+        switch screen {
+        case .results:
+            if let lesson = model.nextLesson ?? model.allLessons.first {
+                ResultsView(lesson: lesson, outcome: DebugSamples.outcome(for: lesson)) { debugCover = nil }
+                    .typeCap()
+            }
+        case .gallery:
+            DesignGallery().typeCap()
+        default:
+            EmptyView()
+        }
+        #endif
+    }
+
+    private func afterOnboarding() {
+        guard startAfterOnboarding else { return }
+        startAfterOnboarding = false
+        // Let the cover finish leaving before the lesson cover arrives.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { startNext() }
     }
 
     private func startNext() {
@@ -814,8 +886,11 @@ struct NodeButton: View {
                 .accessibilityHidden(true)
         }
         .sensoryFeedback(Haptic.tap, trigger: tapCount)
+        .soundEffect(.tap, trigger: tapCount)
         .sensoryFeedback(Haptic.select, trigger: lockedTaps)
+        .soundEffect(.select, trigger: lockedTaps)
         .sensoryFeedback(Haptic.reveal, trigger: burst)
+        .soundEffect(.reveal, trigger: burst)
         .onAppear { startPulse() }
         .onChange(of: isNext) { _, _ in startPulse() }
         .onChange(of: celebrate) { _, on in

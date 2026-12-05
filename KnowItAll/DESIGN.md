@@ -352,3 +352,43 @@ Tap anywhere to skip to the end. With VoiceOver on, the screen starts finished. 
 - **Artifact sheet.** The medallion lands with `celebrate` over slowly turning rays, then the name, how it's earned, the date it was found, and its lore.
 - **Activity grid.** One VoiceOver summary (active days, total XP, today) instead of 35 separate cells.
 - **Reduce Motion.** No fog drift, ring pulses, sparkles, flicker, sheen or roll-up. Regions still change color, as a crossfade.
+
+## Onboarding
+
+Shown once, from the Path, the first time the app opens with no progress (`@AppStorage("onboarding.done")`). Anyone who already has XP or a charted lesson skips it automatically.
+
+| Page | Illustration | Copy |
+|---|---|---|
+| Hello | Atlas (120 pt) cheers over turning rays | "Hi, I'm Atlas" |
+| Lessons | Three nodes on a dotted trail: done, current (pulsing), locked | "A few minutes at a time" |
+| Streak | Flame, shield and fragment badges drop in 0.15 s apart | "Keep the flame lit" |
+| Map | A hex cluster relights tile by tile, Atlas teasing beside it | "The fog is waiting" |
+
+Swipe or tap Next. Pages slide in the direction you're going, with a gold capsule page indicator and `Haptic.select` on each page. Skip closes it. The last button, "Start my first lesson", closes it and opens the first lesson 0.35 s later. Under Reduce Motion, pages crossfade and the illustrations hold still.
+
+## App icon
+
+Atlas's face (excited eyes, open smile, blush, compass needle) over a soft gold glow on the night chart. It's drawn by `KnowItAll/design/make_icon.py` from AtlasView's proportions, so the icon and the in-app character match. Re-run the script after any change to Atlas's look. macOS sizes sit on a rounded plate with margin and shadow.
+
+## Sound
+
+Eight short, original UI sounds, synthesized by `KnowItAll/design/make_sounds.py` (no samples, no licenses). They're stored as WAVs in `KnowItAll/Sounds`. Every sound pairs with a haptic and plays from the same trigger, through `.soundEffect(_:trigger:)` next to `.sensoryFeedback`.
+
+| Sound | Plays on | Character |
+|---|---|---|
+| `tap` | Open a node, region or artifact | Soft pop, 90 ms |
+| `select` | Choose an option, place a chip, locked node, onboarding page | Tiny tick, the quietest sound |
+| `correct` | Right answer | C6 then G6, a bright rising fifth |
+| `wrong` | Wrong answer, match miss | A3 falling to F3, low and soft-edged. "Not quite", never a buzzer |
+| `combo` | Multiplier steps up | G major arpeggio, 55 ms apart |
+| `reveal` | Reward row, region relight, node pop, match pair | High pluck with a glint |
+| `coin` | XP count-up lands | Two-note coin, B5 then E6 |
+| `reward` | Results hero, artifact, heavy day, rank up | C major arpeggio into a held chord with a pentatonic shimmer |
+
+Rules:
+
+- **Silent switch.** The audio session is `.ambient` with mix-with-others: the silent switch mutes the sounds, and the user's music keeps playing.
+- **Levels.** Peaks are -5 to -13 dBFS before the per-sound mix volume, so the big sounds (reward, correct) sit above the small ones (select, tap).
+- **No clicks.** Every note has a soft attack and its own fade-out.
+- **Reduce Motion doesn't silence sound.** Sound follows the beats, not the confetti.
+- **Toggle.** Sounds are on by default. Field Book > Settings > Sounds (`@AppStorage("sound.enabled")`), and turning it on plays a chime.

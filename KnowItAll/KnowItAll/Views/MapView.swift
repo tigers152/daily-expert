@@ -26,6 +26,7 @@ struct MapView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .sensoryFeedback(Haptic.tap, trigger: selected?.id) { _, new in new != nil }
+        .soundEffect(trigger: selected?.id) { _, new in new != nil ? .tap : nil }
         .sheet(item: $selected) { lesson in
             RegionSheet(lesson: lesson) {
                 selected = nil
@@ -180,6 +181,7 @@ struct TerritoryMap: View {
             }
         }
         .sensoryFeedback(Haptic.reveal, trigger: relights)
+        .soundEffect(.reveal, trigger: relights)
         .onAppear {
             visible = true
             if shown.isEmpty {
@@ -266,7 +268,7 @@ struct HexShape: Shape {
         let c = CGPoint(x: rect.midX, y: rect.midY)
         let r = min(rect.width / sqrt(3.0), rect.height / 2)
         for i in 0..<6 {
-            let angle = Double.pi / 180 * (60 * Double(i) - 90)
+            let angle = CGFloat.pi / 180 * (60 * CGFloat(i) - 90)
             let pt = CGPoint(x: c.x + r * cos(angle), y: c.y + r * sin(angle))
             if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
         }

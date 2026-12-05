@@ -156,6 +156,13 @@ struct ResultsView: View {
             guard new > 0, new <= beats.count else { return nil }
             return beats[new - 1].isBig ? nil : Haptic.reveal
         }
+        // Sound follows the beats, not the confetti, so it plays under Reduce Motion too.
+        .soundEffect(trigger: heroShown) { _, shown in shown ? .reward : nil }
+        .soundEffect(.coin, trigger: xpDone)
+        .soundEffect(trigger: revealed) { _, new in
+            guard new > 0, new <= beats.count else { return nil }
+            return beats[new - 1].isBig ? .reward : .reveal
+        }
         .task { await play() }
     }
 
@@ -610,8 +617,8 @@ struct ConfettiBurst: View {
                 let colors: [Color] = [Theme.gold, Theme.teal, Theme.coral, Theme.sky]
                 let origin = CGPoint(x: size.width / 2, y: size.height * 0.45)
                 for p in Self.pieces {
-                    let x = origin.x + cos(p.angle) * p.speed * t
-                    let y = origin.y + sin(p.angle) * p.speed * t + 460 * t * t
+                    let x = origin.x + CGFloat(cos(p.angle) * p.speed * t)
+                    let y = origin.y + CGFloat(sin(p.angle) * p.speed * t + 460 * t * t)
                     var piece = ctx
                     piece.opacity = max(0, 1 - t / 2.4)
                     piece.translateBy(x: x, y: y)
