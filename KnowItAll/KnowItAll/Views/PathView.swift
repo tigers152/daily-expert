@@ -6,78 +6,106 @@ struct PathView: View {
     @State private var activeLesson: ActiveLesson?
     @State private var greeting: AtlasLine?
     @State private var showFocus = false
+    /// The path lesson that was just opened, so we can celebrate its node on the way back.
+    @State private var lastOpenedID: String?
+    @State private var celebrateID: String?
+    /// Which way the current node is when it's off screen; nil when it's visible.
+    @State private var jumpEdge: VerticalEdge?
+
+    static let space = "pathViewport"
 
     var body: some View {
         ScrollViewReader { proxy in
-            ScrollView {
-                VStack(spacing: Space.xxl) {
-                    StatsHeader()
-                    if let greeting { AtlasBubble(line: greeting) }
-                    DailyGoalCard(onStart: startNext)
-                    if let active = model.activeBridge {
-                        BridgeCard(bridge: active.bridge, target: active.target, territoryName: model.territory(for: active.target)?.name ?? "") {
-                            model.closeBridge()
-                            open(active.target)
-                        } onDismiss: {
-                            withMotion(Motion.snappy, reduce: reduceMotion) { model.closeBridge() }
-                        }
-                    }
-
-                    ForEach(model.activeTerritories) { territory in
-                        TerritoryHeader(territory: territory, showFocus: $showFocus)
-                        if let due = model.dueReview(for: territory) {
-                            DueSkillsCard(due: due) {
-                                activeLesson = ActiveLesson(lesson: due.lesson, review: true, reviewScope: due.scope)
-                            }
-                        }
-                        if let campaigns = territory.campaigns, !campaigns.isEmpty {
-                            CampaignStrip(campaigns: campaigns) { open($0) }
-                        }
-                        ForEach(territory.units) { unit in
-                            UnitBanner(unit: unit, complete: model.unitComplete(unit))
-                            WindingPath(unit: unit, territory: territory) { lesson in
-                                open(lesson)
-                            }
-                            if let cp = model.checkpoint(after: unit) {
-                                CheckpointNode(checkpoint: cp) {
-                                    activeLesson = ActiveLesson(lesson: cp.lesson, review: false, checkpoint: cp)
-                                }
-                            }
-                        }
-                    }
-                    ComingSoonCard()
+            GeometryReader { viewport in
+                ScrollView {
+                    pathContent
                 }
-                .padding(.horizontal, Space.page)
-                .padding(.bottom, Space.huge)
-                .frame(maxWidth: Space.column)
-                .frame(maxWidth: .infinity)
+                .background(Theme.background.ignoresSafeArea())
+                .onPreferenceChange(CurrentNodeFrameKey.self) { frame in
+                    updateJump(frame, height: viewport.size.height)
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    if let edge = jumpEdge {
+                        JumpToCurrentButton(edge: edge) { scrollToCurrent(proxy, delay: 0) }
+                            .padding(Space.l)
+                            .transition(.motion(.scale(scale: 0.6).combined(with: .opacity), reduce: reduceMotion))
+                    }
+                }
             }
-            .background(Theme.background.ignoresSafeArea())
+            .coordinateSpace(.named(PathView.space))
             .onAppear {
                 model.rollDayIfNeeded()
                 greeting = model.greeting()
-                if let next = model.nextLesson {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                        if reduceMotion {
-                            proxy.scrollTo(next.id, anchor: .center)
-                        } else {
-                            withAnimation(Motion.scroll) { proxy.scrollTo(next.id, anchor: .center) }
+                scrollToCurrent(proxy)
+            }
+            #if os(iOS)
+            .fullScreenCover(item: $activeLesson, onDismiss: { returned(proxy) }) { active in
+                LessonView(lesson: active.lesson, review: active.review, checkpoint: active.checkpoint, reviewScope: active.reviewScope)
+            }
+            #else
+            .sheet(item: $activeLesson, onDismiss: { returned(proxy) }) { active in
+                LessonView(lesson: active.lesson, review: active.review, checkpoint: active.checkpoint, reviewScope: active.reviewScope)
+                    .frame(minWidth: Space.column, minHeight: 720)
+            }
+            #endif
+        }
+        .sheet(isPresented: $showFocus) { FocusSheet() }
+    }
+
+    private var pathContent: some View {
+        VStack(spacing: Space.xxl) {
+            StatsHeader()
+            if let greeting { AtlasBubble(line: greeting) }
+            DailyGoalCard(onStart: startNext)
+            if let active = model.activeBridge {
+                let fromTerritory = model.lesson(id: active.bridge.from).flatMap { model.territory(for: $0) }
+                BridgeCard(bridge: active.bridge, target: active.target,
+                           fromTerritory: fromTerritory, toTerritory: model.territory(for: active.target)) {
+                    model.closeBridge()
+                    open(active.target)
+                } onDismiss: {
+                    withMotion(Motion.gentle, reduce: reduceMotion) { model.closeBridge() }
+                }
+                .transition(.motion(.move(edge: .top).combined(with: .opacity), reduce: reduceMotion))
+            }
+
+            ForEach(model.activeTerritories) { territory in
+                TerritoryHeader(territory: territory, showFocus: $showFocus)
+                if let due = model.dueReview(for: territory) {
+                    DueSkillsCard(due: due) {
+                        activeLesson = ActiveLesson(lesson: due.lesson, review: true, reviewScope: due.scope)
+                    }
+                }
+                if let campaigns = territory.campaigns, !campaigns.isEmpty {
+                    CampaignStrip(campaigns: campaigns) { open($0) }
+                }
+                ForEach(Array(territory.units.enumerated()), id: \.element.id) { index, unit in
+                    UnitBanner(unit: unit, number: index + 1,
+                               done: unit.lessons.filter { model.record($0) != nil }.count,
+                               phase: phase(of: unit, in: territory))
+                    WindingPath(unit: unit, territory: territory, celebrateID: celebrateID) { lesson in
+                        open(lesson)
+                    }
+                    if let cp = model.checkpoint(after: unit) {
+                        CheckpointNode(checkpoint: cp) {
+                            activeLesson = ActiveLesson(lesson: cp.lesson, review: false, checkpoint: cp)
                         }
+                        .id(cp.id)
                     }
                 }
             }
+            ComingSoonCard()
         }
-        .sheet(isPresented: $showFocus) { FocusSheet() }
-        #if os(iOS)
-        .fullScreenCover(item: $activeLesson) { active in
-            LessonView(lesson: active.lesson, review: active.review, checkpoint: active.checkpoint, reviewScope: active.reviewScope)
-        }
-        #else
-        .sheet(item: $activeLesson) { active in
-            LessonView(lesson: active.lesson, review: active.review, checkpoint: active.checkpoint, reviewScope: active.reviewScope)
-                .frame(minWidth: Space.column, minHeight: 720)
-        }
-        #endif
+        .padding(.horizontal, Space.page)
+        .padding(.bottom, Space.huge)
+        .frame(maxWidth: Space.column)
+        .frame(maxWidth: .infinity)
+    }
+
+    private func phase(of unit: Unit, in territory: Territory) -> UnitBanner.Phase {
+        if model.unitComplete(unit) { return .complete }
+        let open = unit.lessons.contains { model.nodeState($0, in: territory) != .locked }
+        return open ? .active : .upcoming
     }
 
     private func startNext() {
@@ -87,7 +115,46 @@ struct PathView: View {
 
     private func open(_ lesson: Lesson) {
         let review = model.record(lesson) != nil
+        lastOpenedID = lesson.id
         activeLesson = ActiveLesson(lesson: lesson, review: review)
+    }
+
+    // MARK: Scrolling
+
+    private func scrollToCurrent(_ proxy: ScrollViewProxy, delay: Double = 0.4) {
+        guard let next = model.nextLesson else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+            if reduceMotion {
+                proxy.scrollTo(next.id, anchor: .center)
+            } else {
+                withAnimation(Motion.scroll) { proxy.scrollTo(next.id, anchor: .center) }
+            }
+        }
+    }
+
+    /// Back from a lesson: show the node that just changed, let it pop, then glide to what's next.
+    private func returned(_ proxy: ScrollViewProxy) {
+        guard let id = lastOpenedID else { scrollToCurrent(proxy, delay: 0.3); return }
+        lastOpenedID = nil
+        let finished = model.lesson(id: id).flatMap { model.record($0) } != nil
+        guard finished, !reduceMotion else { scrollToCurrent(proxy, delay: 0.3); return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            withAnimation(Motion.scroll) { proxy.scrollTo(id, anchor: .center) }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.85) { celebrateID = id }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.9) {
+            celebrateID = nil
+            scrollToCurrent(proxy, delay: 0)
+        }
+    }
+
+    private func updateJump(_ frame: CGRect?, height: CGFloat) {
+        var edge: VerticalEdge?
+        if let f = frame {
+            if f.maxY < 0 { edge = .top } else if f.minY > height { edge = .bottom }
+        }
+        guard edge != jumpEdge else { return }
+        withMotion(Motion.bouncy, reduce: reduceMotion) { jumpEdge = edge }
     }
 }
 
@@ -99,22 +166,63 @@ struct ActiveLesson: Identifiable {
     var id: String { lesson.id + (review ? "-r" : "") }
 }
 
+// MARK: - Geometry plumbing
+
+/// Center of each node, so the trail can be drawn between them.
+struct NodeCenterKey: PreferenceKey {
+    static var defaultValue: [String: Anchor<CGPoint>] = [:]
+    static func reduce(value: inout [String: Anchor<CGPoint>], nextValue: () -> [String: Anchor<CGPoint>]) {
+        value.merge(nextValue()) { _, new in new }
+    }
+}
+
+/// Frame of the current node in the path viewport, for the jump button.
+struct CurrentNodeFrameKey: PreferenceKey {
+    static var defaultValue: CGRect? = nil
+    static func reduce(value: inout CGRect?, nextValue: () -> CGRect?) {
+        if let next = nextValue() { value = next }
+    }
+}
+
+struct JumpToCurrentButton: View {
+    let edge: VerticalEdge
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: edge == .top ? "arrow.up" : "arrow.down")
+                .font(Typo.iconM)
+                .foregroundStyle(Theme.onTeal)
+                .frame(width: 52, height: 52)
+                .background(Circle().fill(Theme.teal).ledge(Theme.tealDeep))
+        }
+        .buttonStyle(NodePressStyle())
+        .accessibilityLabel("Jump to your current lesson")
+    }
+}
+
 // MARK: - Bridge across territories
 
 struct BridgeCard: View {
     let bridge: Bridge
     let target: Lesson
-    let territoryName: String
+    var fromTerritory: Territory?
+    var toTerritory: Territory?
     var onOpen: () -> Void
     var onDismiss: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.m) {
-            Text("Across the map").eyebrow(Theme.skyText)
+            HStack {
+                Text("Across the map").eyebrow(Theme.skyText)
+                Spacer()
+                BridgeRoute(fromIcon: fromTerritory?.icon ?? "mappin", toIcon: toTerritory?.icon ?? target.icon)
+                    .frame(width: 150)
+            }
             AtlasBubble(line: AtlasLine(text: bridge.line, mood: .teasing), size: 44)
             HStack(spacing: Space.s) {
                 Button(action: onOpen) {
-                    Label(territoryName.isEmpty ? target.title : "\(territoryName): \(target.title)", systemImage: target.icon)
+                    Label(toTerritory.map { "\($0.name): \(target.title)" } ?? target.title, systemImage: target.icon)
                         .lineLimit(2)
                 }
                 .buttonStyle(ChunkyButtonStyle.sky)
@@ -128,74 +236,150 @@ struct BridgeCard: View {
     }
 }
 
+/// Two territory badges with a dotted route and a traveler moving along it.
+struct BridgeRoute: View {
+    let fromIcon: String
+    let toIcon: String
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var travel = false
+
+    var body: some View {
+        HStack(spacing: Space.xs) {
+            IconBadge(symbol: fromIcon, fill: Theme.teal, foreground: Theme.onTeal, size: 32, font: Typo.iconS, shape: .rounded)
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Path { p in
+                        p.move(to: CGPoint(x: 0, y: geo.size.height / 2))
+                        p.addLine(to: CGPoint(x: geo.size.width, y: geo.size.height / 2))
+                    }
+                    .stroke(Theme.sky.opacity(0.6), style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [0.5, 7]))
+                    Circle().fill(Theme.sky)
+                        .frame(width: 10, height: 10)
+                        .offset(x: travel ? geo.size.width - 10 : 0)
+                        .opacity(reduceMotion ? 0 : 1)
+                }
+            }
+            .frame(height: 12)
+            IconBadge(symbol: toIcon, fill: Theme.sky, foreground: Theme.onSky, size: 32, font: Typo.iconS, shape: .rounded)
+        }
+        .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(Motion.travelLoop) { travel = true }
+        }
+    }
+}
+
 // MARK: - Due skills (territory-wide review)
 
 struct DueSkillsCard: View {
     let due: DueReview
     var onStart: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Button(action: onStart) {
             HStack(spacing: Space.m) {
-                IconBadge(symbol: "clock.badge.checkmark", fill: Theme.gold, foreground: Theme.onGold)
+                IconBadge(symbol: "clock.badge.checkmark", fill: Theme.gold, foreground: Theme.onGold, size: 48)
+                    .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
+                    .overlay(alignment: .topTrailing) {
+                        Text("\(due.dueCount)")
+                            .font(Typo.micro)
+                            .foregroundStyle(Theme.onCoral)
+                            .padding(.horizontal, Space.xs + 2)
+                            .frame(minWidth: 22, minHeight: 22)
+                            .background(Capsule().fill(Theme.coral).overlay(Capsule().strokeBorder(Theme.surface, lineWidth: 2)))
+                            .offset(x: 6, y: -6)
+                    }
                 VStack(alignment: .leading, spacing: Space.xxs) {
+                    Text("Fading skills").eyebrow(Theme.goldText)
                     Text(due.dueCount == 1 ? "1 skill due" : "\(due.dueCount) skills due")
                         .font(Typo.headline).foregroundStyle(Theme.ink)
                     Text("Three quick questions, due skills first")
                         .font(Typo.footnote).foregroundStyle(Theme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(Typo.iconS).foregroundStyle(Theme.inkSoft)
-                    .accessibilityHidden(true)
+                Image(systemName: "chevron.right").font(Typo.iconS).foregroundStyle(Theme.goldText)
             }
-            .padding(Space.m)
-            .cardSurface(radius: Radius.card, border: Theme.gold.opacity(0.6), lineWidth: Stroke.regular)
+            .padding(Space.l)
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(due.territory.name), \(due.dueCount) skills due")
+        .buttonStyle(PressableCardStyle(border: Theme.gold.opacity(0.7), ledge: Theme.goldDeep.opacity(0.5)))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(due.territory.name), \(due.dueCount == 1 ? "1 skill" : "\(due.dueCount) skills") due")
         .accessibilityHint("Starts a three question review")
+        .accessibilityAddTraits(.isButton)
     }
 }
 
 // MARK: - Checkpoint node (KIA-023)
 
+/// A hexagonal gate at the end of a unit. Locked, open (glowing) or cleared (gold, with its landmark).
 struct CheckpointNode: View {
     let checkpoint: Checkpoint
     var onOpen: () -> Void
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var glow = false
 
     var body: some View {
         let unlocked = model.isUnlocked(checkpoint)
         let cleared = model.isCleared(checkpoint)
+        let fill: Color = cleared ? Theme.gold : (unlocked ? Theme.sky : Theme.locked)
+        let deep: Color = cleared ? Theme.goldDeep : (unlocked ? Theme.skyDeep : Theme.line)
+        let ink: Color = cleared ? Theme.onGold : (unlocked ? Theme.onSky : Theme.inkSoft)
         Button(action: onOpen) {
-            HStack(spacing: Space.l) {
-                IconBadge(symbol: cleared ? "flag.checkered" : (unlocked ? checkpoint.lesson.icon : "lock.fill"),
-                          fill: cleared ? Theme.gold : (unlocked ? Theme.sky : Theme.locked),
-                          foreground: cleared ? Theme.onGold : (unlocked ? Theme.onSky : Theme.inkSoft),
-                          size: 54, font: Typo.iconL, shape: .rounded)
-                VStack(alignment: .leading, spacing: Space.xs) {
-                    Text(cleared ? checkpoint.meta.landmark : "Checkpoint")
-                        .eyebrow(cleared ? Theme.goldText : Theme.skyText)
-                    Text(checkpoint.meta.title).font(Typo.headline).foregroundStyle(Theme.ink)
-                    Text(unlocked ? "Three decisions. Get two right on the first try. Fix any misses." : "Finish this unit to open it")
-                        .font(Typo.footnote).foregroundStyle(Theme.inkSoft)
-                        .fixedSize(horizontal: false, vertical: true)
+            VStack(spacing: Space.s) {
+                ZStack {
+                    if unlocked && !cleared {
+                        HexShape().stroke(Theme.sky.opacity(0.35), lineWidth: 7)
+                            .frame(width: 112, height: 126)
+                            .scaleEffect(glow ? 1.07 : 0.97)
+                            .opacity(glow ? 0.4 : 1)
+                    }
+                    HexShape().fill(fill)
+                        .frame(width: 92, height: 104)
+                        .ledge(deep, depth: Depth.node)
+                    if !unlocked {
+                        HexShape().stroke(Theme.inkSoft.opacity(0.5), style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
+                            .frame(width: 84, height: 96)
+                    }
+                    Ellipse().fill(unlocked ? Theme.gloss : Color.clear)
+                        .frame(width: 48, height: 16)
+                        .offset(y: -30)
+                    Image(systemName: cleared ? "flag.checkered" : (unlocked ? checkpoint.lesson.icon : "lock.fill"))
+                        .font(Typo.iconL)
+                        .foregroundStyle(ink)
                 }
-                Spacer(minLength: 0)
+                .frame(width: 120, height: 132)
+
+                Text(cleared ? checkpoint.meta.landmark : "Checkpoint")
+                    .eyebrow(cleared ? Theme.goldText : (unlocked ? Theme.skyText : Theme.inkSoft))
+                Text(checkpoint.meta.title)
+                    .font(Typo.headline).foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                Text(unlocked ? (cleared ? "Cleared. Practice a fresh case any time." : "Three decisions. Get two right on the first try. Fix any misses.")
+                              : "Finish this unit to open it")
+                    .font(Typo.footnote).foregroundStyle(Theme.inkSoft)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 300)
             }
-            .padding(Space.l)
-            .background(RoundedRectangle(cornerRadius: Radius.panel, style: .continuous).fill(Theme.surface))
-            .overlay(RoundedRectangle(cornerRadius: Radius.panel, style: .continuous)
-                .strokeBorder(cleared ? Theme.gold : Theme.line, style: StrokeStyle(lineWidth: Stroke.regular, dash: unlocked ? [] : [6, 5])))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Space.s)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NodePressStyle())
         .disabled(!unlocked)
-        .opacity(unlocked ? 1 : 0.7)
-        .accessibilityElement(children: .combine)
+        .opacity(unlocked ? 1 : 0.75)
+        .onAppear {
+            guard unlocked, !cleared, !reduceMotion else { return }
+            withAnimation(Motion.idleLoop) { glow = true }
+        }
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("Checkpoint, \(checkpoint.meta.title)")
         .accessibilityValue(cleared ? "Cleared, \(checkpoint.meta.landmark) charted" : (unlocked ? "Open" : "Locked until the unit is done"))
         .accessibilityHint(unlocked ? "Three decisions. Two right on the first try clears it" : "")
+        .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -235,12 +419,14 @@ struct StatPill: View {
     var body: some View {
         HStack(spacing: Space.xs) {
             Image(systemName: symbol).font(Typo.iconS).foregroundStyle(color)
+                .symbolEffect(.bounce, value: value)
             Text(value).font(Typo.statSmall).foregroundStyle(Theme.ink)
                 .contentTransition(.numericText())
         }
         .padding(.horizontal, Space.m)
         .padding(.vertical, Space.s)
         .background(Capsule().fill(Theme.surface).overlay(Capsule().strokeBorder(Theme.line, lineWidth: Stroke.hairline)))
+        .motion(Motion.snappy, value: value)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(label) \(value)")
     }
@@ -261,9 +447,11 @@ struct DailyGoalCard: View {
                         .trim(from: 0, to: model.goalMetToday ? 1 : 0.02)
                         .stroke(Theme.gold, style: StrokeStyle(lineWidth: 7, lineCap: .round))
                         .rotationEffect(.degrees(-90))
+                        .motion(Motion.gentle, value: model.goalMetToday)
                     Image(systemName: model.goalMetToday ? "checkmark" : "target")
                         .font(Typo.iconM)
                         .foregroundStyle(model.goalMetToday ? Theme.gold : Theme.inkSoft)
+                        .contentTransition(.symbolEffect(.replace))
                 }
                 .frame(width: 54, height: 54)
                 .accessibilityHidden(true)
@@ -308,6 +496,7 @@ struct TerritoryHeader: View {
             IconBadge(symbol: territory.icon, fill: Theme.teal, foreground: Theme.onTeal, size: 42, shape: .rounded)
             VStack(alignment: .leading, spacing: Space.xs) {
                 Text(territory.name).font(Typo.title3).foregroundStyle(Theme.ink)
+                    .accessibilityAddTraits(.isHeader)
                 HStack(spacing: Space.s) {
                     Text(rank.title).font(Typo.caption).foregroundStyle(Theme.tealText)
                     if let next = rank.next {
@@ -336,51 +525,145 @@ struct TerritoryHeader: View {
     }
 }
 
+/// Unit header on the path: number, title, blurb and a progress ring. Gold when complete,
+/// teal while it's the open unit, quiet when it's still ahead in the fog.
 struct UnitBanner: View {
+    enum Phase { case upcoming, active, complete }
+
     var unit: Unit
-    var complete: Bool
+    var number: Int
+    var done: Int
+    var phase: Phase
+
+    private var fill: Color {
+        switch phase {
+        case .complete: Theme.gold
+        case .active: Theme.teal
+        case .upcoming: Theme.locked
+        }
+    }
+
+    private var deep: Color {
+        switch phase {
+        case .complete: Theme.goldDeep
+        case .active: Theme.tealDeep
+        case .upcoming: Theme.line
+        }
+    }
+
+    private var ink: Color {
+        switch phase {
+        case .complete: Theme.onGold
+        case .active: Theme.onTeal
+        case .upcoming: Theme.inkSoft
+        }
+    }
+
+    private var symbol: String {
+        switch phase {
+        case .complete: "checkmark.seal.fill"
+        case .active: "map.fill"
+        case .upcoming: "lock.fill"
+        }
+    }
 
     var body: some View {
-        let fg = complete ? Theme.onGold : Theme.onTeal
-        HStack {
+        let total = max(1, unit.lessons.count)
+        let progress = Double(done) / Double(total)
+        HStack(spacing: Space.m) {
             VStack(alignment: .leading, spacing: Space.xs) {
-                Text(unit.title).font(Typo.headline).foregroundStyle(fg)
-                Text(unit.blurb).font(Typo.footnote).foregroundStyle(fg.opacity(0.85))
+                Text("Unit \(number)").eyebrow(ink.opacity(0.8))
+                Text(unit.title).font(Typo.headline).foregroundStyle(ink)
+                Text(unit.blurb).font(Typo.footnote).foregroundStyle(ink.opacity(0.85))
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer()
-            Image(systemName: complete ? "checkmark.seal.fill" : "map")
-                .font(Typo.iconL).foregroundStyle(fg.opacity(0.9))
-                .accessibilityHidden(true)
+            Spacer(minLength: Space.s)
+            ZStack {
+                Circle().stroke(ink.opacity(0.2), lineWidth: 5)
+                Circle().trim(from: 0, to: CGFloat(progress))
+                    .stroke(ink, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .motion(Motion.gentle, value: progress)
+                Image(systemName: symbol).font(Typo.iconS).foregroundStyle(ink)
+            }
+            .frame(width: 48, height: 48)
         }
         .padding(Space.l)
         .background(
             RoundedRectangle(cornerRadius: Radius.panel, style: .continuous)
-                .fill(complete ? Theme.gold : Theme.teal)
-                .ledge(complete ? Theme.goldDeep : Theme.tealDeep)
+                .fill(fill)
+                .ledge(deep)
         )
+        .padding(.top, Space.s)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Unit \(number), \(unit.title)")
+        .accessibilityValue(phase == .complete ? "Complete" : "\(done) of \(unit.lessons.count) lessons done")
+        .accessibilityAddTraits(.isHeader)
     }
 }
 
-/// Duolingo-style snake of nodes.
+/// Duolingo-style snake of nodes joined by a trail. The trail is solid gold up to the furthest
+/// charted node and dotted beyond it.
 struct WindingPath: View {
     @Environment(AppModel.self) private var model
     var unit: Unit
     var territory: Territory
+    var celebrateID: String? = nil
     var onTap: (Lesson) -> Void
 
+    static let amplitude: Double = 70
+
+    /// Horizontal shift of node `i` from the center line.
+    static func shift(_ i: Int) -> CGFloat { CGFloat(sin(Double(i) * 1.15) * amplitude) }
+
     var body: some View {
-        VStack(spacing: Space.l) {
+        let next = model.nextLesson
+        VStack(spacing: Space.xxxl) {
             ForEach(Array(unit.lessons.enumerated()), id: \.element.id) { i, lesson in
                 let state = model.nodeState(lesson, in: territory)
-                let isNext = model.nextLesson == lesson
-                NodeButton(lesson: lesson, state: state, isNext: isNext) {
-                    if state != .locked { onTap(lesson) }
+                let record = model.record(lesson)
+                let x = Self.shift(i)
+                NodeButton(lesson: lesson, state: state, isNext: next == lesson,
+                           flawless: (record?.bestAccuracy ?? 0) >= 0.999,
+                           retention: record?.retention() ?? 1,
+                           celebrate: celebrateID == lesson.id,
+                           atlasSide: x > 0 ? .leading : .trailing) {
+                    onTap(lesson)
                 }
-                .offset(x: sin(Double(i) * 1.15) * 70)
+                .padding(.leading, max(0, x * 2))
+                .padding(.trailing, max(0, -x * 2))
+                .frame(maxWidth: .infinity)
                 .id(lesson.id)
             }
         }
-        .padding(.vertical, Space.s)
+        .padding(.vertical, Space.xl)
+        .backgroundPreferenceValue(NodeCenterKey.self) { anchors in
+            GeometryReader { proxy in
+                ForEach(0..<max(0, unit.lessons.count - 1), id: \.self) { i in
+                    if let a = anchors[unit.lessons[i].id], let b = anchors[unit.lessons[i + 1].id] {
+                        let reached = model.record(unit.lessons[i + 1]) != nil
+                        TrailSegment(from: proxy[a], to: proxy[b])
+                            .stroke(reached ? Theme.gold.opacity(0.55) : Theme.line,
+                                    style: StrokeStyle(lineWidth: reached ? 10 : 8, lineCap: .round, dash: reached ? [] : [0.5, 16]))
+                    }
+                }
+            }
+            .accessibilityHidden(true)
+        }
+    }
+}
+
+/// An S-curve from one node center to the next.
+struct TrailSegment: Shape {
+    var from: CGPoint
+    var to: CGPoint
+
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        let midY = (from.y + to.y) / 2
+        p.move(to: from)
+        p.addCurve(to: to, control1: CGPoint(x: from.x, y: midY), control2: CGPoint(x: to.x, y: midY))
+        return p
     }
 }
 
@@ -388,10 +671,22 @@ struct NodeButton: View {
     var lesson: Lesson
     var state: NodeState
     var isNext: Bool
+    var flawless: Bool = false
+    var retention: Double = 1
+    var celebrate: Bool = false
+    var atlasSide: HorizontalEdge = .trailing
     var action: () -> Void
+
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pulse = false
     @State private var tapCount = 0
+    @State private var lockedTaps = 0
+    @State private var shake: CGFloat = 0
+    @State private var pop = false
+    @State private var burst = 0
+
+    static let size: CGFloat = 72
+    static let frame: CGFloat = 96
 
     private var fill: Color {
         switch state {
@@ -431,46 +726,166 @@ struct NodeButton: View {
         }
     }
 
+    private var stateDescription: String {
+        switch state {
+        case .done: flawless ? "Charted, flawless" : "Charted"
+        case .faded: "Fading, \(Int((retention * 100).rounded())) percent remembered"
+        case .current: "Up next"
+        case .scouted: "Scouted, open early"
+        case .locked: "Finish the lessons before it to open"
+        }
+    }
+
+    private var hint: String {
+        switch state {
+        case .locked: ""
+        case .done: "Replays it as a review"
+        case .faded: "Starts a quick review to relight it"
+        default: "Starts the lesson"
+        }
+    }
+
     var body: some View {
         VStack(spacing: Space.s) {
-            if isNext {
-                Text(state == .faded ? "Review" : "Start")
-                    .eyebrow(Theme.tealText)
-                    .padding(.horizontal, Space.m).padding(.vertical, Space.xs)
-                    .background(Capsule().fill(Theme.surfaceRaised).overlay(Capsule().strokeBorder(Theme.line, lineWidth: Stroke.hairline)))
-                    .offset(y: pulse ? -3 : 3)
-                    .accessibilityHidden(true)
-            }
-            Button {
-                tapCount += 1
-                action()
-            } label: {
-                ZStack {
-                    if isNext {
-                        Circle().stroke(Theme.teal.opacity(0.35), lineWidth: 6)
-                            .frame(width: 92, height: 92)
-                            .scaleEffect(pulse ? 1.06 : 0.96)
-                    }
-                    Circle()
-                        .fill(fill)
-                        .frame(width: 72, height: 72)
-                        .ledge(shadow, depth: Depth.node)
-                    Image(systemName: symbol)
-                        .font(Typo.iconL)
-                        .foregroundStyle(foreground)
-                }
+            Button(action: tapped) {
+                medallion
             }
             .buttonStyle(NodePressStyle())
-            .sensoryFeedback(Haptic.tap, trigger: tapCount)
+            .anchorPreference(key: NodeCenterKey.self, value: .center) { [lesson.id: $0] }
+            .modifier(ShakeEffect(animatableData: shake))
+            .background {
+                if isNext {
+                    GeometryReader { g in
+                        Color.clear.preference(key: CurrentNodeFrameKey.self, value: g.frame(in: .named(PathView.space)))
+                    }
+                }
+            }
+            .overlay(alignment: .top) {
+                if isNext { startTag.offset(y: -26) }
+            }
+            .overlay {
+                if isNext {
+                    AtlasView(mood: state == .faded ? .thinking : .excited, size: 46)
+                        .offset(x: atlasSide == .leading ? -100 : 100, y: 8)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+            }
+            .accessibilityLabel(state == .locked ? "Locked lesson" : lesson.title)
+            .accessibilityValue(stateDescription)
+            .accessibilityHint(hint)
+
             Text(state == .locked ? "???" : lesson.title)
                 .font(Typo.footnoteBold)
                 .foregroundStyle(state == .locked ? Theme.inkSoft : Theme.ink)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .padding(.horizontal, Space.s)
+                .padding(.vertical, Space.xxs)
+                .background(RoundedRectangle(cornerRadius: Radius.chip, style: .continuous).fill(Theme.background.opacity(0.92)))
+                .frame(maxWidth: 170)
+                .accessibilityHidden(true)
         }
-        .onAppear {
-            guard isNext, !reduceMotion else { return }
-            withAnimation(Motion.pulseLoop) { pulse = true }
+        .sensoryFeedback(Haptic.tap, trigger: tapCount)
+        .sensoryFeedback(Haptic.select, trigger: lockedTaps)
+        .sensoryFeedback(Haptic.reveal, trigger: burst)
+        .onAppear { startPulse() }
+        .onChange(of: isNext) { _, _ in startPulse() }
+        .onChange(of: celebrate) { _, on in
+            if on { celebrateNow() }
         }
-        .accessibilityLabel(state == .locked ? "Locked lesson" : lesson.title)
+    }
+
+    private var medallion: some View {
+        ZStack {
+            if isNext {
+                Circle().stroke(Theme.teal.opacity(0.3), lineWidth: 7)
+                    .frame(width: 92, height: 92)
+                    .scaleEffect(pulse ? 1.08 : 0.97)
+                    .opacity(pulse ? 0.5 : 1)
+            }
+            if state == .faded {
+                Circle().stroke(Theme.line, lineWidth: 5)
+                    .frame(width: 88, height: 88)
+                Circle().trim(from: 0, to: CGFloat(max(0.05, retention)))
+                    .stroke(Theme.gold, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .frame(width: 88, height: 88)
+            }
+            if state == .scouted {
+                Circle().strokeBorder(Theme.sky, style: StrokeStyle(lineWidth: 3, dash: [5, 6]))
+                    .frame(width: 90, height: 90)
+            }
+            Circle().fill(fill)
+                .frame(width: Self.size, height: Self.size)
+                .ledge(shadow, depth: Depth.node)
+            Ellipse().fill(state == .locked ? Color.clear : Theme.gloss)
+                .frame(width: Self.size * 0.55, height: Self.size * 0.2)
+                .offset(y: -Self.size * 0.26)
+            Image(systemName: symbol)
+                .font(Typo.iconL)
+                .foregroundStyle(foreground)
+                .contentTransition(.symbolEffect(.replace))
+            RingPulse(trigger: burst, color: Theme.gold, size: Self.size)
+            SparkleBurst(trigger: burst, color: Theme.gold, radius: 46)
+        }
+        .frame(width: Self.frame, height: Self.frame)
+        .overlay(alignment: .topTrailing) {
+            if flawless && state == .done {
+                Image(systemName: "star.fill")
+                    .font(Typo.micro)
+                    .foregroundStyle(Theme.onGold)
+                    .frame(width: 24, height: 24)
+                    .background(Circle().fill(Theme.gold).overlay(Circle().strokeBorder(Theme.surface, lineWidth: 2)))
+                    .offset(x: -6, y: 6)
+            }
+        }
+        .scaleEffect(pop ? 1.15 : 1)
+    }
+
+    private var startTag: some View {
+        Text(state == .faded ? "Relight" : "Start")
+            .eyebrow(Theme.tealText)
+            .padding(.horizontal, Space.m)
+            .padding(.vertical, Space.xs + 2)
+            .background(
+                Capsule().fill(Theme.surfaceRaised)
+                    .overlay(Capsule().strokeBorder(Theme.teal.opacity(0.5), lineWidth: Stroke.regular))
+            )
+            .overlay(alignment: .bottom) {
+                Triangle().fill(Theme.surfaceRaised)
+                    .frame(width: 12, height: 7)
+                    .rotationEffect(.degrees(180))
+                    .offset(y: 6)
+            }
+            .offset(y: pulse ? -4 : 0)
+            .accessibilityHidden(true)
+    }
+
+    private func tapped() {
+        if state == .locked {
+            lockedTaps += 1
+            guard !reduceMotion else { return }
+            withAnimation(.linear(duration: Motion.standard)) { shake += 1 }
+            return
+        }
+        tapCount += 1
+        action()
+    }
+
+    private func startPulse() {
+        guard isNext, !reduceMotion else { pulse = false; return }
+        pulse = false
+        withAnimation(Motion.pulseLoop) { pulse = true }
+    }
+
+    private func celebrateNow() {
+        burst += 1
+        guard !reduceMotion else { return }
+        withAnimation(Motion.celebrate) { pop = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            withAnimation(Motion.gentle) { pop = false }
+        }
     }
 }
 
@@ -557,6 +972,7 @@ struct CampaignStrip: View {
                         CampaignCard(campaign: c, onOpen: onOpen)
                     }
                 }
+                .padding(.bottom, Depth.button)
             }
         }
     }
@@ -597,9 +1013,8 @@ struct CampaignCard: View {
             }
             .padding(Space.l)
             .frame(width: 210, alignment: .leading)
-            .cardSurface()
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableCardStyle(radius: Radius.card))
         .disabled(next == nil)
         .accessibilityElement(children: .combine)
         .accessibilityValue("\(done) of \(campaign.lessons.count) stops done")
