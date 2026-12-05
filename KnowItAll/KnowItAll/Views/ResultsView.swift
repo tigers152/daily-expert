@@ -130,6 +130,7 @@ struct ResultsView: View {
 
                 Button("Continue", action: onDone)
                     .buttonStyle(ChunkyButtonStyle.gold)
+                    .keyboardShortcut(.defaultAction)
                     .padding(.top, Space.s)
                     .opacity(finished ? 1 : 0)
                     .disabled(!finished)

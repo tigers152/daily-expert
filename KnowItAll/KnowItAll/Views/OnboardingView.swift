@@ -60,6 +60,7 @@ struct OnboardingView: View {
                 if isLast { onFinish(true) } else { go(to: page + 1) }
             }
             .buttonStyle(isLast ? ChunkyButtonStyle.gold : ChunkyButtonStyle.teal)
+            .keyboardShortcut(.defaultAction)
         }
         .padding(.horizontal, Space.xl)
         .padding(.bottom, Space.xl)

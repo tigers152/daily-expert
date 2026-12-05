@@ -392,3 +392,16 @@ Rules:
 - **No clicks.** Every note has a soft attack and its own fade-out.
 - **Reduce Motion doesn't silence sound.** Sound follows the beats, not the confetti.
 - **Toggle.** Sounds are on by default. Field Book > Settings > Sounds (`@AppStorage("sound.enabled")`), and turning it on plays a chime.
+
+## Keyboard
+
+On a Mac, or an iPad with a keyboard, the whole lesson works without the pointer:
+
+| Key | Does |
+|---|---|
+| 1 to 9 | Pick that option (multiple choice) |
+| T / F | True or False |
+| Return | Check, Continue, Got it, Next (onboarding), Continue (results) |
+| Escape | Close the lesson (asks first) |
+
+Only one Return button is ever on screen: Check disappears once you've answered, and the feedback bar's Continue takes over.

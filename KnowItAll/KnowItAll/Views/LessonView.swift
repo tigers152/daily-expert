@@ -379,6 +379,7 @@ struct TopBar: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .keyboardShortcut(.cancelAction)
             .accessibilityLabel("Close lesson")
 
             GeometryReader { geo in
@@ -510,6 +511,7 @@ struct FeedbackBar: View {
                 if isConcept {
                     Button("Continue", action: onContinue)
                         .buttonStyle(ChunkyButtonStyle.teal)
+                        .keyboardShortcut(.defaultAction)
                         .padding(.horizontal, Space.xl)
                         .padding(.top, Space.s)
                         .padding(.bottom, Space.xl)
@@ -593,6 +595,7 @@ struct FeedbackBar: View {
             }
             Button(correct ? "Continue" : "Got it", action: onContinue)
                 .buttonStyle(correct ? ChunkyButtonStyle.teal : ChunkyButtonStyle.coral)
+                .keyboardShortcut(.defaultAction)
         }
         .padding(.horizontal, Space.xl)
         .padding(.top, Space.l)
