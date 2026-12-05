@@ -4,6 +4,11 @@ import SwiftUI
 struct KnowItAllApp: App {
     @State private var model = AppModel()
 
+    init() {
+        // Debug macOS CI only: runs even if no window ever appears, and logs what it finds.
+        DebugLaunch.snapshotIfAsked()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -45,6 +50,5 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.rollDayIfNeeded() }
         }
-        .onAppear { DebugLaunch.snapshotIfAsked() }
     }
 }

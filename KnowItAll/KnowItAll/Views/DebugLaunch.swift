@@ -73,7 +73,7 @@ enum DebugLaunch {
     /// so CI can tell "no window" from "window drew blank".
     private static func snapshot(to path: String, attempt: Int) {
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-            var log = "attempt \(attempt), active: \(NSApp.isActive)\n"
+            var log = "attempt \(attempt), active: \(NSApp.isActive), windows: \(NSApp.windows.count), screens: \(NSScreen.screens.map(\.frame))\n"
             for w in NSApp.windows {
                 log += "window \(type(of: w)) visible: \(w.isVisible) onScreen: \(w.isOnActiveSpace) frame: \(w.frame) content: \(w.contentView.map { "\(type(of: $0))" } ?? "nil")\n"
             }
@@ -100,7 +100,7 @@ enum DebugLaunch {
                     try? data.write(to: url)
                 }
             }
-            if !wrote && attempt < 3 { snapshot(to: path, attempt: attempt + 1) }
+            if !wrote && attempt < 4 { snapshot(to: path, attempt: attempt + 1) }
         }
     }
     #endif
