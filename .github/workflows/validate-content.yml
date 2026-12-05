@@ -1,0 +1,22 @@
+name: Validate content
+
+# Cheap check (a few seconds on Linux) for the native app's bundled JSON.
+# The Mac build in build.yml compiles code, this one guards lessons, voice lines and ids.
+on:
+  pull_request:
+    branches: [native-app]
+    paths:
+      - "KnowItAll/KnowItAll/Content/**"
+      - "tools/validate-native.mjs"
+      - "tools/content-ids.baseline.json"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/validate-native.mjs

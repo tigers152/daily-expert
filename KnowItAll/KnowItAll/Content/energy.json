@@ -2456,6 +2456,276 @@
      ]
     }
    ]
+  },
+  {
+   "id": "futures-margins",
+   "title": "Prices that carry a calendar",
+   "blurb": "Contracts, tanks and crack spreads",
+   "lessons": [
+    {
+     "id": "e21",
+     "title": "The day oil cost less than nothing",
+     "icon": "drop.fill",
+     "hook": "On April 20, 2020, front-month WTI futures traded below zero for the first time since trading began in 1983. Oil was not free that day. So what exactly had a negative price?",
+     "outro": "A futures price belongs to a delivery month and a place. Read both before you read the number.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A price for a delivery month",
+       "body": "A NYMEX WTI futures contract is a price to deliver 1,000 barrels of crude oil within a specific month. The last day of trading for the May 2020 contract was April 21, and physical delivery ran from May 1 to May 31.",
+       "source": {
+        "label": "EIA, how North American crude prices connect",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=43875"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "Which description fits the May 2020 WTI contract?",
+       "options": [
+        "The price of every barrel of crude sold on April 20",
+        "A price for 1,000 barrels delivered during May",
+        "A price for oil delivered anywhere in the world in 2020",
+        "The price a refinery pays a producer for one well"
+       ],
+       "answer": 1,
+       "explain": "The contract names a quantity, a delivery month and a delivery point.",
+       "objectiveId": "energy.futures.contract",
+       "questionId": "e21.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Tanks are part of the trade",
+       "body": "A holder who keeps a WTI futures contract to expiration must take physical delivery of the crude in Cushing, Oklahoma. That makes tank space part of the trade. Without somewhere to put the barrels, holding the contract gets expensive.",
+       "source": {
+        "label": "EIA, U.S. crude oil inventories near record levels",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=43555"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "A trader holds May contracts, has no tank booked at Cushing and expiration is a day away. Which step avoids taking delivery?",
+       "options": [
+        "Wait for expiration and decline the barrels",
+        "Buy a June Brent contract",
+        "Ask EIA to extend the contract",
+        "Sell the May contract to another party before it expires"
+       ],
+       "answer": 3,
+       "explain": "Selling the contract passes the delivery obligation to the buyer. The other options leave it in place.",
+       "objectiveId": "energy.futures.delivery",
+       "questionId": "e21.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "When buyers disappear",
+       "body": "On April 20, May WTI fell to a low of negative $40.32 a barrel. EIA said storage was scarce and expensive, holders could not find buyers, and some paid others to take their positions. Demand had also dropped sharply during COVID-19.",
+       "source": {
+        "label": "EIA, low liquidity and limited storage pushed WTI below zero",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=43495"
+       }
+      },
+      {
+       "kind": "tf",
+       "statement": "A negative May WTI price on April 20, 2020 meant every crude oil benchmark in the world was also below zero.",
+       "answer": false,
+       "explain": "Brent for June delivery closed at $19.33 a barrel on April 21. EIA tied the move to the May contract's expiry and limited storage at Cushing.",
+       "objectiveId": "energy.futures.scope",
+       "questionId": "e21.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Write the contract month, delivery location and storage position beside any benchmark price. One quote tells you little without them.",
+       "source": {
+        "label": "EIA, how North American crude prices connect",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=43875"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "order",
+       "prompt": "Put the 2020 WTI events in the order they happened",
+       "items": [
+        "Cushing stocks build through March and April",
+        "May WTI trades below zero on April 20",
+        "The May contract stops trading on April 21",
+        "Physical delivery runs from May 1 to May 31"
+       ],
+       "explain": "Stocks built first. The negative trade came the day before expiry, and delivery followed in May.",
+       "objectiveId": "energy.futures.timeline",
+       "questionId": "e21.r1"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each term to its role in the April 2020 story",
+       "pairs": [
+        [
+         "Front-month contract",
+         "The nearest delivery month still trading"
+        ],
+        [
+         "Cushing",
+         "Where WTI futures are delivered"
+        ],
+        [
+         "Working storage capacity",
+         "Tank space available to hold crude"
+        ]
+       ],
+       "explain": "Each term names one link in the delivery chain.",
+       "objectiveId": "energy.futures.contract",
+       "questionId": "e21.r2"
+      },
+      {
+       "kind": "mcq",
+       "prompt": "In a simplified exercise a seller exits one May contract at negative $30 a barrel. One contract covers 1,000 barrels. What does the seller pay in total?",
+       "options": [
+        "$30",
+        "$300",
+        "$30,000",
+        "$30,000,000"
+       ],
+       "answer": 2,
+       "explain": "One contract is 1,000 barrels. 1,000 times $30 is $30,000.",
+       "objectiveId": "energy.futures.contract",
+       "questionId": "e21.r3"
+      }
+     ]
+    },
+    {
+     "id": "e22",
+     "title": "The margin between two prices",
+     "icon": "flame.fill",
+     "hook": "A refinery buys crude and sells gasoline and diesel. The prices sit on different screens and use different units. How do you boil them down to one margin number?",
+     "outro": "A crack spread is a quick read on the gap between crude and its products. It is a gap, not a profit.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Three barrels in, two kinds out",
+       "body": "EIA describes the 3:2:1 crack spread as an approximation of a typical U.S. refinery. For every three barrels of crude oil processed, it makes two barrels of gasoline and one barrel of distillate fuel.",
+       "source": {
+        "label": "EIA, 3:2:1 crack spread",
+        "url": "https://www.eia.gov/todayinenergy/includes/crackspread_explain.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "In a 3:2:1 crack spread, what does the 2 stand for?",
+       "options": [
+        "Weeks of crude storage",
+        "Barrels of diesel",
+        "Barrels of gasoline made from three barrels of crude",
+        "Refineries in the calculation"
+       ],
+       "answer": 2,
+       "explain": "The ratio reads crude, gasoline, distillate. Three barrels of crude yield two barrels of gasoline and one of distillate.",
+       "objectiveId": "energy.margin.ratio",
+       "questionId": "e22.q1"
+      },
+      {
+       "kind": "concept",
+       "title": "Make the units match",
+       "body": "Product prices come in dollars per gallon, so EIA multiplies by 42 gallons per barrel. Add two barrels of gasoline and one of diesel, subtract three barrels of crude, then divide by 3 to get dollars per barrel.",
+       "source": {
+        "label": "EIA, 3:2:1 crack spread",
+        "url": "https://www.eia.gov/todayinenergy/includes/crackspread_explain.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "prompt": "In a simplified exercise crude is $80 a barrel, gasoline is $2.50 a gallon and diesel is $2.80 a gallon. What is the 3:2:1 crack spread?",
+       "options": [
+        "$87.60 per barrel",
+        "$29.20 per barrel",
+        "$25.00 per barrel",
+        "Negative $77.40 per barrel"
+       ],
+       "answer": 1,
+       "explain": "Two gasoline barrels are $210 and one diesel barrel is $117.60. Subtract $240 for crude to get $87.60, then divide by 3.",
+       "objectiveId": "energy.margin.calc",
+       "questionId": "e22.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "A gap, not a profit",
+       "body": "EIA notes that crack spreads do not include other variable costs or any fixed costs. The number shows the gap between product prices and crude, not what a refinery keeps.",
+       "source": {
+        "label": "EIA, 3:2:1 crack spread",
+        "url": "https://www.eia.gov/todayinenergy/includes/crackspread_explain.php"
+       }
+      },
+      {
+       "kind": "tf",
+       "statement": "A crack spread of $29 a barrel means the refinery earned $29 a barrel in profit.",
+       "answer": false,
+       "explain": "The spread leaves out other variable costs and fixed costs, so it is not profit.",
+       "objectiveId": "energy.margin.scope",
+       "questionId": "e22.q3"
+      },
+      {
+       "kind": "concept",
+       "tag": "field",
+       "title": "Field note",
+       "body": "Ask which crude, which products and which location a quoted crack spread uses. EIA's example is built from Gulf Coast spot prices and Louisiana Light Sweet crude.",
+       "source": {
+        "label": "EIA, 3:2:1 crack spread",
+        "url": "https://www.eia.gov/todayinenergy/includes/crackspread_explain.php"
+       }
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "prompt": "Crude rises and product prices stay the same. What happens to the crack spread?",
+       "options": [
+        "It widens",
+        "It stays the same",
+        "It narrows",
+        "It doubles"
+       ],
+       "answer": 2,
+       "explain": "Crude is the subtracted term, so a higher crude price shrinks the gap.",
+       "objectiveId": "energy.margin.calc",
+       "questionId": "e22.r1"
+      },
+      {
+       "kind": "match",
+       "prompt": "Match each part of the 3:2:1 ratio to what it means",
+       "pairs": [
+        [
+         "Gasoline",
+         "Two barrels per three of crude"
+        ],
+        [
+         "Distillate",
+         "One barrel per three of crude"
+        ],
+        [
+         "Divide by 3",
+         "Turns the total into dollars per barrel of crude"
+        ]
+       ],
+       "explain": "The ratio fixes the barrels. The division brings the answer back to one crude barrel.",
+       "objectiveId": "energy.margin.ratio",
+       "questionId": "e22.r2"
+      },
+      {
+       "kind": "order",
+       "prompt": "Put the crack spread steps in order",
+       "items": [
+        "Value two gasoline barrels and one diesel barrel in dollars per barrel",
+        "Subtract the cost of three crude barrels",
+        "Divide by 3"
+       ],
+       "explain": "Build the product value, take out the crude, then scale to one barrel.",
+       "objectiveId": "energy.margin.calc",
+       "questionId": "e22.r3"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
