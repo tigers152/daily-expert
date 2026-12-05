@@ -15,6 +15,9 @@ struct PathView: View {
     @AppStorage("onboarding.done") private var onboardingDone = false
     @State private var showOnboarding = false
     @State private var startAfterOnboarding = false
+    /// Debug screenshot launches only (see DebugLaunch).
+    @State private var debugCover: DebugLaunch.Screen?
+    @State private var debugHandled = false
 
     static let space = "pathViewport"
 
@@ -24,6 +27,11 @@ struct PathView: View {
                 ScrollView {
                     pathContent
                 }
+                #if os(iOS)
+                .fullScreenCover(item: $debugCover) { debugView($0) }
+                #else
+                .sheet(item: $debugCover) { debugView($0).frame(minWidth: Space.column, minHeight: 720) }
+                #endif
                 .background(Theme.background.ignoresSafeArea())
                 .onPreferenceChange(CurrentNodeFrameKey.self) { frame in
                     updateJump(frame, height: viewport.size.height)
@@ -41,6 +49,7 @@ struct PathView: View {
                 model.rollDayIfNeeded()
                 greeting = model.greeting()
                 scrollToCurrent(proxy)
+                if DebugLaunch.skipOnboarding { onboardingDone = true }
                 if !onboardingDone {
                     if model.state.lessons.isEmpty && model.state.xp == 0 {
                         showOnboarding = true
@@ -48,6 +57,7 @@ struct PathView: View {
                         onboardingDone = true
                     }
                 }
+                handleDebugLaunch()
             }
             #if os(iOS)
             .fullScreenCover(item: $activeLesson, onDismiss: { returned(proxy) }) { active in
@@ -136,6 +146,34 @@ struct PathView: View {
             showOnboarding = false
         }
         .typeCap()
+    }
+
+    private func handleDebugLaunch() {
+        guard !debugHandled, let screen = DebugLaunch.screen else { return }
+        debugHandled = true
+        switch screen {
+        case .onboarding: showOnboarding = true
+        case .lesson: DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { startNext() }
+        case .results, .gallery: debugCover = screen
+        case .path, .map, .fieldbook: break
+        }
+    }
+
+    @ViewBuilder
+    private func debugView(_ screen: DebugLaunch.Screen) -> some View {
+        #if DEBUG
+        switch screen {
+        case .results:
+            if let lesson = model.nextLesson ?? model.allLessons.first {
+                ResultsView(lesson: lesson, outcome: DebugSamples.outcome(for: lesson)) { debugCover = nil }
+                    .typeCap()
+            }
+        case .gallery:
+            DesignGallery().typeCap()
+        default:
+            EmptyView()
+        }
+        #endif
     }
 
     private func afterOnboarding() {

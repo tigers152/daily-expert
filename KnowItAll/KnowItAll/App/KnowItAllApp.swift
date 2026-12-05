@@ -20,6 +20,8 @@ struct KnowItAllApp: App {
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
+    /// Starts on Path, unless a debug screenshot launch asks for another tab.
+    @State private var tab = DebugLaunch.initialTab
 
     var body: some View {
         Group {
@@ -27,13 +29,16 @@ struct RootView: View {
                 ContentUnavailableView("Lessons missing", systemImage: "exclamationmark.triangle",
                                        description: Text("The lesson file didn't load. Check that grid.json is in the app target."))
             } else {
-                TabView {
+                TabView(selection: $tab) {
                     PathView()
                         .tabItem { Label("Path", systemImage: "point.topleft.down.to.point.bottomright.curvepath.fill") }
+                        .tag(0)
                     MapView()
                         .tabItem { Label("Map", systemImage: "map.fill") }
+                        .tag(1)
                     ProfileView()
                         .tabItem { Label("Field Book", systemImage: "book.closed.fill") }
+                        .tag(2)
                 }
             }
         }
