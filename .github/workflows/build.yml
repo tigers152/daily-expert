@@ -220,7 +220,13 @@ jobs:
             mkdir pub && cd pub && git init -b ci-screenshots && git remote add origin "$REPO_URL" && cd ..
           fi
           rm -rf "pub/pr-$PR" && mkdir -p "pub/pr-$PR" && cp shots/*.png "pub/pr-$PR/"
-          (cd pub && git add -A && git commit -q -m "Screenshots for PR #$PR at ${GITHUB_SHA::7}" && git push -q origin ci-screenshots)
+          # Several PRs can publish at once; each owns its own folder, so rebase and retry.
+          (cd pub && git add -A && git commit -q -m "Screenshots for PR #$PR at ${GITHUB_SHA::7}" \
+            && for i in 1 2 3 4 5; do
+                 git push -q origin ci-screenshots && break
+                 sleep $((i * 3))
+                 git pull -q --rebase origin ci-screenshots || true
+               done)
           RAW="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ci-screenshots/pr-$PR"
           {
             echo ""
