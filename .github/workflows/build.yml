@@ -1,0 +1,96 @@
+name: Build
+
+# Compiles the app for the iOS Simulator and for macOS on a GitHub-hosted Mac,
+# then posts the compiler errors (or a pass) as a comment on the pull request.
+on:
+  pull_request:
+    branches: [native-app]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: xcodebuild -version
+
+      - name: Build for iOS Simulator
+        id: ios
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild -project KnowItAll/KnowItAll.xcodeproj -target KnowItAll \
+            -sdk iphonesimulator -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ONLY_ACTIVE_ARCH=YES \
+            build 2>&1 | tee ios.log
+
+      - name: Build for macOS
+        id: mac
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild -project KnowItAll/KnowItAll.xcodeproj -target KnowItAll \
+            -sdk macosx -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ONLY_ACTIVE_ARCH=YES \
+            build 2>&1 | tee mac.log
+
+      - name: Summarize
+        if: always()
+        run: |
+          summarize() {
+            local name="$1" log="$2" outcome="$3"
+            echo "### $name: $outcome"
+            if [ -f "$log" ]; then
+              grep -E "^/.*:[0-9]+:[0-9]+: error: " "$log" \
+                | sed -E "s#^${GITHUB_WORKSPACE}/##" | sort -u | head -80 > "$name.errors" || true
+              local count=$(wc -l < "$name.errors" | tr -d ' ')
+              if [ "$count" -gt 0 ]; then
+                echo ""
+                echo "$count error line(s):"
+                echo '```'
+                cat "$name.errors"
+                echo '```'
+              elif [ "$outcome" != "success" ]; then
+                echo ""
+                echo "No compiler errors matched. Last 40 lines of the log:"
+                echo '```'
+                tail -40 "$log"
+                echo '```'
+              fi
+              local warns=$(grep -cE ": warning: " "$log" || true)
+              echo ""
+              echo "Warnings: $warns"
+            fi
+            echo ""
+          }
+          {
+            echo "## Build report for ${GITHUB_SHA::7}"
+            echo ""
+            echo "$(xcodebuild -version | head -1)"
+            echo ""
+            summarize iOS ios.log "${{ steps.ios.outcome }}"
+            summarize macOS mac.log "${{ steps.mac.outcome }}"
+          } > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment on the pull request
+        if: always() && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body-file report.md
+
+      - name: Fail if either build failed
+        if: steps.ios.outcome != 'success' || steps.mac.outcome != 'success'
+        run: exit 1
