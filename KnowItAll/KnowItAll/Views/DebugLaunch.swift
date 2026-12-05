@@ -158,6 +158,15 @@ enum DebugLaunch {
         #endif
     }
 
+    /// With `-kiaScreen onboarding`: `-kiaPage 2` opens on that page (0 based). Debug only.
+    static var onboardingPage: Int {
+        #if DEBUG
+        return value(after: "-kiaPage").flatMap(Int.init) ?? 0
+        #else
+        return 0
+        #endif
+    }
+
     /// Tab for RootView to start on: 0 path, 1 map, 2 field book.
     static var initialTab: Int {
         switch screen {

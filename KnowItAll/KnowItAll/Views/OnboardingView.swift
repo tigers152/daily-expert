@@ -9,7 +9,7 @@ struct OnboardingView: View {
     var onFinish: (Bool) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var page = 0
+    @State private var page = min(max(DebugLaunch.onboardingPage, 0), OnboardingPage.Kind.allCases.count - 1)
     @State private var forward = true
 
     private let pages = OnboardingPage.Kind.allCases

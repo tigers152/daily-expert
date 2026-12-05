@@ -154,6 +154,7 @@ jobs:
             shoot "fieldbook$suffix" 5 -kiaSkipOnboarding -kiaScreen fieldbook
           }
           shoot "onboarding" 5 -kiaScreen onboarding
+          for pg in 1 2 3; do shoot "onboarding-$((pg + 1))" 5 -kiaScreen onboarding -kiaPage $pg; done
           shoot "gallery" 5 -kiaSkipOnboarding -kiaScreen gallery
           shoot "lesson-right" 8 -kiaSkipOnboarding -kiaScreen lesson -kiaAnswer right
           shoot "lesson-wrong" 8 -kiaSkipOnboarding -kiaScreen lesson -kiaAnswer wrong

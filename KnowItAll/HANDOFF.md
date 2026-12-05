@@ -46,6 +46,7 @@ Debug builds accept launch arguments (Xcode: Product > Scheme > Edit Scheme > Ru
 | `-kiaScreen lesson -kiaAnswer right` (or `wrong`) | Answers the first question, to show the feedback bar |
 | `-kiaScreen results` | Results with a sample heavy day (every reward) |
 | `-kiaScreen onboarding` / `gallery` | Onboarding, or the design gallery |
+| `-kiaScreen onboarding -kiaPage 2` | Onboarding on that page (0 based) |
 | `-kiaSeed 6` | Finishes the first 6 lessons on an empty save (a returning player) |
 | `-kiaSnapshot /path/shot.png` | macOS only: after 5 s, writes the app's own window to that PNG |
 
