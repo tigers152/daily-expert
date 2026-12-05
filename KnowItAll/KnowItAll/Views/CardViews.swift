@@ -78,6 +78,8 @@ struct OptionTile: View {
     let text: String
     let look: Look
     var leading: String? = nil
+    /// Bump to throw sparkles off the status icon.
+    var cheer: Int = 0
 
     var body: some View {
         HStack(spacing: Space.m) {
@@ -95,6 +97,15 @@ struct OptionTile: View {
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
+            if look == .correct || look == .wrong {
+                Image(systemName: look == .correct ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .font(Typo.iconM)
+                    .foregroundStyle(look == .correct ? Theme.teal : Theme.coral)
+                    .symbolEffect(.bounce, value: look)
+                    .overlay { SparkleBurst(trigger: cheer, color: Theme.teal, radius: 26, count: 6) }
+                    .transition(.scale.combined(with: .opacity))
+                    .accessibilityHidden(true)
+            }
         }
         .padding(.horizontal, Space.l)
         .padding(.vertical, Space.l)
@@ -106,6 +117,17 @@ struct OptionTile: View {
                 .ledge(border, depth: look == .idle ? Depth.tile : Depth.tile - 1)
         )
         .contentShape(Rectangle())
+        .motion(Motion.bouncy, value: look)
+        .accessibilityValue(accessibilityState)
+    }
+
+    private var accessibilityState: String {
+        switch look {
+        case .selected: "Selected"
+        case .correct: "Correct answer"
+        case .wrong: "Your answer, wrong"
+        default: ""
+        }
     }
 
     private var fill: Color {
@@ -156,6 +178,8 @@ struct MCQView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selected: Int?
     @State private var checked = false
+    @State private var shake: CGFloat = 0
+    @State private var cheer = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.m) {
@@ -166,16 +190,20 @@ struct MCQView: View {
                     guard !checked else { return }
                     withMotion(Motion.snappy, reduce: reduceMotion) { selected = i }
                 } label: {
-                    OptionTile(text: option, look: look(for: i), leading: "\(i + 1)")
+                    OptionTile(text: option, look: look(for: i), leading: "\(i + 1)",
+                               cheer: i == presented.correctOption ? cheer : 0)
                 }
                 .buttonStyle(.plain)
+                .modifier(ShakeEffect(animatableData: i == selected ? shake : 0))
                 .accessibilityAddTraits(selected == i ? .isSelected : [])
             }
             if !checked {
                 Button("Check") {
                     guard let selected else { return }
-                    checked = true
-                    onSubmit(selected == presented.correctOption)
+                    let right = selected == presented.correctOption
+                    withMotion(Motion.bouncy, reduce: reduceMotion) { checked = true }
+                    onSubmit(right)
+                    react(right)
                 }
                 .buttonStyle(ChunkyButtonStyle.teal)
                 .disabled(selected == nil)
@@ -183,6 +211,14 @@ struct MCQView: View {
             }
         }
         .sensoryFeedback(Haptic.select, trigger: selected)
+    }
+
+    private func react(_ right: Bool) {
+        if right {
+            cheer += 1
+        } else if !reduceMotion {
+            withAnimation(.linear(duration: Motion.standard)) { shake += 1 }
+        }
     }
 
     private func look(for i: Int) -> OptionTile.Look {
@@ -201,7 +237,10 @@ struct TrueFalseView: View {
     let card: Card
     let locked: Bool
     var onSubmit: (Bool) -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var chosen: Bool?
+    @State private var shake: CGFloat = 0
+    @State private var cheer = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
@@ -231,14 +270,29 @@ struct TrueFalseView: View {
         let border: Color = look == .correct ? Theme.teal : look == .wrong ? Theme.coral : Theme.line
         return Button {
             guard chosen == nil else { return }
-            chosen = value
+            withMotion(Motion.bouncy, reduce: reduceMotion) { chosen = value }
             onSubmit(value == answer)
+            if value == answer {
+                cheer += 1
+            } else if !reduceMotion {
+                withAnimation(.linear(duration: Motion.standard)) { shake += 1 }
+            }
         } label: {
             HStack(spacing: Space.s) {
                 Spacer()
                 Image(systemName: value ? "checkmark" : "xmark").font(Typo.iconM)
                 Text(value ? "True" : "False").font(Typo.title3)
                 Spacer()
+            }
+            .overlay(alignment: .trailing) {
+                if look == .correct || look == .wrong {
+                    Image(systemName: look == .correct ? "checkmark.circle.fill" : "xmark.circle.fill")
+                        .font(Typo.iconM)
+                        .foregroundStyle(look == .correct ? Theme.teal : Theme.coral)
+                        .overlay { SparkleBurst(trigger: look == .correct ? cheer : 0, color: Theme.teal, radius: 26, count: 6) }
+                        .padding(.trailing, Space.m)
+                        .transition(.scale.combined(with: .opacity))
+                }
             }
             .foregroundStyle(Theme.ink)
             .padding(.vertical, Space.xl)
@@ -251,7 +305,9 @@ struct TrueFalseView: View {
             .opacity(look == .dimmed ? 0.5 : 1)
         }
         .buttonStyle(NodePressStyle())
+        .modifier(ShakeEffect(animatableData: value == chosen ? shake : 0))
         .accessibilityLabel(value ? "True" : "False")
+        .accessibilityValue(look == .correct ? "Correct answer" : (look == .wrong ? "Your answer, wrong" : ""))
     }
 }
 
@@ -268,6 +324,7 @@ struct MatchView: View {
     @State private var flashWrong: Set<String> = []
     @State private var mistakes = 0
     @State private var hits = 0
+    @State private var shakes: [String: CGFloat] = [:]
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
@@ -310,6 +367,7 @@ struct MatchView: View {
                         .opacity(isMatched ? 0.6 : 1)
                 }
                 .buttonStyle(.plain)
+                .modifier(ShakeEffect(animatableData: shakes[key] ?? 0))
                 .disabled(isMatched || locked)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
                 .accessibilityValue(isMatched ? "Matched" : "")
@@ -336,6 +394,11 @@ struct MatchView: View {
             mistakes += 1
             let keys: Set<String> = ["L:" + l, "R:" + r]
             withAnimation(Motion.fade) { flashWrong = keys }
+            if !reduceMotion {
+                withAnimation(.linear(duration: Motion.standard)) {
+                    for k in keys { shakes[k, default: 0] += 1 }
+                }
+            }
             left = nil; right = nil
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 withAnimation(Motion.fade) { flashWrong = [] }
@@ -354,6 +417,7 @@ struct OrderView: View {
     @State private var placed: [String] = []
     @State private var checked = false
     @State private var wasRight = false
+    @State private var shake: CGFloat = 0
 
     private var correct: [String] { presented.card.items ?? [] }
     private var pool: [String] { presented.shuffledItems.filter { !placed.contains($0) } }
@@ -391,6 +455,7 @@ struct OrderView: View {
                     }
                 }
             }
+            .modifier(ShakeEffect(animatableData: shake))
 
             if !pool.isEmpty {
                 Text("Tap to place").eyebrow()
@@ -417,9 +482,12 @@ struct OrderView: View {
 
             if !checked && placed.count == correct.count {
                 Button("Check") {
-                    checked = true
                     wasRight = placed == correct
+                    withMotion(Motion.bouncy, reduce: reduceMotion) { checked = true }
                     onSubmit(wasRight)
+                    if !wasRight && !reduceMotion {
+                        withAnimation(.linear(duration: Motion.standard)) { shake += 1 }
+                    }
                 }
                 .buttonStyle(ChunkyButtonStyle.teal)
                 .transition(.opacity)

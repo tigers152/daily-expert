@@ -256,3 +256,12 @@ The path is the home screen, so it has to feel alive without being busy.
 - Unit banners carry the unit number, a progress ring and three phases: upcoming (quiet), active (teal), complete (gold).
 - Checkpoints are hexagonal gates, echoing Atlas. Open gates breathe with a sky glow; cleared gates turn gold and show their landmark.
 - When the current node scrolls off screen, a round teal jump button appears bottom right and points toward it.
+
+## Lesson
+
+- **Hook.** The icon drops in with `celebrate`, the title rises 0.12 s later, Atlas speaks at 0.32 s. Checkpoints use the hexagonal gate in sky and list the three rules before "Open the case".
+- **Cards.** New cards slide in from the trailing edge at 96% scale. Second chances rise from the bottom under a coral "Second chance" banner ("Fix it" in a checkpoint), so they read as coming back rather than next.
+- **Answering.** The chosen tile springs into its state. Right answers get a teal check icon with a small sparkle burst; wrong answers shake the chosen tile and show a coral x. The correct option is always marked with an icon, never color alone.
+- **Feedback bar.** Rises from the bottom over a 2 pt accent rule. Correct: teal check badge, a headline that heats with the combo (Correct, Nice streak, On fire, Unstoppable; Fixed it on a second chance) and a gold "+N XP" chip. Wrong: coral x badge, the explanation, Atlas, and where the question comes back.
+- **Combo.** The flame heats from `inkSoft` to gold at 3 (1.5x) to coral at 6 (2x) and pulses at 10 (3x). When the multiplier steps up, the badge pops, a "1.5x XP" note floats under it, and `Haptic.milestone` fires 0.25 s after the correct-answer haptic. The progress bar turns gold while a combo is running.
+- **Checkpoint.** The combo badge is replaced by three first-try pips (check, x, dashed circle). The checkpoint result shows the gate, the pips and either the landmark or "Close. Try a fresh case".
