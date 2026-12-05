@@ -241,6 +241,8 @@ Never fire two haptics within 100 ms of each other. A reward row and an artifact
 | `SparkleBurst`, `RingPulse` | Node charted, rewards | Fire on a trigger counter; no-ops under Reduce Motion |
 | `AtlasBubble` | Atlas plus speech | `callout` text on `surfaceRaised` |
 | `.eyebrow()` | Section labels | `eyebrow` type in `inkSoft` or an accent text token |
+| `.statusBarScrim()` | Every top-level scrolling tab (Path, Map, Field Book) | Page color behind the status bar fading out over `Space.m`, so scrolled cards never sit half-legible under the clock. iOS only |
+| `AdaptiveStack` | Rows that should stack at large text | Horizontal until `stackFrom`, then a leading-aligned column that fills the width |
 
 ## Accessibility
 
