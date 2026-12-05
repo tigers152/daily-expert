@@ -156,6 +156,13 @@ struct ResultsView: View {
             guard new > 0, new <= beats.count else { return nil }
             return beats[new - 1].isBig ? nil : Haptic.reveal
         }
+        // Sound follows the beats, not the confetti, so it plays under Reduce Motion too.
+        .soundEffect(trigger: heroShown) { _, shown in shown ? .reward : nil }
+        .soundEffect(.coin, trigger: xpDone)
+        .soundEffect(trigger: revealed) { _, new in
+            guard new > 0, new <= beats.count else { return nil }
+            return beats[new - 1].isBig ? .reward : .reveal
+        }
         .task { await play() }
     }
 

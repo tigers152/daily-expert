@@ -26,6 +26,7 @@ struct MapView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .sensoryFeedback(Haptic.tap, trigger: selected?.id) { _, new in new != nil }
+        .soundEffect(trigger: selected?.id) { _, new in new != nil ? .tap : nil }
         .sheet(item: $selected) { lesson in
             RegionSheet(lesson: lesson) {
                 selected = nil
@@ -180,6 +181,7 @@ struct TerritoryMap: View {
             }
         }
         .sensoryFeedback(Haptic.reveal, trigger: relights)
+        .soundEffect(.reveal, trigger: relights)
         .onAppear {
             visible = true
             if shown.isEmpty {

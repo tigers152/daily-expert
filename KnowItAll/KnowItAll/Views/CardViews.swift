@@ -213,6 +213,7 @@ struct MCQView: View {
             }
         }
         .sensoryFeedback(Haptic.select, trigger: selected)
+        .soundEffect(.select, trigger: selected)
     }
 
     private func react(_ right: Bool) {
@@ -341,6 +342,8 @@ struct MatchView: View {
         }
         .sensoryFeedback(Haptic.correct, trigger: hits)
         .sensoryFeedback(Haptic.wrong, trigger: mistakes)
+        .soundEffect(.reveal, trigger: hits)
+        .soundEffect(.wrong, trigger: mistakes)
     }
 
     private func column(_ items: [String], isLeft: Bool) -> some View {
@@ -506,6 +509,7 @@ struct OrderView: View {
             }
         }
         .sensoryFeedback(Haptic.select, trigger: placed.count)
+        .soundEffect(.select, trigger: placed.count)
     }
 
     private func slotLook(_ i: Int) -> OptionTile.Look {

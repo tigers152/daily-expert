@@ -6,6 +6,7 @@ struct ProfileView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var openArtifact: Artifact?
     @State private var confirmReset = false
+    @AppStorage(SoundPlayer.enabledKey) private var soundOn = true
 
     private var statColumns: [GridItem] {
         let count = typeSize.isAccessibilitySize ? 1 : 2
@@ -54,6 +55,22 @@ struct ProfileView: View {
                 SectionTitle("Artifact shelf  \(model.state.artifacts.count)/\(Artifact.all.count)")
                 ArtifactShelf(open: { openArtifact = $0 })
 
+                SectionTitle("Settings")
+                Toggle(isOn: $soundOn) {
+                    Label("Sounds", systemImage: soundOn ? "speaker.wave.2.fill" : "speaker.slash.fill")
+                        .font(Typo.headline)
+                        .foregroundStyle(Theme.ink)
+                }
+                .tint(Theme.teal)
+                .frame(minHeight: Hit.min)
+                .padding(.horizontal, Space.l)
+                .padding(.vertical, Space.xs)
+                .cardSurface()
+                .onChange(of: soundOn) { _, on in
+                    if on { SoundPlayer.shared.play(.correct) }
+                }
+                .accessibilityHint("Plays sounds for answers and rewards. Follows the silent switch.")
+
                 Button("Reset all progress", role: .destructive) { confirmReset = true }
                     .font(Typo.footnoteBold)
                     .frame(minHeight: Hit.min)
@@ -66,6 +83,7 @@ struct ProfileView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .sensoryFeedback(Haptic.tap, trigger: openArtifact?.id) { _, new in new != nil }
+        .soundEffect(trigger: openArtifact?.id) { _, new in new != nil ? .tap : nil }
         .sheet(item: $openArtifact) { a in
             ArtifactSheet(artifact: a, earned: model.state.artifacts[a.id])
                 .presentationDetents([.medium, .large])

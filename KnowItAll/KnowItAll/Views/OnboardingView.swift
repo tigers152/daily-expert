@@ -75,6 +75,7 @@ struct OnboardingView: View {
                 }
         )
         .sensoryFeedback(Haptic.select, trigger: page)
+        .soundEffect(.select, trigger: page)
     }
 
     private var pageTransition: AnyTransition {

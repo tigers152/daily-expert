@@ -848,8 +848,11 @@ struct NodeButton: View {
                 .accessibilityHidden(true)
         }
         .sensoryFeedback(Haptic.tap, trigger: tapCount)
+        .soundEffect(.tap, trigger: tapCount)
         .sensoryFeedback(Haptic.select, trigger: lockedTaps)
+        .soundEffect(.select, trigger: lockedTaps)
         .sensoryFeedback(Haptic.reveal, trigger: burst)
+        .soundEffect(.reveal, trigger: burst)
         .onAppear { startPulse() }
         .onChange(of: isNext) { _, _ in startPulse() }
         .onChange(of: celebrate) { _, on in

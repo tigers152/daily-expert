@@ -369,3 +369,26 @@ Swipe or tap Next. Pages slide in the direction you're going, with a gold capsul
 ## App icon
 
 Atlas's face (excited eyes, open smile, blush, compass needle) over a soft gold glow on the night chart. It's drawn by `KnowItAll/design/make_icon.py` from AtlasView's proportions, so the icon and the in-app character match. Re-run the script after any change to Atlas's look. macOS sizes sit on a rounded plate with margin and shadow.
+
+## Sound
+
+Eight short, original UI sounds, synthesized by `KnowItAll/design/make_sounds.py` (no samples, no licenses). They're stored as WAVs in `KnowItAll/Sounds`. Every sound pairs with a haptic and plays from the same trigger, through `.soundEffect(_:trigger:)` next to `.sensoryFeedback`.
+
+| Sound | Plays on | Character |
+|---|---|---|
+| `tap` | Open a node, region or artifact | Soft pop, 90 ms |
+| `select` | Choose an option, place a chip, locked node, onboarding page | Tiny tick, the quietest sound |
+| `correct` | Right answer | C6 then G6, a bright rising fifth |
+| `wrong` | Wrong answer, match miss | A3 falling to F3, low and soft-edged. "Not quite", never a buzzer |
+| `combo` | Multiplier steps up | G major arpeggio, 55 ms apart |
+| `reveal` | Reward row, region relight, node pop, match pair | High pluck with a glint |
+| `coin` | XP count-up lands | Two-note coin, B5 then E6 |
+| `reward` | Results hero, artifact, heavy day, rank up | C major arpeggio into a held chord with a pentatonic shimmer |
+
+Rules:
+
+- **Silent switch.** The audio session is `.ambient` with mix-with-others: the silent switch mutes the sounds, and the user's music keeps playing.
+- **Levels.** Peaks are -5 to -13 dBFS before the per-sound mix volume, so the big sounds (reward, correct) sit above the small ones (select, tap).
+- **No clicks.** Every note has a soft attack and its own fade-out.
+- **Reduce Motion doesn't silence sound.** Sound follows the beats, not the confetti.
+- **Toggle.** Sounds are on by default. Field Book > Settings > Sounds (`@AppStorage("sound.enabled")`), and turning it on plays a chime.

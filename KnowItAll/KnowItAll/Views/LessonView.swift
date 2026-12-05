@@ -91,6 +91,13 @@ struct LessonView: View {
             case .none: nil
             }
         }
+        .soundEffect(trigger: session.feedback) { _, new in
+            switch new {
+            case .correct: .correct
+            case .wrong: .wrong
+            case .none: nil
+            }
+        }
         .onChange(of: session.feedback) { _, new in
             guard checkpoint != nil, let current = session.current, !current.isRetry else { return }
             switch new {
@@ -454,6 +461,7 @@ struct ComboBadge: View {
         .frame(minWidth: 56, alignment: .trailing)
         .motion(Motion.bouncy, value: combo)
         .sensoryFeedback(Haptic.milestone, trigger: milestone)
+        .soundEffect(.combo, trigger: milestone)
         .onChange(of: multiplier) { old, new in
             guard new > old else { return }
             // Let the correct-answer haptic land first.
