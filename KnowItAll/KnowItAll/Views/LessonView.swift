@@ -488,6 +488,7 @@ struct FeedbackBar: View {
     var onContinue: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var baseXP = 0
+    @ScaledMetric(relativeTo: .title3) private var badgeSize: CGFloat = 40
 
     var body: some View {
         let isConcept = session.current?.card.kind == .concept
@@ -511,7 +512,16 @@ struct FeedbackBar: View {
         .motion(Motion.snappy, value: session.feedback)
         .onAppear { baseXP = session.xp }
         .onChange(of: session.feedback) { _, new in
-            if new == .none { baseXP = session.xp }
+            switch new {
+            case .none:
+                baseXP = session.xp
+            case .correct(let line):
+                // VoiceOver focus stays on the answer, so speak the result.
+                Announce.say([correctHeadline, gained > 0 ? "plus \(gained) XP" : nil, line?.text]
+                    .compactMap { $0 }.joined(separator: ". "))
+            case .wrong(let explain, let line):
+                Announce.say(["Not quite", explain, line?.text].compactMap { $0 }.joined(separator: ". "))
+            }
         }
     }
 
@@ -535,7 +545,7 @@ struct FeedbackBar: View {
                 Image(systemName: correct ? "checkmark" : "xmark")
                     .font(Typo.iconM)
                     .foregroundStyle(correct ? Theme.onTeal : Theme.onCoral)
-                    .frame(width: 40, height: 40)
+                    .frame(width: badgeSize, height: badgeSize)
                     .background(Circle().fill(accent))
                     .symbolEffect(.bounce, value: session.feedback)
                     .accessibilityHidden(true)

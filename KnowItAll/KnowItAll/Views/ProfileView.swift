@@ -69,6 +69,7 @@ struct ProfileView: View {
         .sheet(item: $openArtifact) { a in
             ArtifactSheet(artifact: a, earned: model.state.artifacts[a.id])
                 .presentationDetents([.medium, .large])
+                .typeCap()
         }
         .confirmationDialog("Reset everything?", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("Reset", role: .destructive) { model.resetAll() }
@@ -76,6 +77,7 @@ struct ProfileView: View {
             Text("XP, streaks, map and artifacts all go back to zero.")
         }
         .sensoryFeedback(Haptic.warning, trigger: confirmReset) { _, new in new }
+        .typeCap()
     }
 
     private var accuracy: Int? {
@@ -130,7 +132,7 @@ struct StreakCard: View {
     var body: some View {
         let streak = model.displayStreak
         let lit = streak > 0
-        HStack(spacing: Space.l) {
+        AdaptiveStack(spacing: Space.l) {
             Image(systemName: "flame.fill")
                 .font(Typo.iconL)
                 .foregroundStyle(lit ? Theme.onCoral : Theme.inkSoft)
@@ -152,7 +154,7 @@ struct StreakCard: View {
                     .font(Typo.caption).foregroundStyle(Theme.inkSoft)
             }
             Spacer(minLength: Space.s)
-            VStack(alignment: .trailing, spacing: Space.xs) {
+            VStack(alignment: .leading, spacing: Space.xs) {
                 HStack(spacing: Space.xs) {
                     ForEach(0..<ProgressState.maxShields, id: \.self) { i in
                         let has = i < model.state.shields
@@ -330,7 +332,7 @@ struct ChestProgress: View {
     let fragments: Int
 
     var body: some View {
-        HStack(spacing: Space.m) {
+        AdaptiveStack(spacing: Space.m) {
             Image(systemName: "shippingbox.fill")
                 .font(Typo.iconM)
                 .foregroundStyle(Theme.goldText)
@@ -513,7 +515,7 @@ struct DiscoveryCard: View {
                 Text(topic.title).font(Typo.headline).foregroundStyle(Theme.ink)
                 Text(topic.hook).font(Typo.storySmall).foregroundStyle(Theme.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
-                HStack(spacing: Space.m) {
+                AdaptiveStack(spacing: Space.m) {
                     Button("Add to my map") { withMotion(Motion.snappy, reduce: reduceMotion) { model.accept(topic) } }
                         .buttonStyle(ChunkyButtonStyle.teal)
                     Button("Not now") { withMotion(Motion.snappy, reduce: reduceMotion) { model.dismiss(topic) } }

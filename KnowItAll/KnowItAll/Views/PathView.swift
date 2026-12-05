@@ -41,15 +41,18 @@ struct PathView: View {
             #if os(iOS)
             .fullScreenCover(item: $activeLesson, onDismiss: { returned(proxy) }) { active in
                 LessonView(lesson: active.lesson, review: active.review, checkpoint: active.checkpoint, reviewScope: active.reviewScope)
+                    .typeCap()
             }
             #else
             .sheet(item: $activeLesson, onDismiss: { returned(proxy) }) { active in
                 LessonView(lesson: active.lesson, review: active.review, checkpoint: active.checkpoint, reviewScope: active.reviewScope)
                     .frame(minWidth: Space.column, minHeight: 720)
+                    .typeCap()
             }
             #endif
         }
-        .sheet(isPresented: $showFocus) { FocusSheet() }
+        .sheet(isPresented: $showFocus) { FocusSheet().typeCap() }
+        .typeCap()
     }
 
     private var pathContent: some View {
@@ -220,7 +223,7 @@ struct BridgeCard: View {
                     .frame(width: 150)
             }
             AtlasBubble(line: AtlasLine(text: bridge.line, mood: .teasing), size: 44)
-            HStack(spacing: Space.s) {
+            AdaptiveStack(spacing: Space.s) {
                 Button(action: onOpen) {
                     Label(toTerritory.map { "\($0.name): \(target.title)" } ?? target.title, systemImage: target.icon)
                         .lineLimit(2)
@@ -389,24 +392,48 @@ struct StatsHeader: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        HStack(spacing: Space.s) {
-            StatPill(symbol: "flame.fill", value: "\(model.displayStreak)",
-                     color: model.goalMetToday ? Theme.coral : Theme.inkSoft, label: "Day streak")
-            StatPill(symbol: "shield.lefthalf.filled", value: "\(model.state.shields)",
-                     color: Theme.sky, label: "Streak shields")
-            StatPill(symbol: "star.fill", value: "\(model.state.xp)", color: Theme.gold, label: "Total XP")
-            Spacer(minLength: 0)
-            if let t = model.territories.first {
-                let rank = model.rank(t)
-                Image(systemName: rank.symbol)
-                    .font(Typo.iconS)
-                    .foregroundStyle(Theme.tealText)
-                    .frame(width: 36, height: 36)
-                    .background(Circle().fill(Theme.tealWash))
-                    .accessibilityLabel("Rank \(rank.title)")
+        // One row when it fits; at large text sizes the pills wrap instead of truncating.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Space.s) {
+                pills
+                Spacer(minLength: 0)
+                rankBadge
+            }
+            VStack(alignment: .leading, spacing: Space.s) {
+                HStack(spacing: Space.s) {
+                    pills
+                }
+                rankBadge
+            }
+            VStack(alignment: .leading, spacing: Space.s) {
+                pills
+                rankBadge
             }
         }
         .padding(.top, Space.s)
+    }
+
+    @ViewBuilder
+    private var pills: some View {
+        StatPill(symbol: "flame.fill", value: "\(model.displayStreak)",
+                 color: model.goalMetToday ? Theme.coral : Theme.inkSoft, label: "Day streak")
+        StatPill(symbol: "shield.lefthalf.filled", value: "\(model.state.shields)",
+                 color: Theme.sky, label: "Streak shields")
+        StatPill(symbol: "star.fill", value: "\(model.state.xp)", color: Theme.gold, label: "Total XP")
+    }
+
+    @ViewBuilder
+    private var rankBadge: some View {
+        if let t = model.territories.first {
+            let rank = model.rank(t)
+            Image(systemName: rank.symbol)
+                .font(Typo.iconS)
+                .foregroundStyle(Theme.tealText)
+                .frame(width: 36, height: 36)
+                .background(Circle().fill(Theme.tealWash))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Rank: \(rank.title)")
+        }
     }
 }
 
@@ -492,7 +519,7 @@ struct TerritoryHeader: View {
     var body: some View {
         let rank = model.rank(territory)
         let score = model.rankScore(territory)
-        HStack(spacing: Space.m) {
+        AdaptiveStack(spacing: Space.m) {
             IconBadge(symbol: territory.icon, fill: Theme.teal, foreground: Theme.onTeal, size: 42, shape: .rounded)
             VStack(alignment: .leading, spacing: Space.xs) {
                 Text(territory.name).font(Typo.title3).foregroundStyle(Theme.ink)
@@ -982,6 +1009,8 @@ struct CampaignCard: View {
     @Environment(AppModel.self) private var model
     let campaign: Campaign
     var onOpen: (Lesson) -> Void
+    /// Cards widen with the text size (capped) so titles wrap instead of truncating.
+    @ScaledMetric(relativeTo: .headline) private var cardWidth: CGFloat = 210
 
     var body: some View {
         let installed = campaign.lessons.compactMap(model.lesson(id:))
@@ -1012,7 +1041,7 @@ struct CampaignCard: View {
                     .lineLimit(2)
             }
             .padding(Space.l)
-            .frame(width: 210, alignment: .leading)
+            .frame(width: min(cardWidth, 320), alignment: .leading)
         }
         .buttonStyle(PressableCardStyle(radius: Radius.card))
         .disabled(next == nil)

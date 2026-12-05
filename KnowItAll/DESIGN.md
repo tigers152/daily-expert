@@ -247,7 +247,11 @@ Never fire two haptics within 100 ms of each other. A reward row and an artifact
 - Minimum hit area 44 by 44 points (`Hit.min`) for everything tappable, including quiet buttons and icon-only buttons.
 - Every control has a VoiceOver label in plain words. Icon-only buttons get an explicit label. Decorative symbols are hidden.
 - Composite rows (reward rows, stat pills, nodes) combine into one element with a label, a value and, if tappable, a hint.
-- Dynamic Type is supported up to XXL (`.xxxLarge`) on every screen. Fixed-width layouts (stat pills, result tiles) switch to a vertical layout at accessibility sizes instead of truncating.
+- **Dynamic Type.** Every screen and sheet lays out through `.accessibility2` and is capped there with `.typeCap()` (`DynamicTypeSize.appMax`), so the path, the hex map and the card layouts stay usable. That is well past the XXL requirement. All text uses `Typo`, which is built on text styles. Fixed sizes that hold text (option number badges, the feedback badge, campaign cards) use `@ScaledMetric`.
+- **Stacking.** From `.accessibility1` (`DynamicTypeSize.stackFrom`), side-by-side layouts become vertical with `AdaptiveStack`. That covers the territory header, bridge card buttons, discovery buttons, result tiles, streak card and chest progress. The path's stat pills use `ViewThatFits`: one row, then pills over the rank, then fully stacked. The map legend wraps with `FlowLayout`, the Field Book stats drop to one column and the artifact shelf to two per plank.
+- **Announcements.** When feedback appears, VoiceOver focus stays on the answer, so `Announce.say` speaks the result: the headline, any XP, and Atlas's line, or "Not quite", the explanation, and Atlas's line.
+- **Composite regions.** Map tiles are hidden from VoiceOver. Each region is one element with a state value and an open action. The activity grid is one summary.
+- **Reduce Motion audit.** Every `withAnimation`, `.animation`, loop and `TimelineView` in Views/ is either routed through `withMotion`, `.motion` or `Motion.pick`, or guarded by `accessibilityReduceMotion`.
 - State never depends on color alone. Correct and wrong carry an icon and a word; map states carry a symbol.
 
 ## Copy

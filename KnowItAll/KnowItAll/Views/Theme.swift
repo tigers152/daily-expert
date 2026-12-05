@@ -413,6 +413,46 @@ struct PressableCardStyle: ButtonStyle {
     }
 }
 
+// MARK: - Accessibility helpers
+
+extension DynamicTypeSize {
+    /// The largest text size the app lays out for. Everything up to it is supported and checked;
+    /// larger settings render at this size so the path, map and lesson cards keep working.
+    static let appMax: DynamicTypeSize = .accessibility2
+    /// From here on, side-by-side layouts stack vertically.
+    static let stackFrom: DynamicTypeSize = .accessibility1
+}
+
+extension View {
+    /// Caps Dynamic Type at `DynamicTypeSize.appMax`. Apply on each screen and each sheet's root.
+    func typeCap() -> some View {
+        dynamicTypeSize(...DynamicTypeSize.appMax)
+    }
+}
+
+/// An HStack that becomes a leading-aligned VStack at accessibility text sizes.
+struct AdaptiveStack<Content: View>: View {
+    var spacing: CGFloat = Space.m
+    var alignment: VerticalAlignment = .center
+    @ViewBuilder var content: () -> Content
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let layout = typeSize >= DynamicTypeSize.stackFrom
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
+            : AnyLayout(HStackLayout(alignment: alignment, spacing: spacing))
+        layout { content() }
+    }
+}
+
+/// Spoken feedback for VoiceOver users when something changes without focus moving.
+enum Announce {
+    static func say(_ text: String) {
+        guard !text.isEmpty else { return }
+        AccessibilityNotification.Announcement(text).post()
+    }
+}
+
 /// Card surface used across the app.
 struct Panel<Content: View>: View {
     var padding: CGFloat = Space.l
