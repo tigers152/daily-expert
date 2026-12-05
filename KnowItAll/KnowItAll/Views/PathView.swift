@@ -11,6 +11,9 @@ struct PathView: View {
     @State private var celebrateID: String?
     /// Which way the current node is when it's off screen; nil when it's visible.
     @State private var jumpEdge: VerticalEdge?
+    /// Where the current node sits in the viewport, so we don't scroll to something already in view.
+    @State private var nodeFrame: CGRect?
+    @State private var viewportHeight: CGFloat = 0
     /// First-run introduction. Stored per device; skipped for anyone who already has progress.
     @AppStorage("onboarding.done") private var onboardingDone = false
     @State private var showOnboarding = false
@@ -34,6 +37,8 @@ struct PathView: View {
                 #endif
                 .background(Theme.background.ignoresSafeArea())
                 .onPreferenceChange(CurrentNodeFrameKey.self) { frame in
+                    nodeFrame = frame
+                    viewportHeight = viewport.size.height
                     updateJump(frame, height: viewport.size.height)
                 }
                 .overlay(alignment: .bottomTrailing) {
@@ -165,7 +170,9 @@ struct PathView: View {
         switch screen {
         case .results:
             if let lesson = model.nextLesson ?? model.allLessons.first {
+                // Same backdrop LessonView gives it in the real flow.
                 ResultsView(lesson: lesson, outcome: DebugSamples.outcome(for: lesson)) { debugCover = nil }
+                    .background(Theme.background.ignoresSafeArea())
                     .typeCap()
             }
         case .gallery:
@@ -199,6 +206,9 @@ struct PathView: View {
     private func scrollToCurrent(_ proxy: ScrollViewProxy, delay: Double = 0.4) {
         guard let next = model.nextLesson else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+            // Already comfortably in view (a new path, say): leave the top of the screen alone
+            // rather than nudge the header half under the status bar.
+            if let f = nodeFrame, viewportHeight > 0, f.minY >= 0, f.maxY <= viewportHeight * 0.8 { return }
             if reduceMotion {
                 proxy.scrollTo(next.id, anchor: .center)
             } else {
@@ -598,12 +608,15 @@ struct TerritoryHeader: View {
                     .accessibilityAddTraits(.isHeader)
                 HStack(spacing: Space.s) {
                     Text(rank.title).font(Typo.caption).foregroundStyle(Theme.tealText)
+                        .lineLimit(1).fixedSize()
                     if let next = rank.next {
+                        // The bar gives way before a rank name ever wraps mid-word.
                         ProgressView(value: min(1, max(0, (score - rank.threshold) / (next.threshold - rank.threshold))))
                             .tint(Theme.teal)
-                            .frame(width: 70)
+                            .frame(minWidth: 28, maxWidth: 70)
                             .accessibilityHidden(true)
                         Text(next.title).font(Typo.caption).foregroundStyle(Theme.inkSoft)
+                            .lineLimit(1).fixedSize()
                     }
                 }
             }
@@ -948,6 +961,9 @@ struct NodeButton: View {
     private var startTag: some View {
         Text(state == .faded ? "Relight" : "Start")
             .eyebrow(Theme.tealText)
+            .lineLimit(1)
+            .fixedSize()
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             .padding(.horizontal, Space.m)
             .padding(.vertical, Space.xs + 2)
             .background(

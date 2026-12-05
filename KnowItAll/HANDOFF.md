@@ -4,16 +4,14 @@ What happened while nobody had a Mac, what's proven, and what still needs a real
 
 ## Merge order
 
-| PR | What | Depends on |
-|---|---|---|
-| #11 | Engine: LessonSession init order (blocks every build) | nothing |
-| #8 | Atlas app icon, first-run onboarding, design gallery | nothing |
-| #9 | Original UI sounds | #8 |
-| #10 | CI build, screenshots, crash checks, build fixes | #9, and #11 |
-| #12 | Engine: content validator (other Claude; its own workflow, no overlap) | nothing |
-| #13 | Polish: icon dark and tinted variants, keyboard shortcuts, confetti fix, this file | #10 |
+#8, #9, #10 and #11 are merged. Still open:
 
-The design branches each contain the ones above them, so merging in this order is conflict free. #12 is independent and can merge any time.
+| PR | What |
+|---|---|
+| #13 | Polish: icon dark and tinted variants, keyboard shortcuts, fixes from the first screenshot review, this file |
+| #12 | Engine: content validator (other Claude; its own workflow, no overlap with #13) |
+
+Either order works.
 
 ## Proven in the cloud (GitHub Actions, macOS 15, Xcode 16.4)
 

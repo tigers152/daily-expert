@@ -298,8 +298,29 @@ struct HookView: View {
     private var isCheckpoint: Bool { checkpointTitle != nil }
 
     var body: some View {
+        VStack(spacing: Space.l) {
+            // Centered when it fits; scrolls at large text sizes so the button never gets pushed off.
+            GeometryReader { geo in
+                ScrollView {
+                    intro
+                        .frame(maxWidth: .infinity)
+                        .frame(minHeight: geo.size.height)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+            }
+            Button(isCheckpoint ? "Open the case" : (review ? "Relight it" : "Let's go"), action: onGo)
+                .buttonStyle(isCheckpoint ? ChunkyButtonStyle.sky : ChunkyButtonStyle.teal)
+                .keyboardShortcut(.defaultAction)
+        }
+        .padding(.horizontal, Space.xxl)
+        .padding(.bottom, Space.xxl)
+        .frame(maxWidth: Space.column)
+        .onAppear { shown = true }
+    }
+
+    private var intro: some View {
         VStack(spacing: Space.xxl) {
-            Spacer()
+            Spacer(minLength: 0)
             Group {
                 if isCheckpoint {
                     GateBadge(symbol: lesson.icon)
@@ -348,13 +369,9 @@ struct HookView: View {
                 .padding(.horizontal, Space.s)
                 .opacity(shown ? 1 : 0)
                 .animation(Motion.pick(Motion.gentle.delay(0.32), reduce: reduceMotion), value: shown)
-            Spacer()
-            Button(isCheckpoint ? "Open the case" : (review ? "Relight it" : "Let's go"), action: onGo)
-                .buttonStyle(isCheckpoint ? ChunkyButtonStyle.sky : ChunkyButtonStyle.teal)
+            Spacer(minLength: 0)
         }
-        .padding(Space.xxl)
-        .frame(maxWidth: Space.column)
-        .onAppear { shown = true }
+        .padding(.vertical, Space.xxl)
     }
 
     private func rule(_ symbol: String, _ text: String) -> some View {
