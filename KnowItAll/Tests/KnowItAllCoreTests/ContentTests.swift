@@ -9,7 +9,7 @@ final class ContentTests: XCTestCase {
     }
 
     func testAllTerritoriesDecode() throws {
-        for name in ["grid", "energy", "history"] {
+        for name in ["grid", "energy", "history", "discovery"] {
             let t = try territory(name)
             XCTAssertEqual(t.id, name)
             XCTAssertFalse(t.units.isEmpty, name)
@@ -18,12 +18,12 @@ final class ContentTests: XCTestCase {
     }
 
     func testLessonIDsAreUniqueAcrossTerritories() throws {
-        let ids = try ["grid", "energy", "history"].flatMap { try territory($0).allLessons.map(\.id) }
+        let ids = try ["grid", "energy", "history", "discovery"].flatMap { try territory($0).allLessons.map(\.id) }
         XCTAssertEqual(ids.count, Set(ids).count)
     }
 
     func testQuestionIDsAreUniqueWithinEachLesson() throws {
-        for name in ["grid", "energy", "history"] {
+        for name in ["grid", "energy", "history", "discovery"] {
             for l in try territory(name).allLessons {
                 let ids = (l.cards + (l.review ?? []) + (l.supplementalReview ?? [])).compactMap(\.questionId)
                 XCTAssertEqual(ids.count, Set(ids).count, "\(l.id) repeats a questionId")
@@ -32,7 +32,7 @@ final class ContentTests: XCTestCase {
     }
 
     func testEveryQuestionHasWhatTheEngineNeeds() throws {
-        for name in ["grid", "energy", "history"] {
+        for name in ["grid", "energy", "history", "discovery"] {
             for l in try territory(name).allLessons {
                 for c in l.cards + (l.review ?? []) + (l.supplementalReview ?? []) where c.kind.isQuestion {
                     XCTAssertNotNil(c.questionId, "\(l.id) question without questionId")
@@ -72,7 +72,7 @@ final class ContentTests: XCTestCase {
 
         var lessonIDs = Set<String>()
         var unitsByTerritory: [String: Set<String>] = [:]
-        for name in ["grid", "energy", "history"] {
+        for name in ["grid", "energy", "history", "discovery"] {
             let t = try territory(name)
             lessonIDs.formUnion(t.allLessons.map(\.id))
             unitsByTerritory[name] = Set(t.units.map(\.id))
@@ -113,7 +113,7 @@ final class ContentTests: XCTestCase {
         let bridges = try JSONDecoder().decode([Bridge].self, from: Fixture.data("bridges"))
         XCTAssertFalse(bridges.isEmpty)
         var lessonIDs = Set<String>()
-        for name in ["grid", "energy", "history"] { lessonIDs.formUnion(try territory(name).allLessons.map(\.id)) }
+        for name in ["grid", "energy", "history", "discovery"] { lessonIDs.formUnion(try territory(name).allLessons.map(\.id)) }
         for b in bridges {
             XCTAssertTrue(lessonIDs.contains(b.from), b.id)
             XCTAssertTrue(lessonIDs.contains(b.to), b.id)

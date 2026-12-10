@@ -103,7 +103,7 @@ enum AnswerValue: Codable, Hashable {
 
 enum ContentLibrary {
     static func loadTerritories() -> [Territory] {
-        ["grid", "energy", "history"].compactMap { name in
+        ["grid", "energy", "history", "discovery"].compactMap { name in
             guard let url = Bundle.main.url(forResource: name, withExtension: "json"),
                   let data = try? Data(contentsOf: url) else { return nil }
             do {
