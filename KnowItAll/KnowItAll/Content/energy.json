@@ -2874,13 +2874,13 @@
      "id": "e24",
      "title": "Minus $37.63",
      "icon": "calendar",
-     "hook": "On April 20, 2020, a US crude futures price closed below zero. Atlas has room for one headline. Which words belong beside the minus sign?",
-     "outro": "Your headline now identifies the contract, the month and the place. Someone reading it can tell which oil the number describes.",
+     "hook": "The first lesson on this day showed why May WTI could trade below zero. Two negative numbers from April 20 are still in circulation, minus $40.32 and minus $37.63. Atlas has room for one in the headline. Which one, and what has to sit beside it?",
+     "outro": "Your headline names which minus figure it quotes, the contract, the month and the place. Someone reading it can tell which oil, and which number, you mean.",
      "cards": [
       {
        "kind": "concept",
-       "title": "The month on the screen",
-       "body": "On April 20 the May 2020 West Texas Intermediate futures contract settled at minus $37.63 per barrel. It was near expiry, the point when trading in that contract would end.",
+       "title": "Two numbers, one day",
+       "body": "The lesson The day oil cost less than nothing explained why May 2020 West Texas Intermediate futures went below zero near expiry. This lesson is about quoting that day correctly. The low in that lesson was minus $40.32 a barrel. The contract settled at minus $37.63 per barrel.",
        "source": {
         "label": "CFTC, May 2020 WTI contract settlement",
         "url": "https://www.cftc.gov/PressRoom/PressReleases/8315-20"
@@ -2889,20 +2889,20 @@
       {
        "kind": "mcq",
        "objectiveId": "energy.futures.contract",
-       "prompt": "Which headline fits that settlement?",
+       "prompt": "A colleague quotes minus $40.32 for May WTI on April 20 and you quote minus $37.63. Which statement is right?",
        "options": [
-        "Every barrel produced in May cost minus $37.63",
-        "May WTI futures settled at minus $37.63 on April 20",
-        "US drivers received $37.63 per barrel at the pump"
+        "One of you has the wrong contract",
+        "Minus $40.32 was the day's low and minus $37.63 was the settlement",
+        "The two figures are one price in different units"
        ],
        "answer": 1,
-       "explain": "The reported value was the daily settlement for a particular futures contract.",
+       "explain": "A low is the lowest price of the day. A settlement is the figure reported for the day. Both describe the same contract on the same date.",
        "questionId": "e24.q1"
       },
       {
        "kind": "concept",
        "title": "The place behind the screen",
-       "body": "This WTI contract called for physical delivery at Cushing, Oklahoma. A holder still long at expiry had to be prepared to take delivery under its terms.",
+       "body": "As the first lesson showed, this WTI contract called for physical delivery at Cushing, Oklahoma. A holder still long at expiry had to be prepared to take delivery under its terms.",
        "source": {
         "label": "EIA, storage and the May WTI contract",
         "url": "https://www.eia.gov/todayinenergy/detail.php?id=43495"
@@ -2911,12 +2911,8 @@
       {
        "kind": "match",
        "objectiveId": "energy.futures.contract",
-       "prompt": "Decode the three labels on the historical quote.",
+       "prompt": "Decode the labels on a historical quote sheet.",
        "pairs": [
-        [
-         "April 20",
-         "Day the settlement was recorded"
-        ],
         [
          "May 2020",
          "Contract delivery month"
@@ -2924,17 +2920,25 @@
         [
          "Cushing",
          "Contract delivery location"
+        ],
+        [
+         "Minus $37.63",
+         "The day's settlement"
+        ],
+        [
+         "Minus $40.32",
+         "The day's low"
         ]
        ],
-       "explain": "A price recorded in April can refer to delivery in May at a named location.",
+       "explain": "Each label answers a different question: which month, which place, and which of the day's two numbers.",
        "questionId": "e24.q2"
       },
       {
        "kind": "tf",
        "objectiveId": "energy.futures.contract",
-       "statement": "A positive price for a different crude grade on April 20 would contradict the negative May WTI settlement.",
+       "statement": "A positive price for a different crude grade or a later month on April 20 would contradict the negative May WTI settlement.",
        "answer": false,
-       "explain": "A different grade, location or contract can have its own price.",
+       "explain": "It would not. As the first lesson showed, Brent for June delivery stayed positive. A different grade, location or month has its own price.",
        "questionId": "e24.q3"
       },
       {

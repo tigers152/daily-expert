@@ -103,7 +103,7 @@ const lessonIds = new Set();
 const questionIdsByLesson = {};
 const baselineNow = { territories: {} };
 
-for (const name of ["grid", "energy", "history"]) {
+for (const name of ["grid", "energy", "history", "discovery"]) {
   const t = load(`${name}.json`);
   if (!t) continue;
   territories[name] = t;
