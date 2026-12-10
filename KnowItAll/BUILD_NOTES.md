@@ -28,7 +28,7 @@ Verified:
 Assumed:
 - The merge of the two continuation units (`benchmarks-continued`, `lead-times-continued`) reads well on the path. Not looked at in a running app.
 
-CI and merge: see the status line at the end of this file.
+CI and merge (verified from the PR checks): `Validate content` pass, `Build` pass for iOS and macOS with 0 warnings and no crashes, `Engine tests` pass on GitHub (46 tests, 0 failures, Xcode 16.4). The first Engine tests run was cancelled after 15 minutes because no macOS runner picked it up (GitHub notes macOS arm64 capacity limits). It was re-run unchanged and passed in 48 seconds. PR #18 merged into native-app as 3bac2ff on Dec 10, 2026. `main` was not touched.
 
 ### 2. e24 is now a follow-up to e21
 
@@ -61,4 +61,6 @@ Assumed:
 
 ## Status
 
-- PR #18: opened Dec 10, 2026. `validate` green. `build` and `test` were still queued or running when this was written. Merge only on green.
+- PR #18: merged Dec 10, 2026 (3bac2ff), all three checks green.
+- Phase 1 PR (e24 follow-up, Discoveries, this log): see its own checks. Its CI result goes in the next log update.
+- Waiting on Buck: confirmation that the parts 2 and 3 notes relayed from another session are his. Nothing from them has been started.
