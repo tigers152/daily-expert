@@ -13,5 +13,200 @@
   "from": "h22",
   "to": "e12",
   "line": "At Belitung the bowls were already aboard. At Valdez, when does a barrel leave the terminal’s tank inventory?"
+ },
+ {
+  "from": "e26",
+  "to": "g13",
+  "line": "Two oil quotes can be set today for different delivery months. On the power grid, when does tomorrow’s day-ahead price get set?"
+ },
+ {
+  "from": "h26",
+  "to": "e9",
+  "line": "Gold reached Kilwa from inland. At an LNG port, what has to connect on shore before the buyer can use the cargo?"
+ },
+ {
+  "from": "e28",
+  "to": "g25",
+  "line": "A reserve has barrels and a withdrawal rate. How long can a storage plant deliver its promised MW?"
+ },
+ {
+  "from": "e32",
+  "to": "g14",
+  "line": "A gas pipeline changes the value of place. How does a crowded power line show up in Texas electricity prices?"
+ },
+ {
+  "from": "g39",
+  "to": "h5",
+  "line": "A reserve list tells you what exists. What could the cargo at Uluburun tell you about what actually traveled?"
+ },
+ {
+  "from": "g40",
+  "to": "e11",
+  "line": "Your transformer has left the factory. How long did the first oil take to reach the far end of the Alaska pipeline?"
+ },
+ {
+  "from": "g42",
+  "to": "e6",
+  "line": "A full power line can strand cheaper supply. What happens when a gas field fills its takeaway pipes?"
+ },
+ {
+  "from": "h32",
+  "to": "e18",
+  "line": "A plate could be made in China and loaded at Manila. On a fuel quote, which port is the seller promising to deliver to?"
+ },
+ {
+  "from": "e35",
+  "to": "h22",
+  "line": "A restart forecast promises future cargo. What does finding bowls in a wreck actually prove about their journey?"
+ },
+ {
+  "from": "e36",
+  "to": "g12",
+  "line": "The fuel price has changed. Who decides which generator runs next?"
+ },
+ {
+  "from": "h36",
+  "to": "g26",
+  "line": "Rocket won under stated trial conditions. If a battery bidder promises rated output, how long must it hold that output?"
+ },
+ {
+  "from": "h38",
+  "to": "g35",
+  "line": "Railway clerks had to agree on the clock. Before you accept a meter alert's latency, which timestamps are you comparing?"
+ },
+ {
+  "from": "g45",
+  "to": "e17",
+  "line": "Sensors and new conductor are different purchases. What two purchases could a shipowner consider when the sulfur rule changed?"
+ },
+ {
+  "from": "e39",
+  "to": "g17",
+  "line": "The annual MWh are in. What does the utility need before it can serve a 100 MW data center?"
+ },
+ {
+  "from": "e42",
+  "to": "g28",
+  "line": "A solar contract has surplus at noon. What happens at the meter when a rooftop system exports its surplus?"
+ },
+ {
+  "from": "h44",
+  "to": "e16",
+  "line": "The UN Charter has a signature date and an effective date. Which date on a marine fuel rule changes the specification a ship must meet?"
+ },
+ {
+  "from": "g50",
+  "to": "e6",
+  "line": "A local bottleneck sets the value of relief. How did the location of a gas pipeline constraint change what producers could sell?"
+ },
+ {
+  "from": "g52",
+  "to": "h1",
+  "line": "A meter records what was used. What did a clay barley account actually record?"
+ },
+ {
+  "from": "e45",
+  "to": "h16",
+  "line": "A modern LNG cargo needs commercial rights to move. What did an ancient lender require before financing a voyage across the Indian Ocean?"
+ },
+ {
+  "from": "e47",
+  "to": "g29",
+  "line": "The energy block is fixed. Which parts of a customer's grid bill can survive a big change in purchased energy?"
+ },
+ {
+  "from": "h46",
+  "to": "g21",
+  "line": "West Berlin needed an air corridor for coal. When an island grid loses equipment, which transport link sets the pace for replacing it?"
+ },
+ {
+  "from": "g54",
+  "to": "e16",
+  "line": "A transformer rule has dates that do different jobs. Which date changed the sulfur limit for ships?"
+ },
+ {
+  "from": "g57",
+  "to": "h12",
+  "line": "Meter approvals give buyers a common reference. How did Qin officials try to make a weight mean the same thing across an empire?"
+ },
+ {
+  "from": "e48",
+  "to": "g13",
+  "line": "A retail block fixes certain hours. What happens when a grid buyer's day-ahead schedule misses actual demand?"
+ },
+ {
+  "from": "e51",
+  "to": "g32",
+  "line": "You can now price an hour of shifted load. How do you tell whether a program shifted energy or saved it?"
+ },
+ {
+  "from": "g59",
+  "to": "e3",
+  "line": "A meter reading needs a unit both systems understand. What happens when an oil invoice counts barrels?"
+ },
+ {
+  "from": "g62",
+  "to": "h22",
+  "line": "A shipping record follows a consignment. What could the ceramics in the Belitung wreck tell you about its cargo?"
+ },
+ {
+  "from": "e53",
+  "to": "h12",
+  "line": "Your fuel observations now share a unit. Why would standard weights matter to two traders in Qin China?"
+ },
+ {
+  "from": "e56",
+  "to": "g35",
+  "line": "An index correction arrives after the invoice cutoff. What timestamp would you require from a supplier proving performance on the grid?"
+ },
+ {
+  "from": "h59",
+  "to": "g35",
+  "line": "A tide gauge timestamps a change at one port. When a meter reports an event, which timestamp tells you when the utility learned about it?"
+ },
+ {
+  "from": "g63",
+  "to": "h1",
+  "line": "A warehouse receipt records a quantity and an event. What did the earliest barley accounts record?"
+ },
+ {
+  "from": "g64",
+  "to": "e18",
+  "line": "Freight can change the ranking of two cable quotes. Which delivery costs belong in a comparable marine fuel offer?"
+ },
+ {
+  "from": "e58",
+  "to": "g15",
+  "line": "A gas transport reservation buys access. In a power capacity auction, what does the buyer pay a resource to be ready to do?"
+ },
+ {
+  "from": "e62",
+  "to": "g26",
+  "line": "An inexpensive gas route can fail the required day. What duration promise would you need before awarding a storage bid?"
+ },
+ {
+  "from": "g70",
+  "to": "e12",
+  "line": "A yard can hold enough cable in total and still lack the required cut. What if the oil is in inventory but the tanker is late?"
+ },
+ {
+  "from": "g72",
+  "to": "h5",
+  "line": "A reel tag tells you what was meant to travel. What can an actual Bronze Age cargo tell you about what was aboard?"
+ },
+ {
+  "from": "h61",
+  "to": "e12",
+  "line": "A new lock can fit a ship. As with a tanker due at a terminal, what record tells you when it can actually pass?"
+ },
+ {
+  "from": "e64",
+  "to": "h1",
+  "line": "A stock ledger shows a change. What did an ancient barley account actually record?"
+ },
+ {
+  "from": "e66",
+  "to": "g25",
+  "line": "A store can hold enough energy yet fall short on rate. How long can a pumped-storage plant run at its promised output?"
  }
 ]

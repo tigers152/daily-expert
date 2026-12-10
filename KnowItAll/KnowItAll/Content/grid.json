@@ -2282,7 +2282,7 @@
       },
       {
        "kind": "tf",
-       "statement": "Adding uninterrupted customers to the reporting population lowers SAIDI when total interruption minutes stay fixed.",
+       "statement": "A utility recorded a positive number of customer interruption minutes. Adding uninterrupted customers to the reporting population while holding those minutes fixed lowers SAIDI.",
        "answer": true,
        "explain": "The same numerator is spread over a larger denominator.",
        "objectiveId": "grid.reliability.saidi",
@@ -2533,11 +2533,11 @@
       },
       {
        "kind": "mcq",
-       "prompt": "Which headline is supportable from otherwise comparable filtered data alone?",
+       "prompt": "In two fictional, otherwise comparable years, SAIDI excluding major events fell from 110 to 90 minutes per customer. Which headline do those results support?",
        "options": [
         "The utility prevented every storm outage",
         "Every household's service improved",
-        "Average interruption duration outside major events declined",
+        "Average interruption minutes per customer outside major events declined",
         "The winning supplier caused all the gains"
        ],
        "answer": 2,
@@ -4761,6 +4761,4448 @@
        "explain": "The assessment must show how the requirements will be met.",
        "objectiveId": "grid.planning.corrective",
        "questionId": "g38.r3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lead-times-continued",
+   "title": "Buying in a tight market, continued",
+   "blurb": "Lead times, commitments and the dates that matter",
+   "lessons": [
+    {
+     "id": "g39",
+     "title": "One spare, two sites?",
+     "icon": "shippingbox",
+     "hook": "GAO asked utilities how they keep spare large power transformers. Two planners point to the same unit on a reserve list. Could each count on it after the same storm?",
+     "outro": "A reserve list gives you a lead. The fit check, release agreement and route tell you when it can help.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What fits at the other end?",
+       "body": "Large power transformers often have site-specific designs. Engineers must compare electrical requirements and physical fit before a reserve unit can stand in for a failed one.",
+       "source": {
+        "label": "GAO, large power transformer reserves (2023)",
+        "url": "https://www.gao.gov/assets/gao-23-106180.pdf#page=17"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g39.q1",
+       "objectiveId": "grid.transformer.fit",
+       "explain": "A power rating leaves several compatibility questions open.",
+       "prompt": "The spare has the required power rating. Which evidence would qualify it for this site?",
+       "options": [
+        "The catalog page for another unit with the same rating",
+        "The date the owner bought the spare",
+        "An engineering check of voltage requirements, connections and physical fit"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "match",
+       "questionId": "g39.q2",
+       "objectiveId": "grid.transformer.fit",
+       "explain": "A fit review needs both electrical and dimensional evidence.",
+       "prompt": "Match each drawing check to the question it settles.",
+       "pairs": [
+        [
+         "Voltage ratings",
+         "Can the unit serve the required voltage levels?"
+        ],
+        [
+         "Footprint",
+         "Will it fit in the available space?"
+        ],
+        [
+         "Connection layout",
+         "Will the connections meet the site arrangement?"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Who can release it?",
+       "body": "Sharing gives utilities access to a larger pool. A heavy unit may need special transport. If two sites rely on one spare at the same time, a release agreement determines who can receive it.",
+       "source": {
+        "label": "GAO, large power transformer reserves (2023)",
+        "url": "https://www.gao.gov/assets/gao-23-106180.pdf#page=17"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g39.q3",
+       "objectiveId": "grid.restoration.logistics",
+       "explain": "Availability, release and transport still have to line up.",
+       "statement": "A successful fit review proves a shared spare can reach the site by the requested date.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g39.q4",
+       "objectiveId": "grid.restoration.logistics",
+       "explain": "One physical unit can serve only one location at a time.",
+       "prompt": "Both sites can use the same spare. What should the two planners settle together?",
+       "options": [
+        "Which site can enter it into inventory first",
+        "How to label it as two available units",
+        "Priority of access and a feasible delivery plan for each site"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask the reserve owner to show the site compatibility record, who can release the unit and the transport arrangements behind the recovery date.",
+       "source": {
+        "label": "GAO, large power transformer reserves (2023)",
+        "url": "https://www.gao.gov/assets/gao-23-106180.pdf#page=17"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g39.r1",
+       "objectiveId": "grid.transformer.fit",
+       "explain": "Transport cannot resolve an electrical or physical mismatch.",
+       "prompt": "The route is booked, but the spare's connections differ from the station drawing. What is still open?",
+       "options": [
+        "Engineering approval of the proposed interface",
+        "Whether the trucking reservation exists",
+        "Whether the unit appears on the reserve list"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g39.r2",
+       "objectiveId": "grid.restoration.logistics",
+       "explain": "A competing commitment affects availability.",
+       "prompt": "A compatible spare is promised to a neighboring utility for the same outage window. What changes in your plan?",
+       "options": [
+        "The voltage it was designed to serve",
+        "The dimensions of the foundation it fits",
+        "The date you can obtain that unit"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g39.r3",
+       "objectiveId": "grid.restoration.logistics",
+       "explain": "Getting the spare to the site consumes time after release.",
+       "statement": "A named carrier and a workable route can improve a recovery estimate even when the reserve unit already exists.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g40",
+     "title": "What does the promised date mean?",
+     "icon": "calendar",
+     "hook": "At a 2023 DOE workshop, utilities and manufacturers compared transformer specifications. DOE counted over 80,000 distribution transformer varieties nationwide. Now two bidders have circled the same month.",
+     "outro": "Write the approved design beside the date, then name the place where the supplier's clock stops.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "When a common design helps",
+       "body": "Different utility specifications can divide demand across many designs. Engineering can identify common requirements and approve alternatives that do the same job at the intended sites.",
+       "source": {
+        "label": "DOE, distribution transformer supply chain",
+        "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g40.q1",
+       "objectiveId": "grid.transformer.fit",
+       "explain": "Availability creates an option. Technical approval determines whether it fits.",
+       "prompt": "A bidder has a standard design in stock. What would make it an acceptable substitute?",
+       "options": [
+        "Engineering approval against the required site specifications",
+        "A shorter quoted manufacturing time",
+        "Its presence in another utility's catalog"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g40.q2",
+       "objectiveId": "grid.transformer.fit",
+       "explain": "A shared design helps where the differences can be removed without sacrificing required performance.",
+       "statement": "Removing a cosmetic drawing difference can expand the pool of suppliers if all required functional characteristics still match.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "Put endpoints on the quote",
+       "body": "For a fictional purchase, release means permission to ship, shipment means departure from the factory, and site delivery means receipt at the named destination. The same month beside different milestones describes different promises.",
+       "source": {
+        "label": "DOE, distribution transformer supply chain",
+        "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+       }
+      },
+      {
+       "kind": "order",
+       "questionId": "g40.q3",
+       "objectiveId": "grid.transformer.commit",
+       "explain": "Permission, departure and receipt are distinct events.",
+       "prompt": "In that fictional contract, put the three physical delivery milestones in sequence.",
+       "items": [
+        "Factory authorizes shipment",
+        "Carrier departs the factory",
+        "Receiving team signs at the named site"
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g40.q4",
+       "objectiveId": "grid.transformer.commit",
+       "explain": "The buyer needs both dates measured to a common endpoint.",
+       "prompt": "Fictional bids: North offers May factory departure. South offers May site receipt. What comparison is missing?",
+       "options": [
+        "North's committed arrival at the same site",
+        "Both vendors' annual factory output",
+        "South's estimated date for invoicing"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Give each bidder the same drawing revision, clock start and named destination. Ask which dates are estimates and which it will commit to.",
+       "source": {
+        "label": "DOE, distribution transformer supply chain",
+        "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g40.r1",
+       "objectiveId": "grid.transformer.commit",
+       "explain": "The two consecutive intervals use the same start and total eight weeks.",
+       "prompt": "Fictional bid: six weeks after drawing approval to ship, then two weeks in transit. Approval is today. When is site arrival expected?",
+       "options": [
+        "Six weeks from today",
+        "Eight weeks from today",
+        "Two weeks from today"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "match",
+       "questionId": "g40.r2",
+       "objectiveId": "grid.transformer.commit",
+       "explain": "Each document supports a different event.",
+       "prompt": "Which document would substantiate each milestone in this fictional purchase?",
+       "pairs": [
+        [
+         "Release authorization",
+         "Permission to dispatch"
+        ],
+        [
+         "Carrier pickup record",
+         "Departure from plant"
+        ],
+        [
+         "Signed site receipt",
+         "Arrival at destination"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g40.r3",
+       "objectiveId": "grid.transformer.fit",
+       "explain": "A common design still needs to suit the site's requirements.",
+       "prompt": "A shared specification matches the required voltages but omits a required mounting detail. Which issue goes back to engineering?",
+       "options": [
+        "Whether the market has too many designs",
+        "Whether the supplier has a shipment month",
+        "Whether the alternative can be mounted as required"
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regional-line",
+   "title": "Planning a regional line",
+   "blurb": "Follow a regional vote from the boardroom to the benefit case for buying a line.",
+   "lessons": [
+    {
+     "id": "g41",
+     "title": "Eighteen projects, one vote",
+     "icon": "map",
+     "hook": "In July 2022, MISO approved 18 Midwest transmission projects with an estimated cost of $10.3 billion. The next morning a buyer opens the announcement. Which line item can she order?",
+     "outro": "The board vote put a portfolio in the plan. A buyer still needs a project scope and authority to place an order.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the noun beside the number",
+       "body": "Tranche 1 was a group of transmission projects planned together in MISO's Midwest subregion. The $10.3 billion figure described the estimated investment across the whole group.",
+       "source": {
+        "label": "MISO, long-range transmission portfolios",
+        "url": "https://www.misoenergy.org/planning/long-range-transmission-planning/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g41.q1",
+       "objectiveId": "grid.planning.scope",
+       "explain": "The decision covered a Midwest planning portfolio.",
+       "prompt": "What should a map legend for the 2022 decision say?",
+       "options": [
+        "18 completed lines across all MISO regions",
+        "18 projects in the MISO Midwest subregion",
+        "18 transformer orders placed by the board"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "match",
+       "questionId": "g41.q2",
+       "objectiveId": "grid.planning.scope",
+       "explain": "The geography, scope and valuation belong together.",
+       "prompt": "Give each part of the announcement its label.",
+       "pairs": [
+        [
+         "Tranche 1",
+         "Portfolio of projects"
+        ],
+        [
+         "Midwest subregion",
+         "Planning geography"
+        ],
+        [
+         "$10.3 billion",
+         "Estimated portfolio investment"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Approval leaves work to do",
+       "body": "A regional planning decision and a state siting decision answer different questions. Detailed engineering, applicable authorizations, procurement and construction have their own records.",
+       "source": {
+        "label": "MISO, long-range transmission portfolios",
+        "url": "https://www.misoenergy.org/planning/long-range-transmission-planning/"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g41.q3",
+       "objectiveId": "grid.planning.milestones",
+       "explain": "The board approved a plan. A purchase order records a separate commercial action.",
+       "statement": "The vote alone establishes that the equipment supplier has a signed purchase order.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g41.q4",
+       "objectiveId": "grid.planning.milestones",
+       "explain": "The in-service record marks the operational milestone.",
+       "prompt": "Which record shows a completed project has entered service?",
+       "options": [
+        "The planning portfolio approval",
+        "The owner's dated in-service record",
+        "A conductor manufacturer's budget quote"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask the project owner for the approval, scope revision and release authority specific to the equipment package before treating a planning estimate as an order.",
+       "source": {
+        "label": "MISO, long-range transmission portfolios",
+        "url": "https://www.misoenergy.org/planning/long-range-transmission-planning/"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g41.r1",
+       "objectiveId": "grid.planning.scope",
+       "explain": "The reported total includes the wider investment and gives no package price.",
+       "prompt": "A supplier labels the full $10.3 billion as its addressable transformer package. Which correction is warranted?",
+       "options": [
+        "Divide it equally across the 18 projects and call each share an order",
+        "Treat it as the approved price of all transformers in MISO",
+        "Isolate the equipment scope within the portfolio estimate"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "match",
+       "questionId": "g41.r2",
+       "objectiveId": "grid.planning.milestones",
+       "explain": "The records establish distinct commitments and events.",
+       "prompt": "Match the evidence to the milestone.",
+       "pairs": [
+        [
+         "Planning board record",
+         "Portfolio selected"
+        ],
+        [
+         "Executed purchase order",
+         "Equipment ordered"
+        ],
+        [
+         "In-service record",
+         "Asset entered operation"
+        ]
+       ]
+      },
+      {
+       "kind": "tf",
+       "questionId": "g41.r3",
+       "objectiveId": "grid.planning.milestones",
+       "explain": "Regional planning and jurisdiction-specific approvals occur under separate processes.",
+       "statement": "A project can appear in an approved transmission plan while it is still seeking siting approval.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g42",
+     "title": "Whose savings count?",
+     "icon": "arrow.left.arrow.right",
+     "hook": "MISO's Tranche 1 study valued the ability to move more low-cost power through the Midwest. A county sees new towers in its fields. Who might save money several counties away?",
+     "outro": "A project address locates the construction. A comparison of system operation locates the modeled savings.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Why a constraint costs money",
+       "body": "When a path fills, additional low-cost generation on one side may be unable to reach demand on the other. A more expensive generator closer to demand can have to run instead.",
+       "source": {
+        "label": "MISO, Tranche 1 planning study",
+        "url": "https://cdn.misoenergy.org/MTEP21%20Addendum-LRTP%20Tranche%201%20Report%20with%20Executive%20Summary625790.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g42.q1",
+       "objectiveId": "grid.market.location",
+       "explain": "The delivery constraint limits which generation can serve the next increment of demand.",
+       "prompt": "Low-cost power is available but the transfer path is full. Why might a more expensive local generator run?",
+       "options": [
+        "The cheaper generator must have run out of fuel",
+        "The local unit automatically has lower costs after dispatch",
+        "It can serve the demand without adding flow to the binding path"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g42.q2",
+       "objectiveId": "grid.market.location",
+       "explain": "The system may use a different combination of generators.",
+       "statement": "More transfer capability can lower modeled production cost even if no generator changes its fuel price.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "Run the comparison twice",
+       "body": "Planners model operation with and without the portfolio under comparable future conditions. One line can change flows elsewhere. A portfolio total alone cannot tell a buyer how much value belongs to one segment.",
+       "source": {
+        "label": "MISO, Tranche 1 planning study",
+        "url": "https://cdn.misoenergy.org/MTEP21%20Addendum-LRTP%20Tranche%201%20Report%20with%20Executive%20Summary625790.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g42.q3",
+       "objectiveId": "grid.planning.benefits",
+       "explain": "A like-for-like comparison isolates the modeled change.",
+       "prompt": "Match each study label to its meaning.",
+       "pairs": [
+        [
+         "Without portfolio",
+         "Reference network"
+        ],
+        [
+         "With portfolio",
+         "Network including the proposed additions"
+        ],
+        [
+         "Difference in modeled costs",
+         "Estimated operating savings on that basis"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g42.q4",
+       "objectiveId": "grid.planning.benefits",
+       "explain": "Interacting projects can have benefits that are difficult to assign individually.",
+       "prompt": "A project sponsor assigns the whole portfolio benefit to one line. What would support that attribution?",
+       "options": [
+        "A photo showing the line crosses the county",
+        "The fact that the line is part of the portfolio",
+        "A study isolating that line's contribution under stated assumptions"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask for the with-and-without case and the geography of the beneficiaries. Record which savings are modeled for the full portfolio.",
+       "source": {
+        "label": "MISO, Tranche 1 planning study",
+        "url": "https://cdn.misoenergy.org/MTEP21%20Addendum-LRTP%20Tranche%201%20Report%20with%20Executive%20Summary625790.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g42.r1",
+       "objectiveId": "grid.market.location",
+       "explain": "Electric flows and generation decisions cross county lines.",
+       "prompt": "A new line moves cheaper generation to customers across a county boundary. Where could production savings arise?",
+       "options": [
+        "Across the connected system served by the changed dispatch",
+        "Only on parcels occupied by the towers",
+        "Only inside the county buying the steel"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g42.r2",
+       "objectiveId": "grid.planning.benefits",
+       "explain": "Changing two drivers makes the cost difference harder to attribute.",
+       "prompt": "The build case assumes higher fuel prices than the reference case. What should the reviewer request?",
+       "options": [
+        "A comparison using different years as well",
+        "The same dollar label on both charts",
+        "A comparison using common fuel assumptions to isolate the build effect"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g42.r3",
+       "objectiveId": "grid.planning.benefits",
+       "explain": "Household bills depend on additional allocation, tariff and timing decisions.",
+       "statement": "Modeled regional savings alone establish a specific reduction on each household's next bill.",
+       "answer": false
+      }
+     ]
+    },
+    {
+     "id": "g43",
+     "title": "Would it still be worth it?",
+     "icon": "chart.bar",
+     "hook": "MISO tested Tranche 1 against future grid conditions. Try the buyer's version: the same line, the same steel and two different estimates of what the line saves.",
+     "outro": "Put benefits and costs on one valuation basis. Then mark the assumption that could reverse the result.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Put both sides in today's dollars",
+       "body": "A benefit-to-cost ratio divides discounted benefits by discounted costs on the same basis. Above one, modeled benefits exceed modeled costs. At one, they are equal.",
+       "source": {
+        "label": "MISO, Tranche 1 planning study",
+        "url": "https://cdn.misoenergy.org/MTEP21%20Addendum-LRTP%20Tranche%201%20Report%20with%20Executive%20Summary625790.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g43.q1",
+       "objectiveId": "grid.planning.ratio",
+       "explain": "Divide 150 by 100. The $50 million difference is a net benefit, not the ratio.",
+       "prompt": "Fictional case: discounted benefits are $150 million and discounted costs are $100 million. What is the ratio?",
+       "options": [
+        "1.5",
+        "0.67",
+        "50"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "match",
+       "questionId": "g43.q2",
+       "objectiveId": "grid.planning.ratio",
+       "explain": "One is the break-even ratio on a common valuation basis.",
+       "prompt": "Match each fictional result to its interpretation.",
+       "pairs": [
+        [
+         "1.2",
+         "Benefits exceed costs"
+        ],
+        [
+         "1.0",
+         "Benefits equal costs"
+        ],
+        [
+         "0.8",
+         "Benefits fall short of costs"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Keep the wire and change the future",
+       "body": "If projected load or generation changes, the same asset can produce a different stream of savings. A sensitivity case shows how much the conclusion depends on that assumption.",
+       "source": {
+        "label": "MISO, Tranche 1 planning study",
+        "url": "https://cdn.misoenergy.org/MTEP21%20Addendum-LRTP%20Tranche%201%20Report%20with%20Executive%20Summary625790.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g43.q3",
+       "objectiveId": "grid.planning.sensitivity",
+       "explain": "The line's value depends partly on how much congestion or other cost it avoids.",
+       "statement": "A different future load pattern can reverse the economic result even when the design and cost are held fixed.",
+       "answer": true
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g43.q4",
+       "objectiveId": "grid.planning.sensitivity",
+       "explain": "The new ratio is 0.9. That changes the economic comparison.",
+       "prompt": "Fictional downside: benefits fall to $90 million and costs stay $100 million. Which conclusion follows?",
+       "options": [
+        "The modeled ratio falls below one",
+        "The design has become physically infeasible",
+        "The original ratio still applies because the steel is unchanged"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask for the discount date, study horizon and downside case used for both bids. Record the point at which the economic ranking changes.",
+       "source": {
+        "label": "MISO, Tranche 1 planning study",
+        "url": "https://cdn.misoenergy.org/MTEP21%20Addendum-LRTP%20Tranche%201%20Report%20with%20Executive%20Summary625790.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g43.r1",
+       "objectiveId": "grid.planning.ratio",
+       "explain": "Subtract for net benefit and divide benefits by costs for the ratio.",
+       "prompt": "Fictional bids: $120 million of discounted benefits and $80 million of discounted costs. What is the net benefit and ratio?",
+       "options": [
+        "$40 million and 0.67",
+        "$40 million and 1.5",
+        "$200 million and 1.5"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g43.r2",
+       "objectiveId": "grid.planning.sensitivity",
+       "explain": "Holding the other assumptions fixed isolates the effect of load.",
+       "prompt": "A planner wants to isolate uncertainty in future load. Which pair of cases does that?",
+       "options": [
+        "Change load only and recompute benefits on the same cost basis",
+        "Change load, the discount rate and the design together",
+        "Compare the nominal benefits in one case with discounted costs in the other"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g43.r3",
+       "objectiveId": "grid.planning.ratio",
+       "explain": "Amounts measured at different dates are not directly comparable.",
+       "statement": "A ratio made from nominal lifetime savings and present-value costs needs a common valuation basis before comparison.",
+       "answer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line-ratings",
+   "title": "How much can this line carry?",
+   "blurb": "Choose between updating a line rating and replacing the wire on its towers.",
+   "lessons": [
+    {
+     "id": "g44",
+     "title": "The rating changes with the weather",
+     "icon": "thermometer",
+     "hook": "In December 2021, FERC issued Order 881. Yesterday's drawing still shows the same wire, but tomorrow's forecast is cooler. Why might a planner use a different rating?",
+     "outro": "Ask what the rating assumes about the air around the wire and when that assumption gets refreshed.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What a rating limits",
+       "body": "Current heats an overhead conductor. Its ability to shed heat depends partly on its surroundings. A rating expresses permitted loading for specified conditions. Other equipment can also limit a path.",
+       "source": {
+        "label": "FERC, Order 881 staff presentation (2021)",
+        "url": "https://www.ferc.gov/news-events/news/staff-presentation-final-order-regarding-managing-transmission-line-ratings"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g44.q1",
+       "objectiveId": "grid.ratings.thermal",
+       "explain": "Heat removal helps determine allowable current at the temperature limit.",
+       "prompt": "With other conditions fixed, why can cooler air support a higher thermal rating?",
+       "options": [
+        "The conductor's installed diameter increases",
+        "The conductor can shed heat more readily",
+        "The air temperature reduces customers' contracted demand"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g44.q2",
+       "objectiveId": "grid.ratings.thermal",
+       "explain": "Another component or operating constraint can still limit the path.",
+       "statement": "A more favorable conductor rating guarantees a matching increase across an entire transmission path.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Which weather gets into the calculation?",
+       "body": "Seasonal ratings use assumptions for a season. The ambient-adjusted approach in Order 881 uses near-term air temperature forecasts and distinguishes day from night for solar heating.",
+       "source": {
+        "label": "FERC, Order 881 staff presentation (2021)",
+        "url": "https://www.ferc.gov/news-events/news/staff-presentation-final-order-regarding-managing-transmission-line-ratings"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g44.q3",
+       "objectiveId": "grid.ratings.method",
+       "explain": "Using a forecast and a day/night distinction makes the rating more responsive to conditions.",
+       "prompt": "Match the rating input to its time basis.",
+       "pairs": [
+        [
+         "Seasonal air assumption",
+         "Typical rating basis for a season"
+        ],
+        [
+         "Near-term temperature forecast",
+         "Conditions expected for the interval"
+        ],
+        [
+         "Day or night",
+         "Whether solar heating applies"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g44.q4",
+       "objectiveId": "grid.ratings.method",
+       "explain": "Refreshing the delivery file alone does not update its weather assumptions.",
+       "prompt": "A bidder delivers the same summer table every morning. What should an ambient-adjusted demonstration show?",
+       "options": [
+        "How often the unchanged table is emailed",
+        "How the forecast for the relevant hour feeds the calculation",
+        "The month when the table was signed"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Request a worked example for a hot hour and a cool hour. Have the bidder identify its weather inputs, timestamps and the limiting equipment.",
+       "source": {
+        "label": "FERC, Order 881 staff presentation (2021)",
+        "url": "https://www.ferc.gov/news-events/news/staff-presentation-final-order-regarding-managing-transmission-line-ratings"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g44.r1",
+       "objectiveId": "grid.ratings.thermal",
+       "explain": "The permissible path flow still respects the lower equipment limit.",
+       "prompt": "The conductor could carry more current this evening, but the terminal equipment is already at its limit. What remains binding?",
+       "options": [
+        "The higher conductor rating",
+        "The season printed on the drawing",
+        "The terminal equipment limit"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g44.r2",
+       "objectiveId": "grid.ratings.method",
+       "explain": "Ambient adjustment updates weather assumptions used in the calculation.",
+       "prompt": "Which input pair best identifies FERC's ambient-adjusted approach in the 2021 order?",
+       "options": [
+        "A single annual temperature and a fixed summer date",
+        "Near-term air temperature and day/night solar heating",
+        "A manufacturer's conductor diameter and purchase price"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g44.r3",
+       "objectiveId": "grid.ratings.method",
+       "explain": "The time stamps on a file do not establish which inputs generated its values.",
+       "statement": "Publishing a seasonal rating in hourly rows proves it used an hourly temperature forecast.",
+       "answer": false
+      }
+     ]
+    },
+    {
+     "id": "g45",
+     "title": "A sensor or a new wire?",
+     "icon": "wind",
+     "hook": "FERC's Order 881 distinguishes ambient-adjusted ratings from dynamic ratings. Three proposals arrive: a weather feed, a wind-and-sag system and a reel of replacement conductor. Which buys construction?",
+     "outro": "The first two change what the operator knows about the line. The reel changes what hangs on it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What dynamic adds",
+       "body": "Dynamic line ratings can use wind and other weather or line measurements alongside temperature. The usable rating may move up or down as conditions change.",
+       "source": {
+        "label": "FERC, Order 881 staff presentation (2021)",
+        "url": "https://www.ferc.gov/news-events/news/staff-presentation-final-order-regarding-managing-transmission-line-ratings"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g45.q1",
+       "objectiveId": "grid.ratings.method",
+       "explain": "The first two change the rating method. The third changes an asset.",
+       "prompt": "Match each proposal to what it does.",
+       "pairs": [
+        [
+         "Forecast air temperature and day/night adjustment",
+         "Ambient-adjusted calculation"
+        ],
+        [
+         "Wind and measured conductor sag in the calculation",
+         "Dynamic rating approach"
+        ],
+        [
+         "Replace the existing wire",
+         "Reconductoring"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g45.q2",
+       "objectiveId": "grid.ratings.method",
+       "explain": "A measurement has to enter the rating calculation to support the promised function.",
+       "prompt": "A supplier quotes wind sensors. What proves they contribute to a dynamic rating?",
+       "options": [
+        "A demonstration tracing wind input to the calculated rating",
+        "A count of installed weather stations alone",
+        "An annual invoice for replacement wire"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "What reconductoring buys",
+       "body": "Reconductoring replaces the physical wire. Its scope can include installation, structure checks and outages. A ratings project instead needs usable inputs and a calculation operators can receive.",
+       "source": {
+        "label": "DOE, Advanced Conductor Scan Report",
+        "url": "https://www.energy.gov/sites/default/files/2024-08/Advanced%20Conductor%20Report%20December%202023.pdf#page=50"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g45.q3",
+       "objectiveId": "grid.conductor.scope",
+       "explain": "The calculation can apply to the existing conductor.",
+       "statement": "A completed dynamic rating installation necessarily includes replacing the conductor along the corridor.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g45.q4",
+       "objectiveId": "grid.conductor.scope",
+       "explain": "Only the first scope changes the physical conductor.",
+       "prompt": "Which bid line belongs most clearly in the reconductoring construction package?",
+       "options": [
+        "Deliver interval weather forecasts",
+        "Publish revised hourly ratings",
+        "Remove old wire and install the specified replacement"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Price wire, installation and structure work separately from sensors, data delivery and rating calculations. Ask what each bidder will demonstrate at acceptance.",
+       "source": {
+        "label": "DOE, Advanced Conductor Scan Report",
+        "url": "https://www.energy.gov/sites/default/files/2024-08/Advanced%20Conductor%20Report%20December%202023.pdf#page=50"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g45.r1",
+       "objectiveId": "grid.ratings.method",
+       "explain": "A dynamic rating follows actual or forecast conditions in the method.",
+       "prompt": "The wind drops below the value assumed in a prior rating. What should a dynamic system do?",
+       "options": [
+        "Recalculate using the new conditions, even if the result is lower",
+        "Keep the prior maximum because it was achieved once",
+        "Add capacity for each new forecast received"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "match",
+       "questionId": "g45.r2",
+       "objectiveId": "grid.conductor.scope",
+       "explain": "Different packages require different proof of delivery.",
+       "prompt": "Which acceptance record fits each purchase?",
+       "pairs": [
+        [
+         "Replacement conductor",
+         "Installed wire and construction acceptance record"
+        ],
+        [
+         "Ratings data service",
+         "Evidence of delivery to the receiving system"
+        ],
+        [
+         "Rating algorithm",
+         "Worked inputs and expected rating output"
+        ]
+       ]
+      },
+      {
+       "kind": "tf",
+       "questionId": "g45.r3",
+       "objectiveId": "grid.ratings.method",
+       "explain": "Dynamic methods can account for additional cooling and line conditions.",
+       "statement": "Order 881's ambient-adjusted method and a dynamic system with wind and sag inputs describe the same minimum set of inputs.",
+       "answer": false
+      }
+     ]
+    },
+    {
+     "id": "g46",
+     "title": "What stays on the tower?",
+     "icon": "ruler",
+     "hook": "DOE's Advanced Conductor Scan describes projects that reuse existing structures. A bidder offers a wire with more ampacity, the current it can carry. Can the buyer drop the tower work from the estimate?",
+     "outro": "A higher current rating answers one question. The span drawing and structure check answer two more.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Look below the wire",
+       "body": "A conductor can lengthen and sag as it heats. Clearance is the distance to the ground or objects below. A proposed operating temperature has to work for the actual span and conductor.",
+       "source": {
+        "label": "DOE, Advanced Conductor Scan Report",
+        "url": "https://www.energy.gov/sites/default/files/2024-08/Advanced%20Conductor%20Report%20December%202023.pdf#page=50"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g46.q1",
+       "objectiveId": "grid.conductor.clearance",
+       "explain": "Clearance depends on the installed geometry and predicted sag.",
+       "prompt": "A replacement meets its thermal rating. What checks the space beneath it at the proposed operating condition?",
+       "options": [
+        "A span-specific sag and clearance calculation",
+        "A comparison of purchase prices per reel",
+        "The ampacity on the front of the catalog"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g46.q2",
+       "objectiveId": "grid.conductor.clearance",
+       "explain": "The design's behavior must be evaluated on the actual spans.",
+       "statement": "A low-sag design still needs to be checked against the required clearance for the particular span.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "Look at the supports",
+       "body": "Weight and tension impose loads on the supports. Reusing the corridor does not establish that every existing structure and fitting can accept the proposed wire.",
+       "source": {
+        "label": "DOE, Advanced Conductor Scan Report",
+        "url": "https://www.energy.gov/sites/default/files/2024-08/Advanced%20Conductor%20Report%20December%202023.pdf#page=50"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g46.q3",
+       "objectiveId": "grid.conductor.structure",
+       "explain": "The checks answer different parts of the reuse decision.",
+       "prompt": "Match the engineering check to its evidence.",
+       "pairs": [
+        [
+         "Load on supports",
+         "Conductor weight and tension against structure capacity"
+        ],
+        [
+         "Space under the span",
+         "Sag and required clearance"
+        ],
+        [
+         "Current-carrying capability",
+         "Thermal rating under stated assumptions"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g46.q4",
+       "objectiveId": "grid.conductor.structure",
+       "explain": "The price depends on whether the supports can carry the replacement.",
+       "prompt": "An offer assumes all supports stay. Which item belongs in its qualifications?",
+       "options": [
+        "Who verifies structure capacity and pays for required changes",
+        "Only the supplier's estimate of scrap value",
+        "Only the delivery date of the first reel"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask engineering to identify spans and supports covered by the reuse assumption. State who prices an exception if a structure must change.",
+       "source": {
+        "label": "DOE, Advanced Conductor Scan Report",
+        "url": "https://www.energy.gov/sites/default/files/2024-08/Advanced%20Conductor%20Report%20December%202023.pdf#page=50"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g46.r1",
+       "objectiveId": "grid.conductor.clearance",
+       "explain": "The bid with greater sag may need additional work to satisfy clearance.",
+       "prompt": "Two bids quote the same ampacity. One predicts more sag at the proposed operating temperature. Which comparison could change the award?",
+       "options": [
+        "The colors used on the two drawings",
+        "Clearance at the controlling span",
+        "The count of lines on the quote"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g46.r2",
+       "objectiveId": "grid.conductor.structure",
+       "explain": "Land rights and structural loading are separate questions.",
+       "statement": "Keeping the existing right-of-way is sufficient evidence that all existing towers can be reused.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g46.r3",
+       "objectiveId": "grid.conductor.structure",
+       "explain": "A scope difference can explain the apparent price difference.",
+       "prompt": "A bidder adds reinforcement to its price after a structure check. How should a buyer compare it with a wire-only quote?",
+       "options": [
+        "Divide both totals by the old conductor's ampacity",
+        "Treat all tower work as a spare-parts option",
+        "Reconcile the assumed support work in both scopes"
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "critical-loads",
+   "title": "Keeping a site alive",
+   "blurb": "Follow a community through a power shutoff and define the test its microgrid must pass.",
+   "lessons": [
+    {
+     "id": "g47",
+     "title": "The lights at Blue Lake",
+     "icon": "bolt.fill",
+     "hook": "During the October 2019 power shutoff in Humboldt County, people went to Blue Lake Rancheria to charge phones and reach the internet. What kept the campus lit when the regional grid went dark?",
+     "outro": "Draw the campus boundary before you promise a service. The gas station and the campus stayed open on different supplies.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "An island on land",
+       "body": "The Tribe's main campus used its solar-and-storage microgrid during the shutoff. An island-capable microgrid can separate from the larger grid and supply the loads inside its electrical boundary.",
+       "source": {
+        "label": "Schatz Energy Research Center, October 2019 shutoff",
+        "url": "https://schatzcenter.org/2019/10/blr-psps/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g47.q1",
+       "objectiveId": "grid.microgrid.boundary",
+       "explain": "The campus could serve its defined loads independently.",
+       "prompt": "A family charged a phone on the energized campus. What made local operation possible during the grid shutoff?",
+       "options": [
+        "The campus sending power through the disconnected utility supply",
+        "Local resources and controls serving the islanded campus",
+        "Every site in the county sharing one battery"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g47.q2",
+       "objectiveId": "grid.microgrid.boundary",
+       "explain": "The electrical boundary determines which loads can receive islanded supply.",
+       "statement": "A nearby business automatically belongs to the campus microgrid because it shares a street address district.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Trace the service to its source",
+       "body": "The campus supported connectivity and charging. The gas station also operated, using its own backup diesel generator at the time. A list of open services alone would hide that distinction.",
+       "source": {
+        "label": "Schatz Energy Research Center, October 2019 shutoff",
+        "url": "https://schatzcenter.org/2019/10/blr-psps/"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g47.q3",
+       "objectiveId": "grid.microgrid.services",
+       "explain": "The communities served by two supplies can overlap even when the systems are separate.",
+       "prompt": "Match each October 2019 observation to its source or use.",
+       "pairs": [
+        [
+         "Main campus power",
+         "Solar-and-storage microgrid"
+        ],
+        [
+         "Gas station power",
+         "Separate diesel backup"
+        ],
+        [
+         "Phone charging and internet",
+         "Services available at the campus"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g47.q4",
+       "objectiveId": "grid.microgrid.services",
+       "explain": "A service promise needs a defined load and supply boundary.",
+       "prompt": "The community wants to keep a communications room open. What should the buyer identify first?",
+       "options": [
+        "The total floor area of the whole county",
+        "Which equipment supplies that service and whether it is inside the island",
+        "The number of backup systems advertised nearby"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "List the services the buyer needs during an outage. For each, identify the load, its source and any dependency outside the island.",
+       "source": {
+        "label": "Schatz Energy Research Center, October 2019 shutoff",
+        "url": "https://schatzcenter.org/2019/10/blr-psps/"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g47.r1",
+       "objectiveId": "grid.microgrid.boundary",
+       "explain": "Grid-connected generation alone does not demonstrate islanded service.",
+       "prompt": "A shelter has rooftop solar but no evidence of island capability. What is still needed to support an outage claim?",
+       "options": [
+        "An annual solar production total",
+        "A photo taken while grid power was available",
+        "Proof its controls and resources can serve the shelter disconnected from the grid"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g47.r2",
+       "objectiveId": "grid.microgrid.services",
+       "explain": "The contemporaneous account distinguishes the two supply systems.",
+       "prompt": "A draft says the campus battery powered the gas pumps in October 2019. Which correction fits the project team's account?",
+       "options": [
+        "The pumps stayed closed throughout the event",
+        "The gas station used separate diesel backup during that event",
+        "The whole county received campus battery power"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g47.r3",
+       "objectiveId": "grid.microgrid.services",
+       "explain": "Keeping the service available can depend on more than energizing one outlet.",
+       "statement": "A procurement scope can define internet access as a critical service and then trace its power and communications dependencies.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g48",
+     "title": "Choose the loads",
+     "icon": "list.number",
+     "hook": "Blue Lake offered phone charging and shelter space during the 2019 shutoff. At a different community center, a buyer has to decide which loads stay on overnight. What goes on the first page of the bid?",
+     "outro": "List the service, required kW and hours together. That gives the bidder something it can size.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Buy the service people need",
+       "body": "The operator decides which services matter during an outage, then maps them to equipment and operating hours. Normal whole-building consumption can include loads the island will switch off.",
+       "source": {
+        "label": "Schatz Energy Research Center, October 2019 shutoff",
+        "url": "https://schatzcenter.org/2019/10/blr-psps/"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g48.q1",
+       "objectiveId": "grid.microgrid.services",
+       "explain": "The service, equipment and window define a usable requirement.",
+       "prompt": "Match each line on a fictional shelter schedule to its purpose.",
+       "pairs": [
+        [
+         "Radio room",
+         "Service to preserve"
+        ],
+        [
+         "Lighting circuit for the room",
+         "Equipment to supply"
+        ],
+        [
+         "Overnight shift",
+         "Required operating window"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g48.q2",
+       "objectiveId": "grid.microgrid.services",
+       "explain": "The design has to serve the loads that operate together during the outage.",
+       "prompt": "An annual bill covers the entire building. What should replace it as the starting point for island sizing?",
+       "options": [
+        "A time profile of the selected critical loads",
+        "A list of every load sized as if it ran all year",
+        "The annual bill divided by the number of staff"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Power times time gives energy",
+       "body": "Kilowatts measure power at a moment. Kilowatt-hours measure energy over time. For steady demand, multiply kW by hours to find energy delivered to the load.",
+       "source": {
+        "label": "EIA, measuring electricity",
+        "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g48.q3",
+       "objectiveId": "grid.power.energy",
+       "explain": "Multiply 10 kW by six hours to get 60 kWh.",
+       "prompt": "Fictional practice: a steady 10 kW load must run for six hours. How much energy must reach it?",
+       "options": [
+        "16 kWh",
+        "60 kWh",
+        "60 kW"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g48.q4",
+       "objectiveId": "grid.power.energy",
+       "explain": "A load running longer consumes more energy.",
+       "statement": "Two loads with the same running kW always require the same kWh during an outage.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Give bidders a critical-load schedule and identify which loads overlap. Request a power rating and usable delivered energy for the stated window.",
+       "source": {
+        "label": "EIA, measuring electricity",
+        "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g48.r1",
+       "objectiveId": "grid.power.energy",
+       "explain": "The room uses 20 kWh and the lights use 4 kWh. Their energy totals add.",
+       "prompt": "Fictional practice: a 4 kW radio room runs for five hours. A 2 kW lighting circuit runs for two of those hours. How much energy reaches the loads?",
+       "options": [
+        "24 kWh",
+        "30 kWh",
+        "6 kWh"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g48.r2",
+       "objectiveId": "grid.microgrid.services",
+       "explain": "The equipment serving the required service needs a credible supply path.",
+       "prompt": "A proposed island carries the kitchen while the designated communications room is outside its boundary. What should be settled before award?",
+       "options": [
+        "Rename the kitchen as a communications load",
+        "Use the whole-building annual bill to approve the design",
+        "Revise the boundary or the supply plan for the required service"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g48.r3",
+       "objectiveId": "grid.power.energy",
+       "explain": "Both power-time products equal 12 kWh, although peak power differs.",
+       "statement": "Fictional practice: a steady 3 kW load running for four hours and a steady 6 kW load running for two hours each use 12 kWh.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g49",
+     "title": "Prove the island works",
+     "icon": "battery.100",
+     "hook": "Blue Lake's team tested the controls before relying on them in an outage. A bidder for another shelter shows a sunny grid-connected demonstration. Your contract promises overnight island service. Would you sign the acceptance sheet?",
+     "outro": "A witnessed result needs the operating mode, critical loads, starting conditions and duration written on the same record.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Test the stated operating mode",
+       "body": "While grid-connected, a site can import a shortfall. In island mode, local resources have to meet the selected loads. A demonstration needs to show which loads were served and whether the grid was supplying them.",
+       "source": {
+        "label": "California Energy Commission, Blue Lake Rancheria demonstration",
+        "url": "https://www.energy.ca.gov/publications/2019/demonstrating-secure-reliable-low-carbon-community-microgrid-blue-lake-rancheria"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g49.q1",
+       "objectiveId": "grid.microgrid.acceptance",
+       "explain": "Only the island run removes grid support while exercising the promised service.",
+       "prompt": "Which test directly exercises the overnight island promise?",
+       "options": [
+        "A witnessed island run serving the specified overnight load profile",
+        "A daytime demonstration while importing utility power",
+        "A review of last year's solar production"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "match",
+       "questionId": "g49.q2",
+       "objectiveId": "grid.microgrid.acceptance",
+       "explain": "Together the records establish mode, delivered service and duration.",
+       "prompt": "Match each acceptance record to the question it answers.",
+       "pairs": [
+        [
+         "Point-of-connection status",
+         "Was the site islanded?"
+        ],
+        [
+         "Critical-load record",
+         "What service remained energized?"
+        ],
+        [
+         "Time-stamped run log",
+         "For how long was it sustained?"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Ask what the battery can deliver",
+       "body": "Power limits the load at a moment. Usable delivered energy limits how long a battery can serve it. Specify initial charge, reserve, other sources and the load profile when testing duration.",
+       "source": {
+        "label": "EIA, measuring electricity",
+        "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g49.q3",
+       "objectiveId": "grid.storage.duration",
+       "explain": "Divide 240 kWh by 60 kW. Usable energy at the load already accounts for the stated delivery boundary.",
+       "prompt": "Fictional test: 240 kWh is usable at the load. With no other sources, how long can it serve a steady 60 kW if the battery can supply that power?",
+       "options": [
+        "Six hours",
+        "Four minutes",
+        "Four hours"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g49.q4",
+       "objectiveId": "grid.storage.duration",
+       "explain": "The inverter rating provides power information. An overnight claim also needs usable energy or other supply.",
+       "statement": "Fictional practice: a 100 kW inverter rating alone proves the shelter can run at 100 kW all night.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Put the initial charge, allowed local sources, required loads, islanded duration and pass criteria in the witnessed test. Preserve the time-stamped evidence.",
+       "source": {
+        "label": "California Energy Commission, Blue Lake Rancheria demonstration",
+        "url": "https://www.energy.ca.gov/publications/2019/demonstrating-secure-reliable-low-carbon-community-microgrid-blue-lake-rancheria"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g49.r1",
+       "objectiveId": "grid.storage.duration",
+       "explain": "The load needs 200 kWh. Subtract the available 180 kWh.",
+       "prompt": "Fictional test: a steady 40 kW load needs five hours. The battery can deliver 180 kWh at that load and no generation is available. What is the energy shortfall?",
+       "options": [
+        "40 kW",
+        "20 kWh",
+        "140 kWh"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g49.r2",
+       "objectiveId": "grid.microgrid.acceptance",
+       "explain": "Imported energy could have supplied the load during the demonstration.",
+       "statement": "A test report that omits whether the utility connection supplied energy leaves the island claim unresolved.",
+       "answer": true
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g49.r3",
+       "objectiveId": "grid.microgrid.acceptance",
+       "explain": "The source records show which assets sustained the promised service.",
+       "prompt": "A bid permits a local generator during the island test. Which record makes the result interpretable?",
+       "options": [
+        "Only the battery's starting percentage",
+        "Only the building's monthly bill",
+        "Output by source alongside actual load and time islanded"
+       ],
+       "answer": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feeder-relief",
+   "title": "Buy time on a feeder",
+   "blurb": "Use a Brooklyn and Queens planning decision to write an award condition for local relief.",
+   "lessons": [
+    {
+     "id": "g50",
+     "title": "Brooklyn and Queens need room",
+     "icon": "mappin.and.ellipse",
+     "hook": "In 2014 Con Edison asked New York regulators how to handle forecast overloads on feeders serving two Brownsville substations. Could customers' equipment change what the utility had to build?",
+     "outro": "A reduction earns its place in the plan when it reaches the constrained part of the network during the hours that matter.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Find the constrained path",
+       "body": "A feeder carries power to a group of loads. Reducing demand served through a constrained path can ease its peak. The same reduction on an unrelated path may leave the original overload untouched.",
+       "source": {
+        "label": "New York PSC, Brooklyn/Queens program order (2014)",
+        "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B5D2DABCC-1578-4CAC-A312-DEAC36F3D008%7D"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g50.q1",
+       "objectiveId": "grid.feeder.location",
+       "explain": "The reduction must affect loading on the constrained path.",
+       "prompt": "Which customer group is the strongest candidate for a local relief program?",
+       "options": [
+        "Customers with the largest annual bills anywhere in the state",
+        "Customers whose affected-hour demand flows through the constrained equipment",
+        "Customers closest by street address regardless of electrical connection"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g50.q2",
+       "objectiveId": "grid.feeder.location",
+       "explain": "Electrical connections determine which equipment carries the load.",
+       "statement": "A customer across the street can have a different effect on a constraint if a different feeder serves it.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "Compare a portfolio of measures",
+       "body": "The PSC's 2014 order established a program combining customer-side and utility-side measures. Dependable local relief can defer conventional investment. The utility must still meet the underlying service need.",
+       "source": {
+        "label": "New York PSC, Brooklyn/Queens program order (2014)",
+        "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B5D2DABCC-1578-4CAC-A312-DEAC36F3D008%7D"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g50.q3",
+       "objectiveId": "grid.feeder.portfolio",
+       "explain": "A portfolio can combine different ways of meeting the same local need.",
+       "prompt": "Which role does each item play in a fictional local plan?",
+       "pairs": [
+        [
+         "Customer efficiency at peak",
+         "Reduces demand behind the meter"
+        ],
+        [
+         "Utility-side network measure",
+         "Changes how the utility serves load"
+        ],
+        [
+         "Conventional capacity expansion",
+         "Adds equipment capacity"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g50.q4",
+       "objectiveId": "grid.feeder.portfolio",
+       "explain": "The measured constraint, relevant time and dependable relief have to line up.",
+       "prompt": "Which claim justifies considering deferral of a conventional build?",
+       "options": [
+        "Total annual enrollment is high across the state",
+        "The proposed measures deliver sufficient local relief by the need date",
+        "One participating customer's bill fell in winter"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Put the affected network area, hours, required relief and latest delivery date on the bid form. Ask engineering to confirm which customers count.",
+       "source": {
+        "label": "New York PSC, Brooklyn/Queens program order (2014)",
+        "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B5D2DABCC-1578-4CAC-A312-DEAC36F3D008%7D"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g50.r1",
+       "objectiveId": "grid.feeder.location",
+       "explain": "Correct timing alone does not establish local relief.",
+       "prompt": "A vendor offers relief outside the electrical area during the correct hours. What should the buyer request?",
+       "options": [
+        "The same amount expressed in annual MWh",
+        "A statewide average customer count",
+        "Evidence of how that relief changes loading on the named equipment"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g50.r2",
+       "objectiveId": "grid.feeder.portfolio",
+       "explain": "Deferral buys time. Load growth and continued performance affect the next decision.",
+       "prompt": "A program delays a conventional upgrade by several years. Which item still belongs in the plan?",
+       "options": [
+        "A guarantee the upgrade can never be needed",
+        "The future need date and whether the relief remains sufficient",
+        "A reduction in every network peak in the state"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g50.r3",
+       "objectiveId": "grid.feeder.location",
+       "explain": "The buyer needs the electrical mapping as well as geography.",
+       "statement": "A street map showing enrolled accounts is sufficient by itself to confirm which substation carries their demand.",
+       "answer": false
+      }
+     ]
+    },
+    {
+     "id": "g51",
+     "title": "Two bids, one constrained evening",
+     "icon": "clock",
+     "hook": "The Brooklyn/Queens order created a market for local relief. In a fictional follow-on bid, two suppliers offer 5 MW. One offers an hour. The other offers the whole three-hour peak.",
+     "outro": "Compare the relief in each required interval before comparing dollars per megawatt.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the rectangle",
+       "body": "A constant reduction in MW multiplied by event hours gives MWh over the event. An energy total hides the shape: a short, deep reduction can have the same area as a longer, shallower one.",
+       "source": {
+        "label": "EIA, measuring electricity",
+        "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g51.q1",
+       "objectiveId": "grid.power.energy",
+       "explain": "Multiply the reduction rate by the duration.",
+       "prompt": "Fictional practice: what does a steady 5 MW reduction over three hours deliver?",
+       "options": [
+        "15 MW",
+        "1.67 MWh",
+        "15 MWh"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g51.q2",
+       "objectiveId": "grid.demand.window",
+       "explain": "Timing matters for an interval-specific constraint.",
+       "statement": "Fictional practice: 15 MWh delivered before the constrained evening automatically satisfies a 5 MW requirement during that evening.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Specify the event trace",
+       "body": "Demand relief compares observed event load with an estimate of use without the event. Bids need the same location, measurement intervals, baseline rules and event window to support a fair comparison.",
+       "source": {
+        "label": "National Forum on Demand Response, measurement and verification",
+        "url": "https://www.energy.gov/documents/napdr-mvpdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g51.q3",
+       "objectiveId": "grid.demand.baseline",
+       "explain": "The reduction depends on a defensible reference and aligned observations.",
+       "prompt": "Match the event evidence to its job.",
+       "pairs": [
+        [
+         "Interval meter record",
+         "Observed use during the event"
+        ],
+        [
+         "Agreed baseline",
+         "Expected use without the event"
+        ],
+        [
+         "Baseline minus observed load",
+         "Estimated reduction"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g51.q4",
+       "objectiveId": "grid.demand.window",
+       "explain": "A misses the final hour even though its three-hour energy total matches B.",
+       "prompt": "Fictional need: 5 MW in each of three hours. A offers 10, 5 and 0 MW. B offers 5, 5 and 5 MW. Which meets every hour?",
+       "options": [
+        "A only",
+        "Both because they deliver the same total energy",
+        "B only"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Request an interval-by-interval guarantee for the eligible area and a common verification method. Price any uncovered hour separately.",
+       "source": {
+        "label": "New York PSC, Brooklyn/Queens program order (2014)",
+        "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B5D2DABCC-1578-4CAC-A312-DEAC36F3D008%7D"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g51.r1",
+       "objectiveId": "grid.power.energy",
+       "explain": "The first interval contributes 6 MWh and the last contributes 1 MWh.",
+       "prompt": "Fictional relief: 3 MW for two hours, then 1 MW for one hour. What is the event total?",
+       "options": [
+        "7 MWh",
+        "4 MWh",
+        "9 MWh"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g51.r2",
+       "objectiveId": "grid.demand.window",
+       "explain": "Performance is evaluated on the service the buyer actually specified.",
+       "prompt": "A supplier meets the average reduction for the night but misses the peak half hour. What should determine acceptance?",
+       "options": [
+        "Its annual average across all sites",
+        "The number of other intervals it overdelivered",
+        "The contract's interval requirement during the constrained window"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g51.r3",
+       "objectiveId": "grid.demand.baseline",
+       "explain": "The counterfactual estimate is an input to both results.",
+       "statement": "Two vendors can report different estimated reductions from identical meter readings if they use different baselines.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g52",
+     "title": "Write the award condition",
+     "icon": "list.clipboard",
+     "hook": "New York's Brooklyn/Queens decision tied investment to a local capacity need. Your fictional award memo says, “Pay when the supplier sends the meter file.” What is missing from that sentence?",
+     "outro": "Make the payment test something another reviewer can reproduce from the contract and the event record.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What a meter cannot observe",
+       "body": "A meter records the customer's actual use. Avoided demand is a comparison with use expected without the intervention. The baseline method and adjustment rules should be agreed before the event.",
+       "source": {
+        "label": "National Forum on Demand Response, measurement and verification",
+        "url": "https://www.energy.gov/documents/napdr-mvpdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g52.q1",
+       "objectiveId": "grid.demand.baseline",
+       "explain": "A drop can have several causes. The baseline establishes the comparison.",
+       "prompt": "The event file shows actual use fell. What else is needed to estimate delivered reduction?",
+       "options": [
+        "The agreed counterfactual for the same accounts and intervals",
+        "Only the count of rows in the meter file",
+        "The maximum reduction in the sales proposal"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g52.q2",
+       "objectiveId": "grid.demand.baseline",
+       "explain": "The adjustment affects the counterfactual. Agreeing the rule up front limits discretionary changes.",
+       "statement": "A weather adjustment chosen after seeing which method pays most can change the credited reduction.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "Pay for the local obligation",
+       "body": "In this fictional award, payment requires eligible local load relief in every contracted interval. A forecast supports a need, the contract specifies the obligation, and the event record supports settlement.",
+       "source": {
+        "label": "New York PSC, Brooklyn/Queens program order (2014)",
+        "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B5D2DABCC-1578-4CAC-A312-DEAC36F3D008%7D"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g52.q3",
+       "objectiveId": "grid.feeder.settlement",
+       "explain": "Planning, contracting and settlement require different evidence.",
+       "prompt": "Match each document to its decision.",
+       "pairs": [
+        [
+         "Planning forecast",
+         "When relief is expected to be needed"
+        ],
+        [
+         "Executed performance schedule",
+         "What the supplier promised"
+        ],
+        [
+         "Verified interval comparison",
+         "What was delivered under the agreed test"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g52.q4",
+       "objectiveId": "grid.feeder.settlement",
+       "explain": "The first clause fixes the population, time and verification basis.",
+       "prompt": "Which clause in the fictional bid gives the reviewer a reproducible payment test?",
+       "options": [
+        "Credit eligible accounts using the agreed baseline and interval test for the named area and hours",
+        "Credit the forecast reduction once enrollment opens",
+        "Credit any drop the supplier finds after the season"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Attach a worked settlement example and rules for missing data, adjustments and shortfalls. Ask both bidders to price and score the same event.",
+       "source": {
+        "label": "National Forum on Demand Response, measurement and verification",
+        "url": "https://www.energy.gov/documents/napdr-mvpdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g52.r1",
+       "objectiveId": "grid.demand.baseline",
+       "explain": "Subtract observed use from the applicable baseline.",
+       "prompt": "Fictional event: the approved baseline is 12 MW and observed demand is 9 MW. What reduction is supported for that interval?",
+       "options": [
+        "9 MW",
+        "3 MW",
+        "21 MW"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g52.r2",
+       "objectiveId": "grid.feeder.settlement",
+       "explain": "The pre-agreed treatment makes the decision reproducible.",
+       "prompt": "One event interval is missing and the contract defines a missing-data rule. What should the reviewer do?",
+       "options": [
+        "Apply the agreed rule and document its effect on the payment test",
+        "Replace the gap with the offer's maximum and approve payment",
+        "Drop that interval silently from the denominator"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g52.r3",
+       "objectiveId": "grid.feeder.settlement",
+       "explain": "The accounts have to map to the contracted electrical area.",
+       "statement": "A meter file can be authentic and still fail to prove delivery for the named feeder if the account list is wrong.",
+       "answer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transformer-award",
+   "title": "Award a transformer order",
+   "blurb": "Identify the covered equipment, value its losses and decide which offer merits an award.",
+   "lessons": [
+    {
+     "id": "g53",
+     "title": "Which transformer is in the rule?",
+     "icon": "doc.text.magnifyingglass",
+     "hook": "In April 2024 DOE published amended efficiency standards for distribution transformers. A buyer highlights the word “transformer” on every quote. Which bids actually belong in the same comparison?",
+     "outro": "Start with the definition and exclusions, then find the table that matches the equipment.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the defined equipment class",
+       "body": "DOE's definition uses input and output voltage, frequency and capacity. It also names exclusions, including grounding and welding transformers. A catalog category alone cannot establish coverage.",
+       "source": {
+        "label": "DOE, covered distribution transformers",
+        "url": "https://www.energy.gov/cmei/buildings/distribution-transformers"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g53.q1",
+       "objectiveId": "grid.transformer.coverage",
+       "explain": "The federal definition and exclusions identify the products in scope.",
+       "prompt": "Two bids both say “transformer.” Which information starts a coverage check?",
+       "options": [
+        "Which bidder submitted first",
+        "Ratings, intended transformer type and any applicable exclusion",
+        "Whether the shipping carton says energy efficient"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g53.q2",
+       "objectiveId": "grid.transformer.coverage",
+       "explain": "DOE lists welding transformers among the exclusions.",
+       "statement": "A transformer used for welding automatically falls under this distribution-transformer definition if its nameplate has the right frequency.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Use the matching table",
+       "body": "The 2024 rule distinguishes liquid-immersed and dry-type categories. The relevant table and its rows depend on characteristics including equipment type, phase and capacity. Compare an offered unit to its applicable requirement.",
+       "source": {
+        "label": "DOE, 2024 distribution transformer final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/pdf/2024-07480.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g53.q3",
+       "objectiveId": "grid.transformer.table",
+       "explain": "These details locate the relevant efficiency requirement.",
+       "prompt": "Match each bid detail to the table decision it supports.",
+       "pairs": [
+        [
+         "Liquid-immersed or dry-type",
+         "Select the equipment category"
+        ],
+        [
+         "Single-phase or three-phase",
+         "Select the matching phase column or class"
+        ],
+        [
+         "Rated kVA",
+         "Locate the capacity entry or applicable interpolation"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g53.q4",
+       "objectiveId": "grid.transformer.table",
+       "explain": "A comparison needs the correct equipment class and test basis.",
+       "prompt": "A bidder supplies an efficiency value from a different phase class. What should the evaluator request?",
+       "options": [
+        "The highest percentage anywhere in the rule",
+        "The applicable row and test evidence for the offered unit",
+        "An average of all phase classes"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask the supplier to identify the offered model, coverage determination and applicable table. Refer a disputed classification to the responsible technical and regulatory reviewers.",
+       "source": {
+        "label": "DOE, covered distribution transformers",
+        "url": "https://www.energy.gov/cmei/buildings/distribution-transformers"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g53.r1",
+       "objectiveId": "grid.transformer.coverage",
+       "explain": "Several characteristics and exclusions enter the definition.",
+       "prompt": "A quote supplies kVA and price but omits type, voltages and frequency. What can the buyer conclude about coverage?",
+       "options": [
+        "Every unit at that kVA falls in scope",
+        "Price determines the applicable category",
+        "More classification evidence is needed"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g53.r2",
+       "objectiveId": "grid.transformer.table",
+       "explain": "The rule distinguishes construction categories.",
+       "prompt": "Two units have the same kVA, but one is dry-type and the other liquid-immersed. How should the bid sheet handle their regulatory references?",
+       "options": [
+        "Apply the liquid-immersed table to both",
+        "Show each unit's applicable class and table",
+        "Take the less demanding threshold for both"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g53.r3",
+       "objectiveId": "grid.transformer.coverage",
+       "explain": "The exclusions form part of the definition.",
+       "statement": "An exclusion can determine scope even after a product meets the general nameplate criteria.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g54",
+     "title": "Which date drives the specification?",
+     "icon": "calendar",
+     "hook": "DOE published its transformer final rule on April 22, 2024. The rule's effective date was July 8, 2024. Its amended efficiency tables used another date. Which date belongs on the buyer's decision sheet?",
+     "outro": "A purchase order can precede the manufacturing date by a long way. Keep both dates visible.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Three dates in one document",
+       "body": "Publication makes the final text public. The rule gives its effective date and separately sets April 23, 2029 as the compliance date for its amended standards. These are facts about the rule as issued in 2024.",
+       "source": {
+        "label": "DOE, 2024 distribution transformer final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/pdf/2024-07480.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g54.q1",
+       "objectiveId": "grid.transformer.ruleDates",
+       "explain": "The dates mark different events in the same rule.",
+       "prompt": "Match each documented date to the 2024 rule.",
+       "pairs": [
+        [
+         "April 22, 2024",
+         "Publication"
+        ],
+        [
+         "July 8, 2024",
+         "Rule effective date"
+        ],
+        [
+         "April 23, 2029",
+         "Compliance date specified for the amended standards"
+        ]
+       ]
+      },
+      {
+       "kind": "tf",
+       "questionId": "g54.q2",
+       "objectiveId": "grid.transformer.ruleDates",
+       "explain": "The original text specified a later compliance date.",
+       "statement": "Under the 2024 rule as issued, the July 2024 effective date and the date of compliance with the amended standards were identical.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Look for the triggering event",
+       "body": "For covered classes the amended tables identify units manufactured on or after the specified date. A quotation, an order and manufacture can fall on different sides of a date boundary.",
+       "source": {
+        "label": "DOE, 2024 distribution transformer final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/pdf/2024-07480.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g54.q3",
+       "objectiveId": "grid.transformer.applicability",
+       "explain": "The table is written in terms of when covered equipment is manufactured.",
+       "prompt": "Under the 2024 text, which date determines the table for a covered unit crossing the specified boundary?",
+       "options": [
+        "Date of the first budget quote",
+        "Date of manufacture",
+        "Date the buyer opens the bid"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g54.q4",
+       "objectiveId": "grid.transformer.applicability",
+       "explain": "A purchasing date alone cannot establish which manufacturing-date requirement applies.",
+       "prompt": "Fictional procurement: an order is signed before the boundary, manufacture occurs after it. What should the evaluator check?",
+       "options": [
+        "Only the date of the purchasing signature",
+        "Only the delivery appointment",
+        "The table applicable to the unit's manufacture date and class"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "For a live order, verify the current rule and any amendments. Record the covered class, applicable manufacture date and supplier evidence against the relevant table.",
+       "source": {
+        "label": "DOE, covered distribution transformers",
+        "url": "https://www.energy.gov/cmei/buildings/distribution-transformers"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g54.r1",
+       "objectiveId": "grid.transformer.ruleDates",
+       "explain": "Publication, effective date and compliance date have distinct labels.",
+       "prompt": "A briefing labels April 22, 2024 as the date the amended efficiency levels became mandatory. Which event actually occurred that day?",
+       "options": [
+        "Publication of the final rule",
+        "The compliance date for the amended standards",
+        "The rule's July effective date"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g54.r2",
+       "objectiveId": "grid.transformer.applicability",
+       "explain": "The original rule uses manufacture, so a shared receipt date cannot settle the comparison.",
+       "prompt": "An existing stock unit and a made-to-order unit would arrive together. What date can still differ for the equipment-class comparison?",
+       "options": [
+        "When the buyer receives the common delivery",
+        "The calendar year the state was founded",
+        "When each unit was manufactured"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g54.r3",
+       "objectiveId": "grid.transformer.applicability",
+       "explain": "Receipt documents establish delivery and may need to be supplemented with manufacturing evidence.",
+       "statement": "A delivery slip that omits manufacture date may leave a reviewer unable to place the unit on the applicable side of a manufacturing-date boundary.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g55",
+     "title": "What does an idle transformer cost?",
+     "icon": "waveform.path.ecg",
+     "hook": "When DOE analyzed efficiency in 2024, it separated two kinds of transformer loss. A warehouse operator closes for the weekend but leaves its transformer energized. Which cost keeps the meter turning?",
+     "outro": "Ask for both loss figures and the loading assumptions before assigning dollars to either one.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "An energized core still draws energy",
+       "body": "No-load loss is present while a transformer is energized, even if the secondary delivers no power to customers. At the same voltage and frequency it is approximately constant as customer load changes.",
+       "source": {
+        "label": "DOE, 2024 distribution transformer final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/pdf/2024-07480.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g55.q1",
+       "objectiveId": "grid.transformer.losses",
+       "explain": "The energized core still incurs loss with no customer load.",
+       "prompt": "The customer load falls to zero with the transformer still energized. Which component remains?",
+       "options": [
+        "No-load loss",
+        "The full rated load loss",
+        "All customer energy use from the previous hour"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g55.q2",
+       "objectiveId": "grid.transformer.losses",
+       "explain": "The component persists under load while the unit is energized.",
+       "statement": "The name “no-load loss” means that this loss disappears as soon as the transformer starts serving customers.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Load loss follows the current",
+       "body": "At fixed test conditions, approximate load loss by multiplying full-load loss by the square of the load fraction. A heavily loaded unit can have a different economic ranking from one that spends much of its time lightly loaded.",
+       "source": {
+        "label": "DOE, 2024 distribution transformer final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/pdf/2024-07480.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g55.q3",
+       "objectiveId": "grid.transformer.loadLoss",
+       "explain": "Half squared is one quarter. One quarter of 400 W is 100 W.",
+       "prompt": "Fictional practice: full-load loss is 400 W. At half rated current, what is approximate load loss at the same temperature?",
+       "options": [
+        "200 W",
+        "400 W",
+        "100 W"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "match",
+       "questionId": "g55.q4",
+       "objectiveId": "grid.transformer.loadLoss",
+       "explain": "The current fraction is squared in this approximation.",
+       "prompt": "Match these fictional load fractions to approximate shares of full-load loss, with temperature held fixed.",
+       "pairs": [
+        [
+         "One-quarter current",
+         "One-sixteenth of full-load loss"
+        ],
+        [
+         "Half current",
+         "One-quarter of full-load loss"
+        ],
+        [
+         "Full current",
+         "All of full-load loss"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Request no-load and full-load watts on the stated test basis. Apply the utility's expected load profile and energized hours when evaluating bids.",
+       "source": {
+        "label": "DOE, 2024 distribution transformer final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/pdf/2024-07480.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g55.r1",
+       "objectiveId": "grid.transformer.losses",
+       "explain": "Multiply the loss in kW by the hours the transformer is energized.",
+       "prompt": "Fictional practice: a constant 0.2 kW no-load loss persists over 100 energized hours. How much energy is lost from this component?",
+       "options": [
+        "500 kWh",
+        "20 kWh",
+        "0.002 kWh"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g55.r2",
+       "objectiveId": "grid.transformer.loadLoss",
+       "explain": "One-quarter squared is one-sixteenth. Divide 800 W by 16.",
+       "prompt": "Fictional practice: full-load loss is 800 W. At one-quarter rated current, what approximate load loss should be used?",
+       "options": [
+        "50 W",
+        "200 W",
+        "400 W"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g55.r3",
+       "objectiveId": "grid.transformer.loadLoss",
+       "explain": "Squaring the average generally gives a different answer from averaging the squared currents.",
+       "statement": "Using half the rated current for every hour can give a different loss estimate than using the actual hourly profile with the same average current.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g56",
+     "title": "Which transformer wins the award?",
+     "icon": "scalemass",
+     "hook": "DOE's 2024 transformer analysis describes buyers who put a dollar value on electrical losses. In a fictional tender the cheaper unit loses more energy. Is its price advantage big enough?",
+     "outro": "Put both offered units through the same eligibility screen, then use the same loss valuation to rank the ones that pass.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Capitalize the losses once",
+       "body": "A buyer can evaluate purchase price plus the present value of losses. One method uses separate dollars-per-watt factors for no-load and rated load losses. The factors encode assumptions about service, energy cost and time.",
+       "source": {
+        "label": "DOE, 2024 distribution transformer final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/pdf/2024-07480.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g56.q1",
+       "objectiveId": "grid.transformer.owningCost",
+       "explain": "Combine the three values on the same valuation basis.",
+       "prompt": "Match each entry on the fictional bid sheet to its use.",
+       "pairs": [
+        [
+         "Purchase price",
+         "Up-front equipment cost"
+        ],
+        [
+         "No-load watts times its factor",
+         "Present value assigned to energized core loss"
+        ],
+        [
+         "Rated load-loss watts times its factor",
+         "Present value assigned to load-related loss"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g56.q2",
+       "objectiveId": "grid.transformer.owningCost",
+       "explain": "Add both loss amounts to the price once.",
+       "prompt": "Fictional bid: $8,000 purchase price, $600 capitalized no-load loss, $900 capitalized load loss. What is the evaluated amount on this sheet?",
+       "options": [
+        "$8,300",
+        "$1,500",
+        "$9,500"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "A rank follows the bid rules",
+       "body": "Suppose the tender requires applicable efficiency, a technical fit and delivery by its need date. A low evaluated cost earns a ranking only among eligible offers. Use one valuation method for all eligible bids.",
+       "source": {
+        "label": "DOE, 2024 distribution transformer final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/pdf/2024-07480.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g56.q3",
+       "objectiveId": "grid.transformer.award",
+       "explain": "The evaluation rules make eligibility a condition of ranking.",
+       "statement": "In this fictional tender a low loss valuation can cancel a failure to meet a mandatory equipment requirement.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g56.q4",
+       "objectiveId": "grid.transformer.award",
+       "explain": "Ash's $2,000 loss advantage exceeds its $1,000 purchase premium.",
+       "prompt": "Fictional eligible offers: Elm costs $10,000 plus $3,000 capitalized losses. Ash costs $11,000 plus $1,000 losses. Which ranks first on this basis?",
+       "options": [
+        "Elm at $10,000",
+        "Ash at $12,000",
+        "Elm at $13,000"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Publish the loss factors, valuation basis and mandatory delivery and technical conditions with the bid. Keep evaluated cost separate from the amount the supplier will invoice.",
+       "source": {
+        "label": "DOE, 2024 distribution transformer final rule",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-22/pdf/2024-07480.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g56.r1",
+       "objectiveId": "grid.transformer.owningCost",
+       "explain": "The two products are $400 and $300.",
+       "prompt": "Fictional sheet: 100 W of no-load loss at $4 per watt and 300 W of rated load loss at $1 per watt. What loss allowance goes into the comparison?",
+       "options": [
+        "$1,600",
+        "$400",
+        "$700"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g56.r2",
+       "objectiveId": "grid.transformer.award",
+       "explain": "A common evaluation basis makes the rankings comparable.",
+       "prompt": "The cheapest eligible model on purchase price assumes a different operating profile for its loss valuation. How should the buyer rank it?",
+       "options": [
+        "Rank each offer on the profile most favorable to its supplier",
+        "Apply the buyer's common factors to that model's verified losses",
+        "Count the present value of losses twice to be conservative"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g56.r3",
+       "objectiveId": "grid.transformer.owningCost",
+       "explain": "The capitalized allowance already incorporates the stated period.",
+       "statement": "Fictional practice: adding next year's expected energy loss cost again to an allowance that already includes it would count that year twice.",
+       "answer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meter-acceptance",
+   "title": "Accept a meter lot",
+   "blurb": "Distinguish type approval, incoming accuracy evidence and proof that readings reach the right system.",
+   "lessons": [
+    {
+     "id": "g57",
+     "title": "Is this the meter that was approved?",
+     "icon": "seal",
+     "hook": "In March 2021 New York's commission approved an Aclara commercial meter with a named Itron network card. A quote arrives with a familiar family name. What do you match before releasing it?",
+     "outro": "A recognizable product name is a starting point. The type, configuration and approval record identify what the commission considered.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the configuration in the order",
+       "body": "The 2021 order names the Aclara kV2c Gen 5 commercial meter and the Itron NIC 511 Prion 2 network interface card. That specificity lets a buyer compare the proposal with what the order actually covers.",
+       "source": {
+        "label": "New York PSC, Case 20-E-0239 approval order",
+        "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7BB93B3D0A-D8A1-4164-A71B-057D4233C195%7D"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g57.q1",
+       "objectiveId": "grid.meter.typeApproval",
+       "explain": "The approval identifies a particular meter configuration.",
+       "prompt": "Which bid detail makes the best starting point for checking the 2021 order?",
+       "options": [
+        "The supplier's national sales volume",
+        "Its lowest price for a meter in the same family",
+        "Exact meter designation and network-card configuration"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g57.q2",
+       "objectiveId": "grid.meter.typeApproval",
+       "explain": "The order concerns a named configuration and use within New York.",
+       "statement": "The 2021 New York order by itself establishes approval for every meter sold under the same brand nationwide.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "A change has a review path",
+       "body": "New York Part 93 distinguishes an approved design from a modification that may affect operation or accuracy. Staff assess the significance of changes. A supplier's “equivalent” label does not document that determination.",
+       "source": {
+        "label": "New York PSC, Part 93 meter type approval",
+        "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7BA0645F97-0000-CE41-97BD-D1ED56EEBFC7%7D"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g57.q3",
+       "objectiveId": "grid.meter.change",
+       "explain": "A complete comparison links the offered change to its actual disposition.",
+       "prompt": "Match each document to what it shows.",
+       "pairs": [
+        [
+         "Existing type approval",
+         "Configuration already considered"
+        ],
+        [
+         "Supplier change description",
+         "What differs in the offered product"
+        ],
+        [
+         "Applicable staff determination",
+         "How the change was treated"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g57.q4",
+       "objectiveId": "grid.meter.change",
+       "explain": "The change needs to be checked against the documented scope and process.",
+       "prompt": "The new quote deletes a module identified in the order. What should the buyer request?",
+       "options": [
+        "Only a letter stating the family name is unchanged",
+        "A copy of an unrelated utility's purchase order",
+        "The configuration comparison and any applicable approval or staff determination"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask for the order, the exact ordered configuration and the disposition of deviations. Track incoming lot acceptance as a separate decision.",
+       "source": {
+        "label": "New York PSC, Part 93 meter type approval",
+        "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7BA0645F97-0000-CE41-97BD-D1ED56EEBFC7%7D"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g57.r1",
+       "objectiveId": "grid.meter.typeApproval",
+       "explain": "The type approval is the jurisdiction-specific evidence for the design.",
+       "prompt": "Which document best supports use of an offered model for billing in this New York example?",
+       "options": [
+        "The applicable type approval tied to the offered configuration",
+        "An accuracy chart for an earlier family member",
+        "A marketing sheet calling it utility grade"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g57.r2",
+       "objectiveId": "grid.meter.change",
+       "explain": "Part 93 provides for staff notification and review of the variation.",
+       "prompt": "A supplier says a mechanical variation has no effect on electrical operation. Who retains the determination under the cited New York provision?",
+       "options": [
+        "The distributor's sales representative",
+        "The freight carrier at delivery",
+        "Commission staff"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g57.r3",
+       "objectiveId": "grid.meter.typeApproval",
+       "explain": "The type decision and shipment-specific evidence answer different questions.",
+       "statement": "A type approval can establish the status of a design while leaving the condition of the delivered units to a separate acceptance process.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g58",
+     "title": "A sample passes. Which lot did it cover?",
+     "icon": "number",
+     "hook": "New York's published metering procedures describe complete shipment testing and an approved sampling route. A receiving clerk has a clean test sheet and a delivery of meters. Does the sheet belong to this lot?",
+     "outro": "Tie the plan, sample results and lot identity together before recording an acceptance decision.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What the sample represents",
+       "body": "The cited New York Part 92 manual describes prior staff approval of sampling procedures for incoming watt-hour meters. Results apply to the shipment and population covered by the plan. The learner's numbers here are fictional.",
+       "source": {
+        "label": "New York DPS, Part 92 metering procedures",
+        "url": "https://dps.ny.gov/system/files/documents/2022/11/part92-operating-manual.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g58.q1",
+       "objectiveId": "grid.meter.lot",
+       "explain": "The tested population must match the shipment being judged.",
+       "prompt": "The sample report identifies yesterday's lot. Today's boxes contain a different lot of the same model. Which conclusion follows?",
+       "options": [
+        "Today's lot needs its own basis for acceptance under the plan",
+        "The report accepts every delivery of that model",
+        "Identical packaging transfers the old sample result"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "match",
+       "questionId": "g58.q2",
+       "objectiveId": "grid.meter.lot",
+       "explain": "Together these support a shipment-specific decision.",
+       "prompt": "Match each part of a fictional receipt packet to its job.",
+       "pairs": [
+        [
+         "Lot identifier",
+         "Links the result to the shipment"
+        ],
+        [
+         "Sampling plan",
+         "Defines selection and disposition"
+        ],
+        [
+         "Test report",
+         "Records what the sample did"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Calculate registration",
+       "body": "Registration expresses indicated energy divided by reference energy, as a percentage. The acceptance criterion and action on failure come from the applicable test procedure. A sample does not show that every unit was tested.",
+       "source": {
+        "label": "New York DPS, Part 92 metering procedures",
+        "url": "https://dps.ny.gov/system/files/documents/2022/11/part92-operating-manual.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g58.q3",
+       "objectiveId": "grid.meter.registration",
+       "explain": "Divide 10.05 by 10.00 and multiply by 100. The error relative to the reference is positive 0.5%.",
+       "prompt": "Fictional test: a reference supplies 10.00 kWh and the meter indicates 10.05 kWh. What is the registration?",
+       "options": [
+        "99.5%",
+        "0.5%",
+        "100.5%"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g58.q4",
+       "objectiveId": "grid.meter.lot",
+       "explain": "A sampling decision concerns the lot under the plan. Only sampled units have those individual test records.",
+       "statement": "A passing sample under an approved plan proves that every meter in the shipment was individually tested.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Record the plan revision, lot ID and disposition. If the sample fails, apply the specified rejection or expanded-testing procedure before release.",
+       "source": {
+        "label": "New York DPS, Part 92 metering procedures",
+        "url": "https://dps.ny.gov/system/files/documents/2022/11/part92-operating-manual.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g58.r1",
+       "objectiveId": "grid.meter.registration",
+       "explain": "19.90 divided by 20.00 is 0.995. The indication is below the reference.",
+       "prompt": "Fictional test: the reference is 20.00 kWh and the indication is 19.90 kWh. Which reading is correct?",
+       "options": [
+        "100.5% registration, reading high",
+        "99.5% registration, reading low",
+        "0.5% registration, reading low"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g58.r2",
+       "objectiveId": "grid.meter.lot",
+       "explain": "The later release must follow the documented handling of the failed lot.",
+       "prompt": "An incoming sample fails the plan. What would justify a later release?",
+       "options": [
+        "Evidence that the plan's disposition and any required retesting were completed",
+        "Retesting only the easiest passing unit",
+        "Changing the lot label without reconciling the contents"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g58.r3",
+       "objectiveId": "grid.meter.registration",
+       "explain": "Registration is the ratio. Error is the departure from the reference.",
+       "statement": "Fictional practice: a meter indicating exactly the reference energy has 100% registration and zero percent error.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g59",
+     "title": "Did the right reading arrive?",
+     "icon": "arrow.right",
+     "hook": "In 2021 NIST published a smart-grid framework that uses interoperability profiles to make testing more specific. A meter passes its accuracy check. Now follow one reading into a fictional billing system.",
+     "outro": "Carry the meter ID, units, interval and value all the way to the receiving record.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Name the exchange",
+       "body": "Interoperability means the devices and systems involved can exchange and use information for the intended purpose. A profile narrows the standards and options that apply to a particular use case.",
+       "source": {
+        "label": "NIST, Smart Grid Interoperability Framework 4.0",
+        "url": "https://www.nist.gov/publications/nist-framework-and-roadmap-smart-grid-interoperability-standards-release-40"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g59.q1",
+       "objectiveId": "grid.meter.interop",
+       "explain": "An observable exchange and expected result give the test a pass condition.",
+       "prompt": "Which requirement can a bidder actually demonstrate for interval billing?",
+       "options": [
+        "Both vendors use the word interoperable",
+        "The receiving system stores the expected meter ID, interval, unit and value",
+        "The meter face is readable during a site walk"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "match",
+       "questionId": "g59.q2",
+       "objectiveId": "grid.meter.interop",
+       "explain": "A valid number can still be assigned to the wrong account, time or unit.",
+       "prompt": "Match the fields in a fictional test message.",
+       "pairs": [
+        [
+         "Meter ID",
+         "Which measuring point produced the reading"
+        ],
+        [
+         "Interval ending time",
+         "Where the reading belongs on the time axis"
+        ],
+        [
+         "Unit",
+         "How the receiving system should interpret the number"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "The unit travels with the value",
+       "body": "A kilowatt-hour is an amount of energy. A watt-hour is one thousandth of a kilowatt-hour. A receiving system that changes the unit must also convert the value.",
+       "source": {
+        "label": "EIA, measuring electricity",
+        "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g59.q3",
+       "objectiveId": "grid.meter.units",
+       "explain": "Divide watt-hours by 1,000 to obtain kilowatt-hours.",
+       "prompt": "Fictional trace: the meter reports 2,500 Wh. Which billing record preserves the amount in kWh?",
+       "options": [
+        "2.5 kWh",
+        "25 kWh",
+        "2,500 kWh"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g59.q4",
+       "objectiveId": "grid.meter.interop",
+       "explain": "The bench result covers measurement. The interface and account mapping require their own evidence.",
+       "statement": "A meter's successful accuracy test alone proves its readings reach the intended account in billing.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Pick a known test record and trace it end to end. Compare expected and received fields, and ask how failures will be identified and reconciled.",
+       "source": {
+        "label": "NIST, Smart Grid Interoperability Framework 4.0",
+        "url": "https://www.nist.gov/publications/nist-framework-and-roadmap-smart-grid-interoperability-standards-release-40"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g59.r1",
+       "objectiveId": "grid.meter.units",
+       "explain": "Each kWh is 1,000 Wh.",
+       "prompt": "Fictional trace: a billing extract shows 0.75 kWh. What equivalent value should appear in a Wh record?",
+       "options": [
+        "75 Wh",
+        "0.00075 Wh",
+        "750 Wh"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g59.r2",
+       "objectiveId": "grid.meter.interop",
+       "explain": "Correct values do not establish correct attribution.",
+       "prompt": "The amount and unit match but the interval was assigned to the next account. What failed?",
+       "options": [
+        "The unit conversion",
+        "The end-to-end identity mapping",
+        "The meter's stated physical dimensions"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g59.r3",
+       "objectiveId": "grid.meter.interop",
+       "explain": "The receiving system must use the information with the intended meaning.",
+       "statement": "A profile-based test can require agreement on timestamp interpretation as well as file structure.",
+       "answer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pole-inspection",
+   "title": "Receive a wood pole shipment",
+   "blurb": "Follow a treated pole order from the inspection plan through the records that release a shipment.",
+   "lessons": [
+    {
+     "id": "g60",
+     "title": "Who inspected the pole lot?",
+     "icon": "doc.on.doc",
+     "hook": "USDA's 2019 bulletin set out procurement plans for wood poles purchased by or for Rural Utilities Service borrowers. Two mills quote the same class of pole, but their inspection allowances differ. Are their scopes comparable?",
+     "outro": "Read the purchase plan before deciding which inspection activity a bidder has priced.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Which rules travel with the order?",
+       "body": "The RUS bulletin describes minimum wood-pole quality and the procurement plans allowed for the borrowers it covers. A buyer needs the governing specification, edition and purchase plan for its particular order.",
+       "source": {
+        "label": "USDA RUS, Bulletin 1728F-700, wood poles",
+        "url": "https://www.rd.usda.gov/files/UEP_Bulletin_1728F-700.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g60.q1",
+       "objectiveId": "grid.materials.scope",
+       "explain": "The governing documents define what the seller and inspector must do.",
+       "prompt": "Which entry makes the inspection basis clear on a bid sheet?",
+       "options": [
+        "The number of years the mill has been open",
+        "A reference to ordinary utility poles with no edition",
+        "The applicable specification edition and selected purchase plan"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g60.q2",
+       "objectiveId": "grid.materials.scope",
+       "explain": "Its stated scope identifies the borrower purchases it covers. Other orders need their own governing basis.",
+       "statement": "The cited RUS borrower specification by itself determines the purchase plan for every wood pole bought by every US utility.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Two routes to verification",
+       "body": "In the 2025 edition, the Independent Inspection Plan calls for third-party examination of all poles before treatment. Under a RUS-approved Quality Assurance Plan, third-party verification counts may vary with the approved terms. Producer quality control still matters.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.202 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-202.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g60.q3",
+       "objectiveId": "grid.materials.inspection",
+       "explain": "The buyer needs to know who checks what under the selected plan.",
+       "prompt": "Match the role or plan to its meaning in this example.",
+       "pairs": [
+        [
+         "Producer quality control",
+         "Plant checks before offering material"
+        ],
+        [
+         "Independent Inspection Plan",
+         "Third-party examination of each pole before treatment"
+        ],
+        [
+         "RUS-approved Quality Assurance Plan",
+         "Third-party verification per the approved plan"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g60.q4",
+       "objectiveId": "grid.materials.inspection",
+       "explain": "A sample allowance fits only where the applicable plan permits it.",
+       "prompt": "A supplier proposes checking only a sample under the Independent Inspection Plan before treatment. What should the buyer reconcile?",
+       "options": [
+        "The length of the supplier's freight route",
+        "Whether the sample is cheaper to inspect",
+        "That proposal against the requirement to examine each pole"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Put the purchase plan, producer checks, third-party scope and required records on separate bid lines. Verify the current governing edition for an actual order.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.202 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-202.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g60.r1",
+       "objectiveId": "grid.materials.inspection",
+       "explain": "The allowance depends on the approved plan's actual terms.",
+       "prompt": "A bidder says its quality assurance plan allows a smaller independent sample. What document would settle that point?",
+       "options": [
+        "The applicable RUS-approved plan and its verification terms",
+        "A generic quality policy on the mill's website",
+        "An invoice from a previous unrelated shipment"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g60.r2",
+       "objectiveId": "grid.materials.scope",
+       "explain": "Different governing documents can create different obligations.",
+       "prompt": "Two pole quotes use different editions of a specification. What should the buyer do before ranking them?",
+       "options": [
+        "Use whichever edition has fewer pages",
+        "Assume a matching pole class settles every inspection detail",
+        "Reconcile both to the version required by the purchase"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g60.r3",
+       "objectiveId": "grid.materials.inspection",
+       "explain": "Verification checks the material and the producer's conformance evidence under the governing plan.",
+       "statement": "Third-party verification and the producer's own quality-control records can both be required for the same material.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g61",
+     "title": "How far in, and how much stayed?",
+     "icon": "magnifyingglass",
+     "hook": "The RUS pole inspection rule asks for both penetration and retention evidence after treatment. A fictional mill report shows the preservative reached the required depth. Is that enough to close the inspection?",
+     "outro": "Depth and retained amount answer different questions. Keep both tied to the treatment charge.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read two measures",
+       "body": "Penetration concerns how far preservative extends into the wood. Retention concerns the amount of preservative retained on the stated wood-volume basis. The RUS procedure records evidence of both.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.202 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-202.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g61.q1",
+       "objectiveId": "grid.materials.treatment",
+       "explain": "Depth, amount and the population under review are distinct.",
+       "prompt": "Match the inspection term to its meaning.",
+       "pairs": [
+        [
+         "Penetration",
+         "Depth reached in wood"
+        ],
+        [
+         "Retention",
+         "Amount retained on the specified volume basis"
+        ],
+        [
+         "Treating charge",
+         "Group processed in a treatment run"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g61.q2",
+       "objectiveId": "grid.materials.treatment",
+       "explain": "A depth result alone does not establish how much preservative was retained.",
+       "prompt": "The report shows adequate penetration but omits retention analysis. Which conclusion can the reviewer draw?",
+       "options": [
+        "Both treatment checks passed",
+        "Depth evidence is present and the retained-amount check remains open",
+        "The supplier necessarily failed the depth requirement"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Make the result traceable",
+       "body": "The rule calls for treating sheets for each charge and separate retention worksheets for plant quality control and the inspector. A result from another charge cannot establish this charge's treatment.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.202 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-202.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g61.q3",
+       "objectiveId": "grid.materials.trace",
+       "explain": "The test evidence is linked to a specific charge.",
+       "statement": "A passing report for a previous treating charge establishes that the next charge from the same mill also passed.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g61.q4",
+       "objectiveId": "grid.materials.trace",
+       "explain": "A common purchase order does not merge the underlying treatment evidence.",
+       "prompt": "Two lots from the same purchase order were treated in different charges. Which link supports acceptance?",
+       "options": [
+        "Each lot to its charge and the corresponding treatment and inspection records",
+        "Both lots to the first inspection sheet received",
+        "Both lots to the average unit price on the order"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Keep the charge ID, treating sheet, retention worksheets and penetration results linked. Ask the inspector to resolve an unmatched report before treating it as evidence.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.202 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-202.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g61.r1",
+       "objectiveId": "grid.materials.treatment",
+       "explain": "Naming the material does not measure its penetration.",
+       "prompt": "A certificate names the preservative but gives no penetration result. Which question is still unanswered?",
+       "options": [
+        "Which preservative the certificate names",
+        "How far it reached into the sampled wood",
+        "Which purchase order was signed first"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g61.r2",
+       "objectiveId": "grid.materials.trace",
+       "explain": "The buyer must know which material the results represent.",
+       "prompt": "A receiving file has a perfect set of test values and an illegible charge identifier. What is the next evidence request?",
+       "options": [
+        "A documented link from the tested charge to the shipped pieces",
+        "A fresh copy of the supplier's price list",
+        "Averages from all charges that month"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g61.r3",
+       "objectiveId": "grid.materials.treatment",
+       "explain": "Depth and quantity describe different properties.",
+       "statement": "Two samples may show the same penetration depth while differing in the amount of preservative retained.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g62",
+     "title": "Can the yard release these poles?",
+     "icon": "shippingbox",
+     "hook": "The RUS rule gives an accepted untreated pole a mark at its tip and an accepted treated pole a mark at its butt. A delivery arrives with a packing slip, a visible tip mark and a gap in the inspection packet. What has actually been proved?",
+     "outro": "A receiving signature counts what arrived. Release for use needs the marks and records required for that material.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the stage of the mark",
+       "body": "In the cited RUS procedure, the inspector's tip mark records acceptance before treatment. The butt mark records acceptance after treatment and follows the prescribed treatment checks.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.202 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-202.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g62.q1",
+       "objectiveId": "grid.materials.release",
+       "explain": "A receiving record alone does not settle technical acceptance.",
+       "prompt": "Match the evidence to the stage it supports.",
+       "pairs": [
+        [
+         "Tip acceptance mark",
+         "Untreated pole inspection"
+        ],
+        [
+         "Butt acceptance mark",
+         "Treated pole acceptance"
+        ],
+        [
+         "Carrier delivery receipt",
+         "Physical delivery at the destination"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g62.q2",
+       "objectiveId": "grid.materials.release",
+       "explain": "The position and purpose of the mark identify the stage it represents.",
+       "prompt": "A pole has the untreated-stage mark only. Which conclusion is supported by that mark?",
+       "options": [
+        "All after-treatment checks are documented",
+        "The pole has been installed and energized",
+        "The inspector accepted the untreated pole at that stage"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Reconcile the quantities",
+       "body": "The inspection report records pieces offered, pieces rejected and causes. In a fictional contract that permits partial release, the receiving team can release only the identifiable pieces meeting all specified conditions.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.202 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-202.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g62.q3",
+       "objectiveId": "grid.materials.reconcile",
+       "explain": "The example allows partial release only for identified pieces with complete evidence.",
+       "prompt": "Fictional receipt: 24 poles arrive, 20 have complete matching acceptance evidence, and four remain unresolved. How many can this contract release now?",
+       "options": [
+        "20",
+        "24",
+        "4"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g62.q4",
+       "objectiveId": "grid.materials.reconcile",
+       "explain": "Delivery establishes custody. Technical disposition requires the specified checks.",
+       "statement": "A delivery receipt for the full load resolves missing technical acceptance evidence for the disputed pieces.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Reconcile accepted piece identifiers and quantities against the load. Record the held pieces and evidence needed to resolve them before authorizing use or payment.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.202 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-202.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g62.r1",
+       "objectiveId": "grid.materials.release",
+       "explain": "The acceptance evidence must address the material after treatment.",
+       "prompt": "Which record provides the strongest basis to close the treated-pole inspection in this example?",
+       "options": [
+        "A delivery appointment and a drawing for the untreated poles",
+        "A purchase order naming the species alone",
+        "The required treated-stage marks and matching signed inspection and treatment records"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g62.r2",
+       "objectiveId": "grid.materials.reconcile",
+       "explain": "Both conditions apply. Two accepted pieces have no receipt at the yard.",
+       "prompt": "Fictional order: 15 pieces are accepted at the mill but only 13 accepted pieces arrive. How many can the yard record as both accepted and received?",
+       "options": [
+        "15",
+        "13",
+        "28"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g62.r3",
+       "objectiveId": "grid.materials.reconcile",
+       "explain": "One concerns quantity received and the other concerns conformity of material that arrived.",
+       "statement": "A shortage and a quality hold can require different explanations even if both delay payment.",
+       "answer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cable-cost",
+   "title": "Follow a cable reel through the books",
+   "blurb": "Trace cable from a warehouse shelf through a construction work order to the asset record a regulator can inspect.",
+   "lessons": [
+    {
+     "id": "g63",
+     "title": "The reel is here. Where does it go?",
+     "icon": "shippingbox",
+     "hook": "In 2023 FERC updated the accounts utilities use to report assets. Open that accounting system to a warehouse shelf: a reel of cable for general stock has arrived, and no job has drawn it yet.",
+     "outro": "A receipt can put cable on the shelf and in the inventory record. A later issue tells finance where it went.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A shelf can serve several jobs",
+       "body": "For the major electric utility in this example, account 154 includes material bought for construction, operation or maintenance. Stock cable in the yard may eventually serve any of those uses.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g63.q1",
+       "objectiveId": "grid.stores.classify",
+       "explain": "Neither delivery nor payment establishes installation.",
+       "prompt": "A reel bought for general stock is on the shelf with no issue to a job. Which description fits?",
+       "options": [
+        "Completed underground plant in service",
+        "Labor already spent on a feeder",
+        "Material held for utility use"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g63.q2",
+       "objectiveId": "grid.stores.classify",
+       "explain": "The same stock item can go to jobs with different purposes.",
+       "statement": "The receiving clerk can determine that every foot of general-stock cable belongs to a construction project solely from its part number.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Follow the material issue",
+       "body": "An issue record names the stock item, quantity and destination job or account. The receiving record tells what came in. The issue tells where stock went and lets the utility charge the appropriate activity.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g63.q3",
+       "objectiveId": "grid.stores.issue",
+       "explain": "Each record covers a different physical and accounting event.",
+       "prompt": "Match each record to its job.",
+       "pairs": [
+        [
+         "Purchase order",
+         "What the utility ordered"
+        ],
+        [
+         "Warehouse receipt",
+         "What arrived in stock"
+        ],
+        [
+         "Material issue",
+         "What left stock for a named use"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g63.q4",
+       "objectiveId": "grid.stores.issue",
+       "explain": "The destination lets the inventory issue be traced to its actual use.",
+       "prompt": "A crew takes cable for an identified maintenance job. What should accompany the quantity issued?",
+       "options": [
+        "The entire warehouse purchase price as a construction cost",
+        "The date of the next rate hearing",
+        "The maintenance work reference"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Join purchase-order line, receipt and issue using the stock code and quantity unit. Leave a trace to the receiving work order when the material leaves the yard.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g63.r1",
+       "objectiveId": "grid.stores.issue",
+       "explain": "The receipt adds 100 m and the issue removes 30 m.",
+       "prompt": "Fictional ledger: 100 m arrive and 30 m are issued. There are no other movements. How much remains in stock?",
+       "options": [
+        "70 m",
+        "100 m",
+        "30 m"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g63.r2",
+       "objectiveId": "grid.stores.classify",
+       "explain": "A cash payment and a completed utility asset are different events.",
+       "prompt": "A buyer says the whole reel is a completed feeder because the supplier invoice was paid. Which evidence is missing?",
+       "options": [
+        "The supplier's banking instructions",
+        "Confirmation that the vendor recognized revenue",
+        "Actual use and the applicable plant-status record"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g63.r3",
+       "objectiveId": "grid.stores.issue",
+       "explain": "The issue document identifies the destination use.",
+       "statement": "An issue can be traced to the correct job even when a different department placed the original stock order.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g64",
+     "title": "Freight changes the bid ranking",
+     "icon": "doc.text",
+     "hook": "FERC's material-cost instructions put a practical question to a buyer: can freight be tied to a particular shipment? The lowest cable quote arrives with a separate carrier invoice.",
+     "outro": "Build both offers to the same receiving point and price basis before you rank them.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Find the cost at receipt",
+       "body": "Account 154 identifies invoice price after discounts and transport costs traceable to particular materials where practicable. A delivered quote may already include freight. Adding it twice distorts the comparison.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g64.q1",
+       "objectiveId": "grid.stores.landed",
+       "explain": "Subtract the discount and add the separately incurred freight once.",
+       "prompt": "Fictional quote: $10,000 list price, $500 purchase discount and $300 separately billed, directly attributable freight. What is material cost on that basis?",
+       "options": [
+        "$9,800",
+        "$10,300",
+        "$9,200"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g64.q2",
+       "objectiveId": "grid.stores.landed",
+       "explain": "That would count the same transport twice.",
+       "statement": "An evaluator should add a second freight allowance to a delivered quote even when the quoted amount already includes identical freight.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Some costs are shared",
+       "body": "A carrier invoice tied to a reel can be traced directly. A common stores expense without a practicable purchase-level assignment needs a consistent allocation basis under the utility's accounting policy.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g64.q3",
+       "objectiveId": "grid.stores.freight",
+       "explain": "Identify direct charges, inclusions and shared costs before comparing bids.",
+       "prompt": "Match the record to the treatment question.",
+       "pairs": [
+        [
+         "Carrier invoice naming one shipment",
+         "Can freight be traced to this material?"
+        ],
+        [
+         "Delivered-price term",
+         "Is transport already in the offer?"
+        ],
+        [
+         "Common stores expense",
+         "Which allocation basis applies?"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g64.q4",
+       "objectiveId": "grid.stores.freight",
+       "explain": "The basis should reflect the costs being assigned.",
+       "prompt": "A consolidated freight bill covers several orders. What evidence should the evaluator seek first?",
+       "options": [
+        "Shipment detail that can support assignment or allocation",
+        "Which order has the largest budget left",
+        "A manager's preference for the lowest bid"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask both suppliers for the same delivery point and charge breakdown. Label discounts, included freight and separately incurred freight on the evaluation sheet.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g64.r1",
+       "objectiveId": "grid.stores.landed",
+       "explain": "A lands at $10,200, compared with B at $10,050.",
+       "prompt": "Fictional equal-scope bids: A costs $9,700 plus $500 freight. B costs $10,050 delivered. Which costs less at receipt?",
+       "options": [
+        "A by $350",
+        "B by $150",
+        "A by $150"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g64.r2",
+       "objectiveId": "grid.stores.freight",
+       "explain": "A traceable shipment identifies the material that incurred the freight.",
+       "prompt": "The utility paid one truck to carry only this reel. The freight was excluded from the equipment invoice. Which record supports assigning it to the reel?",
+       "options": [
+        "The carrier invoice linked to the shipment",
+        "The vendor's annual sales forecast",
+        "The last project's average freight bill"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g64.r3",
+       "objectiveId": "grid.stores.landed",
+       "explain": "The buyer must compare costs at the same destination.",
+       "statement": "A lower factory price can lose to a higher delivered price after comparable freight treatment.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g65",
+     "title": "What does a foot of stock cost?",
+     "icon": "scalemass",
+     "hook": "The federal utility accounts permit consistently applied inventory costing methods. A crew draws identical cable after two deliveries bought at different prices. The newest invoice is on top of the stack. Is it the issue price?",
+     "outro": "Read the utility's method before multiplying the issued length by a cost.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Average dollars over units",
+       "body": "For a weighted-average example, divide total stock cost by total matching units. An unweighted mean of two invoice unit prices can be wrong if the delivered quantities differ.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g65.q1",
+       "objectiveId": "grid.stores.average",
+       "explain": "Total cost is $1,400 across 400 ft.",
+       "prompt": "Fictional stock: 100 ft at $2/ft and 300 ft at $4/ft. What is the weighted-average price before any issue?",
+       "options": [
+        "$3.00/ft",
+        "$3.50/ft",
+        "$4.00/ft"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g65.q2",
+       "objectiveId": "grid.stores.average",
+       "explain": "Unequal quantities give one receipt more weight.",
+       "statement": "A simple average of two unit prices gives the weighted average for any two receipt quantities.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Method matters",
+       "body": "Account 154 allows cumulative average, first-in-first-out and other accepted methods applied consistently. FIFO assigns the oldest available cost layer first. It describes a costing convention even when identical units share a rack.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g65.q3",
+       "objectiveId": "grid.stores.method",
+       "explain": "The first two are defined approaches. The third changes the result at discretion.",
+       "prompt": "Match the inventory description to its meaning.",
+       "pairs": [
+        [
+         "Weighted average",
+         "Spread pooled cost across pooled units"
+        ],
+        [
+         "FIFO",
+         "Use the oldest remaining cost layer first"
+        ],
+        [
+         "Ad hoc lowest price",
+         "Pick a cost without a consistent method"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g65.q4",
+       "objectiveId": "grid.stores.method",
+       "explain": "All 60 ft fit within the oldest layer, so 60 times $2 applies.",
+       "prompt": "Fictional FIFO stock: the oldest 100 ft cost $2/ft. A newer layer cost $4/ft. What cost is issued for the next 60 ft?",
+       "options": [
+        "$240",
+        "$120",
+        "$180"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Record the costing method and unit of measure on the issue extract. When reconciling bids to a work order, distinguish a stock issue price from a current replacement quote.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g65.r1",
+       "objectiveId": "grid.stores.average",
+       "explain": "The pool totals $1,200 over 300 m. Fifty meters at $4/m cost $200.",
+       "prompt": "Fictional stock: 200 m at $3/m plus 100 m at $6/m. At the resulting weighted average, what does a 50 m issue cost?",
+       "options": [
+        "$225",
+        "$300",
+        "$200"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g65.r2",
+       "objectiveId": "grid.stores.method",
+       "explain": "Changing methods for a preferred result defeats comparability.",
+       "prompt": "A buyer wants to value each issue using whichever recent invoice improves the job's result. What requirement does that undermine?",
+       "options": [
+        "Tracking the color of the reel",
+        "Consistent application of the adopted method",
+        "Getting a current resale quote"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g65.r3",
+       "objectiveId": "grid.stores.average",
+       "explain": "Weighting identical unit values leaves the value unchanged.",
+       "statement": "Fictional stock: if both deliveries have the same unit cost, their weighted average equals that unit cost regardless of quantity.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g66",
+     "title": "The work order splits",
+     "icon": "list.clipboard",
+     "hook": "A rule for electric utilities puts construction work orders in account 107 while plant is being built. In a fictional yard, one cable order serves a new feeder, a repair and the stores shelf. Which length belongs to the build?",
+     "outro": "Trace quantities to the work they actually support. A project number on the original purchase cannot make that split for you.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Follow the destination",
+       "body": "Construction work in progress collects qualifying costs on electric plant under construction. Routine maintenance goes to its applicable expense account. Material still in general stock retains its inventory status until issued.",
+       "source": {
+        "label": "18 CFR Part 101, electric plant instructions and accounts 106 and 107",
+        "url": "https://www.law.cornell.edu/cfr/text/18/part-101"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g66.q1",
+       "objectiveId": "grid.stores.classify",
+       "explain": "The purpose and status of the activity govern its treatment.",
+       "prompt": "Give each fictional cable length its destination.",
+       "pairs": [
+        [
+         "Installed on a qualifying new build still under construction",
+         "Construction work in progress"
+        ],
+        [
+         "Consumed on a routine maintenance job",
+         "Applicable maintenance expense"
+        ],
+        [
+         "Still unissued on the shelf",
+         "Materials inventory"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g66.q2",
+       "objectiveId": "grid.stores.classify",
+       "explain": "The construction work order receives 60 m times $5/m.",
+       "prompt": "Fictional issue: 60 m to the qualifying build, 20 m to routine repair and 20 m remain in stock. At $5/m, what material cost goes to the build?",
+       "options": [
+        "$300",
+        "$400",
+        "$500"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Return unused stock",
+       "body": "A crew may return excess material. A documented return reverses the corresponding issue amount under the applicable records and costing policy. Leaving the cost on the job and in stock overstates the combined balance.",
+       "source": {
+        "label": "FERC Uniform System of Accounts, account 154 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title18-vol1/pdf/CFR-2025-title18-vol1-part101.pdf#page=45"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g66.q3",
+       "objectiveId": "grid.stores.issue",
+       "explain": "The return changes both the quantity held and the net quantity on the job.",
+       "statement": "A reel partially returned from a job needs a stock movement linked to the original issue if the two records are to reconcile.",
+       "answer": true
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g66.q4",
+       "objectiveId": "grid.stores.issue",
+       "explain": "Subtract the documented return from the original issue.",
+       "prompt": "Fictional practice: 80 m went to a build and 15 m came back unused at the same issue price. How much is net on the job?",
+       "options": [
+        "80 m",
+        "95 m",
+        "65 m"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask the project owner to reconcile receipts, issues and returns by work order. Confirm with accounting which work qualifies for construction treatment.",
+       "source": {
+        "label": "18 CFR Part 101, electric plant instructions and accounts 106 and 107",
+        "url": "https://www.law.cornell.edu/cfr/text/18/part-101"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g66.r1",
+       "objectiveId": "grid.stores.classify",
+       "explain": "The label does not establish that all work belongs to construction.",
+       "prompt": "A contractor labels an entire invoice “capital project,” but it includes routine repairs outside the approved build. Which record is needed?",
+       "options": [
+        "An itemized scope and work-order split",
+        "Only the invoice total",
+        "A purchase order with a shorter title"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g66.r2",
+       "objectiveId": "grid.stores.issue",
+       "explain": "One side of the return may be missing from the records.",
+       "prompt": "A warehouse count rises after a return, but the project still carries the entire original issue. Where should the reconciliation start?",
+       "options": [
+        "The first vendor's annual price increase",
+        "The utility's average retail tariff",
+        "The return transaction and its link to the project issue"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g66.r3",
+       "objectiveId": "grid.stores.classify",
+       "explain": "The issue and use records allocate the material to the work it actually supports.",
+       "statement": "Buying general-stock material for several possible future jobs does not determine how much will eventually be charged to each job.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g67",
+     "title": "The first circuit is ready",
+     "icon": "checkmark.circle",
+     "hook": "FERC's construction-account instructions describe a line with circuits that enter service on different dates. One circuit is ready today and the other is still being built. Should the whole job wait for one final invoice?",
+     "outro": "Break the closeout into what is ready, what is shared and what belongs exclusively to unfinished work.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Readiness can come in stages",
+       "body": "For a multi-unit project under account 107, costs common to the whole project and used in its operation enter plant in service when the first unit is complete and ready. Costs exclusive to unfinished units remain in construction.",
+       "source": {
+        "label": "18 CFR Part 101, electric plant instructions and accounts 106 and 107",
+        "url": "https://www.law.cornell.edu/cfr/text/18/part-101"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g67.q1",
+       "objectiveId": "grid.plant.staging",
+       "explain": "Exclusive costs of the unfinished circuit remain with its construction.",
+       "prompt": "In the stated multi-circuit case, which cost stays in construction after the first circuit is ready?",
+       "options": [
+        "Equipment exclusively for the unfinished second circuit",
+        "The completed first circuit itself",
+        "Common expenditures meeting the rule for the whole project's operation"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "match",
+       "questionId": "g67.q2",
+       "objectiveId": "grid.plant.staging",
+       "explain": "The rule distinguishes shared costs from those exclusive to unfinished property.",
+       "prompt": "Match each cost group to its status under this case.",
+       "pairs": [
+        [
+         "First circuit complete and ready",
+         "Ready portion's plant-in-service treatment"
+        ],
+        [
+         "Costs only for the unfinished circuit",
+         "Remain in construction"
+        ],
+        [
+         "Qualifying common operating expenditures",
+         "Move with the first completed and ready unit"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Closeout paperwork can lag",
+       "body": "For a Major utility, account 106 can hold completed, in-service construction whose detailed plant classification is pending. An open clerical closeout and incomplete physical construction are different states.",
+       "source": {
+        "label": "18 CFR Part 101, electric plant instructions and accounts 106 and 107",
+        "url": "https://www.law.cornell.edu/cfr/text/18/part-101"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g67.q3",
+       "objectiveId": "grid.plant.closeout",
+       "explain": "The remaining task may be detailed classification of plant already in service.",
+       "statement": "A missing final account split necessarily means a completed circuit serving customers is still physically under construction.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g67.q4",
+       "objectiveId": "grid.plant.closeout",
+       "explain": "Finance needs both the service status and the costs associated with it.",
+       "prompt": "Which handoff establishes the basis for accounting's status review?",
+       "options": [
+        "Dated readiness evidence, as-built scope and cost records by unit",
+        "The date a buyer last chased an invoice",
+        "A bid spreadsheet without the accepted asset scope"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Obtain the in-service or readiness record and identify shared versus unit-specific costs. Have accounting resolve any remaining classification without losing the actual event date.",
+       "source": {
+        "label": "18 CFR Part 101, electric plant instructions and accounts 106 and 107",
+        "url": "https://www.law.cornell.edu/cfr/text/18/part-101"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g67.r1",
+       "objectiveId": "grid.plant.staging",
+       "explain": "Only the $4 million assigned exclusively to unfinished work stays in construction in this case.",
+       "prompt": "Fictional case: $8 million is exclusive to a ready circuit, $2 million is qualifying common cost and $4 million is exclusive to an unfinished circuit. How much stays in construction?",
+       "options": [
+        "$6 million",
+        "$4 million",
+        "$14 million"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g67.r2",
+       "objectiveId": "grid.plant.closeout",
+       "explain": "Account 106 addresses the specific time gap after completion and entry into service.",
+       "prompt": "A major utility has a completed asset in service but has not finished its detailed plant classification. Which cited account addresses this case?",
+       "options": [
+        "106, completed construction not classified",
+        "154, general-stock materials",
+        "107 solely because the closeout team is busy"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g67.r3",
+       "objectiveId": "grid.plant.closeout",
+       "explain": "Procurement closeout and operational readiness need their own evidence.",
+       "statement": "An open purchase order alone does not establish whether an installed circuit is ready for service.",
+       "answer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cable-reels",
+   "title": "Order underground cable by the reel",
+   "blurb": "Read a primary cable bid, allocate continuous lengths and verify what the supplier ships.",
+   "lessons": [
+    {
+     "id": "g68",
+     "title": "Which voltage is on the bid?",
+     "icon": "doc.text",
+     "hook": "In 2012 USDA codified a rural underground cable specification. Its text allows a 35 kV-rated cable in a particular 25 kV application. Did the system itself change voltage?",
+     "outro": "Keep the system voltage and the cable rating in separate bid columns.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read both labels",
+       "body": "The rule covers specified rural primary underground distribution applications. It allows a higher cable rating in a defined application where additional insulation is desired. Engineering still selects the cable for the job.",
+       "source": {
+        "label": "USDA, 2012 primary underground power cable rule",
+        "url": "https://public-inspection.federalregister.gov/2012-07610.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g68.q1",
+       "objectiveId": "grid.cable.rating",
+       "explain": "A rating belongs to the equipment. The network may operate at a different voltage.",
+       "prompt": "In the cited example, what does the higher voltage label describe?",
+       "options": [
+        "A change in the system's operating voltage",
+        "The cable's rating",
+        "The amount of power purchased each day"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g68.q2",
+       "objectiveId": "grid.cable.rating",
+       "explain": "An equipment purchase does not change the network's operating configuration.",
+       "statement": "Buying the higher-rated cable automatically raises the operating voltage of the distribution network.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Which specification applies?",
+       "body": "The scope identifies power cable, the distribution system and its neutral arrangement. A sectional reference from a communications-cable standard would answer a different buying question.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g68.q3",
+       "objectiveId": "grid.cable.scope",
+       "explain": "All three are needed to interpret the offer.",
+       "prompt": "Match the bid entry to the engineering question.",
+       "pairs": [
+        [
+         "System description",
+         "Which network will use the cable?"
+        ],
+        [
+         "Cable rating",
+         "What voltage class is offered?"
+        ],
+        [
+         "Governing specification",
+         "Which requirements will be used for acceptance?"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g68.q4",
+       "objectiveId": "grid.cable.scope",
+       "explain": "The scope of the cited document must match the product.",
+       "prompt": "A supplier cites a rural communications-cable specification for a primary distribution cable. What should the evaluator request?",
+       "options": [
+        "Confirmation that the reel dimensions match",
+        "Conformance to the applicable power-cable specification and a list of deviations",
+        "A larger discount for the unsupported substitution"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Put operating application, rated class, phase configuration and governing edition on the requisition. Route alternatives to engineering for a documented decision.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g68.r1",
+       "objectiveId": "grid.cable.rating",
+       "explain": "The same number can label different properties.",
+       "prompt": "A bid sheet shows only “25 kV.” What clarification prevents a misleading comparison?",
+       "options": [
+        "Only the number of reels to ship",
+        "Whether prices include pallet return",
+        "Whether the entry describes the system or the cable rating, and the required rating for the job"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g68.r2",
+       "objectiveId": "grid.cable.scope",
+       "explain": "An agency name alone does not establish applicability.",
+       "prompt": "Two products come from the same RUS-listed product family but cite different use cases. Which evidence establishes fit for this order?",
+       "options": [
+        "The shared agency name at the top of each page",
+        "The approved design and the scope applying to the specified network",
+        "The lowest shipping weight"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g68.r3",
+       "objectiveId": "grid.cable.rating",
+       "explain": "The source gives a specific example of additional insulation.",
+       "statement": "A cable rating can exceed a particular system's operating voltage in an expressly permitted application.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g69",
+     "title": "Read the cross-section",
+     "icon": "list.clipboard",
+     "hook": "The RUS primary cable specification names the center conductor, insulation, concentric copper neutral and jacket. A vendor proposes a “same-size” substitute. Which layer is it talking about?",
+     "outro": "A cable size identifies one feature. The build sheet identifies the product.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Four layers, four jobs",
+       "body": "The center conductor carries load current. Electrical insulation surrounds it. Concentric neutral wires are arranged around the insulated core. An outer jacket covers the assembly. A match on conductor size leaves the other layers to check.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g69.q1",
+       "objectiveId": "grid.cable.layers",
+       "explain": "Dimensions and materials belong to particular layers.",
+       "prompt": "Match each cross-section label to its role.",
+       "pairs": [
+        [
+         "Center conductor",
+         "Carries load current"
+        ],
+        [
+         "Insulation",
+         "Provides the dielectric layer"
+        ],
+        [
+         "Outer jacket",
+         "Covers and protects the assembly"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g69.q2",
+       "objectiveId": "grid.cable.layers",
+       "explain": "The jacket is a separate component.",
+       "prompt": "An offer changes the jacket but keeps the center conductor size. Which statement is supported?",
+       "options": [
+        "A construction detail changed even though conductor size stayed the same",
+        "All components of the cable are identical",
+        "The operating voltage of the network must increase"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Compare the specified construction",
+       "body": "The cited specification describes insulation options including tree-retardant cross-linked polyethylene and ethylene propylene rubber. A permitted option still has to satisfy the particular order and any approved design choices.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g69.q3",
+       "objectiveId": "grid.cable.scope",
+       "explain": "The project requirement and approved deviation process still apply.",
+       "statement": "If the standard permits two insulation families, a bidder can always substitute either one after the buyer specified only one.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g69.q4",
+       "objectiveId": "grid.cable.scope",
+       "explain": "A layer-by-layer comparison makes the proposed changes visible.",
+       "prompt": "Which response gives engineering a usable comparison of the alternative?",
+       "options": [
+        "Repeat the center-conductor size in a cover letter",
+        "Quote a reel price without naming the insulation",
+        "Mark each changed layer against the approved build sheet"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask for a cross-section and a deviation table covering conductor, insulation, neutral and jacket. Tie the accepted construction to the stock item.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g69.r1",
+       "objectiveId": "grid.cable.layers",
+       "explain": "The affected component needs its own evidence.",
+       "prompt": "A drawing revision changes the concentric neutral. Which supplier response addresses the affected layer?",
+       "options": [
+        "An updated neutral construction and conformance statement",
+        "Only the unchanged central conductor dimensions",
+        "Only the outer reel diameter"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g69.r2",
+       "objectiveId": "grid.cable.scope",
+       "explain": "Base conformance and compliance with the purchase specification are separate checks.",
+       "prompt": "The proposed cable meets the base standard but misses a project-specific construction requirement. How should the bid be recorded?",
+       "options": [
+        "As compliant because the base standard is cited",
+        "As accepted once its price is below budget",
+        "As a deviation for technical disposition"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g69.r3",
+       "objectiveId": "grid.cable.layers",
+       "explain": "Conductor size alone does not identify the complete cable design.",
+       "statement": "Two cables with the same central conductor size can have different insulation and jacket constructions.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g70",
+     "title": "Enough footage, wrong cuts",
+     "icon": "ruler",
+     "hook": "RUS requires a reel label with footage and sequential end markings. In a fictional order a crew needs one continuous 900 ft length. The yard has 1,200 ft in total. Will it work?",
+     "outro": "Compare the required cuts with the usable length on each reel before comparing total footage.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What a reel label can establish",
+       "body": "The durable label identifies the purchase order, reel, cable description and footage. Beginning and ending footage marks let the buyer cross-check length and identity against the delivery records.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g70.q1",
+       "objectiveId": "grid.cable.length",
+       "explain": "The constraint is the longest usable continuous piece.",
+       "prompt": "Fictional stock: two 600 ft reels. The purchase calls for one continuous 900 ft length with no splice. Can the stock meet it as written?",
+       "options": [
+        "No, neither reel contains a continuous 900 ft length",
+        "Yes, 1,200 ft exceeds 900 ft",
+        "Yes, if the two reels share an order number"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g70.q2",
+       "objectiveId": "grid.cable.length",
+       "explain": "The requirement totals 940 ft, leaving 10 ft.",
+       "statement": "Fictional practice: one continuous 950 ft length can cover a 900 ft cut with a 40 ft allowance when no other loss applies.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "Build a cut list",
+       "body": "For this fictional purchase, record each run's required continuous length, its allowance and the reel assigned. A single piece of remaining cable cannot be promised to two jobs.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g70.q3",
+       "objectiveId": "grid.cable.allocation",
+       "explain": "The assignment must fit the reel after earlier reservations.",
+       "prompt": "Match the field to the planning question.",
+       "pairs": [
+        [
+         "Run plus allowance",
+         "How much usable continuous cable is needed?"
+        ],
+        [
+         "Reel balance",
+         "What cable is still available on that reel?"
+        ],
+        [
+         "Reservation",
+         "Which job already has a claim on that length?"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g70.q4",
+       "objectiveId": "grid.cable.allocation",
+       "explain": "The first assignment fits both jobs with no splice.",
+       "prompt": "Fictional reels: 1,000 ft and 700 ft. Jobs need continuous 900 ft and 650 ft, including allowances. Which plan covers both?",
+       "options": [
+        "900 from the 1,000 and 650 from the 700",
+        "650 from the 1,000 and 900 from the 700",
+        "Both from the 1,000 because the second reel is smaller"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask suppliers to quote the cut schedule, reel identifiers and usable lengths. Confirm permitted tolerances and any substitution before treating loose footage as equivalent.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g70.r1",
+       "objectiveId": "grid.cable.length",
+       "explain": "The job needs 1,520 ft. The reel is 20 ft short.",
+       "prompt": "Fictional delivery: a 1,500 ft reel must serve a 1,460 ft continuous run plus 60 ft allowance. What is the shortfall?",
+       "options": [
+        "40 ft",
+        "20 ft",
+        "60 ft"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g70.r2",
+       "objectiveId": "grid.cable.allocation",
+       "explain": "Subtract the committed length before promising stock.",
+       "prompt": "Fictional yard: 1,200 ft on a reel, with 800 ft already reserved. What is available to promise to a second job?",
+       "options": [
+        "400 ft",
+        "800 ft",
+        "1,200 ft"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g70.r3",
+       "objectiveId": "grid.cable.allocation",
+       "explain": "The distribution of usable lengths across reels determines feasibility.",
+       "statement": "Correct total footage and the correct number of reels alone establish that every continuous cut will fit.",
+       "answer": false
+      }
+     ]
+    },
+    {
+     "id": "g71",
+     "title": "Which test follows this reel?",
+     "icon": "doc.text.magnifyingglass",
+     "hook": "In its underground cable rule, RUS distinguishes design evidence from tests on shipping lengths. The bid has a general qualification report, but the buyer requested the results for the cable being shipped.",
+     "outro": "Match each claim to the design, sample or shipping length that was actually examined.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Three populations",
+       "body": "Design qualification supports a cable design. A production sample represents the defined sample population. The cited rule also calls for partial-discharge test evidence for each completed shipping length.",
+       "source": {
+        "label": "USDA, 2012 primary underground power cable rule",
+        "url": "https://public-inspection.federalregister.gov/2012-07610.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g71.q1",
+       "objectiveId": "grid.cable.test",
+       "explain": "A record from one population does not automatically establish a result for another.",
+       "prompt": "Match each record to the population it describes.",
+       "pairs": [
+        [
+         "Qualification report",
+         "Cable design tested"
+        ],
+        [
+         "Production sample report",
+         "Defined sample of production"
+        ],
+        [
+         "Shipping-length test result",
+         "Identified length of completed cable"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g71.q2",
+       "objectiveId": "grid.cable.test",
+       "explain": "Qualification evidence and the specific production result serve different purposes.",
+       "prompt": "A factory supplies a design report but no link to this shipping length. Which question is still open?",
+       "options": [
+        "Whether any design report was submitted",
+        "Whether the supplier communicated at all",
+        "Whether the required result for this length is documented"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Ask for the evidence you need",
+       "body": "Under the cited rule, a borrower can request certified copies of the test results. A procurement schedule can specify the required records, identifiers and review point so that the documents arrive when needed.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g71.q3",
+       "objectiveId": "grid.cable.trace",
+       "explain": "The evidence must be linked to the correct length.",
+       "statement": "A certified report covering reel A is enough to close a missing shipping-length result for reel B simply because both reels carry the same cable design.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g71.q4",
+       "objectiveId": "grid.cable.trace",
+       "explain": "Physical reel identifiers can change while the tested length remains the same.",
+       "prompt": "One cable shipping length was rewound onto a replacement reel. What should reconcile the paperwork?",
+       "options": [
+        "Only the new reel's paint color",
+        "A documented mapping from the original tested length to the new reel identity",
+        "A new price for the entire order"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "State which certified results must accompany each shipping length. Require the supplier to preserve traceability through reel changes or shipment splits.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g71.r1",
+       "objectiveId": "grid.cable.test",
+       "explain": "Sampling and per-length testing cover different populations.",
+       "prompt": "A supplier presents a passing production sample and claims it proves every shipping length received its specified test. What is missing?",
+       "options": [
+        "A larger typeface on the sample report",
+        "The supplier's average sales volume",
+        "Length-specific records for the requirement that applies to each length"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g71.r2",
+       "objectiveId": "grid.cable.trace",
+       "explain": "The cross-reference needs to connect the physical item to its evidence.",
+       "prompt": "A result and a reel label have different identifiers. What supports release under a traceability requirement?",
+       "options": [
+        "The same cable color in the photographs",
+        "An authoritative cross-reference tying the delivered length to its test",
+        "The same order total on two invoices"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g71.r3",
+       "objectiveId": "grid.cable.test",
+       "explain": "The report's scope controls the claim it can support.",
+       "statement": "A report can be valid for the design it tested and still be insufficient for a shipping-length requirement.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g72",
+     "title": "The reel arrived with a loose end cap",
+     "icon": "shippingbox",
+     "hook": "The RUS cable rule requires watertight seals at cable ends to keep moisture out during transit and storage. At receipt, a fictional shipment has the right footage but a displaced cap. What does the buyer know?",
+     "outro": "Count the reel, document its condition and obtain a disposition before recording technical acceptance.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Protection is part of the delivery",
+       "body": "The cited rule calls for sealed and secured ends, protective reel covering and an identifying label. A compromised seal raises a condition question. By itself it does not establish how far, if at all, moisture entered the cable.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g72.q1",
+       "objectiveId": "grid.cable.condition",
+       "explain": "The visible condition justifies evaluation. It does not diagnose the whole reel.",
+       "prompt": "The outer end cap is displaced. Which conclusion can the receiver support immediately?",
+       "options": [
+        "The entire length is proven water-damaged",
+        "The reel is fit for release because its length is correct",
+        "The specified end protection needs a documented disposition"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g72.q2",
+       "objectiveId": "grid.cable.condition",
+       "explain": "Identity and condition are distinct evidence.",
+       "statement": "Photographs of an intact reel label settle whether a displaced end seal protected the cable during the entire trip.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Keep identity, quantity and disposition together",
+       "body": "The reel number and purchase order identify the shipment. Footage checks quantity. A condition report and authorized disposition document what can be accepted, held or returned under the purchase terms.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g72.q3",
+       "objectiveId": "grid.cable.receipt",
+       "explain": "A complete receipt needs more than a signed delivery slip.",
+       "prompt": "Match the receiving question to the record.",
+       "pairs": [
+        [
+         "Did the correct reel arrive?",
+         "Purchase order and reel identifier"
+        ],
+        [
+         "Did the quantity match?",
+         "Footage and end markings"
+        ],
+        [
+         "Can the held reel be released?",
+         "Documented technical disposition"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g72.q4",
+       "objectiveId": "grid.cable.receipt",
+       "explain": "The record can acknowledge custody while the affected reel awaits review.",
+       "prompt": "Fictional contract allows separate receipt and technical release. What should the yard record for a held reel?",
+       "options": [
+        "Final acceptance because the delivery truck has left",
+        "A rejected invoice for every other reel on the order",
+        "Receipt and quantity, with a linked condition hold"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Photograph the condition and identifiers, preserve the supplier's response, and link the approved disposition to the individual reel before release.",
+       "source": {
+        "label": "RUS, 7 CFR 1728.204 (2025 edition)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title7-vol11/pdf/CFR-2025-title7-vol11-sec1728-204.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g72.r1",
+       "objectiveId": "grid.cable.condition",
+       "explain": "Condition needs an authorized evaluation tied to the actual reel.",
+       "prompt": "A supplier says a displaced cap is harmless. What makes that claim actionable for acceptance?",
+       "options": [
+        "Assessment and disposition from the authorized technical reviewer using relevant evidence",
+        "An unchanged packing-list quantity",
+        "A lower freight charge"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g72.r2",
+       "objectiveId": "grid.cable.receipt",
+       "explain": "Receipt is recorded for all five. Only the four conforming reels are released.",
+       "prompt": "Fictional receipt: five reels arrive. Four pass all checks and one is on hold. Under partial acceptance, how many can be released now?",
+       "options": [
+        "Five",
+        "One",
+        "Four"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g72.r3",
+       "objectiveId": "grid.cable.receipt",
+       "explain": "Identity, quantity and condition are independent checks.",
+       "statement": "A reel can be the correct design and length and still require a condition hold after shipment.",
+       "answer": true
       }
      ]
     }

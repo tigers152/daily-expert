@@ -1180,5 +1180,1685 @@
     "questionId": "hc3.r3"
    }
   ]
+ },
+ {
+  "id": "gc4",
+  "territory": "grid",
+  "afterUnit": "markets",
+  "requires": [
+   "g12",
+   "g13",
+   "g14",
+   "g15",
+   "g16",
+   "g17"
+  ],
+  "landmark": "Market hall",
+  "title": "Sign off the power offer",
+  "icon": "building.columns",
+  "hook": "A buyer has a capacity quote, an indexed energy offer and a proposed wind farm on the same sheet. Which promises can go in the contract?",
+  "outro": "Atlas hangs the signed offer in the market hall.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "Two lines on a bid",
+    "body": "PJM buys future capacity commitments separately from the energy traded for delivery. The following offers and figures are fictional.",
+    "source": {
+     "label": "PJM, 2024 auction results",
+     "url": "https://insidelines.pjm.com/2024-in-review-pjm-markets-adapting-for-energy-transition/"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Which bid term pays for a future availability commitment?",
+    "options": [
+     "Price per MWh actually delivered",
+     "Price per MW-day of cleared capacity",
+     "Flat fee per meter reading"
+    ],
+    "answer": 1,
+    "explain": "A MW-day prices an amount of capacity committed for a day.",
+    "objectiveId": "grid.capacity.units",
+    "questionId": "gc4.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Where and when",
+    "body": "A wholesale energy price can depend on both the pricing point and the market interval.",
+    "source": {
+     "label": "PJM, energy markets",
+     "url": "https://learn.pjm.com/three-priorities/buying-and-selling-energy/energy-markets.aspx"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Both offers use PJM real-time prices. One settles at a hub and one at the site node. What still differs?",
+    "options": [
+     "The point whose price sets the invoice",
+     "The number of hours in a day",
+     "The service voltage required by the plant"
+    ],
+    "answer": 0,
+    "explain": "A hub and a site node can have different prices in the same interval.",
+    "objectiveId": "grid.market.location",
+    "questionId": "gc4.q2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "The wind seller supplies only a queue entry. Which claim does the document support?",
+    "options": [
+     "Network upgrades have been paid for",
+     "The plant has started exporting",
+     "The connection has been requested"
+    ],
+    "answer": 2,
+    "explain": "An entry records a request, while construction and operation need later evidence.",
+    "objectiveId": "grid.queue.milestones",
+    "questionId": "gc4.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Line for the buyer",
+    "body": "Record the product, settlement location and timing. File the interconnection evidence against its own milestone.",
+    "source": {
+     "label": "FERC, interconnection rule",
+     "url": "https://www.ferc.gov/explainer-interconnection-final-rule"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "prompt": "A fictional award commits 4 MW for 3 days at $10 per MW-day. What is the capacity payment?",
+    "options": [
+     "$40",
+     "$30",
+     "$120"
+    ],
+    "answer": 2,
+    "explain": "Multiply the committed MW by the number of days and the price per MW-day.",
+    "objectiveId": "grid.capacity.units",
+    "questionId": "gc4.r1"
+   },
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "A transmission constraint can make energy at one node more expensive to serve.",
+    "objectiveId": "grid.market.location",
+    "questionId": "gc4.r2",
+    "statement": "Two same-hour invoices priced at different PJM nodes must use the same energy price."
+   },
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "A queue number alone establishes neither commissioning nor a firm delivery date.",
+    "objectiveId": "grid.queue.milestones",
+    "questionId": "gc4.r3",
+    "statement": "A proposed supplier shows a queue number as proof that its plant will operate by the buyer’s first delivery date. Is that sufficient?"
+   }
+  ]
+ },
+ {
+  "id": "gc5",
+  "territory": "grid",
+  "afterUnit": "outages",
+  "requires": [
+   "g18",
+   "g19",
+   "g20"
+  ],
+  "landmark": "Reliability desk",
+  "title": "Compare the two outage reports",
+  "icon": "clock",
+  "hook": "Two reports describe the same fictional town. Before the figures reach the annual report, Atlas asks you to check whose minutes were counted.",
+  "outro": "The reliability desk now has a comparison a reader can reproduce.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "A small service territory",
+    "body": "For this fictional year, the utility serves 100 accounts. An interruption that lasts ten minutes at five accounts contributes 50 customer-minutes.",
+    "source": {
+     "label": "EIA, annual reliability tables and definitions",
+     "url": "https://www.eia.gov/electricity/annual/html/epa_11_02.html"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A single 40-minute interruption affects 25 of the 100 accounts. What does it add to system SAIDI?",
+    "options": [
+     "40 minutes",
+     "10 minutes",
+     "25 minutes"
+    ],
+    "answer": 1,
+    "explain": "The interruption contributes 1,000 customer-minutes divided by 100 accounts.",
+    "objectiveId": "grid.reliability.saidi",
+    "questionId": "gc5.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Read the event label",
+    "body": "Reliability tables can include major events or exclude them. A fair year-to-year comparison needs the same event treatment.",
+    "source": {
+     "label": "EIA, U.S. power interruptions in 2020",
+     "url": "https://www.eia.gov/TODAYINENERGY/detail.php?id=50316"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "The same ten accounts each lose power twice in this town. What does that add to SAIFI?",
+    "options": [
+     "0.10",
+     "2.00",
+     "0.20"
+    ],
+    "answer": 2,
+    "explain": "Twenty customer interruptions divided by 100 accounts gives 0.20 per account.",
+    "objectiveId": "grid.reliability.indices",
+    "questionId": "gc5.q2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Last year includes storm events. This year excludes major events. What should the editor request before reporting a trend?",
+    "options": [
+     "An extra decimal place",
+     "Both years under the same event rule",
+     "A list of the biggest customers"
+    ],
+    "answer": 1,
+    "explain": "Changing the event rule can produce a change even when underlying performance is similar.",
+    "objectiveId": "grid.reliability.comparability",
+    "questionId": "gc5.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Leave an audit trail",
+    "body": "Print the period, population and event rule next to the result. Count repeated interruptions when measuring frequency.",
+    "source": {
+     "label": "EIA, annual reliability tables and definitions",
+     "url": "https://www.eia.gov/electricity/annual/html/epa_11_02.html"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "prompt": "Two reports both show 600 customer-minutes. The first utility serves 60 accounts and the second serves 120. Which has the higher SAIDI contribution?",
+    "options": [
+     "The first",
+     "The second",
+     "They are equal"
+    ],
+    "answer": 0,
+    "explain": "The first has 10 minutes per account and the second has five.",
+    "objectiveId": "grid.reliability.saidi",
+    "questionId": "gc5.r1"
+   },
+   {
+    "kind": "match",
+    "prompt": "Match the measure to the denominator it uses here.",
+    "pairs": [
+     [
+      "SAIFI",
+      "All customers served"
+     ],
+     [
+      "CAIDI",
+      "Customer interruptions"
+     ]
+    ],
+    "explain": "Frequency is averaged across customers served, while restoration duration per interruption uses the interruption count.",
+    "objectiveId": "grid.reliability.indices",
+    "questionId": "gc5.r2"
+   },
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "SAIDI can be reported with different event exclusions.",
+    "objectiveId": "grid.reliability.comparability",
+    "questionId": "gc5.r3",
+    "statement": "Two utilities label a column SAIDI. The label alone proves they treated major events alike."
+   }
+  ]
+ },
+ {
+  "id": "gc6",
+  "territory": "grid",
+  "afterUnit": "island",
+  "requires": [
+   "g21",
+   "g22",
+   "g23"
+  ],
+  "landmark": "Harbor ledger",
+  "title": "Close the island recovery file",
+  "icon": "ferry",
+  "hook": "Puerto Rico’s post-hurricane recovery produced many milestones. In a fictional port ledger, three signatures tell three different stories.",
+  "outro": "Atlas files the receipts in the harbor ledger with the open work still visible.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "A ship can finish before a delivery",
+    "body": "After the 2017 hurricanes, crews and equipment reached Puerto Rico across water or by air. Port receipt and delivery to a work site were separate events.",
+    "source": {
+     "label": "GAO, 2017 hurricane grid restoration",
+     "url": "https://www.gao.gov/products/gao-19-296"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "The supplier claims delivery to the receiving depot. Which document closes that exact milestone?",
+    "options": [
+     "A departure notice from the mainland",
+     "A berth assignment",
+     "A signed receipt at the named depot"
+    ],
+    "answer": 2,
+    "explain": "The named receiving location determines which receipt supports the claim.",
+    "objectiveId": "grid.restoration.logistics",
+    "questionId": "gc6.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Check the reporting group",
+    "body": "Restoration takes place in stages. A reported percentage depends on which accounts the utility includes.",
+    "source": {
+     "label": "GAO, 2017 hurricane grid restoration",
+     "url": "https://www.gao.gov/products/gao-19-296"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A fictional report says 90 of 100 eligible accounts are restored. Another 20 affected accounts are excluded. What should accompany the 90% headline?",
+    "options": [
+     "The 100-account denominator and the 20 exclusions",
+     "A claim that every account waited the same time",
+     "A statement that only ten accounts remain affected"
+    ],
+    "answer": 0,
+    "explain": "The denominator and exclusions show exactly what the percentage represents.",
+    "objectiveId": "grid.restoration.timeline",
+    "questionId": "gc6.q2"
+   },
+   {
+    "kind": "match",
+    "prompt": "File each document under the scope it directly supports.",
+    "pairs": [
+     [
+      "Service-back confirmation",
+      "Emergency restoration"
+     ],
+     [
+      "Accepted permanent replacement",
+      "Capital reconstruction"
+     ]
+    ],
+    "explain": "Restoring service and accepting a long-term replacement are separate deliverables.",
+    "objectiveId": "grid.rebuild.scope",
+    "questionId": "gc6.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Two sign-offs",
+    "body": "An emergency repair can restore service before permanent work has its own approved scope and acceptance record.",
+    "source": {
+     "label": "GAO, 2017 hurricane grid restoration",
+     "url": "https://www.gao.gov/products/gao-19-296"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "order",
+    "prompt": "In this fictional contract the depot is reached by truck after the ship unloads. Arrange the three receipts.",
+    "items": [
+     "Cargo loaded on the mainland",
+     "Cargo discharged at island port",
+     "Depot signs for delivery"
+    ],
+    "explain": "Each later receipt records a different leg of this route.",
+    "objectiveId": "grid.restoration.logistics",
+    "questionId": "gc6.r1"
+   },
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "Service returned in stages, so an island-wide endpoint cannot supply a household duration.",
+    "objectiveId": "grid.restoration.timeline",
+    "questionId": "gc6.r2",
+    "statement": "An eleven-month island restoration effort tells you how long every household went without service."
+   },
+   {
+    "kind": "mcq",
+    "prompt": "The emergency repair is working. What evidence would close the separate reconstruction item?",
+    "options": [
+     "A second copy of the repair ticket",
+     "Acceptance of the permanent work against its approved scope",
+     "The island-wide restoration percentage"
+    ],
+    "answer": 1,
+    "explain": "The permanent asset needs its own acceptance evidence.",
+    "objectiveId": "grid.rebuild.scope",
+    "questionId": "gc6.r3"
+   }
+  ]
+ },
+ {
+  "id": "gc7",
+  "territory": "grid",
+  "afterUnit": "storage",
+  "requires": [
+   "g24",
+   "g25",
+   "g26"
+  ],
+  "landmark": "Upper reservoir",
+  "title": "Choose the storage offer",
+  "icon": "drop",
+  "hook": "Bath County stores energy by pumping water uphill. A fictional buyer wants a storage contract that can cover an entire peak.",
+  "outro": "Atlas marks the upper reservoir with both a power rating and a duration.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "Buy the whole event",
+    "body": "In this fictional tender, the guaranteed output and usable energy are measured at the buyer’s delivery point. Assume steady output.",
+    "source": {
+     "label": "EIA, power and energy units",
+     "url": "https://www.eia.gov/energyexplained/electricity/measuring-electricity.php"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "The buyer needs 6 MW for 5 hours. Which bid meets both minimums?",
+    "options": [
+     "3 MW and 60 usable MWh",
+     "6 MW and 24 usable MWh",
+     "6 MW and 30 usable MWh"
+    ],
+    "answer": 2,
+    "explain": "Five hours at 6 MW requires 30 MWh and the full 6 MW output rating.",
+    "objectiveId": "grid.storage.duration",
+    "questionId": "gc7.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "The round trip",
+    "body": "Pumped storage uses electricity to lift water. Some energy is lost before electricity comes back to the grid.",
+    "source": {
+     "label": "DOE, pumped storage",
+     "url": "https://www.energy.gov/cmei/water/how-pumped-storage-hydropower-works"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A fictional store returns 80% of its charging electricity. How much must it buy to return 40 MWh?",
+    "options": [
+     "32 MWh",
+     "50 MWh",
+     "80 MWh"
+    ],
+    "answer": 1,
+    "explain": "Forty MWh divided by 0.80 gives 50 MWh of charging energy.",
+    "objectiveId": "grid.storage.cycle",
+    "questionId": "gc7.q2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A fictional offer costs $90,000 for 30 usable MWh. Which metric did the analyst calculate by dividing those figures?",
+    "options": [
+     "$3,000 per MW of power",
+     "$3,000 per hour of dispatch",
+     "$3,000 per usable MWh of capacity"
+    ],
+    "answer": 2,
+    "explain": "The denominator is installed usable energy capacity in MWh.",
+    "objectiveId": "grid.storage.unitcost",
+    "questionId": "gc7.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Write the acceptance test",
+    "body": "Specify output throughout the event and usable energy at the same measurement point. State who supplies the charging energy.",
+    "source": {
+     "label": "EIA, US battery storage market report",
+     "url": "https://www.eia.gov/analysis/studies/electricity/batterystorage/pdf/battery_storage.pdf#page=13"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "prompt": "A 9 MW device has 27 usable MWh at delivery. For how long can it sustain 9 MW from full?",
+    "options": [
+     "3 hours",
+     "9 hours",
+     "27 hours"
+    ],
+    "answer": 0,
+    "explain": "Dividing usable MWh by the sustained MW gives three hours.",
+    "objectiveId": "grid.storage.duration",
+    "questionId": "gc7.r1"
+   },
+   {
+    "kind": "order",
+    "prompt": "Start with a discharged pumped-storage plant. Trace the storage cycle.",
+    "items": [
+     "Electricity drives pumps",
+     "Water gains elevation",
+     "Released water drives generation"
+    ],
+    "explain": "Pumping stores energy as elevation before the water is released to generate.",
+    "objectiveId": "grid.storage.cycle",
+    "questionId": "gc7.r2"
+   },
+   {
+    "kind": "tf",
+    "answer": true,
+    "explain": "Holding price constant while doubling the energy denominator halves this unit cost.",
+    "objectiveId": "grid.storage.unitcost",
+    "questionId": "gc7.r3",
+    "statement": "Two offers have equal total price and equal guaranteed MW. The one with twice the usable MWh costs half as much per usable MWh."
+   }
+  ]
+ },
+ {
+  "id": "ec4",
+  "territory": "energy",
+  "afterUnit": "pipes-ports",
+  "requires": [
+   "e10",
+   "e11",
+   "e12"
+  ],
+  "landmark": "Tank gauge",
+  "title": "Reconcile the terminal book",
+  "icon": "shippingbox",
+  "hook": "Alyeska’s pipeline ends at Valdez, where oil can wait for a ship. A fictional shift report records a first arrival, a stock balance and a delayed sailing.",
+  "outro": "Atlas inks the tank gauge beside the berth.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "Three clocks",
+    "body": "Oil entering a pipeline, arriving at a terminal and sailing in a tanker are distinct milestones.",
+    "source": {
+     "label": "Alyeska, first oil milestones",
+     "url": "https://alyeska-pipe.com/pipeline_facts/since-start-up/"
+    }
+   },
+   {
+    "kind": "order",
+    "prompt": "Follow the first parcel on a route with no opening inventory.",
+    "items": [
+     "Parcel enters pipeline",
+     "Parcel reaches terminal",
+     "Tanker departs with parcel"
+    ],
+    "explain": "First injection precedes receipt, and that parcel must reach the terminal before it can sail.",
+    "objectiveId": "energy.pipeline.milestones",
+    "questionId": "ec4.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "One tank boundary",
+    "body": "In the fictional shift below, opening stock, receipts and loadings use the same barrel basis. Assume no other movements or losses.",
+    "source": {
+     "label": "Alyeska, Valdez Marine Terminal",
+     "url": "https://www.alyeska-pipe.com/wp-content/uploads/2025/01/24-APSC-0352-FACTBOOK-UPDATE-FOR-WEB-FINAL1_AA.pdf#page=73"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Stocks open at 70,000 barrels. Receipts are 18,000 and loadings are 25,000. What is closing stock?",
+    "options": [
+     "63,000 barrels",
+     "77,000 barrels",
+     "113,000 barrels"
+    ],
+    "answer": 0,
+    "explain": "Opening stock plus receipts less loadings gives 63,000 barrels.",
+    "objectiveId": "energy.inventory.stockflow",
+    "questionId": "ec4.q2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "The usable limit is 100,000 barrels and current stock is 92,000. A delayed ship means no withdrawals today. How much more can the terminal receive?",
+    "options": [
+     "92,000 barrels",
+     "8,000 barrels",
+     "100,000 barrels"
+    ],
+    "answer": 1,
+    "explain": "Usable limit less current stock leaves 8,000 barrels of room.",
+    "objectiveId": "energy.storage.headroom",
+    "questionId": "ec4.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "A buyer’s receipt",
+    "body": "Name the custody point and the document that closes it before attaching a payment to the word delivered.",
+    "source": {
+     "label": "Alyeska, pipeline history",
+     "url": "https://www.alyeska-pipe.com/wp-content/uploads/2025/01/24-APSC-0352-FACTBOOK-UPDATE-FOR-WEB-FINAL1_AA.pdf#page=84"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "prompt": "The first oil has entered the line. Which record would show that it also reached the far end?",
+    "options": [
+     "Pipeline start authorization",
+     "Terminal receipt",
+     "Vessel booking"
+    ],
+    "answer": 1,
+    "explain": "The terminal receipt records arrival at the destination of the pipeline leg.",
+    "objectiveId": "energy.pipeline.milestones",
+    "questionId": "ec4.r1"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Stocks close 6,000 barrels higher than they opened. Receipts were 15,000 barrels. How much left the tanks?",
+    "options": [
+     "21,000 barrels",
+     "6,000 barrels",
+     "9,000 barrels"
+    ],
+    "answer": 2,
+    "explain": "A 6,000-barrel build from 15,000 of receipts implies 9,000 barrels of withdrawals.",
+    "objectiveId": "energy.inventory.stockflow",
+    "questionId": "ec4.r2"
+   },
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "A booking creates no physical room before inventory actually leaves.",
+    "objectiveId": "energy.storage.headroom",
+    "questionId": "ec4.r3",
+    "statement": "A tank at its usable limit can accept another cargo just because a ship is booked to depart tomorrow."
+   }
+  ]
+ },
+ {
+  "id": "ec5",
+  "territory": "energy",
+  "afterUnit": "refinery",
+  "requires": [
+   "e13",
+   "e14",
+   "e15"
+  ],
+  "landmark": "Refinery gate",
+  "title": "Read the refinery promise",
+  "icon": "gearshape",
+  "hook": "After Harvey disrupted Gulf Coast refining, buyers saw that having crude and having fuel were different things. A fictional supplier has offered both on one line.",
+  "outro": "Atlas posts the finished-grade acceptance sheet at the refinery gate.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "The missing link",
+    "body": "A refinery has to process crude before a buyer can receive finished fuel. Disruptions to operations can interrupt that conversion.",
+    "source": {
+     "label": "EIA, Harvey and Gulf Coast refinery runs",
+     "url": "https://www.eia.gov/todayinEnergy/detail.php?id=32852"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "The refinery cannot run this week. Crude tanks are full. Which supplier claim still needs evidence?",
+    "options": [
+     "Crude is held in storage",
+     "The tanks contain feedstock",
+     "Fresh diesel from this refinery will be ready this week"
+    ],
+    "answer": 2,
+    "explain": "Available crude still has to pass through an operating refinery to become fresh diesel.",
+    "objectiveId": "energy.refining.bottleneck",
+    "questionId": "ec5.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "What runs through the gate",
+    "body": "Crudes differ in density and sulfur content. Equipment determines what a refinery can process and which products it can make.",
+    "source": {
+     "label": "EIA, crude inputs and refinery outputs",
+     "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php"
+    }
+   },
+   {
+    "kind": "match",
+    "prompt": "Put each term beside the property it describes.",
+    "pairs": [
+     [
+      "Heavy",
+      "Density"
+     ],
+     [
+      "Sour",
+      "Sulfur content"
+     ]
+    ],
+    "explain": "Heavy refers to density and sour refers to sulfur content.",
+    "objectiveId": "energy.crude.quality",
+    "questionId": "ec5.q2"
+   },
+   {
+    "kind": "match",
+    "prompt": "Select the job for each refinery process.",
+    "pairs": [
+     [
+      "Distillation",
+      "Separate fractions by boiling range"
+     ],
+     [
+      "Conversion by cracking",
+      "Break larger molecules into smaller ones"
+     ],
+     [
+      "Desulfurization",
+      "Remove sulfur compounds"
+     ]
+    ],
+    "explain": "Separation, conversion and treatment change different aspects of a stream.",
+    "objectiveId": "energy.refining.process",
+    "questionId": "ec5.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Write the product",
+    "body": "Request a named finished grade, volume, location and delivery date when the purchase is for fuel.",
+    "source": {
+     "label": "EIA, crude inputs and refinery outputs",
+     "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/refining-crude-oil-inputs-and-outputs.php"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "Receiving feedstock and restarting the process are separate milestones.",
+    "objectiveId": "energy.refining.bottleneck",
+    "questionId": "ec5.r1",
+    "statement": "A buyer confirms replacement crude has arrived. That receipt by itself proves the refinery has resumed processing."
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Two crudes have equal density. Which lab result could still distinguish sweet from sour?",
+    "options": [
+     "Sulfur content",
+     "Tank volume",
+     "Shipment mass"
+    ],
+    "answer": 0,
+    "explain": "Sulfur content is a separate property from density.",
+    "objectiveId": "energy.crude.quality",
+    "questionId": "ec5.r2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A planner needs smaller molecules from a heavy fraction. Which step addresses that need?",
+    "options": [
+     "Tank metering",
+     "Cracking",
+     "A second weigh ticket"
+    ],
+    "answer": 1,
+    "explain": "Cracking converts larger molecules into smaller ones.",
+    "objectiveId": "energy.refining.process",
+    "questionId": "ec5.r3"
+   }
+  ]
+ },
+ {
+  "id": "ec6",
+  "territory": "energy",
+  "afterUnit": "marine-fuel",
+  "requires": [
+   "e16",
+   "e17",
+   "e18"
+  ],
+  "landmark": "Bunker berth",
+  "title": "Clear the bunker invoice",
+  "icon": "ferry.fill",
+  "hook": "A ship is choosing fuel for a voyage. The bunker desk has a route, a planned compliance method and two fictional offers on different delivery terms.",
+  "outro": "The berth gets a signed invoice with the route and fuel grade beside the price.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "Trace the voyage",
+    "body": "The IMO sulfur limit depends on whether the ship is operating inside an applicable sulfur emission control area. The limits below concern fuel used for compliance without an approved equivalent.",
+    "source": {
+     "label": "IMO, 2020 sulfur limit",
+     "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/34-imo-2020-sulphur-limit-.aspx"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A route includes an applicable sulfur emission control area. Which maximum sulfur level applies there for a ship complying by its fuel choice?",
+    "options": [
+     "3.50% by mass",
+     "0.50% by mass",
+     "0.10% by mass"
+    ],
+    "answer": 2,
+    "explain": "The relevant control-area cap is 0.10% by mass.",
+    "objectiveId": "energy.marine.zone",
+    "questionId": "ec6.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "What the equipment changes",
+    "body": "An approved exhaust gas cleaning system can be an equivalent means of meeting the air-emissions requirement, subject to applicable operating restrictions.",
+    "source": {
+     "label": "IMO, approved exhaust cleaning systems",
+     "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/03-1-march-carriage-ban-.aspx"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A supplier cites the ship’s exhaust cleaning system. Which record matters to a compliance comparison?",
+    "options": [
+     "Its paint scheme",
+     "Approval and ability to operate the system on the planned route",
+     "The density of a previous cargo"
+    ],
+    "answer": 1,
+    "explain": "The equipment route depends on an approved equivalent that can be used under the applicable conditions.",
+    "objectiveId": "energy.marine.method",
+    "questionId": "ec6.q2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "For the same suitable grade, offer A is $580/t plus $18/t delivery. B is $595/t delivered alongside. Which is cheaper on that basis?",
+    "options": [
+     "B by $3/t",
+     "A by $15/t",
+     "B by $18/t"
+    ],
+    "answer": 0,
+    "explain": "A totals $598/t delivered and B totals $595/t.",
+    "objectiveId": "energy.quotes.delivery",
+    "questionId": "ec6.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Put quotes on one basis",
+    "body": "Check the fuel specification, quantity, transfer point and services included before comparing total delivered costs.",
+    "source": {
+     "label": "IMO, 2020 sulfur limit",
+     "url": "https://www.imo.org/en/mediacentre/pressbriefings/pages/34-imo-2020-sulphur-limit-.aspx"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "tf",
+    "answer": true,
+    "explain": "The same grade can fall below the general limit and above the tighter one.",
+    "objectiveId": "energy.marine.zone",
+    "questionId": "ec6.r1",
+    "statement": "A 0.40% sulfur fuel meets the general 0.50% limit but exceeds the 0.10% control-area limit."
+   },
+   {
+    "kind": "match",
+    "prompt": "Match the two compliance approaches to the evidence they require.",
+    "pairs": [
+     [
+      "Comply through fuel choice",
+      "Documented fuel sulfur level"
+     ],
+     [
+      "Comply through exhaust cleaning",
+      "Approved equivalent system and operating evidence"
+     ]
+    ],
+    "explain": "The first rests on the fuel specification and the second on the approved operating method.",
+    "objectiveId": "energy.marine.method",
+    "questionId": "ec6.r2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Both offers say $610/t for the same compliant fuel. What would make the delivered prices different?",
+    "options": [
+     "The font on the quote",
+     "The date on the vessel drawing",
+     "One excludes the barge transfer fee"
+    ],
+    "answer": 2,
+    "explain": "A separately charged transfer changes the buyer’s delivered cost.",
+    "objectiveId": "energy.quotes.delivery",
+    "questionId": "ec6.r3"
+   }
+  ]
+ },
+ {
+  "id": "hc4",
+  "territory": "history",
+  "afterUnit": "rulers-instructions",
+  "requires": [
+   "h11",
+   "h12",
+   "h13"
+  ],
+  "landmark": "Inscription gallery",
+  "title": "Write three museum labels",
+  "icon": "building.columns",
+  "hook": "A pillar, a measuring vessel and a multilingual decree have arrived for an exhibition. Each object needs one claim its inscription can support.",
+  "outro": "Atlas places three labels in the inscription gallery.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "A visit carved in stone",
+    "body": "At Lumbini a pillar inscription records Ashoka’s visit and identifies the place he honored. The monument and the event it commemorates have different dates.",
+    "source": {
+     "label": "UNESCO, Lumbini",
+     "url": "https://whc.unesco.org/en/list/666/"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "The label dates Ashoka’s pillar at Lumbini. Which event can the visitor use that date to place?",
+    "options": [
+     "The Buddha’s birth",
+     "Royal commemoration of the birthplace",
+     "The first time anyone lived at Lumbini"
+    ],
+    "answer": 1,
+    "explain": "The pillar dates the royal commemoration of an earlier life event.",
+    "objectiveId": "history.evidence.commemoration",
+    "questionId": "hc4.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Marks of authority",
+    "body": "A Qin measuring vessel could receive an official certification. In Egypt a decree honoring Ptolemy V was written in three scripts.",
+    "source": {
+     "label": "University of Hamburg, an inscribed Qin measure",
+     "url": "https://www.csmc.uni-hamburg.de/publications/aom/007-en.html"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "An existing Qin scoop acquired an imperial certification after unification. Which label fits?",
+    "options": [
+     "Its manufacture must postdate unification",
+     "Every household used this exact scoop",
+     "Officials brought an existing measure under an imperial standard"
+    ],
+    "answer": 2,
+    "explain": "A later official mark can certify an older measuring vessel.",
+    "objectiveId": "history.qin.certification",
+    "questionId": "hc4.q2"
+   },
+   {
+    "kind": "match",
+    "prompt": "Match each pairing from the Rosetta Stone to its language.",
+    "pairs": [
+     [
+      "Hieroglyphic and Demotic versions",
+      "Egyptian"
+     ],
+     [
+      "Greek-script version",
+      "Greek"
+     ]
+    ],
+    "explain": "The stone uses three scripts to record two languages.",
+    "objectiveId": "history.rosetta.scripts",
+    "questionId": "hc4.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Read the label twice",
+    "body": "On the Rosetta Stone the Greek version and the two Egyptian scripts transmit the decree. Count scripts and languages separately.",
+    "source": {
+     "label": "British Museum, Hieroglyphs exhibition guide",
+     "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=22"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "Its date directly places the act of commemoration.",
+    "objectiveId": "history.evidence.commemoration",
+    "questionId": "hc4.r1",
+    "statement": "A dated marker honoring an earlier birth gives the birth year simply by being dated."
+   },
+   {
+    "kind": "tf",
+    "answer": true,
+    "explain": "Certification could establish conformity without requiring a newly made tool.",
+    "objectiveId": "history.qin.certification",
+    "questionId": "hc4.r2",
+    "statement": "An older measuring tool could remain in use after officials certified it against a common standard."
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Why was a readable Greek text useful to someone studying the Egyptian signs?",
+    "options": [
+     "It supplied a parallel version of the decree",
+     "Each Greek letter had one Egyptian equivalent",
+     "The decree gave a pronunciation for every sign"
+    ],
+    "answer": 0,
+    "explain": "Comparing parallel versions gave scholars clues to the Egyptian writing.",
+    "objectiveId": "history.rosetta.scripts",
+    "questionId": "hc4.r3"
+   }
+  ]
+ },
+ {
+  "id": "hc5",
+  "territory": "history",
+  "afterUnit": "daily-life",
+  "requires": [
+   "h14",
+   "h15",
+   "h16"
+  ],
+  "landmark": "Evidence cabinet",
+  "title": "Rebuild a day from its traces",
+  "icon": "archivebox",
+  "hook": "A burial banner, a bakery floor and a trade document share one display case. Decide what each can tell a visitor about a human life.",
+  "outro": "Atlas closes the evidence cabinet with the three captions in place.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "Where a thing was found",
+    "body": "Lady Dai’s painted silk banner lay above the innermost coffin. Its archaeological setting helps identify the questions it can answer.",
+    "source": {
+     "label": "Smarthistory, the tomb of Lady Dai",
+     "url": "https://smarthistory.org/tomb-of-lady-dai"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A photograph crops out Lady Dai’s coffin. Which missing detail most helps interpret the banner’s original role?",
+    "options": [
+     "The modern frame color",
+     "The room temperature on display",
+     "Its recorded position in the burial"
+    ],
+    "answer": 2,
+    "explain": "The documented find position connects the painting to its funerary use.",
+    "objectiveId": "history.archaeology.context",
+    "questionId": "hc5.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "A working room",
+    "body": "At Pompeii stone mills and an oven survive together. Equipment and location can reveal stages of a job.",
+    "source": {
+     "label": "Pompeii Archaeological Park, excavation guide",
+     "url": "https://pompeiisites.org/wp-content/uploads/A-Guide-to-the-Pompeii-Excavations-2.pdf#page=62"
+    }
+   },
+   {
+    "kind": "order",
+    "prompt": "An exhibit follows the work implied by a mill and bread oven. Put the simplified bakery sequence in order.",
+    "items": [
+     "Grind grain",
+     "Prepare dough with the flour",
+     "Bake loaves"
+    ],
+    "explain": "Flour from the mill is an input to the dough that the oven bakes.",
+    "objectiveId": "history.pompeii.work",
+    "questionId": "hc5.q2"
+   },
+   {
+    "kind": "match",
+    "prompt": "Name the evidence needed for each statement.",
+    "pairs": [
+     [
+      "The merchant undertook to transport goods",
+      "A contract clause"
+     ],
+     [
+      "The cargo was assigned a value",
+      "A valuation account"
+     ]
+    ],
+    "explain": "The agreement and valuation record different kinds of information.",
+    "objectiveId": "history.muziris.records",
+    "questionId": "hc5.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Read both faces",
+    "body": "The Muziris papyrus preserves elements of a trade agreement and a cargo valuation. Promises and valuations are different kinds of evidence.",
+    "source": {
+     "label": "Muziris papyrus, D. Rathbone translation",
+     "url": "https://www.attalus.org/docs/select1/p187A.html"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "prompt": "A catalog has two similar silk fragments. Which entry preserves stronger evidence about use?",
+    "options": [
+     "One gives its exact find position and associated objects",
+     "One says it was expensive",
+     "One has the brighter photograph"
+    ],
+    "answer": 0,
+    "explain": "Associations documented during excavation connect an object to a setting.",
+    "objectiveId": "history.archaeology.context",
+    "questionId": "hc5.r1"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Which discovery best supports identifying a room as a bakery?",
+    "options": [
+     "A coin near the door",
+     "A group of grain mills beside a bread oven",
+     "A wall painted red"
+    ],
+    "answer": 1,
+    "explain": "The combined equipment supports a specific sequence of food preparation.",
+    "objectiveId": "history.pompeii.work",
+    "questionId": "hc5.r2"
+   },
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "A contractual undertaking directly records an obligation, while completion requires separate evidence.",
+    "objectiveId": "history.muziris.records",
+    "questionId": "hc5.r3",
+    "statement": "A surviving promise to transport goods is sufficient evidence that every leg of the voyage was completed."
+   }
+  ]
+ },
+ {
+  "id": "hc6",
+  "territory": "history",
+  "afterUnit": "faith",
+  "requires": [
+   "h17",
+   "h18",
+   "h19"
+  ],
+  "landmark": "Mint gallery",
+  "title": "Curate a public change of faith",
+  "icon": "circle.grid.3x3",
+  "hook": "A curator has a property order, an Aksumite coin and a drawing of Hagia Sophia. Which conclusions could appear on the wall?",
+  "outro": "Atlas stamps the mint gallery beside the church plan.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "A property order",
+    "body": "The policy agreed by Constantine and Licinius in 313 allowed religious choice and addressed the return of property to Christian communities.",
+    "source": {
+     "label": "Fordham, the 313 agreement in translation",
+     "url": "https://sourcebooks.fordham.edu/source/edict-milan.asp"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A buyer paid for a former Christian meeting place. Under the 313 instructions, what was the Christian community to pay to regain it?",
+    "options": [
+     "Half the purchase price",
+     "Nothing for its return",
+     "A fee in grain"
+    ],
+    "answer": 1,
+    "explain": "The instructions required return without payment by the Christian community.",
+    "objectiveId": "history.milan.property",
+    "questionId": "hc6.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "A public symbol",
+    "body": "Under Ezana, a cross appeared on Aksumite coins. The issuing authority selected the design.",
+    "source": {
+     "label": "British Museum via Smarthistory, Aksumite coins",
+     "url": "https://smarthistory.org/aksumite-coins/"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A coin of Ezana bears a cross. Which caption is closest to the evidence on the coin?",
+    "options": [
+     "Every trader accepted Christianity",
+     "Only Christians could spend it",
+     "The issuing monarchy used Christian imagery"
+    ],
+    "answer": 2,
+    "explain": "The issuer chose the symbol, while a coin holder’s beliefs require other evidence.",
+    "objectiveId": "history.aksum.inference",
+    "questionId": "hc6.q2"
+   },
+   {
+    "kind": "order",
+    "prompt": "Arrange the events that frame Justinian’s building project.",
+    "items": [
+     "Earlier church destroyed in the Nika revolt",
+     "Justinian commissions the replacement",
+     "New Hagia Sophia opens"
+    ],
+    "explain": "The destruction preceded the commission and the church’s opening in 537.",
+    "objectiveId": "history.sophia.rebuild",
+    "questionId": "hc6.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "A rebuilding commission",
+    "body": "After the earlier church was destroyed in the Nika revolt, Justinian commissioned a new Hagia Sophia in Constantinople.",
+    "source": {
+     "label": "The Metropolitan Museum of Art, Hagia Sophia",
+     "url": "https://www.metmuseum.org/essays/hagia-sophia-532-37"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "tf",
+    "answer": true,
+    "explain": "Purchase by the current holder did not remove the order to return qualifying property.",
+    "objectiveId": "history.milan.property",
+    "questionId": "hc6.r1",
+    "statement": "The property instructions addressed buildings acquired by purchase as well as those acquired without payment."
+   },
+   {
+    "kind": "mcq",
+    "prompt": "To study private religious practice beyond the mint’s message, what would help most?",
+    "options": [
+     "Independently dated evidence from households",
+     "A larger photograph of the same royal coin",
+     "A count of the letters in the king’s name"
+    ],
+    "answer": 0,
+    "explain": "Evidence from another social setting can test how far a royal message extended.",
+    "objectiveId": "history.aksum.inference",
+    "questionId": "hc6.r2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A caption calls the church that opened in 537 the building destroyed in the Nika revolt. What needs correcting?",
+    "options": [
+     "Its city",
+     "Its place in the sequence",
+     "Its religious use at opening"
+    ],
+    "answer": 1,
+    "explain": "The church that opened in 537 replaced the earlier one lost in the revolt.",
+    "objectiveId": "history.sophia.rebuild",
+    "questionId": "hc6.r3"
+   }
+  ]
+ },
+ {
+  "id": "hc7",
+  "territory": "history",
+  "afterUnit": "stone-paper",
+  "requires": [
+   "h20",
+   "h21",
+   "h22",
+   "h23"
+  ],
+  "landmark": "Archive court",
+  "title": "Read past the edge of the map",
+  "icon": "book.closed",
+  "hook": "A museum is laying out a tomb record, a city plan, cargo bowls and paper money. The captions have to say exactly what survives.",
+  "outro": "Atlas shelves the finished captions in the archive court.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "Two records of a ruler",
+    "body": "At Palenque inscriptions preserve names and dynastic dates while Pakal’s carved coffin lid presents a symbolic image. Different records answer different questions.",
+    "source": {
+     "label": "Smarthistory, Palenque",
+     "url": "https://smarthistory.org/palenque/"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A reconstruction draws the original circular wall as the limit of all later Baghdad. Which edit is justified?",
+    "options": [
+     "Label it as the planned core and allow for later neighborhoods",
+     "Remove the palace from the original plan",
+     "Date every street outside it to the same year"
+    ],
+    "answer": 0,
+    "explain": "The original enclosure does not represent the full extent of later settlement.",
+    "objectiveId": "history.baghdad.extent",
+    "questionId": "hc7.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "A city can outgrow a plan",
+    "body": "Al-Mansur’s Round City was Baghdad’s planned core. Settlements later extended beyond that enclosure.",
+    "source": {
+     "label": "Cambridge World History, Baghdad: an imperial foundation",
+     "url": "https://www.cambridge.org/core/books/abs/cambridge-world-history/baghdad-an-imperial-foundation-762836ce/BF772E2AAF4E5677A881AB43FFBB79F2"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Thousands of similar Changsha bowls occur in one ship’s cargo. Which caption best fits the group?",
+    "options": [
+     "Every sailor owned thousands of bowls",
+     "The cargo identifies one named buyer",
+     "Ceramics were being carried for trade in quantity"
+    ],
+    "answer": 2,
+    "explain": "The concentration supports bulk trade while leaving the final buyers uncertain.",
+    "objectiveId": "history.belitung.cargo",
+    "questionId": "hc7.q2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Merchants used paper both before and after the Song government took over issue in Sichuan. What changed?",
+    "options": [
+     "The identity of the issuer",
+     "The weight of the iron coin used as a reference",
+     "The number of coins in every prior transaction"
+    ],
+    "answer": 0,
+    "explain": "The issuing authority shifted from private merchants to the state.",
+    "objectiveId": "history.song.issue",
+    "questionId": "hc7.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "An issuer behind the paper",
+    "body": "Private issuers in Sichuan preceded government-issued jiaozi. A receipt or note carries information about the authority behind it.",
+    "source": {
+     "label": "Cambridge, the invention of paper currency in Sichuan",
+     "url": "https://www.cambridge.org/core/books/abs/rise-and-demise-of-paper-money-in-imperial-china/northern-song-monetary-policy-and-the-invention-of-paper-currency-in-sichuan/8D4E47993802972BFFEE47EC0DF7CD22"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "Later outward growth can coexist with an earlier circular core.",
+    "objectiveId": "history.baghdad.extent",
+    "questionId": "hc7.r1",
+    "statement": "Finding a later Baghdad neighborhood outside the circular enclosure disproves the existence of the original round plan."
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Which observation speaks most directly to what the Belitung ship was carrying for exchange?",
+    "options": [
+     "The technique used to join hull planks",
+     "The large group of cargo ceramics",
+     "The modern wreck-site boundary"
+    ],
+    "answer": 1,
+    "explain": "The cargo inventory identifies goods being transported.",
+    "objectiveId": "history.belitung.cargo",
+    "questionId": "hc7.r2"
+   },
+   {
+    "kind": "match",
+    "prompt": "Match each stage of jiaozi in Sichuan to its issuer.",
+    "pairs": [
+     [
+      "Earlier private bills",
+      "Merchant issuers"
+     ],
+     [
+      "Government issue after the takeover",
+      "Song authorities"
+     ]
+    ],
+    "explain": "The change concerns who issued and stood behind the paper.",
+    "objectiveId": "history.song.issue",
+    "questionId": "hc7.r3"
+   }
+  ]
+ },
+ {
+  "id": "gc8",
+  "territory": "grid",
+  "afterUnit": "rooftop",
+  "requires": [
+   "g27",
+   "g28",
+   "g29"
+  ],
+  "landmark": "Solar meter",
+  "title": "Balance the rooftop bill",
+  "icon": "sun.max",
+  "hook": "A fictional household has a rooftop array, a meter that records both directions and two possible tariffs. The owner wants to know why the bill stayed positive.",
+  "outro": "Atlas labels both arrows on the solar meter.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "At the meter",
+    "body": "Solar production used on site reduces imports. Energy produced in excess of demand can flow out when the system and tariff permit export.",
+    "source": {
+     "label": "Customer Grid-Supply | Hawaiian Electric",
+     "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-grid-supply"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "During one hour the array produces 7 kWh and the home uses 4 kWh. With export allowed, no battery and no losses, what crosses the meter?",
+    "options": [
+     "7 kWh exported",
+     "3 kWh exported",
+     "4 kWh imported"
+    ],
+    "answer": 1,
+    "explain": "Four of the seven kWh are used on site, leaving three to export.",
+    "objectiveId": "grid.solar.flows",
+    "questionId": "gc8.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Timing counts",
+    "body": "Some Hawaiian Electric programs limited exports or provided distinct export credits. Which tariff applies matters to the bill. All figures in this case are fictional.",
+    "source": {
+     "label": "Customer Self-Supply | Hawaiian Electric",
+     "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-self-supply"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "With surplus solar at noon and imports in the evening, which change increases on-site solar use without a battery?",
+    "options": [
+     "Move a flexible noon appliance to midnight",
+     "Raise the export meter reading on paper",
+     "Move a flexible evening appliance to the sunny hour"
+    ],
+    "answer": 2,
+    "explain": "Matching demand to available midday generation increases direct use.",
+    "objectiveId": "grid.solar.shift",
+    "questionId": "gc8.q2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Imports cost $24, exports earn $10, and the fixed service charge is $8. What is due?",
+    "options": [
+     "$6",
+     "$22",
+     "$42"
+    ],
+    "answer": 1,
+    "explain": "The amount due is $24 minus $10 plus $8.",
+    "objectiveId": "grid.solar.bill",
+    "questionId": "gc8.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Reconcile the charges",
+    "body": "Show import charges, export credits and any applicable fixed charges as separate lines.",
+    "source": {
+     "label": "Customer Grid-Supply | Hawaiian Electric",
+     "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/previous-renewable-programs/customer-grid-supply"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "mcq",
+    "prompt": "On another hour the home uses 9 kWh and its array supplies 5 kWh. What does the no-battery home import?",
+    "options": [
+     "4 kWh",
+     "5 kWh",
+     "14 kWh"
+    ],
+    "answer": 0,
+    "explain": "The meter supplies the four-kWh gap between consumption and solar production.",
+    "objectiveId": "grid.solar.flows",
+    "questionId": "gc8.r1"
+   },
+   {
+    "kind": "tf",
+    "answer": true,
+    "explain": "The time of consumption changes what supplies it.",
+    "objectiveId": "grid.solar.shift",
+    "questionId": "gc8.r2",
+    "statement": "Moving a cycle to noon can increase solar self-consumption even when the appliance uses the same kWh."
+   },
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "Different rates or an applicable fixed charge can leave a balance.",
+    "objectiveId": "grid.solar.bill",
+    "questionId": "gc8.r3",
+    "statement": "Equal imported and exported kWh necessarily produce a zero bill under a tariff with unequal buy and credit rates."
+   }
+  ]
+ },
+ {
+  "id": "gc9",
+  "territory": "grid",
+  "afterUnit": "demand",
+  "requires": [
+   "g30",
+   "g31",
+   "g32"
+  ],
+  "landmark": "Peak-hour clock",
+  "title": "Audit the peak-hour claim",
+  "icon": "clock.fill",
+  "hook": "California’s September 2022 heat wave put an evening demand alert in the spotlight. A fictional follow-up program claims credit for a drop.",
+  "outro": "Atlas puts a measured interval on the peak-hour clock.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "Start with the clock",
+    "body": "A peak objective concerns power during a specified interval. Total daily energy can remain unchanged when a load moves.",
+    "source": {
+     "label": "EIA, California’s 2022 heat wave",
+     "url": "https://www.eia.gov/Todayinenergy/detail.php?id=54039"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "The event runs 5 to 7 p.m. Which change directly reduces load during it?",
+    "options": [
+     "Delay a 6 p.m. process until 8 p.m.",
+     "Move a 9 p.m. process to 10 p.m.",
+     "Move a noon process to 5:30 p.m."
+    ],
+    "answer": 0,
+    "explain": "Only the first change moves demand from inside to outside the event window.",
+    "objectiveId": "grid.demand.window",
+    "questionId": "gc9.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "Estimate what would have happened",
+    "body": "A baseline estimates use without the event. Changes in weather or operations can affect the comparison. All quantities here are fictional.",
+    "source": {
+     "label": "Measurement and Verification for Demand Response",
+     "url": "https://www.energy.gov/documents/napdr-mvpdf#page=33"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "For one event hour the agreed baseline is 12 MW and metered average load is 9 MW. What reduction does that method estimate?",
+    "options": [
+     "9 MW",
+     "21 MW",
+     "3 MW"
+    ],
+    "answer": 2,
+    "explain": "Baseline less measured average load gives three MW for that hour.",
+    "objectiveId": "grid.demand.baseline",
+    "questionId": "gc9.q2"
+   },
+   {
+    "kind": "match",
+    "prompt": "Match each procurement target to the metric that measures it.",
+    "pairs": [
+     [
+      "Lower average power in the called interval",
+      "MW in the event window"
+     ],
+     [
+      "Lower whole-day consumption",
+      "MWh over the day"
+     ]
+    ],
+    "explain": "Power describes a rate over the interval and energy totals consumption across time.",
+    "objectiveId": "grid.demand.metric",
+    "questionId": "gc9.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Make the claim testable",
+    "body": "State the event hours, baseline method, actual load and whether a later rebound is included.",
+    "source": {
+     "label": "EIA, California’s 2022 heat wave",
+     "url": "https://www.eia.gov/Todayinenergy/detail.php?id=54039"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "Both times fall inside the stated window.",
+    "objectiveId": "grid.demand.window",
+    "questionId": "gc9.r1",
+    "statement": "Delaying a load from 5:15 to 6:15 entirely removes it from a 5 to 7 p.m. event window."
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Two analysts agree on a 10 MW actual load but estimate reductions of 2 MW and 4 MW. Which input could explain the difference?",
+    "options": [
+     "The number of minutes in that hour",
+     "Different no-event baselines",
+     "The label on the meter"
+    ],
+    "answer": 1,
+    "explain": "Baselines of 12 and 14 MW yield those different reductions from the same actual load.",
+    "objectiveId": "grid.demand.baseline",
+    "questionId": "gc9.r2"
+   },
+   {
+    "kind": "tf",
+    "answer": true,
+    "explain": "A shift changes timing and can leave the day’s energy total intact.",
+    "objectiveId": "grid.demand.metric",
+    "questionId": "gc9.r3",
+    "statement": "Moving a 2 MWh job entirely out of the event window can lower event demand while leaving daily energy unchanged."
+   }
+  ]
+ },
+ {
+  "id": "gc10",
+  "territory": "grid",
+  "afterUnit": "meter-evidence",
+  "requires": [
+   "g33",
+   "g34",
+   "g35"
+  ],
+  "landmark": "Meter evidence desk",
+  "title": "Accept the meter evidence",
+  "icon": "antenna.radiowaves.left.and.right",
+  "hook": "A fictional meter rollout promises faster outage information. Three records reach the acceptance desk including an alert, a reply and an event log.",
+  "outro": "Atlas files a performance test the utility and supplier can both reproduce.",
+  "cards": [
+   {
+    "kind": "concept",
+    "title": "An alert is an observation",
+    "body": "An enabled meter can issue a loss-of-power notification. The scope of the observation matters when applying it to other premises.",
+    "source": {
+     "label": "DOE, Burbank meter and outage case study",
+     "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=59"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A single meter transmits a loss-of-power message. Which claim does the message directly support?",
+    "options": [
+     "Every premise on the street lost power",
+     "That meter reported a power-loss event",
+     "A crew confirmed the cause"
+    ],
+    "answer": 1,
+    "explain": "The alert identifies an event reported by one endpoint.",
+    "objectiveId": "grid.meter.alert",
+    "questionId": "gc10.q1"
+   },
+   {
+    "kind": "concept",
+    "title": "A reply has a time",
+    "body": "A successful meter query gives evidence about a particular endpoint at the time of the exchange. A missing reply can have several causes.",
+    "source": {
+     "label": "DOE, smart meter field results",
+     "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=25"
+    }
+   },
+   {
+    "kind": "mcq",
+    "prompt": "One endpoint does not answer. What status belongs in the report?",
+    "options": [
+     "Confirmed customer outage",
+     "Power definitely restored",
+     "No reply, endpoint status unresolved"
+    ],
+    "answer": 2,
+    "explain": "A communication problem and loss of power can both be consistent with silence.",
+    "objectiveId": "grid.meter.ping",
+    "questionId": "gc10.q2"
+   },
+   {
+    "kind": "mcq",
+    "prompt": "Of 100 eligible fictional events, 92 reached the outage system, and 88 of those arrived within 30 seconds. What share of all eligible events arrived on time?",
+    "options": [
+     "92%",
+     "88%",
+     "About 96%"
+    ],
+    "answer": 1,
+    "explain": "Eighty-eight timely deliveries divided by 100 eligible events equals 88%.",
+    "objectiveId": "grid.meter.delivery",
+    "questionId": "gc10.q3"
+   },
+   {
+    "kind": "concept",
+    "title": "Start and stop the timer",
+    "body": "Define the event timestamp, the receiving system and the eligible population. Include missed deliveries in a separate delivery measure.",
+    "source": {
+     "label": "DOE, Burbank meter and outage case study",
+     "url": "https://www.energy.gov/sites/prod/files/2016/12/f34/AMI%20Summary%20Report_09-26-16.pdf#page=59"
+    }
+   }
+  ],
+  "review": [
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "An endpoint can report loss of power without diagnosing its cause.",
+    "objectiveId": "grid.meter.alert",
+    "questionId": "gc10.r1",
+    "statement": "One meter’s alert identifies the cause of the interruption without any further evidence."
+   },
+   {
+    "kind": "mcq",
+    "prompt": "A meter answers a powered-status query at 09:04. What is the strongest supported entry?",
+    "options": [
+     "That endpoint reported powered status at the time of the query",
+     "All earlier outages at that premise were false",
+     "Every appliance in the home is working"
+    ],
+    "answer": 0,
+    "explain": "The reply provides time-specific evidence for that endpoint.",
+    "objectiveId": "grid.meter.ping",
+    "questionId": "gc10.r2"
+   },
+   {
+    "kind": "tf",
+    "answer": false,
+    "explain": "Delivery completeness uses all eligible events, including those missing from the received sample.",
+    "objectiveId": "grid.meter.delivery",
+    "questionId": "gc10.r3",
+    "statement": "A fast median computed from received events proves every eligible meter event was delivered."
+   }
+  ]
  }
 ]
