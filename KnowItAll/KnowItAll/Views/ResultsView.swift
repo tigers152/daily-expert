@@ -130,6 +130,7 @@ struct ResultsView: View {
 
                 Button("Continue", action: onDone)
                     .buttonStyle(ChunkyButtonStyle.gold)
+                    .keyboardShortcut(.defaultAction)
                     .padding(.top, Space.s)
                     .opacity(finished ? 1 : 0)
                     .disabled(!finished)
@@ -633,5 +634,11 @@ struct ConfettiBurst: View {
         .accessibilityHidden(true)
         .onChange(of: trigger) { _, _ in if !reduceMotion { start = .now } }
         .onAppear { if trigger > 0 && !reduceMotion { start = .now } }
+        // Stop the clock once the burst has fallen, so an idle results screen draws nothing.
+        .task(id: start) {
+            guard let burst = start else { return }
+            try? await Task.sleep(for: .seconds(2.5))
+            if start == burst { start = nil }
+        }
     }
 }

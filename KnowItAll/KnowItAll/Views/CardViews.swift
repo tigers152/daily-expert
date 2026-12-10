@@ -71,6 +71,14 @@ struct ConceptCardView: View {
     }
 }
 
+// MARK: - Keyboard
+
+/// "1" to "9" for the first nine options, so Mac and iPad keyboard users can answer without the pointer.
+func digitShortcut(_ index: Int) -> KeyboardShortcut? {
+    guard (0..<9).contains(index), let digit = String(index + 1).first else { return nil }
+    return KeyboardShortcut(KeyEquivalent(digit), modifiers: [])
+}
+
 // MARK: - Shared option tile
 
 struct OptionTile: View {
@@ -196,6 +204,7 @@ struct MCQView: View {
                                cheer: i == presented.correctOption ? cheer : 0)
                 }
                 .buttonStyle(.plain)
+                .keyboardShortcut(digitShortcut(i))
                 .modifier(ShakeEffect(animatableData: i == selected ? shake : 0))
                 .accessibilityAddTraits(selected == i ? .isSelected : [])
             }
@@ -208,6 +217,7 @@ struct MCQView: View {
                     react(right)
                 }
                 .buttonStyle(ChunkyButtonStyle.teal)
+                .keyboardShortcut(.defaultAction)
                 .disabled(selected == nil)
                 .padding(.top, Space.s)
             }
@@ -308,6 +318,7 @@ struct TrueFalseView: View {
             .opacity(look == .dimmed ? 0.5 : 1)
         }
         .buttonStyle(NodePressStyle())
+        .keyboardShortcut(KeyEquivalent(value ? "t" : "f"), modifiers: [])
         .modifier(ShakeEffect(animatableData: value == chosen ? shake : 0))
         .accessibilityLabel(value ? "True" : "False")
         .accessibilityValue(look == .correct ? "Correct answer" : (look == .wrong ? "Your answer, wrong" : ""))
@@ -495,6 +506,7 @@ struct OrderView: View {
                     }
                 }
                 .buttonStyle(ChunkyButtonStyle.teal)
+                .keyboardShortcut(.defaultAction)
                 .transition(.opacity)
             }
 

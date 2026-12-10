@@ -438,10 +438,39 @@ struct AdaptiveStack<Content: View>: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let layout = typeSize >= DynamicTypeSize.stackFrom
+        let stacked = typeSize >= DynamicTypeSize.stackFrom
+        let layout = stacked
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
             : AnyLayout(HStackLayout(alignment: alignment, spacing: spacing))
+        // Stacked, a row's Spacer no longer pushes it wide, so fill the width ourselves:
+        // otherwise a card hugs its tallest child and sits half-width.
         layout { content() }
+            .frame(maxWidth: stacked ? .infinity : nil, alignment: .leading)
+    }
+}
+
+extension View {
+    /// A strip of the page color behind the status bar that fades out just below it, so
+    /// scrolled cards never sit half-legible under the clock. iOS only; macOS has no status bar.
+    func statusBarScrim() -> some View {
+        #if os(iOS)
+        overlay(alignment: .top) {
+            VStack(spacing: 0) {
+                // Order matters: the color ignores the safe area inside a zero-height frame, so
+                // it grows up behind the status bar while taking no room in the stack.
+                Theme.background
+                    .ignoresSafeArea(edges: .top)
+                    .frame(height: 0)
+                LinearGradient(colors: [Theme.background, Theme.background.opacity(0)],
+                               startPoint: .top, endPoint: .bottom)
+                    .frame(height: Space.m)
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+        #else
+        self
+        #endif
     }
 }
 
