@@ -833,7 +833,7 @@
      "review": [
       {
        "kind": "mcq",
-       "prompt": "Who were the parties to the agreement in this lesson?",
+       "prompt": "After the fighting at Kadesh, Ramesses II and Hattusili III concluded a peace treaty. Which two states did they represent?",
        "options": [
         "Egypt and Assyria",
         "Babylon and Persia",
@@ -3112,6 +3112,4620 @@
        "answer": 1,
        "explain": "A source produced at court could bring a different perspective on the same ruler.",
        "questionId": "h25.r3"
+      }
+     ]
+    },
+    {
+     "id": "h26",
+     "title": "A traveler reaches Kilwa",
+     "icon": "ferry",
+     "hook": "Ibn Battuta stepped ashore at Kilwa in the early 1330s. Beside his account, set a piece of Chinese porcelain found on the island. Which parts of the same journey can each witness?",
+     "outro": "Trace the gold inland and the porcelain out to sea. The island sits where those two stories meet.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Gold reaches the coast",
+       "body": "Kilwa Kisiwani, off today's Tanzania, was a Swahili port. Gold from the African interior reached coastal merchants through regional networks. Ships connected those merchants with other Indian Ocean ports.",
+       "source": {
+        "label": "Ruins of Kilwa Kisiwani and Ruins of Songo Mnara - UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/144"
+       }
+      },
+      {
+       "questionId": "h26.q1",
+       "objectiveId": "history.kilwa.routes",
+       "kind": "mcq",
+       "prompt": "Gold is recorded in Kilwa's trade. Which map would best explain how it arrived?",
+       "options": [
+        "Ocean currents alone",
+        "Inland routes connecting with coastal ports",
+        "Gold deposits on the island alone"
+       ],
+       "answer": 1,
+       "explain": "The port joined inland suppliers to maritime markets."
+      },
+      {
+       "questionId": "h26.q2",
+       "objectiveId": "history.kilwa.routes",
+       "kind": "match",
+       "prompt": "Give each place its role.",
+       "pairs": [
+        [
+         "African interior",
+         "Source region for gold"
+        ],
+        [
+         "Kilwa Kisiwani",
+         "Swahili trading port"
+        ],
+        [
+         "Indian Ocean",
+         "Maritime connections"
+        ]
+       ],
+       "explain": "The three labels trace different parts of the network."
+      },
+      {
+       "kind": "concept",
+       "title": "A pot can travel without its maker",
+       "body": "Imported ceramics and the remains of Kilwa's Great Mosque survive. A Chinese ceramic found here puts the object on the island. Identifying the people who carried it takes other evidence.",
+       "source": {
+        "label": "Ruins of Kilwa Kisiwani and Ruins of Songo Mnara - UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/144"
+       }
+      },
+      {
+       "questionId": "h26.q3",
+       "objectiveId": "history.archaeology.context",
+       "kind": "mcq",
+       "prompt": "A sherd made in China is excavated at Kilwa. What can the label say?",
+       "options": [
+        "Its maker visited Kilwa",
+        "A ship sailed nonstop from China",
+        "The object reached the East African coast"
+       ],
+       "answer": 2,
+       "explain": "An object can pass through several merchants' hands."
+      },
+      {
+       "questionId": "h26.q4",
+       "objectiveId": "history.archaeology.context",
+       "kind": "tf",
+       "statement": "The mosque remains and the visitor's account are different kinds of evidence about Kilwa.",
+       "answer": true,
+       "explain": "One survives as a structure, the other as a written account."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h26.r1",
+       "objectiveId": "history.kilwa.routes",
+       "kind": "mcq",
+       "prompt": "A shipping map begins at Kilwa with gold already aboard. What part of the trade has it left out?",
+       "options": [
+        "Movement from inland suppliers to the coast",
+        "A voyage from Kilwa to the interior by sea",
+        "Gold's return voyage from China"
+       ],
+       "answer": 0,
+       "explain": "A port manifest begins after the overland and coastal links have done their work."
+      },
+      {
+       "questionId": "h26.r2",
+       "objectiveId": "history.archaeology.context",
+       "kind": "mcq",
+       "prompt": "Which find would best help identify a merchant who handled a particular shipment?",
+       "options": [
+        "A second sherd of the same color",
+        "A dated cargo record naming the merchant and goods",
+        "A larger outline of the harbor"
+       ],
+       "answer": 1,
+       "explain": "A record linking a person to that shipment supplies evidence the sherd lacks."
+      },
+      {
+       "questionId": "h26.r3",
+       "objectiveId": "history.kilwa.routes",
+       "kind": "tf",
+       "statement": "Kilwa's location on an island meant inland trade had little bearing on its role as a port.",
+       "answer": false,
+       "explain": "Gold from the interior was among the goods traded through the coastal network."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fifteenth-century",
+   "title": "The fifteenth century opens outward",
+   "blurb": "Distinguish a voyage, a reproducible text and a biological exchange.",
+   "lessons": [
+    {
+     "id": "h27",
+     "title": "The fleet sails from Ming China",
+     "icon": "sailboat",
+     "hook": "In 1405 a fleet left Ming China carrying an emperor's envoys. Put a finger on its home port, then follow the later voyages all the way to eastern Africa.",
+     "outro": "A merchant and an ambassador could step onto the same quay with different business.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A ruler sends a fleet",
+       "body": "Zheng He commanded seven expeditions for the Ming court between 1405 and 1433. Among their tasks were diplomatic visits, carrying gifts and returning foreign envoys. Trade and diplomacy could share a deck.",
+       "source": {
+        "label": "Columbia University, The Ming Voyages",
+        "url": "https://afe.easia.columbia.edu/special/china_1000ce_mingvoyages.htm"
+       }
+      },
+      {
+       "questionId": "h27.q1",
+       "objectiveId": "history.ming.sponsor",
+       "kind": "mcq",
+       "prompt": "Who could authorize Zheng He to carry gifts on the realm's behalf?",
+       "options": [
+        "Port merchants in India",
+        "The Ming court",
+        "An East African ruler"
+       ],
+       "answer": 1,
+       "explain": "Zheng He sailed as an envoy and commander for the Chinese emperor."
+      },
+      {
+       "questionId": "h27.q2",
+       "objectiveId": "history.ming.sponsor",
+       "kind": "tf",
+       "statement": "A gift exchanged between rulers could serve a diplomatic purpose even if the fleet also carried goods.",
+       "answer": true,
+       "explain": "An official gift could establish or maintain relations between courts."
+      },
+      {
+       "kind": "concept",
+       "title": "Seven routes on one map",
+       "body": "Early voyages called at Southeast Asian ports and reached India's southwest coast. Later voyages reached farther, including East Africa. Merchants already used these waters.",
+       "source": {
+        "label": "Columbia University, The Ming Voyages",
+        "url": "https://afe.easia.columbia.edu/special/china_1000ce_mingvoyages.htm"
+       }
+      },
+      {
+       "questionId": "h27.q3",
+       "objectiveId": "history.ming.routes",
+       "kind": "match",
+       "prompt": "Match the stage of the voyages to its geography.",
+       "pairs": [
+        [
+         "Point of departure",
+         "Ming China"
+        ],
+        [
+         "Destination on early voyages",
+         "India's southwest coast"
+        ],
+        [
+         "Reach of later voyages",
+         "East Africa"
+        ]
+       ],
+       "explain": "The later routes extended beyond the ports reached on the earliest trips."
+      },
+      {
+       "questionId": "h27.q4",
+       "objectiveId": "history.ming.routes",
+       "kind": "mcq",
+       "prompt": "An exhibit map combines all seven voyages. Which label belongs on it?",
+       "options": [
+        "The first expedition's exact itinerary",
+        "All ports visited every year",
+        "Combined reach of several expeditions"
+       ],
+       "answer": 2,
+       "explain": "The farthest destinations were reached on later trips."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h27.r1",
+       "objectiveId": "history.ming.sponsor",
+       "kind": "mcq",
+       "prompt": "Which find most clearly identifies a fleet's official diplomatic work?",
+       "options": [
+        "Instructions to receive an envoy for the emperor",
+        "A crate of goods for sale",
+        "A sailor's list of provisions"
+       ],
+       "answer": 0,
+       "explain": "Diplomatic instructions link the voyage directly to relations between rulers."
+      },
+      {
+       "questionId": "h27.r2",
+       "objectiveId": "history.ming.routes",
+       "kind": "mcq",
+       "prompt": "An account places Chinese merchants in an Indian Ocean port before 1405. What does that change?",
+       "options": [
+        "The date the Ming dynasty began",
+        "It shows the fleet entered an existing network",
+        "The identity of the fleet's commander"
+       ],
+       "answer": 1,
+       "explain": "The official voyages expanded state activity in waters already used for trade."
+      },
+      {
+       "questionId": "h27.r3",
+       "objectiveId": "history.ming.routes",
+       "kind": "tf",
+       "statement": "A pin for East Africa on the seven-voyage map establishes that Zheng He's first voyage reached it.",
+       "answer": false,
+       "explain": "A combined map needs dates or separate routes to establish which expedition reached a port."
+      }
+     ]
+    },
+    {
+     "id": "h28",
+     "title": "The printer's second copy",
+     "icon": "book",
+     "hook": "Open two copies of the Gutenberg Bible to the same passage. The black text lines up, yet the colored initials differ. How could both pages have come from one workshop?",
+     "outro": "The press could multiply a message. Decoration, delivery and a reader opening the book each had a clock of their own.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "One setting, many impressions",
+       "body": "Around 1455 in Mainz, Gutenberg's workshop printed a Latin Bible with movable metal type. The name 42-line Bible comes from the number of lines in most columns. The same setting could be inked and printed many times.",
+       "source": {
+        "label": "Research Guides: The Gutenberg Bible at the Library of Congress : A Resource Guide:",
+        "url": "https://guides.loc.gov/gutenberg"
+       }
+      },
+      {
+       "questionId": "h28.q1",
+       "objectiveId": "history.gutenberg.type",
+       "kind": "mcq",
+       "prompt": "What could the printer reuse immediately to make another impression of a page?",
+       "options": [
+        "A finished painted initial",
+        "The arrangement of metal type",
+        "The sheet just printed"
+       ],
+       "answer": 1,
+       "explain": "The set type could be inked again and pressed onto another sheet."
+      },
+      {
+       "questionId": "h28.q2",
+       "objectiveId": "history.gutenberg.type",
+       "kind": "tf",
+       "statement": "The number 42 in the Bible's nickname counts surviving copies.",
+       "answer": false,
+       "explain": "It refers to lines of type in most columns."
+      },
+      {
+       "kind": "concept",
+       "title": "Compare the finished copies",
+       "body": "Some copies were printed on paper, others on vellum (prepared animal skin). Colored headings and initials could be added by hand. Copies from one edition could therefore differ in material and finish.",
+       "source": {
+        "label": "Library of Congress, Gutenberg Bible questions",
+        "url": "https://guides.loc.gov/gutenberg/questions"
+       }
+      },
+      {
+       "questionId": "h28.q3",
+       "objectiveId": "history.gutenberg.copies",
+       "kind": "match",
+       "prompt": "Sort each clue by the part of production it reveals.",
+       "pairs": [
+        [
+         "Vellum",
+         "Material receiving the impression"
+        ],
+        [
+         "Black printed letters",
+         "Text reproduced from type"
+        ],
+        [
+         "Painted initial",
+         "A finisher's handwork"
+        ]
+       ],
+       "explain": "Paper, type and pigment preserve evidence of different stages."
+      },
+      {
+       "questionId": "h28.q4",
+       "objectiveId": "history.gutenberg.copies",
+       "kind": "mcq",
+       "prompt": "Two copies share line breaks but have different colored initials. What explains both clues?",
+       "options": [
+        "Independent scribes copied both texts from memory",
+        "The red letters changed the type setting",
+        "A shared printed text received separate hand finishing"
+       ],
+       "answer": 2,
+       "explain": "Identical setting and individual decoration can coexist."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h28.r1",
+       "objectiveId": "history.gutenberg.type",
+       "kind": "mcq",
+       "prompt": "A printer has finished setting the text. Which task becomes faster for the next ten copies?",
+       "options": [
+        "Reproducing that arrangement of words",
+        "Getting each copy to a distant reader",
+        "Painting each owner's initials"
+       ],
+       "answer": 0,
+       "explain": "The repeated impression is the step mechanized by type."
+      },
+      {
+       "questionId": "h28.r2",
+       "objectiveId": "history.gutenberg.copies",
+       "kind": "mcq",
+       "prompt": "Which observation would show that two buyers received different physical versions of the same edition?",
+       "options": [
+        "Both copies use Latin",
+        "One copy uses paper and the other vellum",
+        "Both have matching line breaks"
+       ],
+       "answer": 1,
+       "explain": "Different writing surfaces are direct physical evidence of variation."
+      },
+      {
+       "questionId": "h28.r3",
+       "objectiveId": "history.gutenberg.copies",
+       "kind": "tf",
+       "statement": "Knowing when an edition was printed gives the date a particular reader received it.",
+       "answer": false,
+       "explain": "Finishing and distribution came between printing and receipt."
+      }
+     ]
+    },
+    {
+     "id": "h29",
+     "title": "What crossed after 1492?",
+     "icon": "globe",
+     "hook": "Imagine following a potato from the Andes into a European kitchen, then a horse across the Atlantic in the opposite direction. Those journeys became possible through sustained contact after 1492.",
+     "outro": "Draw arrows in both directions. Then ask who chose what went aboard and who bore the consequences.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Draw two Atlantic arrows",
+       "body": "Long before Columbus reached the Caribbean, Indigenous peoples in the Americas cultivated plants including maize and potatoes. Those crops spread to other continents after sustained contact. Europeans brought horses back to the Americas.",
+       "source": {
+        "label": "2.4 New Worlds in the Americas: Labor, Commerce, and the Columbian Exchange - U.S.",
+        "url": "https://openstax.org/books/us-history/pages/2-4-new-worlds-in-the-americas-labor-commerce-and-the-columbian-exchange"
+       }
+      },
+      {
+       "questionId": "h29.q1",
+       "objectiveId": "history.exchange.direction",
+       "kind": "match",
+       "prompt": "Match the item to its Atlantic journey.",
+       "pairs": [
+        [
+         "Maize and potatoes",
+         "From the Americas to Europe"
+        ],
+        [
+         "Horses carried by Europeans",
+         "From Europe to the Americas"
+        ]
+       ],
+       "explain": "The crop and livestock journeys ran in opposite directions."
+      },
+      {
+       "questionId": "h29.q2",
+       "objectiveId": "history.exchange.direction",
+       "kind": "mcq",
+       "prompt": "Which exhibit would you place at the beginning of the potato's Atlantic journey?",
+       "options": [
+        "A European royal kitchen",
+        "An Andean farming community",
+        "A Caribbean stable"
+       ],
+       "answer": 1,
+       "explain": "Indigenous Andean farmers cultivated the potato before transatlantic exchange."
+      },
+      {
+       "kind": "concept",
+       "title": "Read past the cargo list",
+       "body": "People deliberately transported crops and livestock. Infections also crossed the Atlantic, often without anyone intending it. Epidemics brought devastating losses to Indigenous communities already facing conquest and disruption.",
+       "source": {
+        "label": "Europe Claims America: The Atlantic Joined - 1492: An Ongoing",
+        "url": "https://www.loc.gov/exhibits/1492/eurocla.html"
+       }
+      },
+      {
+       "questionId": "h29.q3",
+       "objectiveId": "history.exchange.consequences",
+       "kind": "tf",
+       "statement": "A list of goods deliberately loaded on a ship can leave out a major consequence of contact.",
+       "answer": true,
+       "explain": "Infections could travel with people without appearing on a cargo list."
+      },
+      {
+       "questionId": "h29.q4",
+       "objectiveId": "history.exchange.consequences",
+       "kind": "mcq",
+       "prompt": "A ship's accounts list horses and seed. Which question needs another source?",
+       "options": [
+        "Which goods were listed?",
+        "Which animal went aboard?",
+        "What happened to the health of people ashore?"
+       ],
+       "answer": 2,
+       "explain": "Accounts of goods do not measure losses among the people who received, traded with or resisted newcomers."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h29.r1",
+       "objectiveId": "history.exchange.direction",
+       "kind": "mcq",
+       "prompt": "Which caption fits a sixteenth-century European garden containing maize?",
+       "options": [
+        "An American crop has crossed the Atlantic",
+        "European farmers have sent maize to the Americas",
+        "This garden shows the first cultivation of maize anywhere"
+       ],
+       "answer": 0,
+       "explain": "Maize was cultivated in the Americas before it reached Europe."
+      },
+      {
+       "questionId": "h29.r2",
+       "objectiveId": "history.exchange.consequences",
+       "kind": "mcq",
+       "prompt": "A gallery includes crops and livestock. Which addition would best document human costs?",
+       "options": [
+        "A second seed display",
+        "Indigenous testimony and local population records",
+        "An unlabeled model ship"
+       ],
+       "answer": 1,
+       "explain": "Accounts and demographic records can reveal experiences and losses absent from the cargo list."
+      },
+      {
+       "questionId": "h29.r3",
+       "objectiveId": "history.exchange.direction",
+       "kind": "tf",
+       "statement": "The exchange depended on knowledge Indigenous farmers had developed before 1492.",
+       "answer": true,
+       "explain": "The arriving Europeans encountered long-established farming and domesticated crops."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "silver-chain",
+   "title": "A silver chain around the world",
+   "blurb": "Follow a sea route, a mining city and a trading ship.",
+   "lessons": [
+    {
+     "id": "h30",
+     "title": "A stranger arrives in Calicut",
+     "icon": "map",
+     "hook": "In 1498 Vasco da Gama's ships arrived at Calicut. A local merchant could already buy spices and bargain with overseas visitors. Whose route had just changed?",
+     "outro": "Stand on the quay at Calicut. From there the Portuguese ship looks like a new arrival in a busy port.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Round the Cape",
+       "body": "Da Gama's expedition left Lisbon in 1497, rounded the Cape of Good Hope in southern Africa, and reached Calicut (today's Kozhikode) on India's Malabar Coast in 1498.",
+       "source": {
+        "label": "UC Davis, account of arrival in Calicut",
+        "url": "https://chssp.ucdavis.edu/sites/g/files/dgvnsk8426/files/inline-files/Calicut.pdf#page=53"
+       }
+      },
+      {
+       "questionId": "h30.q1",
+       "objectiveId": "history.calicut.route",
+       "kind": "order",
+       "prompt": "Trace the expedition's outward route.",
+       "items": [
+        "Leave Lisbon",
+        "Round southern Africa",
+        "Reach India's Malabar Coast"
+       ],
+       "explain": "The Cape route linked the Atlantic and Indian oceans."
+      },
+      {
+       "questionId": "h30.q2",
+       "objectiveId": "history.calicut.route",
+       "kind": "mcq",
+       "prompt": "Where would you place the arrival pin on a modern map?",
+       "options": [
+        "The Brazilian Atlantic coast",
+        "India's southwest coast",
+        "The Red Sea coast"
+       ],
+       "answer": 1,
+       "explain": "Calicut, now Kozhikode, lies on the Malabar Coast."
+      },
+      {
+       "kind": "concept",
+       "title": "Change your viewpoint",
+       "body": "Calicut was an established trading city with its own ruler and merchants. The voyage established a direct sea connection for Portugal to an Indian Ocean trading system that had operated for centuries.",
+       "source": {
+        "label": "Encompassing the Globe: Portugal and the World in the 16th and 17th Centuries - National",
+        "url": "https://asia.si.edu/whats-on/exhibitions/encompassing-the-globe-portugal-and-the-world-in-the-16th-and-17th-centuries/"
+       }
+      },
+      {
+       "questionId": "h30.q3",
+       "objectiveId": "history.calicut.market",
+       "kind": "mcq",
+       "prompt": "Who had new direct access by sea after this voyage?",
+       "options": [
+        "The merchants who founded Calicut centuries earlier",
+        "Every port in Asia simultaneously",
+        "Portugal's voyagers and their backers"
+       ],
+       "answer": 2,
+       "explain": "Da Gama's arrival connected Portuguese ships to existing trade."
+      },
+      {
+       "questionId": "h30.q4",
+       "objectiveId": "history.calicut.market",
+       "kind": "tf",
+       "statement": "An account calling the route new to the Portuguese is compatible with a busy market already at Calicut.",
+       "answer": true,
+       "explain": "The route's novelty depends on whose trading network you are describing."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h30.r1",
+       "objectiveId": "history.calicut.route",
+       "kind": "mcq",
+       "prompt": "A voyage sketch connects Lisbon to Calicut via the Mediterranean and an overland crossing. Which change restores da Gama's route?",
+       "options": [
+        "Draw the sea leg around the Cape of Good Hope",
+        "Finish the route in the Persian Gulf",
+        "Move Lisbon to the Indian Ocean"
+       ],
+       "answer": 0,
+       "explain": "The expedition sailed around southern Africa."
+      },
+      {
+       "questionId": "h30.r2",
+       "objectiveId": "history.calicut.market",
+       "kind": "mcq",
+       "prompt": "Which extra source would best show what changed for local traders after 1498?",
+       "options": [
+        "Another copy of da Gama's departure date",
+        "Local port records from before and after his arrival",
+        "A chart of the Atlantic alone"
+       ],
+       "answer": 1,
+       "explain": "Comparing local trade across the date tests the effect on merchants already there."
+      },
+      {
+       "questionId": "h30.r3",
+       "objectiveId": "history.calicut.market",
+       "kind": "tf",
+       "statement": "Da Gama's arrival is enough evidence to date the beginning of maritime trade in Calicut.",
+       "answer": false,
+       "explain": "The port participated in Indian Ocean trade before the Portuguese arrived."
+      }
+     ]
+    },
+    {
+     "id": "h31",
+     "title": "The mountain that minted money",
+     "icon": "mountain.2",
+     "hook": "At Potosí you can hold a silver coin under Cerro Rico, the mountain that supplied its ore. Walk backward from the coin. Where did the water and workers come in?",
+     "outro": "A coin fits in one hand. The reservoirs, mills and labor behind it occupied a whole landscape.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the industrial landscape",
+       "body": "At Potosí in today's Bolivia, Cerro Rico supplied silver ore. Reservoirs and channels brought water to mills that crushed ore for processing. The colonial mint struck coins from refined silver.",
+       "source": {
+        "label": "City of Potosí - UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/420/"
+       }
+      },
+      {
+       "questionId": "h31.q1",
+       "objectiveId": "history.potosi.production",
+       "kind": "match",
+       "prompt": "Connect the place to its job.",
+       "pairs": [
+        [
+         "Cerro Rico",
+         "Source of ore"
+        ],
+        [
+         "Water-powered mill",
+         "Crushing ore"
+        ],
+        [
+         "Mint",
+         "Striking coins"
+        ]
+       ],
+       "explain": "A deposit, a processing site and a mint each did different work."
+      },
+      {
+       "questionId": "h31.q2",
+       "objectiveId": "history.potosi.production",
+       "kind": "mcq",
+       "prompt": "A channel leading to a mill fails. Which step is most directly affected?",
+       "options": [
+        "Striking the ruler's portrait",
+        "Crushing ore with water power",
+        "Locating the mountain"
+       ],
+       "answer": 1,
+       "explain": "Water provided mechanical power to the mill."
+      },
+      {
+       "kind": "concept",
+       "title": "Look for the people behind the output",
+       "body": "Under Spanish rule the mita required Indigenous communities to supply labor on a rotating basis. Potosí also employed wage workers. Coin totals reveal production, while labor records help explain who bore its costs.",
+       "source": {
+        "label": "City of Potosí - UNESCO World Heritage Centre",
+        "url": "https://whc.unesco.org/en/list/420/"
+       }
+      },
+      {
+       "questionId": "h31.q3",
+       "objectiveId": "history.potosi.labor",
+       "kind": "tf",
+       "statement": "The mita allowed colonial authorities to demand labor from designated communities.",
+       "answer": true,
+       "explain": "The rotating obligation was a form of coerced labor."
+      },
+      {
+       "questionId": "h31.q4",
+       "objectiveId": "history.potosi.labor",
+       "kind": "mcq",
+       "prompt": "What would a historian seek to learn which communities sent workers?",
+       "options": [
+        "The image on a coin",
+        "The route of an aqueduct",
+        "Labor drafts and community records"
+       ],
+       "answer": 2,
+       "explain": "Draft records connect labor obligations to people and places."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h31.r1",
+       "objectiveId": "history.potosi.production",
+       "kind": "order",
+       "prompt": "Follow silver along the production chain.",
+       "items": [
+        "Extract ore from Cerro Rico",
+        "Process the ore to recover silver",
+        "Strike refined silver into coins"
+       ],
+       "explain": "Minting came after extraction and processing."
+      },
+      {
+       "questionId": "h31.r2",
+       "objectiveId": "history.potosi.labor",
+       "kind": "mcq",
+       "prompt": "A display measures prosperity only in coins minted. Whose experience is hardest to see in that figure?",
+       "options": [
+        "Workers required to leave their communities",
+        "The mint's total output",
+        "The weight stamped into coins"
+       ],
+       "answer": 0,
+       "explain": "Output figures say little about the burdens imposed on workers and families."
+      },
+      {
+       "questionId": "h31.r3",
+       "objectiveId": "history.potosi.labor",
+       "kind": "tf",
+       "statement": "Evidence of paid workers at Potosí proves everyone in its mining economy chose the work freely.",
+       "answer": false,
+       "explain": "Paid workers and the compulsory mita existed alongside each other."
+      }
+     ]
+    },
+    {
+     "id": "h32",
+     "title": "Follow silver across the Pacific",
+     "icon": "ferry",
+     "hook": "A galleon approaches Acapulco with porcelain in its hold. If the clerk looks for the American silver on this inbound leg, the clerk is looking on the wrong ship.",
+     "outro": "Give the manifest a direction. The same ocean carried different cargoes on the two legs.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the route both ways",
+       "body": "A 1565 eastbound crossing to New Spain helped establish a usable Pacific return route. In the later Manila galleon trade, American silver went west from Acapulco. Asian silk and porcelain traveled east from Manila.",
+       "source": {
+        "label": "The Manila Galleon Trade (1565-1815) - The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815"
+       }
+      },
+      {
+       "questionId": "h32.q1",
+       "objectiveId": "history.galleon.direction",
+       "kind": "match",
+       "prompt": "Pair the typical cargo with the leg it took.",
+       "pairs": [
+        [
+         "American silver",
+         "Acapulco to Manila"
+        ],
+        [
+         "Asian silk and porcelain",
+         "Manila to Acapulco"
+        ]
+       ],
+       "explain": "Silver moved west, Asian merchandise east."
+      },
+      {
+       "questionId": "h32.q2",
+       "objectiveId": "history.galleon.direction",
+       "kind": "mcq",
+       "prompt": "Why did an eastbound route matter to a merchant who had sent silver west?",
+       "options": [
+        "It placed Manila on the Atlantic",
+        "It offered a way to bring purchased goods back across the Pacific",
+        "It moved the silver mines to the coast"
+       ],
+       "answer": 1,
+       "explain": "A repeatable return journey made two-way trade practical."
+      },
+      {
+       "kind": "concept",
+       "title": "Separate a port from an origin",
+       "body": "Manila gathered goods from several Asian trading networks. A Chinese porcelain vessel could be made in China, loaded in Manila and unloaded in Mexico. To identify a particular shipwreck, historians need evidence tied to that vessel.",
+       "source": {
+        "label": "The Manila Galleon Trade (1565-1815) - The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815"
+       }
+      },
+      {
+       "questionId": "h32.q3",
+       "objectiveId": "history.galleon.evidence",
+       "kind": "mcq",
+       "prompt": "A plate was made in China and loaded at Manila. What should the line marked port of loading say?",
+       "options": [
+        "Its kiln's location in China",
+        "Acapulco",
+        "Manila"
+       ],
+       "answer": 2,
+       "explain": "A port of loading records where the goods went aboard."
+      },
+      {
+       "questionId": "h32.q4",
+       "objectiveId": "history.galleon.evidence",
+       "kind": "tf",
+       "statement": "Finding Chinese porcelain at a wreck, by itself, identifies the ship as a particular named Manila galleon.",
+       "answer": false,
+       "explain": "Cargo material is one clue. Identifying a particular vessel needs a date, context and other records."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h32.r1",
+       "objectiveId": "history.galleon.direction",
+       "kind": "mcq",
+       "prompt": "A clerk records a westbound departure from Mexico. Which item best fits the usual payment leg?",
+       "options": [
+        "Silver from the Americas",
+        "Silk purchased in Manila for Mexico",
+        "Porcelain shipped east for sale"
+       ],
+       "answer": 0,
+       "explain": "The silver helped purchase Asian goods for eastbound shipment."
+      },
+      {
+       "questionId": "h32.r2",
+       "objectiveId": "history.galleon.evidence",
+       "kind": "mcq",
+       "prompt": "Which pair of records best connects a surviving plate to a particular voyage?",
+       "options": [
+        "Two modern photographs of its glaze",
+        "A cargo entry and a securely dated wreck context",
+        "A map of China and a map of Mexico"
+       ],
+       "answer": 1,
+       "explain": "A shipping record and find context can narrow the route and date."
+      },
+      {
+       "questionId": "h32.r3",
+       "objectiveId": "history.galleon.evidence",
+       "kind": "tf",
+       "statement": "A market in Mexico could sell a plate made in China and shipped via the Philippines.",
+       "answer": true,
+       "explain": "Production, loading and sale could happen in three different places."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "declaring-liberty",
+   "title": "Who gets to declare liberty?",
+   "blurb": "Read three revolutions together and test each document's reach.",
+   "lessons": [
+    {
+     "id": "h33",
+     "title": "The date on the broadside",
+     "icon": "calendar",
+     "hook": "The date at the top of a Dunlap broadside reads July 4, 1776. A delegate's notes place the independence vote on July 2. Can the printer and delegate both be right?",
+     "outro": "A date belongs to an action. Name the action before pinning the paper to the calendar.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two votes with different jobs",
+       "body": "On July 2 Congress voted for independence. On July 4 it adopted the wording of the Declaration. Thomas Jefferson drafted the initial text for a committee. Most delegates signed the engrossed parchment on August 2.",
+       "source": {
+        "label": "Declaration of Independence (1776) | National Archives",
+        "url": "https://www.archives.gov/milestone-documents/declaration-of-independence"
+       }
+      },
+      {
+       "questionId": "h33.q1",
+       "objectiveId": "history.declaration.dates",
+       "kind": "order",
+       "prompt": "Arrange the three congressional milestones.",
+       "items": [
+        "Vote for independence",
+        "Adopt the Declaration's wording",
+        "Most delegates sign the engrossed parchment"
+       ],
+       "explain": "July 2, July 4 and August 2 record different actions."
+      },
+      {
+       "questionId": "h33.q2",
+       "objectiveId": "history.declaration.dates",
+       "kind": "mcq",
+       "prompt": "A museum dates adoption of the text to July 4. Which record would belong two days earlier?",
+       "options": [
+        "The mass signing of the parchment",
+        "The congressional vote for independence",
+        "A later public reading of the adopted text"
+       ],
+       "answer": 1,
+       "explain": "The resolution for independence preceded adoption of the text."
+      },
+      {
+       "kind": "concept",
+       "title": "Paper made to travel",
+       "body": "John Dunlap printed the adopted text on single sheets called broadsides. Copies could be carried, posted or read aloud. The date on the declaration identifies its adoption and cannot date every public reading.",
+       "source": {
+        "label": "Dunlap Broadside (First Printing of the Declaration of Independence) | National Archives",
+        "url": "https://www.archives.gov/dc/highlights/dunlap-broadside"
+       }
+      },
+      {
+       "questionId": "h33.q3",
+       "objectiveId": "history.declaration.circulation",
+       "kind": "match",
+       "prompt": "Match the person or object to its role.",
+       "pairs": [
+        [
+         "Thomas Jefferson",
+         "Drafted the initial wording"
+        ],
+        [
+         "John Dunlap",
+         "Printed early copies"
+        ],
+        [
+         "Broadside",
+         "Single sheet for circulation"
+        ]
+       ],
+       "explain": "Writing, printing and distributing the declaration were distinct tasks."
+      },
+      {
+       "questionId": "h33.q4",
+       "objectiveId": "history.declaration.circulation",
+       "kind": "tf",
+       "statement": "A town's copy dated July 4 proves townspeople heard it on July 4.",
+       "answer": false,
+       "explain": "Delivery and reading required their own local evidence."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h33.r1",
+       "objectiveId": "history.declaration.dates",
+       "kind": "mcq",
+       "prompt": "Which label best fits a parchment bearing delegates' handwritten names?",
+       "options": [
+        "The vote tally from July 2",
+        "The engrossed Declaration signed mainly on August 2",
+        "The type Dunlap set for his first printing"
+       ],
+       "answer": 1,
+       "explain": "The signed parchment is a different artifact from a printed broadside."
+      },
+      {
+       "questionId": "h33.r2",
+       "objectiveId": "history.declaration.circulation",
+       "kind": "mcq",
+       "prompt": "You want the date a town first heard the Declaration read. Which source comes closest?",
+       "options": [
+        "An eyewitness diary dating the local reading",
+        "The broadside's heading alone",
+        "The committee's original draft"
+       ],
+       "answer": 0,
+       "explain": "A local account can establish when the message reached that audience."
+      },
+      {
+       "questionId": "h33.r3",
+       "objectiveId": "history.declaration.dates",
+       "kind": "tf",
+       "statement": "A correct timeline can place the decision for independence before adoption of the final text explaining it.",
+       "answer": true,
+       "explain": "Congress made the decision on July 2 and approved the wording on July 4."
+      }
+     ]
+    },
+    {
+     "id": "h34",
+     "title": "Read Article One beside its challenger",
+     "icon": "text.book.closed",
+     "hook": "Place two French declarations side by side. The first article of each sounds familiar until you see who has been named in the second.",
+     "outro": "An echo can be an argument. Look at which words a writer chose to keep and which people she put into the sentence.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Where does authority come from?",
+       "body": "The National Assembly's 1789 Declaration proclaimed liberty and equality in rights. It located sovereignty, the ultimate source of public authority, in the nation. A declaration of principles leaves open how those principles are put into practice.",
+       "source": {
+        "label": "Déclaration du 26 août 1789 des droits de l'homme et du citoyen. - Légifrance",
+        "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000697056/"
+       }
+      },
+      {
+       "questionId": "h34.q1",
+       "objectiveId": "history.rights.1789",
+       "kind": "mcq",
+       "prompt": "Where did the 1789 Declaration locate sovereignty?",
+       "options": [
+        "In one family by inheritance",
+        "In the nation",
+        "In the printer of the text"
+       ],
+       "answer": 1,
+       "explain": "The declaration grounded legitimate authority in the nation."
+      },
+      {
+       "questionId": "h34.q2",
+       "objectiveId": "history.rights.1789",
+       "kind": "tf",
+       "statement": "A statement of equal rights by itself tells you who could vote in practice.",
+       "answer": false,
+       "explain": "Election rules and records are needed to trace who exercised political rights."
+      },
+      {
+       "kind": "concept",
+       "title": "A reply in the same form",
+       "body": "In 1791 Olympe de Gouges wrote the Declaration of the Rights of Woman and of the Female Citizen. She echoed the earlier articles and explicitly named women. Her demand for equal political participation was a challenge to exclusion.",
+       "source": {
+        "label": "5 septembre 1791 - Déclaration des droits de la femme et de la citoyenne - Olympe de",
+        "url": "https://www.assemblee-nationale.fr/dyn/histoire-et-patrimoine/revolution-francaise/declaration-des-droits-de-la-femme-et-de-la-citoyenne-olympe-de-gouges"
+       }
+      },
+      {
+       "questionId": "h34.q3",
+       "objectiveId": "history.rights.challenge",
+       "kind": "match",
+       "prompt": "Identify the two voices.",
+       "pairs": [
+        [
+         "National Assembly, 1789",
+         "Declared rights and national sovereignty"
+        ],
+        [
+         "Olympe de Gouges, 1791",
+         "Recast the articles to name women"
+        ]
+       ],
+       "explain": "The reply used the earlier declaration's form to challenge a gap in political membership."
+      },
+      {
+       "questionId": "h34.q4",
+       "objectiveId": "history.rights.challenge",
+       "kind": "mcq",
+       "prompt": "Why keep a recognizable article structure in the reply?",
+       "options": [
+        "To ask readers to ignore the original",
+        "To claim the Assembly had enacted the reply",
+        "To make the changed subject visible line by line"
+       ],
+       "answer": 2,
+       "explain": "Echoing the form let readers compare the promises directly."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h34.r1",
+       "objectiveId": "history.rights.1789",
+       "kind": "mcq",
+       "prompt": "A curator writes that public authority in the 1789 text came from the monarch's ancestry. Which wording should replace that claim?",
+       "options": [
+        "Authority rests with the nation",
+        "Authority rests with the author of each petition",
+        "Authority rests with a publisher"
+       ],
+       "answer": 0,
+       "explain": "National sovereignty is explicit in the declaration."
+      },
+      {
+       "questionId": "h34.r2",
+       "objectiveId": "history.rights.challenge",
+       "kind": "mcq",
+       "prompt": "A student treats the 1791 text as proof that women gained equal political power that year. What would settle the question?",
+       "options": [
+        "The number of articles in the reply",
+        "Laws and participation records from the period",
+        "Whether both texts start with an article one"
+       ],
+       "answer": 1,
+       "explain": "A political demand and its implementation leave different records."
+      },
+      {
+       "questionId": "h34.r3",
+       "objectiveId": "history.rights.challenge",
+       "kind": "tf",
+       "statement": "Comparing who is named in corresponding articles helps explain de Gouges's argument.",
+       "answer": true,
+       "explain": "The change in subject made women's claim to citizenship explicit."
+      }
+     ]
+    },
+    {
+     "id": "h35",
+     "title": "Independence from below",
+     "icon": "flag",
+     "hook": "In 1791 enslaved people rose up in the French colony of Saint-Domingue. At Gonaïves in 1804, a declaration announced an independent Haiti. Who carried the story between those dates?",
+     "outro": "Read the declaration alongside the uprising. The names on the final document tell only part of who made independence possible.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Follow the changing leadership",
+       "body": "Enslaved people helped launch the 1791 uprising. Toussaint Louverture emerged as a major revolutionary leader. After the French seized and deported him, Jean-Jacques Dessalines led the final struggle for independence.",
+       "source": {
+        "label": "US Office of the Historian, the Haitian Revolution",
+        "url": "https://history.state.gov/milestones/1784-1800/haitian-rev"
+       }
+      },
+      {
+       "questionId": "h35.q1",
+       "objectiveId": "history.haiti.sequence",
+       "kind": "order",
+       "prompt": "Build the timeline of the revolution.",
+       "items": [
+        "Uprising in colonial Saint-Domingue",
+        "Louverture's leadership and later deportation",
+        "Independence declared under Dessalines"
+       ],
+       "explain": "The uprising began in 1791. Dessalines led Haiti at independence in 1804."
+      },
+      {
+       "questionId": "h35.q2",
+       "objectiveId": "history.haiti.sequence",
+       "kind": "mcq",
+       "prompt": "Which leader belongs on the caption for the 1804 declaration?",
+       "options": [
+        "Toussaint Louverture",
+        "Jean-Jacques Dessalines",
+        "The French colonial governor"
+       ],
+       "answer": 1,
+       "explain": "Louverture died in French captivity before independence."
+      },
+      {
+       "kind": "concept",
+       "title": "Listen to a founding document",
+       "body": "In 1804 Dessalines and fellow commanders declared Haiti independent of France. The declaration records a leadership decision and its public claims. Understanding the wider revolution also requires evidence of the people who fought, labored and organized.",
+       "source": {
+        "label": "The Haitian Declaration of Independence, translated primary text",
+        "url": "https://encyclopediavirginia.org/primary-documents/the-haitian-declaration-of-independence-january-1-1804/"
+       }
+      },
+      {
+       "questionId": "h35.q3",
+       "objectiveId": "history.haiti.agency",
+       "kind": "tf",
+       "statement": "A list of commanders on a founding document omits many people who helped bring about independence.",
+       "answer": true,
+       "explain": "The uprising and struggle drew on far more people than the named leadership."
+      },
+      {
+       "questionId": "h35.q4",
+       "objectiveId": "history.haiti.agency",
+       "kind": "mcq",
+       "prompt": "Which label best explains why the 1791 uprising belongs in this exhibit?",
+       "options": [
+        "It was a decree issued in Paris",
+        "It merely recorded an election",
+        "Enslaved people acted to change the colonial order"
+       ],
+       "answer": 2,
+       "explain": "Their action drives the history, even when surviving official documents emphasize leaders."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h35.r1",
+       "objectiveId": "history.haiti.sequence",
+       "kind": "mcq",
+       "prompt": "A file describes Louverture as a revolutionary leader and the signer who declared Haiti independent in 1804. Which edit makes it accurate?",
+       "options": [
+        "Keep his leadership role and credit the declaration to Dessalines and fellow commanders",
+        "Move independence back to 1791",
+        "Describe Saint-Domingue as independent before the uprising"
+       ],
+       "answer": 0,
+       "explain": "The roles belong to different stages of the revolution."
+      },
+      {
+       "questionId": "h35.r2",
+       "objectiveId": "history.haiti.agency",
+       "kind": "mcq",
+       "prompt": "To study the uprising beyond the perspective of commanders, which addition would help most?",
+       "options": [
+        "A second modern portrait of Dessalines",
+        "Testimony and records about participation by enslaved people",
+        "A larger reproduction of the declaration"
+       ],
+       "answer": 1,
+       "explain": "Different records let a historian investigate the people behind the leaders' statements."
+      },
+      {
+       "questionId": "h35.r3",
+       "objectiveId": "history.haiti.agency",
+       "kind": "tf",
+       "statement": "The 1804 declaration can establish a claim to national independence even if it leaves individual experiences unrecorded.",
+       "answer": true,
+       "explain": "A state document can answer a political question while leaving other evidence to be found."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "industrial-clock",
+   "title": "The industrial century changes the clock",
+   "blurb": "Interrogate progress through a race, a payment ledger and a pocket watch.",
+   "lessons": [
+    {
+     "id": "h36",
+     "title": "The locomotive trials",
+     "icon": "tram",
+     "hook": "In 1829 spectators at Rainhill watched Rocket run up and down a test track. The railway it was competing to serve had yet to open. What exactly had the spectators witnessed?",
+     "outro": "A trial can settle a choice of equipment. A timetable and freight ledger answer what happened once people depended on it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Run before the opening",
+       "body": "The Liverpool and Manchester Railway held the Rainhill Trials to evaluate locomotives for its planned line. Rocket won in 1829. The result is evidence of performance under the competition's conditions.",
+       "source": {
+        "label": "Rocket locomotive",
+        "url": "https://collection.sciencemuseumgroup.org.uk/objects/co26704"
+       }
+      },
+      {
+       "questionId": "h36.q1",
+       "objectiveId": "history.rainhill.trial",
+       "kind": "mcq",
+       "prompt": "A judge's sheet from Rainhill would directly support which caption?",
+       "options": [
+        "Passenger totals in the first year",
+        "Locomotive performance during the trials",
+        "Every delay on the completed line"
+       ],
+       "answer": 1,
+       "explain": "The contest evaluated locomotives before regular service began."
+      },
+      {
+       "questionId": "h36.q2",
+       "objectiveId": "history.rainhill.trial",
+       "kind": "tf",
+       "statement": "Rocket's trial win happened after the Liverpool and Manchester Railway began ordinary service.",
+       "answer": false,
+       "explain": "The trials took place in 1829. The line opened in 1830."
+      },
+      {
+       "kind": "concept",
+       "title": "Follow the train into service",
+       "body": "The railway opened in 1830 and carried passengers and freight. To evaluate its ordinary service, look for operating records such as timetables, freight accounts and delays across multiple journeys.",
+       "source": {
+        "label": "Liverpool & Manchester Railway",
+        "url": "https://collection.sciencemuseumgroup.org.uk/people/cp29532/liverpool-and-manchester-railway"
+       }
+      },
+      {
+       "questionId": "h36.q3",
+       "objectiveId": "history.rainhill.service",
+       "kind": "match",
+       "prompt": "Choose the record that answers each question.",
+       "pairs": [
+        [
+         "Which services were advertised?",
+         "A timetable"
+        ],
+        [
+         "What goods were carried?",
+         "A freight ledger"
+        ],
+        [
+         "Which test entry won?",
+         "A trial result"
+        ]
+       ],
+       "explain": "Operating documents and competition results record different events."
+      },
+      {
+       "questionId": "h36.q4",
+       "objectiveId": "history.rainhill.service",
+       "kind": "mcq",
+       "prompt": "A clerk wants evidence that goods actually moved on the line. Which record is strongest?",
+       "options": [
+        "An announcement of the planned railway",
+        "An artist's impression of Rocket",
+        "A dated account of freight carried"
+       ],
+       "answer": 2,
+       "explain": "An account of actual shipments records use of the railway."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h36.r1",
+       "objectiveId": "history.rainhill.trial",
+       "kind": "mcq",
+       "prompt": "A new trial uses a much lighter load. What must you check before comparing its result with Rainhill's?",
+       "options": [
+        "Whether the load and test conditions were comparable",
+        "Whether both reports use the word locomotive",
+        "Whether both engines had the same color"
+       ],
+       "answer": 0,
+       "explain": "Performance claims depend on the work the equipment had to do."
+      },
+      {
+       "questionId": "h36.r2",
+       "objectiveId": "history.rainhill.service",
+       "kind": "mcq",
+       "prompt": "Which claim needs evidence collected after the railway opened?",
+       "options": [
+        "Rocket won the competition",
+        "How reliably passenger trains arrived over a season",
+        "The railway organized a contest"
+       ],
+       "answer": 1,
+       "explain": "Reliability is a pattern of operating outcomes over time."
+      },
+      {
+       "questionId": "h36.r3",
+       "objectiveId": "history.rainhill.service",
+       "kind": "tf",
+       "statement": "An advertised departure and a record that a specific train departed answer different questions.",
+       "answer": true,
+       "explain": "A timetable records a plan. A movement log can record what actually happened."
+      }
+     ]
+    },
+    {
+     "id": "h37",
+     "title": "Follow the compensation payment",
+     "icon": "doc.text",
+     "hook": "Open a compensation register created after Britain's 1833 abolition law. The money column is real. Before reading it as a measure of freedom, find out who could claim a payment.",
+     "outro": "The payout column tells us whose property claim the state recognized. To hear from the people compelled to work, open another record.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Whose loss did the state price?",
+       "body": "The British compensation scheme paid claims for the loss of enslaved people treated as property. Enslavers and others with financial interests, including creditors, could receive payments. The scheme did not compensate formerly enslaved people for their labor.",
+       "source": {
+        "label": "The 1833 Abolition of Slavery Act and... - The National Archives",
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/georgians/1833-abolition-of-slavery-act-and-compensation-claims/"
+       }
+      },
+      {
+       "questionId": "h37.q1",
+       "objectiveId": "history.abolition.claimants",
+       "kind": "mcq",
+       "prompt": "A ledger lists a creditor as an award recipient. What does the entry support?",
+       "options": [
+        "The creditor had been enslaved",
+        "A financial claim was recognized in the compensation scheme",
+        "The creditor personally ran the plantation"
+       ],
+       "answer": 1,
+       "explain": "Payment could follow a financial interest as well as direct ownership."
+      },
+      {
+       "questionId": "h37.q2",
+       "objectiveId": "history.abolition.claimants",
+       "kind": "tf",
+       "statement": "The amount awarded to enslavers measures wages paid to formerly enslaved workers.",
+       "answer": false,
+       "explain": "Compensation went to property claimants. Workers' wages require other evidence."
+      },
+      {
+       "kind": "concept",
+       "title": "Three dates for one reform",
+       "body": "Parliament passed the act in 1833. It took effect in much of the British Empire in 1834. A compulsory system called apprenticeship kept many formerly enslaved people working under restrictions until 1838.",
+       "source": {
+        "label": "Slavery After 1807 - Ending Slavery | Historic England",
+        "url": "https://historicengland.org.uk/research/inclusive-heritage/the-slave-trade-and-abolition/sites-of-memory/ending-slavery/slavery-after-1807/"
+       }
+      },
+      {
+       "questionId": "h37.q3",
+       "objectiveId": "history.abolition.timeline",
+       "kind": "order",
+       "prompt": "Put the milestones in sequence.",
+       "items": [
+        "Parliament passes the act",
+        "The act takes effect and apprenticeship begins for many",
+        "Apprenticeship ends in 1838"
+       ],
+       "explain": "Law, commencement and the end of compulsory apprenticeship have distinct dates."
+      },
+      {
+       "questionId": "h37.q4",
+       "objectiveId": "history.abolition.timeline",
+       "kind": "mcq",
+       "prompt": "Why might an account of forced work in 1836 coexist with an abolition law already in force?",
+       "options": [
+        "The act had yet to pass Parliament",
+        "It applied only after 1900",
+        "Compulsory apprenticeship still restricted many people"
+       ],
+       "answer": 2,
+       "explain": "Legal abolition and the end of compulsory work came at different times."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h37.r1",
+       "objectiveId": "history.abolition.claimants",
+       "kind": "mcq",
+       "prompt": "Which voice would add the most to an exhibit built from compensation claims?",
+       "options": [
+        "A formerly enslaved person's account of working conditions",
+        "Another printed list of the same awards",
+        "The same recipients sorted by payment size"
+       ],
+       "answer": 0,
+       "explain": "Their experience is poorly represented by a register organized around property claims."
+      },
+      {
+       "questionId": "h37.r2",
+       "objectiveId": "history.abolition.timeline",
+       "kind": "mcq",
+       "prompt": "A caption dates the end of apprenticeship to the year Parliament passed the law. Which date belongs on that caption for many British colonies?",
+       "options": [
+        "1833",
+        "1834",
+        "1838"
+       ],
+       "answer": 2,
+       "explain": "Passage in 1833 preceded implementation in 1834 and the end of apprenticeship in 1838."
+      },
+      {
+       "questionId": "h37.r3",
+       "objectiveId": "history.abolition.claimants",
+       "kind": "tf",
+       "statement": "A payout can show what the state awarded a claimant while saying little about a worker's life afterward.",
+       "answer": true,
+       "explain": "The ledger's administrative purpose determines whose interests it records."
+      }
+     ]
+    },
+    {
+     "id": "h38",
+     "title": "The day the clocks changed",
+     "icon": "clock",
+     "hook": "It is November 18, 1883. A North American railway clerk has a station clock, a passenger's pocket watch and a timetable. Yesterday each town's noon was a reasonable local answer. Today, which clock does the train use?",
+     "outro": "Before subtracting two timestamps, ask who set each clock. A train could travel through a time difference as well as a distance.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Noon moves with longitude",
+       "body": "Under local solar time, noon tracks the Sun's passage across the local meridian. Towns east and west of one another therefore reached noon at different moments. A schedule using many town times was hard to reconcile.",
+       "source": {
+        "label": "Smithsonian, synchronizing time",
+        "url": "https://americanhistory.si.edu/ontime/synchronizing/zones.html"
+       }
+      },
+      {
+       "questionId": "h38.q1",
+       "objectiveId": "history.railtime.solar",
+       "kind": "mcq",
+       "prompt": "Which difference between two towns matters most for the timing of their local solar noon?",
+       "options": [
+        "Population",
+        "Longitude",
+        "Station size"
+       ],
+       "answer": 1,
+       "explain": "Earth's rotation brings different meridians under the Sun at different moments."
+      },
+      {
+       "questionId": "h38.q2",
+       "objectiveId": "history.railtime.solar",
+       "kind": "tf",
+       "statement": "Two accurate clocks set to their towns' local solar time could display different readings at the same instant.",
+       "answer": true,
+       "explain": "Accurate local readings could still use different reference meridians."
+      },
+      {
+       "kind": "concept",
+       "title": "A clock for the timetable",
+       "body": "On November 18, 1883, North American railroads adopted a system of standard time zones. Stations within a zone could use the same time. US federal standard-time legislation came later, in 1918.",
+       "source": {
+        "label": "U.S. Time Zones",
+        "url": "https://aa.usno.navy.mil/faq/us_tzones"
+       }
+      },
+      {
+       "questionId": "h38.q3",
+       "objectiveId": "history.railtime.standard",
+       "kind": "match",
+       "prompt": "Match each action with the institution and year.",
+       "pairs": [
+        [
+         "Railroads adopt time zones",
+         "North American railroads, 1883"
+        ],
+        [
+         "US standard-time law",
+         "Federal government, 1918"
+        ]
+       ],
+       "explain": "Railroad coordination preceded federal legislation."
+      },
+      {
+       "questionId": "h38.q4",
+       "objectiveId": "history.railtime.standard",
+       "kind": "mcq",
+       "prompt": "A passenger crosses a time-zone boundary. What must the clerk check before using arrival minus departure?",
+       "options": [
+        "The watch's case material",
+        "The passenger's town of birth",
+        "The time zone of each entry"
+       ],
+       "answer": 2,
+       "explain": "Elapsed time requires a common reference for both timestamps."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h38.r1",
+       "objectiveId": "history.railtime.solar",
+       "kind": "mcq",
+       "prompt": "Two towns use sundials. One reaches local noon while the other has yet to do so. What's the best explanation?",
+       "options": [
+        "They lie on different meridians",
+        "A national law has stopped one clock",
+        "One town has no railway"
+       ],
+       "answer": 0,
+       "explain": "East and west positions change when the Sun crosses the local meridian."
+      },
+      {
+       "questionId": "h38.r2",
+       "objectiveId": "history.railtime.standard",
+       "kind": "mcq",
+       "prompt": "A diary from 1884 mentions railroad time. Which event can already explain it?",
+       "options": [
+        "The federal law of 1918",
+        "Railroad adoption of standard zones in 1883",
+        "A decision to abolish time zones"
+       ],
+       "answer": 1,
+       "explain": "Railroads already coordinated station clocks before the later law."
+      },
+      {
+       "questionId": "h38.r3",
+       "objectiveId": "history.railtime.standard",
+       "kind": "tf",
+       "statement": "Using the same reference time can help a dispatcher compare entries from different stations.",
+       "answer": true,
+       "explain": "A common reference removes differences caused just by the clocks' settings."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "war-records",
+   "title": "War seen through small records",
+   "blurb": "Compare the reach of a photograph, a mortality timeline and a treaty.",
+   "lessons": [
+    {
+     "id": "h39",
+     "title": "How far did the truce reach?",
+     "icon": "photo",
+     "hook": "A museum photograph shows British and German soldiers together at Christmas 1914. The camera faced one patch of the Western Front. How much of the front belongs in its caption?",
+     "outro": "Keep the encounter in the picture. To widen the map, find other witnesses with places and dates.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A meeting between the lines",
+       "body": "In some sectors at Christmas 1914, opposing soldiers informally stopped fighting, met and exchanged greetings or gifts. Fighting continued elsewhere. There was no single official ceasefire along the whole Western Front.",
+       "source": {
+        "label": "National WWI Museum, the Christmas Truce",
+        "url": "https://exhibitions.theworldwar.org/christmas-truce/introduction/essay-2"
+       }
+      },
+      {
+       "questionId": "h39.q1",
+       "objectiveId": "history.truce.local",
+       "kind": "mcq",
+       "prompt": "Which caption gives the truce an appropriate scale?",
+       "options": [
+        "Every army suspended the war by treaty",
+        "Some opposing soldiers arranged local pauses",
+        "The entire front remained silent until spring"
+       ],
+       "answer": 1,
+       "explain": "The encounters were local and unofficial."
+      },
+      {
+       "questionId": "h39.q2",
+       "objectiveId": "history.truce.local",
+       "kind": "tf",
+       "statement": "A unit diary describing fighting elsewhere that Christmas is compatible with a local truce.",
+       "answer": true,
+       "explain": "Different sectors could experience different events on the same day."
+      },
+      {
+       "kind": "concept",
+       "title": "Read the edge of the frame",
+       "body": "The National Army Museum holds a photograph of British and German soldiers together. Its catalog supplies a location and date. For a claim about another sector, consult letters, diaries or unit records tied to that place.",
+       "source": {
+        "label": "Christmas Truce, Western Front, 1914 | Online Collection | National Army Museum, London",
+        "url": "https://collection.nam.ac.uk/detail.php?acc=1995-06-89-1-1&page=2&pos=16&q=searchType%3Dsimple%26simpleText%3Dworld%2520war%25201%2520uniform%26themeID%3D%26resultsDisplay%3Dlist%26page%3D2&total=507"
+       }
+      },
+      {
+       "questionId": "h39.q3",
+       "objectiveId": "history.truce.corroboration",
+       "kind": "match",
+       "prompt": "Pair the claim with the evidence it needs.",
+       "pairs": [
+        [
+         "People stood together in the frame",
+         "The cataloged photograph"
+        ],
+        [
+         "A named unit elsewhere also paused",
+         "A dated record from that unit"
+        ],
+        [
+         "A front-wide order existed",
+         "An authenticated order with that scope"
+        ]
+       ],
+       "explain": "Wider claims require evidence that reaches beyond a single encounter."
+      },
+      {
+       "questionId": "h39.q4",
+       "objectiveId": "history.truce.corroboration",
+       "kind": "mcq",
+       "prompt": "Two newspapers reproduce the same photograph. How many independent camera views does that add?",
+       "options": [
+        "Two",
+        "One",
+        "None"
+       ],
+       "answer": 2,
+       "explain": "Reprinting one exposure enlarges its audience without adding another witness."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h39.r1",
+       "objectiveId": "history.truce.local",
+       "kind": "mcq",
+       "prompt": "A family letter says a soldier exchanged a gift. What is the narrowest defensible caption?",
+       "options": [
+        "The writer reports an exchange in his sector",
+        "Military leaders ordered gifts exchanged everywhere",
+        "The war ended at Christmas"
+       ],
+       "answer": 0,
+       "explain": "One account supports a specific report, subject to its date and provenance."
+      },
+      {
+       "questionId": "h39.r2",
+       "objectiveId": "history.truce.corroboration",
+       "kind": "mcq",
+       "prompt": "Which addition would most improve a map of where truces occurred?",
+       "options": [
+        "A larger print of the same photograph",
+        "Independent unit diaries with dates and locations",
+        "An illustration made decades later with no location"
+       ],
+       "answer": 1,
+       "explain": "Geolocated accounts help distinguish corroboration from repetition."
+      },
+      {
+       "questionId": "h39.r3",
+       "objectiveId": "history.truce.corroboration",
+       "kind": "tf",
+       "statement": "A photograph can support a claim about a particular encounter even when it cannot establish how common such encounters were.",
+       "answer": true,
+       "explain": "Evidence for occurrence and evidence for frequency have different requirements."
+      }
+     ]
+    },
+    {
+     "id": "h40",
+     "title": "Two calendars in 1918",
+     "icon": "calendar",
+     "hook": "On November 11, 1918, the armistice changed the military calendar. A hospital register stayed open. Put the two records side by side before deciding what ended that day.",
+     "outro": "An armistice has a date. An epidemic has a curve, and different towns can be on different parts of it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two timelines cross",
+       "body": "The 1918 influenza pandemic unfolded in waves. A spring wave preceded an especially deadly autumn wave. Illness and deaths continued after the November armistice, including another wave during 1919.",
+       "source": {
+        "label": "CDC, 1918 pandemic timeline",
+        "url": "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-commemoration/pandemic-timeline-1918.htm"
+       }
+      },
+      {
+       "questionId": "h40.q1",
+       "objectiveId": "history.flu.waves",
+       "kind": "order",
+       "prompt": "Place the broad milestones in time.",
+       "items": [
+        "Spring 1918 influenza wave",
+        "Deadly autumn 1918 wave underway",
+        "Further influenza wave in 1919"
+       ],
+       "explain": "The epidemic extended across seasons and beyond the end of fighting."
+      },
+      {
+       "questionId": "h40.q2",
+       "objectiveId": "history.flu.waves",
+       "kind": "tf",
+       "statement": "A January 1919 influenza record contradicts the name 1918 pandemic.",
+       "answer": false,
+       "explain": "The name refers to the year it emerged, not its last calendar year."
+      },
+      {
+       "kind": "concept",
+       "title": "Give each record a job",
+       "body": "Military and civilian records both document the pandemic. A hospital register reflects people treated there. Death registrations or other local series can help compare the timing of losses across places. A peace announcement records a military event.",
+       "source": {
+        "label": "The Flu Pandemic of 1918 | National Archives",
+        "url": "https://www.archives.gov/news/topics/flu-pandemic-1918"
+       }
+      },
+      {
+       "questionId": "h40.q3",
+       "objectiveId": "history.flu.records",
+       "kind": "mcq",
+       "prompt": "Which record gives direct evidence of the timing of influenza admissions in one hospital?",
+       "options": [
+        "The armistice text",
+        "Its dated patient register",
+        "A railroad timetable"
+       ],
+       "answer": 1,
+       "explain": "The register records admissions at that institution."
+      },
+      {
+       "questionId": "h40.q4",
+       "objectiveId": "history.flu.records",
+       "kind": "match",
+       "prompt": "Assign each record its proper scope.",
+       "pairs": [
+        [
+         "Armistice announcement",
+         "End of fighting at the agreed time"
+        ],
+        [
+         "Town death register",
+         "Deaths recorded in that locality"
+        ],
+        [
+         "Camp hospital log",
+         "Patients seen at that facility"
+        ]
+       ],
+       "explain": "Different records can overlap in date while measuring different events."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h40.r1",
+       "objectiveId": "history.flu.waves",
+       "kind": "mcq",
+       "prompt": "A chart stops on November 11. What would you seek to check whether it cuts the pandemic short?",
+       "options": [
+        "Influenza records for late 1918 and 1919",
+        "An earlier copy of the armistice terms",
+        "Only the date of the first spring case"
+       ],
+       "answer": 0,
+       "explain": "Later records reveal continued illness and subsequent waves."
+      },
+      {
+       "questionId": "h40.r2",
+       "objectiveId": "history.flu.records",
+       "kind": "mcq",
+       "prompt": "Two towns report different peak weeks. What should you check before deciding they disagree?",
+       "options": [
+        "Which town printed its chart in color",
+        "Whether both counted the same outcome over comparable intervals",
+        "Whether the armistice applied to both"
+       ],
+       "answer": 1,
+       "explain": "Admissions and deaths, or weeks and months, can produce different series."
+      },
+      {
+       "questionId": "h40.r3",
+       "objectiveId": "history.flu.records",
+       "kind": "tf",
+       "statement": "The armistice's date alone establishes the last influenza death in a local community.",
+       "answer": false,
+       "explain": "The end of military fighting and local health outcomes require different sources."
+      }
+     ]
+    },
+    {
+     "id": "h41",
+     "title": "The country that did not ratify",
+     "icon": "doc.text",
+     "hook": "In 1919 President Woodrow Wilson stood behind the Treaty of Versailles. Look at a list of League of Nations members and the United States is missing. What happened between signature and membership?",
+     "outro": "Keep the treaty, the Senate roll call and the membership list side by side. Each answers its own question.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A league inside a peace treaty",
+       "body": "The Treaty of Versailles set peace terms with Germany and included the Covenant establishing the League of Nations. Wilson helped design the League as an institution for international cooperation.",
+       "source": {
+        "label": "Treaty of Peace with Germany (Treaty of Versailles), 1919 | U.S. Capitol - Visitor Center",
+        "url": "https://www.visitthecapitol.gov/artifact/treaty-peace-germany-treaty-versailles-1919"
+       }
+      },
+      {
+       "questionId": "h41.q1",
+       "objectiveId": "history.versailles.covenant",
+       "kind": "mcq",
+       "prompt": "A researcher wants the rules that established the League. What part of the peace settlement should she open?",
+       "options": [
+        "A domestic election return",
+        "The Covenant of the League of Nations",
+        "An army supply table"
+       ],
+       "answer": 1,
+       "explain": "The Covenant was incorporated into the Treaty of Versailles."
+      },
+      {
+       "questionId": "h41.q2",
+       "objectiveId": "history.versailles.covenant",
+       "kind": "tf",
+       "statement": "Certain provisions of the Versailles treaty concerned a new international institution as well as peace terms with Germany.",
+       "answer": true,
+       "explain": "The treaty contained the League's Covenant."
+      },
+      {
+       "kind": "concept",
+       "title": "Follow the treaty home",
+       "body": "For US ratification, the president needed the Senate's consent. The Senate rejected the treaty, and the United States never joined the League. Other countries could still participate.",
+       "source": {
+        "label": "Certified copy of the Treaty of Versailles (Unperfected Treaty) Section on League of",
+        "url": "https://www.visitthecapitol.gov/artifact/certified-copy-treaty-versailles-unperfected-treaty-section-league-nations-c-1919"
+       }
+      },
+      {
+       "questionId": "h41.q3",
+       "objectiveId": "history.versailles.consent",
+       "kind": "match",
+       "prompt": "Match the record with the question it answers.",
+       "pairs": [
+        [
+         "Wilson's advocacy",
+         "What did the president support?"
+        ],
+        [
+         "Senate vote",
+         "Was there US consent to ratification?"
+        ],
+        [
+         "League membership roll",
+         "Which states joined?"
+        ]
+       ],
+       "explain": "The three records concern different steps in participation."
+      },
+      {
+       "questionId": "h41.q4",
+       "objectiveId": "history.versailles.consent",
+       "kind": "mcq",
+       "prompt": "What blocked US ratification?",
+       "options": [
+        "Germany removed the Covenant",
+        "Wilson alone vetoed his proposal",
+        "The Senate withheld consent"
+       ],
+       "answer": 2,
+       "explain": "Presidential support could not supply the constitutional consent of the Senate."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h41.r1",
+       "objectiveId": "history.versailles.covenant",
+       "kind": "mcq",
+       "prompt": "A display covers only territorial terms imposed on Germany. Which feature of Versailles is missing?",
+       "options": [
+        "The design for a League of Nations",
+        "The founding Charter of the UN",
+        "The admission of Germany to NATO"
+       ],
+       "answer": 0,
+       "explain": "Versailles also contained the Covenant for a new international organization."
+      },
+      {
+       "questionId": "h41.r2",
+       "objectiveId": "history.versailles.consent",
+       "kind": "mcq",
+       "prompt": "A photograph shows Wilson at the negotiations. Which source would best test the caption 'The US therefore joined the League'?",
+       "options": [
+        "His portrait from the same year",
+        "The League's membership records",
+        "A larger image of the meeting"
+       ],
+       "answer": 1,
+       "explain": "Participation in negotiations and membership are different historical claims."
+      },
+      {
+       "questionId": "h41.r3",
+       "objectiveId": "history.versailles.consent",
+       "kind": "tf",
+       "statement": "The United States could help shape a treaty and then decline to ratify it.",
+       "answer": true,
+       "explain": "The executive negotiated, while ratification also depended on Senate consent."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "political-order",
+   "title": "Who draws a new political order?",
+   "blurb": "Distinguish a movement, a founding charter and an imposed boundary.",
+   "lessons": [
+    {
+     "id": "h42",
+     "title": "The tax on a handful of salt",
+     "icon": "figure.walk",
+     "hook": "At Dandi in April 1930, Gandhi picked up salt. The important clue is easy to miss in a photograph. Who claimed the authority to control that handful?",
+     "outro": "The handful mattered because a law reached into the kitchen. Following that rule leads from an everyday purchase to a national protest.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "An everyday good under colonial rule",
+       "body": "British colonial laws controlled salt production and taxed salt. Because people needed it in everyday life, the restrictions gave a broad public a concrete stake in challenging colonial authority.",
+       "source": {
+        "label": "Salt March: Definition, Date & Gandhi | HISTORY",
+        "url": "https://www.history.com/articles/salt-march"
+       }
+      },
+      {
+       "questionId": "h42.q1",
+       "objectiveId": "history.salt.rule",
+       "kind": "mcq",
+       "prompt": "Why was making salt politically significant in British India?",
+       "options": [
+        "Salt was used only by officials",
+        "Colonial law restricted who could produce it",
+        "Sea salt had just been discovered"
+       ],
+       "answer": 1,
+       "explain": "An everyday act challenged a state-enforced rule."
+      },
+      {
+       "questionId": "h42.q2",
+       "objectiveId": "history.salt.rule",
+       "kind": "tf",
+       "statement": "A household that used salt could have a practical stake in the protest even far from the coast.",
+       "answer": true,
+       "explain": "The control and taxation of a necessity affected ordinary consumers."
+      },
+      {
+       "kind": "concept",
+       "title": "Make the breach visible",
+       "body": "Gandhi led a march from the Sabarmati ashram to the coastal village of Dandi. There in April 1930 he publicly defied the salt law. People elsewhere took up salt protests as part of a wider nonviolent campaign.",
+       "source": {
+        "label": "Salt March: Definition, Date & Gandhi | HISTORY",
+        "url": "https://www.history.com/articles/salt-march"
+       }
+      },
+      {
+       "questionId": "h42.q3",
+       "objectiveId": "history.salt.action",
+       "kind": "order",
+       "prompt": "Arrange the stages of this protest.",
+       "items": [
+        "Marchers leave Sabarmati",
+        "The march reaches Dandi",
+        "Gandhi publicly breaks the salt law there"
+       ],
+       "explain": "The journey led to a deliberate, visible act at the coast."
+      },
+      {
+       "questionId": "h42.q4",
+       "objectiveId": "history.salt.action",
+       "kind": "mcq",
+       "prompt": "Which source would best test whether the protest spread beyond Dandi?",
+       "options": [
+        "A close-up of the original handful",
+        "The distance from Sabarmati alone",
+        "Dated reports of actions in other places"
+       ],
+       "answer": 2,
+       "explain": "Local records show the campaign's reach."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h42.r1",
+       "objectiveId": "history.salt.rule",
+       "kind": "mcq",
+       "prompt": "What detail should accompany a photograph of someone gathering salt so readers understand the political stakes?",
+       "options": [
+        "The law controlling production and taxing salt",
+        "The camera's shutter speed",
+        "A list of ceremonies held later"
+       ],
+       "answer": 0,
+       "explain": "The legal context explains how gathering salt could challenge colonial authority."
+      },
+      {
+       "questionId": "h42.r2",
+       "objectiveId": "history.salt.action",
+       "kind": "mcq",
+       "prompt": "A caption says Gandhi changed the law simply by picking up salt. Which claim is directly supported by the event?",
+       "options": [
+        "The tax ended that morning",
+        "He publicly disobeyed the rule",
+        "The march immediately ended colonial government"
+       ],
+       "answer": 1,
+       "explain": "Defiance is documented by the act. Repeal would need a separate legal record."
+      },
+      {
+       "questionId": "h42.r3",
+       "objectiveId": "history.salt.action",
+       "kind": "tf",
+       "statement": "A map with only the Sabarmati-to-Dandi route can show the march while understating the wider campaign.",
+       "answer": true,
+       "explain": "Other salt protests took place beyond the march's route."
+      }
+     ]
+    },
+    {
+     "id": "h43",
+     "title": "The notebook that survived",
+     "icon": "book.closed",
+     "hook": "Anne Frank received a diary on her thirteenth birthday in June 1942. Five years later readers could buy a Dutch book called Het Achterhuis. Follow Anne's work and the people who kept its pages safe.",
+     "outro": "Read an entry for Anne's voice, a revision for her choices as a writer, and the first edition for the story of how her words reached readers.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "An author revisits her pages",
+       "body": "Anne, a Jewish teenager, wrote before and during her family's hiding in Nazi-occupied Amsterdam. In 1944, inspired by a radio appeal to preserve wartime accounts, she began rewriting earlier entries with future readers in mind.",
+       "source": {
+        "label": "The diary of Anne Frank | Knowledge base | Anne Frank House",
+        "url": "https://research.annefrank.org/en/onderwerpen/77e2d1df-a034-4a82-88b2-2a5ab0bb9471/?query=Anne+Frank"
+       }
+      },
+      {
+       "questionId": "h43.q1",
+       "objectiveId": "history.anne.authorship",
+       "kind": "mcq",
+       "prompt": "Two versions of a diary passage differ in Anne's own handwriting. Which question does comparing them help answer?",
+       "options": [
+        "Who bought the first printed copy?",
+        "How did Anne revise her account for readers?",
+        "How many copies a publisher sold?"
+       ],
+       "answer": 1,
+       "explain": "Comparing authorial drafts reveals choices she made while writing."
+      },
+      {
+       "questionId": "h43.q2",
+       "objectiveId": "history.anne.authorship",
+       "kind": "tf",
+       "statement": "Anne began thinking about a future readership while she was still in hiding.",
+       "answer": true,
+       "explain": "The radio appeal encouraged her to rework earlier entries for possible publication."
+      },
+      {
+       "kind": "concept",
+       "title": "From manuscripts to a first edition",
+       "body": "After the people in hiding were arrested and deported, Anne died in Bergen-Belsen. Her papers survived. Her father Otto, the only survivor of the eight in hiding, brought her writings to publication. Het Achterhuis appeared in Dutch in 1947.",
+       "source": {
+        "label": "The first edition of Het Achterhuis | Anne Frank House",
+        "url": "https://www.annefrank.org/en/anne-frank/go-in-depth/the-first-edition-of-het-achterhuis/"
+       }
+      },
+      {
+       "questionId": "h43.q3",
+       "objectiveId": "history.anne.publication",
+       "kind": "order",
+       "prompt": "Follow the surviving writings.",
+       "items": [
+        "Anne writes and revises",
+        "Her manuscripts are preserved after the arrests",
+        "Otto helps bring out the Dutch first edition"
+       ],
+       "explain": "The original writing, preservation and postwar publication occurred at different stages."
+      },
+      {
+       "questionId": "h43.q4",
+       "objectiveId": "history.anne.publication",
+       "kind": "mcq",
+       "prompt": "Which item most directly establishes when the public could buy the first Dutch edition?",
+       "options": [
+        "A date at the start of a diary entry",
+        "The family's hiding-place address",
+        "The publisher's dated first-edition record"
+       ],
+       "answer": 2,
+       "explain": "A publication record dates public release."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h43.r1",
+       "objectiveId": "history.anne.authorship",
+       "kind": "mcq",
+       "prompt": "Which comparison would best show Anne making decisions as an author?",
+       "options": [
+        "Her original passage beside her own rewritten version",
+        "Two covers from the same printing",
+        "A list of translations beside a sales receipt"
+       ],
+       "answer": 0,
+       "explain": "The two manuscript versions allow her changes to be traced."
+      },
+      {
+       "questionId": "h43.r2",
+       "objectiveId": "history.anne.publication",
+       "kind": "mcq",
+       "prompt": "A catalog dates the first Dutch edition to 1947. What should a reader infer?",
+       "options": [
+        "Anne wrote the diary in 1947",
+        "The writings reached print after the war",
+        "Otto wrote the wartime entries"
+       ],
+       "answer": 1,
+       "explain": "The publication date belongs to the edition. Anne wrote during the occupation."
+      },
+      {
+       "questionId": "h43.r3",
+       "objectiveId": "history.anne.publication",
+       "kind": "tf",
+       "statement": "A diary entry from hiding could be published later without its original date becoming the book's publication date.",
+       "answer": true,
+       "explain": "Composition and publication are separate parts of the document's history."
+      }
+     ]
+    },
+    {
+     "id": "h44",
+     "title": "The signatures in San Francisco",
+     "icon": "globe",
+     "hook": "Find the signatures on the United Nations Charter in San Francisco on June 26, 1945. Now turn to the UN's anniversary on October 24. Which part of founding an organization fits between those dates?",
+     "outro": "The signatures show agreement in San Francisco. The ratification record explains the October birthday.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The conference signs",
+       "body": "Representatives of 50 countries signed the UN Charter in San Francisco on June 26, 1945, while the Second World War was still underway. The Charter laid out the purposes and institutions of the new organization.",
+       "source": {
+        "label": "Research Guides: Charter of the United Nations (1945) Research Guide: Overview",
+        "url": "https://research.un.org/en/docs/uncharter/intro"
+       }
+      },
+      {
+       "questionId": "h44.q1",
+       "objectiveId": "history.un.signature",
+       "kind": "mcq",
+       "prompt": "What does a June 26 photograph of delegates signing in San Francisco document?",
+       "options": [
+        "The first election of a Secretary-General",
+        "Signature of the Charter",
+        "The final required ratification in October"
+       ],
+       "answer": 1,
+       "explain": "The signing ceremony concluded the San Francisco conference."
+      },
+      {
+       "questionId": "h44.q2",
+       "objectiveId": "history.un.signature",
+       "kind": "tf",
+       "statement": "The Charter was signed before the Second World War had ended everywhere.",
+       "answer": true,
+       "explain": "The June signing preceded the end of the war in the Pacific."
+      },
+      {
+       "kind": "concept",
+       "title": "A condition inside the Charter",
+       "body": "Article 110 required ratification by the five named major powers and a majority of the other signatory states. When the required ratifications were deposited, the Charter entered into force on October 24, 1945.",
+       "source": {
+        "label": "United Nations, Charter chapter XIX, Article 110",
+        "url": "https://www.un.org/en/about-us/un-charter/chapter-19"
+       }
+      },
+      {
+       "questionId": "h44.q3",
+       "objectiveId": "history.un.entry",
+       "kind": "order",
+       "prompt": "Put the founding steps in order.",
+       "items": [
+        "Delegates agree on and sign the Charter",
+        "Required ratifications are deposited",
+        "The Charter enters into force"
+       ],
+       "explain": "Entry into force followed fulfillment of the Charter's ratification conditions."
+      },
+      {
+       "questionId": "h44.q4",
+       "objectiveId": "history.un.entry",
+       "kind": "mcq",
+       "prompt": "A delegate has signed for a country. What record determines whether its ratification counted toward Article 110?",
+       "options": [
+        "A newspaper photo of the signature",
+        "The delegate's travel receipt",
+        "The deposit of its ratification"
+       ],
+       "answer": 2,
+       "explain": "Signature and deposit of ratification are separate steps."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h44.r1",
+       "objectiveId": "history.un.signature",
+       "kind": "mcq",
+       "prompt": "Which caption suits a sheet of original signatures dated June 26?",
+       "options": [
+        "Delegates sign the founding treaty in San Francisco",
+        "The Charter takes effect that day",
+        "All countries in the world join the UN"
+       ],
+       "answer": 0,
+       "explain": "The sheet identifies a specific conference action."
+      },
+      {
+       "questionId": "h44.r2",
+       "objectiveId": "history.un.entry",
+       "kind": "mcq",
+       "prompt": "Why does United Nations Day fall on October 24?",
+       "options": [
+        "The delegates first reached San Francisco then",
+        "The Charter entered into force on that date",
+        "The text was first drafted that day"
+       ],
+       "answer": 1,
+       "explain": "The date marks fulfillment of the entry-into-force conditions."
+      },
+      {
+       "questionId": "h44.r3",
+       "objectiveId": "history.un.entry",
+       "kind": "tf",
+       "statement": "Counting signatures alone is enough to establish the date the Charter took effect.",
+       "answer": false,
+       "explain": "Ratification and deposit determined the date."
+      }
+     ]
+    },
+    {
+     "id": "h45",
+     "title": "A border arrives after independence",
+     "icon": "map",
+     "hook": "In August 1947 a family in Punjab heard that British rule had ended. They still needed an answer to a nearer question. On which side of the published boundary would their home fall?",
+     "outro": "A line fixes a jurisdiction on a map. It takes testimony, relief records and household histories to see what crossing it cost.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A line published after independence",
+       "body": "British India was partitioned into the independent dominions of India and Pakistan. Punjab and Bengal were divided. The boundary awards drawn under Cyril Radcliffe were made public on August 17, after the independence celebrations.",
+       "source": {
+        "label": "The Gazette of India, August 17, 1947, boundary commission reports",
+        "url": "https://en.wikisource.org/wiki/Page:Report_of_the_Bengal_Boundary_Commission_(Radcliffe_Award).pdf/1"
+       }
+      },
+      {
+       "questionId": "h45.q1",
+       "objectiveId": "history.partition.sequence",
+       "kind": "mcq",
+       "prompt": "Which sequence belongs in a timeline?",
+       "options": [
+        "Boundary awards published, then independence",
+        "Independence, then publication of the boundary awards",
+        "Identical public announcements at the same ceremony"
+       ],
+       "answer": 1,
+       "explain": "The Radcliffe awards appeared publicly on August 17, after independence."
+      },
+      {
+       "questionId": "h45.q2",
+       "objectiveId": "history.partition.sequence",
+       "kind": "match",
+       "prompt": "Place each item in the correct category.",
+       "pairs": [
+        [
+         "India and Pakistan",
+         "New independent dominions"
+        ],
+        [
+         "Punjab and Bengal",
+         "Provinces divided by partition"
+        ],
+        [
+         "Radcliffe awards",
+         "Published boundary decisions"
+        ]
+       ],
+       "explain": "The records distinguish new states from divided provinces and the decisions drawing their borders."
+      },
+      {
+       "kind": "concept",
+       "title": "Read the border at household scale",
+       "body": "Partition brought mass displacement and widespread violence. Official maps show which territory a district fell in. Testimony and relief records can explain what happened to particular people, including when and why they moved.",
+       "source": {
+        "label": "Independence and Partition, 1947 | National Army Museum",
+        "url": "https://www.nam.ac.uk/explore/independence-and-partition-1947"
+       }
+      },
+      {
+       "questionId": "h45.q3",
+       "objectiveId": "history.partition.experience",
+       "kind": "tf",
+       "statement": "A boundary map by itself can explain exactly why one family left its village.",
+       "answer": false,
+       "explain": "A map records territory. A family's circumstances call for other evidence."
+      },
+      {
+       "questionId": "h45.q4",
+       "objectiveId": "history.partition.experience",
+       "kind": "mcq",
+       "prompt": "A historian wants the route displaced people took from one village. Which source is closest?",
+       "options": [
+        "The commission chairman's name",
+        "A map of both dominions without routes",
+        "Dated testimony and relief records tied to the village"
+       ],
+       "answer": 2,
+       "explain": "Those accounts can connect specific people and journeys."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h45.r1",
+       "objectiveId": "history.partition.sequence",
+       "kind": "mcq",
+       "prompt": "A newspaper printed on independence day lacks the final published boundary award. Which fact helps explain the omission?",
+       "options": [
+        "Publication came after independence",
+        "Only Bengal was affected",
+        "The boundary had been public for years"
+       ],
+       "answer": 0,
+       "explain": "Public notice of the awards followed the independence dates."
+      },
+      {
+       "questionId": "h45.r2",
+       "objectiveId": "history.partition.experience",
+       "kind": "mcq",
+       "prompt": "A family interview and a border map are displayed together. Which claim does the interview help test?",
+       "options": [
+        "The official spelling of the commission's name",
+        "How that family experienced displacement",
+        "The legal boundary for every district"
+       ],
+       "answer": 1,
+       "explain": "Personal testimony can describe experience within a geographic setting."
+      },
+      {
+       "questionId": "h45.r3",
+       "objectiveId": "history.partition.experience",
+       "kind": "tf",
+       "statement": "One household's story can document an experience of partition without establishing the same experience for everyone displaced.",
+       "answer": true,
+       "explain": "A broader claim needs evidence from more people and places."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "berlin-to-south-africa",
+   "title": "From divided Berlin to a democratic South Africa",
+   "blurb": "Compare what a cargo manifest, diplomatic record, mission log, broadcast or polling-place photograph can establish.",
+   "lessons": [
+    {
+     "id": "h46",
+     "title": "The city supplied by air",
+     "icon": "airplane",
+     "hook": "A flight into West Berlin carries sacks of flour and a load of coal. In 1948 the hard part was the last stretch to the city. Why put such ordinary cargo on an airplane?",
+     "outro": "A runway connected the city to supplies. A manifest tells you what went aboard, while a city's needs take a different ledger.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "An enclave with surface routes cut",
+       "body": "Berlin was divided into occupation sectors inside the Soviet occupation zone of Germany. In 1948 Soviet authorities blocked major road, rail and canal access to the western sectors. The Western Allies used air corridors to supply West Berlin.",
+       "source": {
+        "label": "US Office of the Historian, Berlin Airlift",
+        "url": "https://history.state.gov/milestones/1945-1952/berlin-airlift"
+       }
+      },
+      {
+       "questionId": "h46.q1",
+       "objectiveId": "history.berlin.access",
+       "kind": "mcq",
+       "prompt": "Why did the city's position make its surface access vulnerable?",
+       "options": [
+        "West Berlin bordered the Atlantic",
+        "Its western sectors lay within the surrounding Soviet zone",
+        "It had no railway before the war"
+       ],
+       "answer": 1,
+       "explain": "Routes from the western zones had to cross Soviet-controlled territory."
+      },
+      {
+       "questionId": "h46.q2",
+       "objectiveId": "history.berlin.access",
+       "kind": "match",
+       "prompt": "Match the map feature to its role.",
+       "pairs": [
+        [
+         "Road, rail and canal links",
+         "Major surface routes blocked"
+        ],
+        [
+         "Air corridors",
+         "Path used for Allied deliveries"
+        ],
+        [
+         "Western sectors of Berlin",
+         "Destination inside the Soviet zone"
+        ]
+       ],
+       "explain": "The important map shows access to the enclave as well as the city's internal border."
+      },
+      {
+       "kind": "concept",
+       "title": "Read a manifest at the right scale",
+       "body": "Aircraft carried food and fuel, including coal. A cargo manifest can identify one load. To judge how well the city was supplied, compare deliveries over time with requirements. The blockade was lifted in May 1949.",
+       "source": {
+        "label": "US Office of the Historian, Berlin Airlift",
+        "url": "https://history.state.gov/milestones/1945-1952/berlin-airlift"
+       }
+      },
+      {
+       "questionId": "h46.q3",
+       "objectiveId": "history.berlin.supply",
+       "kind": "tf",
+       "statement": "A coal entry on one flight manifest proves that all West Berlin households received enough fuel that day.",
+       "answer": false,
+       "explain": "One load does not establish total delivery, distribution or demand."
+      },
+      {
+       "questionId": "h46.q4",
+       "objectiveId": "history.berlin.supply",
+       "kind": "mcq",
+       "prompt": "Which comparison would best show whether deliveries kept pace with winter needs?",
+       "options": [
+        "The names of two pilots",
+        "The date on one photograph",
+        "Daily delivered supplies against estimated requirements"
+       ],
+       "answer": 2,
+       "explain": "Both supply and need belong in an adequacy judgment."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h46.r1",
+       "objectiveId": "history.berlin.access",
+       "kind": "mcq",
+       "prompt": "A student colors the western sectors inside western Germany on a map. What should move?",
+       "options": [
+        "Place Berlin within the Soviet zone and show routes to it",
+        "Place all Berlin sectors outside Germany",
+        "Move all departure airfields inside the city"
+       ],
+       "answer": 0,
+       "explain": "Berlin's location explains why access became such a problem."
+      },
+      {
+       "questionId": "h46.r2",
+       "objectiveId": "history.berlin.supply",
+       "kind": "mcq",
+       "prompt": "A researcher wants the date the surface blockade ended. Which source should she start with?",
+       "options": [
+        "A manifest for a single flight carrying flour",
+        "A dated record of the lifting of the blockade",
+        "A list of goods requested by households"
+       ],
+       "answer": 1,
+       "explain": "The blockade ended in May 1949. Flight records alone do not date that decision."
+      },
+      {
+       "questionId": "h46.r3",
+       "objectiveId": "history.berlin.supply",
+       "kind": "tf",
+       "statement": "A later airlift flight would by itself prove the blockade was still in effect.",
+       "answer": false,
+       "explain": "Flights and restrictions are separate series. Deliveries could continue while reserves were rebuilt."
+      }
+     ]
+    },
+    {
+     "id": "h47",
+     "title": "The delegates at Bandung",
+     "icon": "person.3",
+     "hook": "In April 1955, delegates from 29 Asian and African governments gathered in Bandung, Indonesia. Start with their closing statement. Which issues would disappear if the map showed only Washington and Moscow?",
+     "outro": "Bandung's communiqué gives the meeting a collective voice. For a delegate's disagreement or a later movement's membership, open a different record.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Set the meeting's own agenda",
+       "body": "Representatives at Bandung discussed colonialism, economic cooperation and the position of Asian and African countries in world affairs. The final communiqué sets out principles the participants were willing to endorse together.",
+       "source": {
+        "label": "US Office of the Historian, Bandung Conference",
+        "url": "https://history.state.gov/milestones/1953-1960/bandung-conf"
+       }
+      },
+      {
+       "questionId": "h47.q1",
+       "objectiveId": "history.bandung.agenda",
+       "kind": "mcq",
+       "prompt": "Which pair of topics best fits the Bandung meeting?",
+       "options": [
+        "A single European currency and NATO membership",
+        "Colonialism and Asian-African economic cooperation",
+        "Admission to the Warsaw Pact alone"
+       ],
+       "answer": 1,
+       "explain": "The meeting addressed concerns shared across Asia and Africa."
+      },
+      {
+       "questionId": "h47.q2",
+       "objectiveId": "history.bandung.agenda",
+       "kind": "tf",
+       "statement": "A final communiqué can tell you what a meeting endorsed without revealing every disagreement in the room.",
+       "answer": true,
+       "explain": "Negotiated public wording can differ from the full range of positions."
+      },
+      {
+       "kind": "concept",
+       "title": "A precursor has its own date",
+       "body": "Bandung helped lay political groundwork for the Non-Aligned Movement. Its first summit took place at Belgrade in 1961. The delegates at Bandung did not have identical alliances or policies.",
+       "source": {
+        "label": "US Office of the Historian, Bandung Conference",
+        "url": "https://history.state.gov/milestones/1953-1960/bandung-conf"
+       }
+      },
+      {
+       "questionId": "h47.q3",
+       "objectiveId": "history.bandung.legacy",
+       "kind": "match",
+       "prompt": "Match the gathering with its place in the sequence.",
+       "pairs": [
+        [
+         "Bandung, 1955",
+         "Asian-African conference"
+        ],
+        [
+         "Belgrade, 1961",
+         "First Non-Aligned Movement summit"
+        ]
+       ],
+       "explain": "Bandung preceded and influenced the later movement."
+      },
+      {
+       "questionId": "h47.q4",
+       "objectiveId": "history.bandung.legacy",
+       "kind": "mcq",
+       "prompt": "Which label best fits Bandung's relationship to the Non-Aligned Movement?",
+       "options": [
+        "Its first formal summit",
+        "Its final session",
+        "An important earlier influence"
+       ],
+       "answer": 2,
+       "explain": "The first summit came six years later at Belgrade."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h47.r1",
+       "objectiveId": "history.bandung.agenda",
+       "kind": "mcq",
+       "prompt": "You want to compare an individual government's priorities with the collective statement. What would you add?",
+       "options": [
+        "Its delegation's speech or instructions",
+        "Another photocopy of the communiqué",
+        "A map showing only the host country"
+       ],
+       "answer": 0,
+       "explain": "A delegation's record supplies an individual position to compare with the agreed text."
+      },
+      {
+       "questionId": "h47.r2",
+       "objectiveId": "history.bandung.legacy",
+       "kind": "mcq",
+       "prompt": "Two 1955 delegates had different alliances. How does that affect an exhibit calling them one military bloc?",
+       "options": [
+        "It confirms the label",
+        "It calls for a narrower label describing a conference",
+        "It moves the meeting to 1961"
+       ],
+       "answer": 1,
+       "explain": "Participation at Bandung did not imply an identical alliance commitment."
+      },
+      {
+       "questionId": "h47.r3",
+       "objectiveId": "history.bandung.legacy",
+       "kind": "tf",
+       "statement": "A timeline can show Bandung influencing a later organization without treating the two as the same event.",
+       "answer": true,
+       "explain": "Influence and formal establishment are different claims."
+      }
+     ]
+    },
+    {
+     "id": "h48",
+     "title": "The astronaut who stayed in orbit",
+     "icon": "moon",
+     "hook": "On July 20, 1969, Michael Collins could look down at the Moon from orbit. His two crewmates were landing on it. Write a mission caption that gives all three their proper place.",
+     "outro": "Three people went to the Moon. To describe where each one worked, put a crew name on each spacecraft.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two spacecraft, three jobs",
+       "body": "Neil Armstrong and Buzz Aldrin descended to the Moon in the lunar module Eagle. Michael Collins piloted the command module Columbia in lunar orbit. The landing crew needed to return to Columbia for the trip home.",
+       "source": {
+        "label": "Apollo 11 Lunar Surface Journal : Mission Overview",
+        "url": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11ov.html"
+       }
+      },
+      {
+       "questionId": "h48.q1",
+       "objectiveId": "history.apollo.roles",
+       "kind": "match",
+       "prompt": "Place the crew during the landing.",
+       "pairs": [
+        [
+         "Armstrong and Aldrin",
+         "Eagle on the surface"
+        ],
+        [
+         "Michael Collins",
+         "Columbia in lunar orbit"
+        ]
+       ],
+       "explain": "The command module stayed in orbit while the lunar module descended."
+      },
+      {
+       "questionId": "h48.q2",
+       "objectiveId": "history.apollo.roles",
+       "kind": "mcq",
+       "prompt": "Who could write a firsthand account of orbiting alone while the others worked on the surface?",
+       "options": [
+        "Buzz Aldrin",
+        "Michael Collins",
+        "Neil Armstrong"
+       ],
+       "answer": 1,
+       "explain": "Collins remained aboard Columbia during the surface mission."
+      },
+      {
+       "kind": "concept",
+       "title": "Follow a rock home",
+       "body": "Armstrong and Aldrin collected lunar samples. Eagle's ascent stage carried them and their samples back to lunar orbit, where they rejoined Collins. All three astronauts returned to Earth on July 24, 1969.",
+       "source": {
+        "label": "Lunar - Missions - Apollo 11 Mission",
+        "url": "https://www.lpi.usra.edu/lunar/missions/apollo/apollo_11/"
+       }
+      },
+      {
+       "questionId": "h48.q3",
+       "objectiveId": "history.apollo.sequence",
+       "kind": "order",
+       "prompt": "Trace a sample's journey after it is picked up.",
+       "items": [
+        "Leave the surface in Eagle's ascent stage",
+        "Rejoin Columbia in lunar orbit",
+        "Return to Earth with the crew"
+       ],
+       "explain": "The samples came home through the orbital rendezvous."
+      },
+      {
+       "questionId": "h48.q4",
+       "objectiveId": "history.apollo.sequence",
+       "kind": "tf",
+       "statement": "The crew's July 24 return and the July 20 lunar landing are two distinct events.",
+       "answer": true,
+       "explain": "The return followed surface work, ascent and the trip back to Earth."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h48.r1",
+       "objectiveId": "history.apollo.roles",
+       "kind": "mcq",
+       "prompt": "Which caption fits a photograph taken by Collins from Columbia during the surface stay?",
+       "options": [
+        "Taken from Eagle on the ground",
+        "Taken after splashdown",
+        "An orbital perspective on the Moon"
+       ],
+       "answer": 2,
+       "explain": "Collins's vantage point was lunar orbit."
+      },
+      {
+       "questionId": "h48.r2",
+       "objectiveId": "history.apollo.sequence",
+       "kind": "mcq",
+       "prompt": "Which record would best connect a particular rock to where it was collected?",
+       "options": [
+        "A sample catalog and the surface crew's collection notes",
+        "A list of the command module's radio frequencies",
+        "A photograph of the splashdown crowd"
+       ],
+       "answer": 0,
+       "explain": "The catalog and field notes associate a specimen with a collection setting."
+      },
+      {
+       "questionId": "h48.r3",
+       "objectiveId": "history.apollo.roles",
+       "kind": "tf",
+       "statement": "Being part of the Apollo 11 crew meant that each astronaut stepped onto the lunar surface.",
+       "answer": false,
+       "explain": "Collins contributed from the orbiting command module."
+      }
+     ]
+    },
+    {
+     "id": "h49",
+     "title": "The press conference that outran its orders",
+     "icon": "tv",
+     "hook": "A viewer in East Berlin heard Günter Schabowski's November 9, 1989 press conference. At the border, the guards were hearing questions they had no instructions to answer. Put the news bulletin and the raised barrier on separate lines.",
+     "outro": "News could reach the crowd before instructions reached the guard. Neither clock gives the date Germany became one country.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The news reaches the crossing",
+       "body": "Schabowski prematurely announced new travel rules and indicated they applied immediately. Broadcast reports drew people to the border crossings. At Bornholmer Strasse, guards facing a growing crowd eventually opened the barrier that night.",
+       "source": {
+        "label": "Opening and fall of the Berlin Wall",
+        "url": "https://www.berlin.de/en/history/8482274-8619314-opening-and-fall-of-the-berlin-wall.en.html"
+       }
+      },
+      {
+       "questionId": "h49.q1",
+       "objectiveId": "history.wall.sequence",
+       "kind": "order",
+       "prompt": "Follow the message to the physical opening.",
+       "items": [
+        "Schabowski speaks at the press conference",
+        "Broadcast coverage draws people to crossings",
+        "Guards open barriers as crowds grow"
+       ],
+       "explain": "The announcement and its reception preceded the local action."
+      },
+      {
+       "questionId": "h49.q2",
+       "objectiveId": "history.wall.sequence",
+       "kind": "mcq",
+       "prompt": "Which source would best date the raising of a particular barrier?",
+       "options": [
+        "A later summary of reunification",
+        "A time-stamped crossing log or eyewitness record there",
+        "The text of a proposed travel rule alone"
+       ],
+       "answer": 1,
+       "explain": "A local action needs local evidence."
+      },
+      {
+       "kind": "concept",
+       "title": "Opening a crossing and uniting a country",
+       "body": "The opening of the Wall on November 9, 1989 made it possible for people to cross that night. German reunification took place on October 3, 1990. Travel events and changes in statehood belong on separate dates.",
+       "source": {
+        "label": "Twenty-Fifth Anniversary of the Fall of the Berlin Wall | Wilson Center",
+        "url": "https://www.wilsoncenter.org/article/twenty-fifth-anniversary-the-fall-the-berlin-wall"
+       }
+      },
+      {
+       "questionId": "h49.q3",
+       "objectiveId": "history.wall.reunification",
+       "kind": "match",
+       "prompt": "Match the event to its date.",
+       "pairs": [
+        [
+         "Opening of Berlin border crossings",
+         "November 9, 1989"
+        ],
+        [
+         "German reunification",
+         "October 3, 1990"
+        ]
+       ],
+       "explain": "The political union followed the opening by almost eleven months."
+      },
+      {
+       "questionId": "h49.q4",
+       "objectiveId": "history.wall.reunification",
+       "kind": "tf",
+       "statement": "A photograph of people crossing on November 9 proves German reunification was already legally complete.",
+       "answer": false,
+       "explain": "The photograph documents access. Reunification came in 1990."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h49.r1",
+       "objectiveId": "history.wall.sequence",
+       "kind": "mcq",
+       "prompt": "Why might a broadcast have better evidence of what waiting crowds expected than of what guards were ordered to do?",
+       "options": [
+        "The public heard the report while guards had a separate chain of command",
+        "Every viewer received a written order",
+        "The report was made after reunification"
+       ],
+       "answer": 0,
+       "explain": "Information reached the public and border officials through different channels."
+      },
+      {
+       "questionId": "h49.r2",
+       "objectiveId": "history.wall.reunification",
+       "kind": "mcq",
+       "prompt": "An album labels an October 1990 celebration 'the first night the Berlin Wall opened.' Which correction fits?",
+       "options": [
+        "Move the first opening to 1991",
+        "Distinguish the 1989 opening from the 1990 reunification celebration",
+        "Move reunification back to 1989"
+       ],
+       "answer": 1,
+       "explain": "The captions describe two distinct milestones."
+      },
+      {
+       "questionId": "h49.r3",
+       "objectiveId": "history.wall.sequence",
+       "kind": "tf",
+       "statement": "The exact time a statement was broadcast is enough to date the opening of every crossing.",
+       "answer": false,
+       "explain": "Each crossing has its own sequence of local decisions and actions."
+      }
+     ]
+    },
+    {
+     "id": "h50",
+     "title": "Who could finally cast a ballot?",
+     "icon": "checkmark.seal",
+     "hook": "Outside South African polling stations in April 1994, people waited to vote in the first national election open to adults of all races. A queue photograph, a result sheet and an inauguration record tell three parts of what followed.",
+     "outro": "Begin with the person in the queue. Follow the ballot into the count and the count into Parliament. Each step leaves a different kind of evidence.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Who could stand in the queue?",
+       "body": "Apartheid had excluded most South Africans from national political power. The 1994 election used universal adult suffrage regardless of race. A photograph can show people waiting at one polling place. The election rules establish who had the right to vote.",
+       "source": {
+        "label": "South African Government, milestones of democracy",
+        "url": "https://www.gov.za/issues/20years/milestones-20-years-freedom"
+       }
+      },
+      {
+       "questionId": "h50.q1",
+       "objectiveId": "history.sa.franchise",
+       "kind": "mcq",
+       "prompt": "Which source most directly establishes who was legally entitled to vote in 1994?",
+       "options": [
+        "The length of one queue",
+        "The franchise rules for the national election",
+        "The president's inauguration photograph"
+       ],
+       "answer": 1,
+       "explain": "Eligibility is a rule applying across polling places."
+      },
+      {
+       "questionId": "h50.q2",
+       "objectiveId": "history.sa.franchise",
+       "kind": "tf",
+       "statement": "A photograph from one station is enough to calculate nationwide turnout.",
+       "answer": false,
+       "explain": "Turnout requires counts across the electorate and the relevant denominator."
+      },
+      {
+       "kind": "concept",
+       "title": "From a ballot to a president",
+       "body": "Voters elected a National Assembly. The African National Congress won a majority. The Assembly elected Nelson Mandela president, and he was inaugurated on May 10, 1994. A queue photograph cannot supply the national result.",
+       "source": {
+        "label": "Inter-Parliamentary Union, South Africa's 1994 National Assembly election",
+        "url": "https://data.ipu.org/election-summary/HTML/2291_94.htm"
+       }
+      },
+      {
+       "questionId": "h50.q3",
+       "objectiveId": "history.sa.result",
+       "kind": "order",
+       "prompt": "Put the transition in institutional order.",
+       "items": [
+        "Voters elect the National Assembly",
+        "The Assembly elects Mandela president",
+        "Mandela is inaugurated"
+       ],
+       "explain": "The national ballot elected a legislature, which then selected the president."
+      },
+      {
+       "questionId": "h50.q4",
+       "objectiveId": "history.sa.result",
+       "kind": "mcq",
+       "prompt": "Which record establishes the ANC's majority?",
+       "options": [
+        "The order of people in a queue",
+        "A press photograph of Mandela",
+        "The official election results and seat allocation"
+       ],
+       "answer": 2,
+       "explain": "The count and seats establish a party's legislative majority."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h50.r1",
+       "objectiveId": "history.sa.franchise",
+       "kind": "mcq",
+       "prompt": "A caption says the queue alone proves universal adult suffrage. Which revision is most accurate?",
+       "options": [
+        "The photo shows voters waiting here, and the rules document eligibility nationwide",
+        "The photo counts every eligible voter",
+        "The photo tells us which party each person supported"
+       ],
+       "answer": 0,
+       "explain": "Rights, turnout and private vote choice call for different evidence."
+      },
+      {
+       "questionId": "h50.r2",
+       "objectiveId": "history.sa.result",
+       "kind": "mcq",
+       "prompt": "A ballot display says voters directly selected Mandela as president. What should replace that line?",
+       "options": [
+        "The outgoing president appointed him",
+        "Voters elected the Assembly, and it elected Mandela",
+        "A public queue nominated him by acclamation"
+       ],
+       "answer": 1,
+       "explain": "The formal selection of the president took place in the Assembly."
+      },
+      {
+       "questionId": "h50.r3",
+       "objectiveId": "history.sa.result",
+       "kind": "tf",
+       "statement": "A party majority and a presidential inauguration can be verified with different records from the same transition.",
+       "answer": true,
+       "explain": "Election results establish the majority. The inauguration record dates the ceremony."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deciding-the-future",
+   "title": "Who decided what changed?",
+   "blurb": "Read five public records from the 1990s, from a trade agreement to a ballot that offered autonomy.",
+   "lessons": [
+    {
+     "id": "h51",
+     "title": "A tariff officer's two rulebooks",
+     "icon": "books.vertical",
+     "hook": "A customs officer working in January 1995 could find GATT in the new WTO rulebook. If the World Trade Organization had just opened, what was the older name doing there?",
+     "outro": "Ask for the institution and the agreement by name. One houses the system, the other supplies rules for goods.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Marrakesh to Geneva",
+       "body": "Governments signed the Marrakesh Agreement in April 1994 at the end of the Uruguay Round of trade negotiations. The World Trade Organization began operating on January 1, 1995.",
+       "source": {
+        "label": "WTO, Marrakesh anniversary timeline",
+        "url": "https://www.wto.org/english/thewto_e/30y_e/30ytimeline_e.htm"
+       }
+      },
+      {
+       "questionId": "h51.q1",
+       "objectiveId": "history.wto.founding",
+       "kind": "order",
+       "prompt": "Follow the creation of the WTO.",
+       "items": [
+        "Governments negotiate in the Uruguay Round",
+        "Ministers sign in Marrakesh",
+        "The WTO begins operating"
+       ],
+       "explain": "Negotiations produced a signed agreement that entered into force in 1995."
+      },
+      {
+       "questionId": "h51.q2",
+       "objectiveId": "history.wto.founding",
+       "kind": "tf",
+       "statement": "A photograph of the Marrakesh signing can date the signature without showing the organization's first operating day.",
+       "answer": true,
+       "explain": "Those milestones fell in different calendar years."
+      },
+      {
+       "kind": "concept",
+       "title": "A rulebook inside an institution",
+       "body": "GATT 1994 is an agreement on trade in goods inside the WTO framework. Other WTO agreements cover services and intellectual property. The WTO is the organization that administers the agreements.",
+       "source": {
+        "label": "WTO, legal texts of the agreements",
+        "url": "https://www.wto.org/English/docs_e/legal_e/legal_e.htm"
+       }
+      },
+      {
+       "questionId": "h51.q3",
+       "objectiveId": "history.wto.scope",
+       "kind": "match",
+       "prompt": "Find each label's place in the rulebook.",
+       "pairs": [
+        [
+         "WTO",
+         "Organization"
+        ],
+        [
+         "GATT 1994",
+         "Rules for trade in goods"
+        ],
+        [
+         "GATS",
+         "Agreement on trade in services"
+        ]
+       ],
+       "explain": "The WTO houses a set of agreements covering different subjects."
+      },
+      {
+       "questionId": "h51.q4",
+       "objectiveId": "history.wto.scope",
+       "kind": "mcq",
+       "prompt": "An official needs the agreement on trade in goods. Which file should she request?",
+       "options": [
+        "The WTO staff directory",
+        "GATT 1994",
+        "GATS"
+       ],
+       "answer": 1,
+       "explain": "GATT 1994 deals with trade in goods."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h51.r1",
+       "objectiveId": "history.wto.founding",
+       "kind": "mcq",
+       "prompt": "Which date belongs on an exhibit about the WTO beginning operations?",
+       "options": [
+        "April 1994",
+        "January 1995",
+        "The start of the Uruguay Round"
+       ],
+       "answer": 1,
+       "explain": "The organization came into being in January 1995."
+      },
+      {
+       "questionId": "h51.r2",
+       "objectiveId": "history.wto.scope",
+       "kind": "mcq",
+       "prompt": "Why can a goods dispute after 1995 cite GATT?",
+       "options": [
+        "GATT 1994 sits within the WTO rules",
+        "All services are reclassified as goods",
+        "The WTO had yet to start"
+       ],
+       "answer": 0,
+       "explain": "The WTO framework retained a goods agreement."
+      },
+      {
+       "questionId": "h51.r3",
+       "objectiveId": "history.wto.scope",
+       "kind": "tf",
+       "statement": "A search limited to GATT's goods rules would miss WTO agreements governing services.",
+       "answer": true,
+       "explain": "The system has separate agreements for different subjects."
+      }
+     ]
+    },
+    {
+     "id": "h52",
+     "title": "Whose hearing is in the transcript?",
+     "icon": "mic",
+     "hook": "In East London in April 1996, witnesses gave public testimony about abuses under apartheid. The transcript is headed 'victim hearings.' Those two words tell you which question the page can answer.",
+     "outro": "Keep a witness's testimony attached to the person who gave it. Look for a separate ruling before attributing an amnesty decision.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "People speak into the record",
+       "body": "South Africa's Truth and Reconciliation Commission heard victims and relatives publicly. A transcript preserves what a named person said at a particular hearing. Corroborating details can require other witnesses or records.",
+       "source": {
+        "label": "South African Truth and Reconciliation Commission, East London victim hearings",
+        "url": "https://justice.gov.za/trc/hrvtrans/el_victim.htm"
+       }
+      },
+      {
+       "questionId": "h52.q1",
+       "objectiveId": "history.trc.testimony",
+       "kind": "mcq",
+       "prompt": "A witness describes what happened to her relative. Which catalog label preserves the source most accurately?",
+       "options": [
+        "A committee's award of compensation",
+        "A court's final judgment",
+        "Testimony given at a victim hearing"
+       ],
+       "answer": 2,
+       "explain": "The transcript records testimony and its setting."
+      },
+      {
+       "questionId": "h52.q2",
+       "objectiveId": "history.trc.testimony",
+       "kind": "match",
+       "prompt": "Match each question with the record closest to it.",
+       "pairs": [
+        [
+         "What did this witness say publicly?",
+         "Hearing transcript"
+        ],
+        [
+         "Can a date in the account be corroborated?",
+         "Independent dated record"
+        ]
+       ],
+       "explain": "A transcript preserves a statement. Corroboration tests a detail against other evidence."
+      },
+      {
+       "kind": "concept",
+       "title": "A separate decision on amnesty",
+       "body": "Another committee considered individual applications for amnesty for specified acts. Among the conditions were full disclosure of relevant facts and an act associated with a political objective. An apology alone could not settle an application.",
+       "source": {
+        "label": "TRC final report, the amnesty process",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/vol6_s1.pdf"
+       }
+      },
+      {
+       "questionId": "h52.q3",
+       "objectiveId": "history.trc.amnesty",
+       "kind": "tf",
+       "statement": "Speaking at a public victim hearing automatically granted someone amnesty.",
+       "answer": false,
+       "explain": "Amnesty required an application and a committee decision under specified conditions."
+      },
+      {
+       "questionId": "h52.q4",
+       "objectiveId": "history.trc.amnesty",
+       "kind": "mcq",
+       "prompt": "Which record would establish whether a particular act received amnesty?",
+       "options": [
+        "A victim's appearance on the witness list",
+        "A press account of applause",
+        "The committee's decision on that application"
+       ],
+       "answer": 2,
+       "explain": "The decision identifies the application and acts it covers."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h52.r1",
+       "objectiveId": "history.trc.testimony",
+       "kind": "mcq",
+       "prompt": "Two relatives recall different dates. What should an editor do with the transcripts?",
+       "options": [
+        "Keep both attributed and check independent records",
+        "Assign the date from the longer statement",
+        "Fuse them into one anonymous date"
+       ],
+       "answer": 0,
+       "explain": "Preserving attribution lets readers distinguish testimony from later verification."
+      },
+      {
+       "questionId": "h52.r2",
+       "objectiveId": "history.trc.amnesty",
+       "kind": "mcq",
+       "prompt": "The only evidence in a caption is an apology. What still matters to an amnesty claim?",
+       "options": [
+        "How many copies the transcript sold",
+        "Full disclosure and a qualifying political objective, among the legal conditions",
+        "Whether the apology appeared on television"
+       ],
+       "answer": 1,
+       "explain": "The law specified requirements the committee had to assess."
+      },
+      {
+       "questionId": "h52.r3",
+       "objectiveId": "history.trc.testimony",
+       "kind": "tf",
+       "statement": "Testimony can document how a person experienced an event even where one calendar detail remains disputed.",
+       "answer": true,
+       "explain": "A disagreement about a date can be investigated while retaining the account and its provenance."
+      }
+     ]
+    },
+    {
+     "id": "h53",
+     "title": "The flag changes at midnight",
+     "icon": "flag",
+     "hook": "At midnight on July 1, 1997, a flag ceremony marked the handover of Hong Kong. If you were opening a court file that morning, would the ceremony tell you which law to read?",
+     "outro": "Use the ceremony to date the transfer. Use the Basic Law and the applicable legislation to follow a legal rule across it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A transfer of sovereignty",
+       "body": "On July 1, 1997 China resumed the exercise of sovereignty over Hong Kong, ending British rule. Hong Kong became a Special Administrative Region of the People's Republic of China.",
+       "source": {
+        "label": "Hong Kong Department of Justice, the Basic Law",
+        "url": "https://www.doj.gov.hk/en/our_legal_system/basic_law.html"
+       }
+      },
+      {
+       "questionId": "h53.q1",
+       "objectiveId": "history.hk.transfer",
+       "kind": "mcq",
+       "prompt": "What changed at the handover ceremony?",
+       "options": [
+        "All case files were closed",
+        "Sovereignty over Hong Kong and its constitutional status",
+        "Every local ordinance was re-enacted that night"
+       ],
+       "answer": 1,
+       "explain": "Hong Kong became a Special Administrative Region under Chinese sovereignty."
+      },
+      {
+       "questionId": "h53.q2",
+       "objectiveId": "history.hk.transfer",
+       "kind": "tf",
+       "statement": "A photograph of the flags changing directly records a ceremony marking a political transfer.",
+       "answer": true,
+       "explain": "The image, dated and placed, documents the public event."
+      },
+      {
+       "kind": "concept",
+       "title": "Read the continuity clause",
+       "body": "Hong Kong's Basic Law came into effect at the handover. Article 8 provided for earlier laws, including common law, to continue subject to conditions, including consistency with the Basic Law and later amendment. The clause helps explain legal continuity in 1997.",
+       "source": {
+        "label": "Hong Kong Basic Law, official text",
+        "url": "https://www.basiclaw.gov.hk/en/basiclaw/basiclaw.html"
+       }
+      },
+      {
+       "questionId": "h53.q3",
+       "objectiveId": "history.hk.continuity",
+       "kind": "match",
+       "prompt": "Choose a source for each question.",
+       "pairs": [
+        [
+         "What continuity did the new framework provide?",
+         "Basic Law, Article 8"
+        ],
+        [
+         "What did a particular court apply?",
+         "Its dated judgment"
+        ]
+       ],
+       "explain": "The constitutional text sets a framework. A judgment records a particular application."
+      },
+      {
+       "questionId": "h53.q4",
+       "objectiveId": "history.hk.continuity",
+       "kind": "mcq",
+       "prompt": "A researcher finds the same legal rule used on both sides of July 1. What should she check first?",
+       "options": [
+        "Whether the rule continued under the Basic Law",
+        "Whether Hong Kong had changed its time zone",
+        "Whether the ceremony had been moved"
+       ],
+       "answer": 0,
+       "explain": "Article 8 provided a basis for continuity under conditions."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h53.r1",
+       "objectiveId": "history.hk.transfer",
+       "kind": "mcq",
+       "prompt": "Which heading belongs above Hong Kong in a July 1997 administrative directory?",
+       "options": [
+        "Independent member state of the UN",
+        "British colony",
+        "Special Administrative Region of China"
+       ],
+       "answer": 2,
+       "explain": "This was the new status at the handover."
+      },
+      {
+       "questionId": "h53.r2",
+       "objectiveId": "history.hk.continuity",
+       "kind": "mcq",
+       "prompt": "A curator says Article 8 froze every earlier law permanently. Which part needs checking?",
+       "options": [
+        "The conditions for continuity and provision for amendment",
+        "The order of the flags at the ceremony",
+        "The number of visitors photographed"
+       ],
+       "answer": 0,
+       "explain": "Continuity was conditional and compatible with later change."
+      },
+      {
+       "questionId": "h53.r3",
+       "objectiveId": "history.hk.continuity",
+       "kind": "tf",
+       "statement": "To establish the law governing a later case, a historian should check for changes after 1997.",
+       "answer": true,
+       "explain": "A continuity clause alone cannot show the law on every later date."
+      }
+     ]
+    },
+    {
+     "id": "h54",
+     "title": "Two ballot boxes and one agreement",
+     "icon": "checkmark.square",
+     "hook": "On Good Friday in 1998 negotiators reached an agreement in Belfast. Six weeks later voters went to the polls on both sides of the Irish border. What did the ballots add?",
+     "outro": "Give agreement, public endorsement and the operation of new institutions their own entries in the timeline.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Agreement and public consent",
+       "body": "The Belfast or Good Friday Agreement was reached on April 10, 1998. On May 22 separate referendums took place in Northern Ireland and the Republic of Ireland. The questions differed and both electorates approved the proposals put to them.",
+       "source": {
+        "label": "Northern Ireland Assembly, the Belfast / Good Friday Agreement",
+        "url": "https://education.niassembly.gov.uk/post-16/snapshots-devolution/belfast-agreementgood-friday-agreement-1998"
+       }
+      },
+      {
+       "questionId": "h54.q1",
+       "objectiveId": "history.belfast.approval",
+       "kind": "order",
+       "prompt": "Trace the public endorsement of the settlement.",
+       "items": [
+        "Negotiators reach agreement",
+        "Voters receive jurisdiction-specific questions",
+        "Separate referendum results are counted"
+       ],
+       "explain": "A negotiated text and public consent left different records."
+      },
+      {
+       "questionId": "h54.q2",
+       "objectiveId": "history.belfast.approval",
+       "kind": "tf",
+       "statement": "Combining all votes into a single total would hide what each electorate decided.",
+       "answer": true,
+       "explain": "The votes were held and reported separately."
+      },
+      {
+       "kind": "concept",
+       "title": "Three sets of relationships",
+       "body": "The agreement addressed government within Northern Ireland, North-South cooperation on the island, and British-Irish relations. Its arrangements included a Northern Ireland Assembly and a North/South Ministerial Council.",
+       "source": {
+        "label": "UK Government, the Belfast Agreement",
+        "url": "https://www.gov.uk/government/publications/the-belfast-agreement"
+       }
+      },
+      {
+       "questionId": "h54.q3",
+       "objectiveId": "history.belfast.institutions",
+       "kind": "match",
+       "prompt": "Connect each institution to the relationship it addresses.",
+       "pairs": [
+        [
+         "Northern Ireland Assembly",
+         "Government within Northern Ireland"
+        ],
+        [
+         "North/South Ministerial Council",
+         "Cooperation across the Irish border"
+        ]
+       ],
+       "explain": "Both belong to the agreement but work at different geographic levels."
+      },
+      {
+       "questionId": "h54.q4",
+       "objectiveId": "history.belfast.institutions",
+       "kind": "mcq",
+       "prompt": "Which record would show that ministers actually met to carry out cross-border work?",
+       "options": [
+        "Dated proceedings of the North/South Ministerial Council",
+        "An April photo of negotiators",
+        "The referendum ballot alone"
+       ],
+       "answer": 0,
+       "explain": "Proceedings document operation of the institution."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h54.r1",
+       "objectiveId": "history.belfast.approval",
+       "kind": "mcq",
+       "prompt": "A visitor asks whether the April agreement already contains the May vote totals. Which source belongs beside it?",
+       "options": [
+        "Official results for each referendum",
+        "Only a photograph of the signing room",
+        "Only the agreement's contents page"
+       ],
+       "answer": 0,
+       "explain": "The results were produced later and in separate jurisdictions."
+      },
+      {
+       "questionId": "h54.r2",
+       "objectiveId": "history.belfast.institutions",
+       "kind": "mcq",
+       "prompt": "Which claim needs evidence beyond the agreement text?",
+       "options": [
+        "How frequently a body subsequently met",
+        "The text describes cross-border cooperation",
+        "The settlement provides for institutions"
+       ],
+       "answer": 0,
+       "explain": "Implementation can be checked against minutes and attendance records."
+      },
+      {
+       "questionId": "h54.r3",
+       "objectiveId": "history.belfast.institutions",
+       "kind": "tf",
+       "statement": "Cooperation across the island and government within Northern Ireland were distinct parts of the settlement.",
+       "answer": true,
+       "explain": "The agreement organized these relationships in separate strands."
+      }
+     ]
+    },
+    {
+     "id": "h55",
+     "title": "Read the question before the tally",
+     "icon": "checklist",
+     "hook": "On August 30, 1999 voters in East Timor marked a choice on a proposed autonomy arrangement. The winning response was rejection. Work out the question before calling the result a no vote for independence.",
+     "outro": "A result needs its ballot wording and its denominator. A vote can also point toward a political change that takes years to complete.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What rejection meant",
+       "body": "The UN organized a popular consultation on proposed special autonomy within Indonesia. Acceptance meant taking the autonomy arrangement. Rejection meant a process leading toward independence. Of valid votes, 78.5 percent rejected the proposal.",
+       "source": {
+        "label": "UN Security Council, official report of the result",
+        "url": "https://digitallibrary.un.org/record/279234/files/S_1999_944-EN.pdf"
+       }
+      },
+      {
+       "questionId": "h55.q1",
+       "objectiveId": "history.timor.ballot",
+       "kind": "mcq",
+       "prompt": "A chart labels the winning share 'against independence.' Which detail reveals the error?",
+       "options": [
+        "The date of the later ceremony",
+        "The location of the polling place",
+        "The proposal on the ballot was autonomy within Indonesia"
+       ],
+       "answer": 2,
+       "explain": "Rejecting the autonomy proposal opened the way to independence."
+      },
+      {
+       "questionId": "h55.q2",
+       "objectiveId": "history.timor.ballot",
+       "kind": "tf",
+       "statement": "The 78.5 percent figure describes a share of valid votes, so it cannot also be read as the share of all residents.",
+       "answer": true,
+       "explain": "Those quantities have different denominators."
+      },
+      {
+       "kind": "concept",
+       "title": "A result begins a transition",
+       "body": "Violence and displacement followed the vote. A UN transitional administration followed, and East Timor became independent in May 2002. The 1999 count recorded a choice about the future, while the 2002 event marks a change of status.",
+       "source": {
+        "label": "UN Peacekeeping, background to the East Timor consultation",
+        "url": "https://peacekeeping.un.org/sites/default/files/past/unmiset/background.html"
+       }
+      },
+      {
+       "questionId": "h55.q3",
+       "objectiveId": "history.timor.transition",
+       "kind": "order",
+       "prompt": "Put the political milestones in order.",
+       "items": [
+        "Vote on proposed autonomy",
+        "UN transitional administration",
+        "Independence in 2002"
+       ],
+       "explain": "An interval of upheaval and transition separated the vote from independence."
+      },
+      {
+       "questionId": "h55.q4",
+       "objectiveId": "history.timor.transition",
+       "kind": "mcq",
+       "prompt": "Which record best dates independence itself?",
+       "options": [
+        "The ballot instructions from 1999",
+        "The first tally sheet alone",
+        "The official 2002 handover record"
+       ],
+       "answer": 2,
+       "explain": "A change of political status requires evidence of the transfer."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h55.r1",
+       "objectiveId": "history.timor.ballot",
+       "kind": "mcq",
+       "prompt": "A ballot explainer says accept and reject were votes on what?",
+       "options": [
+        "UN membership in 2002",
+        "Choice of the country's first ambassador",
+        "Special autonomy within Indonesia"
+       ],
+       "answer": 2,
+       "explain": "The official proposal supplies the object of both verbs."
+      },
+      {
+       "questionId": "h55.r2",
+       "objectiveId": "history.timor.transition",
+       "kind": "mcq",
+       "prompt": "A 2000 document names a UN transitional administrator. Where does it fit?",
+       "options": [
+        "After admission as an independent UN member",
+        "Before the popular consultation",
+        "Between rejection of autonomy and independence"
+       ],
+       "answer": 2,
+       "explain": "The document belongs to the transition after the 1999 vote."
+      },
+      {
+       "questionId": "h55.r3",
+       "objectiveId": "history.timor.ballot",
+       "kind": "tf",
+       "statement": "A graphic can reproduce a correct percentage yet reverse its meaning by changing what voters rejected.",
+       "answer": true,
+       "explain": "The percentage has to remain attached to the actual ballot proposition."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "records-new-century",
+   "title": "What did the record measure?",
+   "blurb": "Use a bank ledger, a handover, a scientific release, a tide gauge and a treaty account to test five claims.",
+   "lessons": [
+    {
+     "id": "h56",
+     "title": "The euro before the first euro coin",
+     "icon": "creditcard",
+     "hook": "A bank statement dated 2000 lists euros. A French shopkeeper remembers taking the first euro banknotes in 2002. Which date goes on the museum's label?",
+     "outro": "Give both dates a job. A unit for accounts can exist before a cashier can put its coins in the till.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A currency on the books",
+       "body": "The euro began on January 1, 1999 for the first participating countries. It could be used in accounts and electronic payments while people continued paying cash with national notes and coins.",
+       "source": {
+        "label": "European Central Bank, introduction of the euro",
+        "url": "https://www.ecb.europa.eu/euro/intro/html/index.en.html"
+       }
+      },
+      {
+       "questionId": "h56.q1",
+       "objectiveId": "history.euro.account",
+       "kind": "mcq",
+       "prompt": "A bank transfer in euros dated 2000 is offered to a museum. What makes the date plausible?",
+       "options": [
+        "The banknotes circulated first",
+        "The euro already existed for noncash use",
+        "Every EU country issued euro coins in 1999"
+       ],
+       "answer": 1,
+       "explain": "Electronic use preceded the cash rollout."
+      },
+      {
+       "questionId": "h56.q2",
+       "objectiveId": "history.euro.account",
+       "kind": "tf",
+       "statement": "A price or account balance expressed in euros proves someone paid with euro notes.",
+       "answer": false,
+       "explain": "A unit of account does not establish the means of payment."
+      },
+      {
+       "kind": "concept",
+       "title": "Change in the till",
+       "body": "On January 1, 2002 euro banknotes and coins entered circulation in 12 countries. A receipt, cash ledger or bank record from a particular location can show how that change played out there.",
+       "source": {
+        "label": "European Central Bank, the 2002 cash changeover",
+        "url": "https://www.ecb.europa.eu/euro/changeover/2002/html/index.en.html"
+       }
+      },
+      {
+       "questionId": "h56.q3",
+       "objectiveId": "history.euro.cash",
+       "kind": "match",
+       "prompt": "Pair the date with its milestone.",
+       "pairs": [
+        [
+         "January 1999",
+         "Euro introduced for participating economies"
+        ],
+        [
+         "January 2002",
+         "Euro notes and coins enter circulation"
+        ]
+       ],
+       "explain": "The later date marks the change people could hold in their hands."
+      },
+      {
+       "questionId": "h56.q4",
+       "objectiveId": "history.euro.cash",
+       "kind": "mcq",
+       "prompt": "Which find best documents what a retailer actually took as cash on a given day?",
+       "options": [
+        "Its dated cash ledger listing the currency received",
+        "A currency symbol on an unpaid invoice",
+        "An exchange-rate announcement"
+       ],
+       "answer": 0,
+       "explain": "A cash ledger records receipts in the till."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h56.r1",
+       "objectiveId": "history.euro.account",
+       "kind": "mcq",
+       "prompt": "A caption says the euro did not exist until wallets held it. Which earlier evidence would challenge that?",
+       "options": [
+        "A later souvenir coin",
+        "A euro-denominated electronic settlement from 1999",
+        "A 2002 photograph of an ATM"
+       ],
+       "answer": 1,
+       "explain": "The transaction documents noncash use before the rollout."
+      },
+      {
+       "questionId": "h56.r2",
+       "objectiveId": "history.euro.cash",
+       "kind": "mcq",
+       "prompt": "Which location detail matters before labeling a January 2002 cash photograph?",
+       "options": [
+        "The photographer's citizenship",
+        "Whether the shop was in a country participating in the cash changeover",
+        "Whether a bank branch appears in the frame"
+       ],
+       "answer": 1,
+       "explain": "The rollout applied to specific countries."
+      },
+      {
+       "questionId": "h56.r3",
+       "objectiveId": "history.euro.cash",
+       "kind": "tf",
+       "statement": "A central bank's announcement of the rollout and a shop's till record answer different questions about the same day.",
+       "answer": true,
+       "explain": "One documents the changeover policy, the other a local transaction."
+      }
+     ]
+    },
+    {
+     "id": "h57",
+     "title": "A flag at midnight in Dili",
+     "icon": "flag.fill",
+     "hook": "At midnight in Dili on May 20, 2002, Timor-Leste restored its independence. A September document calls it a new member of the United Nations. Which event did the crowd in May witness?",
+     "outro": "The handover changed who governed. The UN membership vote changed the state's place in an international organization.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Who holds authority?",
+       "body": "After the 1999 consultation, a UN transitional administration governed East Timor for a period. On May 20, 2002 authority passed to the government of independent Timor-Leste. A UN support mission continued afterward.",
+       "source": {
+        "label": "United Nations, timeline of missions in Timor-Leste",
+        "url": "https://unmit.unmissions.org/en/timeline-of-un-missions-in-timor-leste"
+       }
+      },
+      {
+       "questionId": "h57.q1",
+       "objectiveId": "history.timor.transition",
+       "kind": "order",
+       "prompt": "Order the change in authority.",
+       "items": [
+        "UN transitional administration",
+        "May 2002 transfer of governing authority",
+        "UN mission supports the independent state"
+       ],
+       "explain": "The UN's role changed from administration to support."
+      },
+      {
+       "questionId": "h57.q2",
+       "objectiveId": "history.timor.transition",
+       "kind": "mcq",
+       "prompt": "A UN vehicle appears in a Dili photo taken after independence. What else would identify the UN's role?",
+       "options": [
+        "The number of flags in the photo",
+        "Only the color of the vehicle",
+        "The mandate in force on that date"
+       ],
+       "answer": 2,
+       "explain": "A continuing UN presence could operate under a different mandate."
+      },
+      {
+       "kind": "concept",
+       "title": "A seat at the UN",
+       "body": "Timor-Leste joined the United Nations in September 2002. Independence and admission to the UN are separate events. Membership records date the latter, while the May handover dates the former.",
+       "source": {
+        "label": "United Nations in Timor-Leste, history of the UN presence",
+        "url": "https://timorleste.un.org/en/about/about-the-un"
+       }
+      },
+      {
+       "questionId": "h57.q3",
+       "objectiveId": "history.timor.membership",
+       "kind": "tf",
+       "statement": "Timor-Leste was already an independent state when it joined the UN in September 2002.",
+       "answer": true,
+       "explain": "Independence was restored in May."
+      },
+      {
+       "questionId": "h57.q4",
+       "objectiveId": "history.timor.membership",
+       "kind": "mcq",
+       "prompt": "Which archive would best date the country's admission to the UN?",
+       "options": [
+        "A transcript of the 1999 consultation",
+        "A celebration program from Dili in May",
+        "The General Assembly's membership resolution"
+       ],
+       "answer": 2,
+       "explain": "Admission is a specific institutional action."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h57.r1",
+       "objectiveId": "history.timor.transition",
+       "kind": "mcq",
+       "prompt": "Which caption fits the May handover?",
+       "options": [
+        "An independent government takes authority from the transitional administration",
+        "The first votes on autonomy are counted",
+        "The country takes its UN seat"
+       ],
+       "answer": 0,
+       "explain": "The transfer marked restored independence."
+      },
+      {
+       "questionId": "h57.r2",
+       "objectiveId": "history.timor.membership",
+       "kind": "mcq",
+       "prompt": "A photograph shows delegates on the day of UN admission. Which earlier event belongs beside it?",
+       "options": [
+        "Restoration of independence in May",
+        "A new popular consultation after admission",
+        "The 2002 admission vote repeated in Dili"
+       ],
+       "answer": 0,
+       "explain": "The two events document different steps in statehood and international participation."
+      },
+      {
+       "questionId": "h57.r3",
+       "objectiveId": "history.timor.transition",
+       "kind": "tf",
+       "statement": "An international organization can support a government after ceasing to administer its territory.",
+       "answer": true,
+       "explain": "The continued UN mission had a different role after the transfer."
+      }
+     ]
+    },
+    {
+     "id": "h58",
+     "title": "Two headlines say complete",
+     "icon": "newspaper",
+     "hook": "An archive has a 2003 headline celebrating the completion of the Human Genome Project and a 2022 headline announcing a gapless human genome sequence. Can the archive keep both?",
+     "outro": "Read the release notes under the headline. A completed project, a more complete reference and human variation are three different subjects.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What was finished in 2003?",
+       "body": "The international Human Genome Project announced completion in April 2003. Its high-quality reference covered most of the genome, with gaps remaining in difficult regions. Project completion described a milestone under the project's goals.",
+       "source": {
+        "label": "National Human Genome Research Institute, Human Genome Project results",
+        "url": "https://www.genome.gov/human-genome-project/results"
+       }
+      },
+      {
+       "questionId": "h58.q1",
+       "objectiveId": "history.genome.milestone",
+       "kind": "mcq",
+       "prompt": "Which label best describes the 2003 announcement?",
+       "options": [
+        "The first reference free of every gap",
+        "The first complete record of all human variation",
+        "Completion of the Human Genome Project and its high-quality reference"
+       ],
+       "answer": 2,
+       "explain": "The project reached its stated milestone while gaps remained."
+      },
+      {
+       "questionId": "h58.q2",
+       "objectiveId": "history.genome.milestone",
+       "kind": "tf",
+       "statement": "A later improvement can reveal a limitation of the 2003 reference without undoing the fact that the project ended in 2003.",
+       "answer": true,
+       "explain": "A project's completion and a reference's coverage describe different things."
+      },
+      {
+       "kind": "concept",
+       "title": "A reference can be revised",
+       "body": "In 2022 researchers reported a more complete sequence that filled gaps left in the earlier reference. A reference provides a comparison point. It does not contain every variant found among people.",
+       "source": {
+        "label": "NHGRI, the 2022 reference milestone",
+        "url": "https://www.genome.gov/about-nhgri/Director/genomics-landscape/april-7-2022-the-human-genome-sequence-is-now-complete"
+       }
+      },
+      {
+       "questionId": "h58.q3",
+       "objectiveId": "history.genome.reference",
+       "kind": "match",
+       "prompt": "Match the evidence to its question.",
+       "pairs": [
+        [
+         "Assembly release notes",
+         "Which regions does this version represent?"
+        ],
+        [
+         "Comparisons among people",
+         "How does sequence vary among individuals?"
+        ]
+       ],
+       "explain": "One describes a reference version, the other variation across people."
+      },
+      {
+       "questionId": "h58.q4",
+       "objectiveId": "history.genome.reference",
+       "kind": "mcq",
+       "prompt": "What did the later headline chiefly add to the earlier story?",
+       "options": [
+        "Dates for every human mutation",
+        "Records from every living person",
+        "Sequence in regions the earlier reference had left unresolved"
+       ],
+       "answer": 2,
+       "explain": "Gap closure improved representation in a reference."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h58.r1",
+       "objectiveId": "history.genome.milestone",
+       "kind": "mcq",
+       "prompt": "Which source would best resolve what a 2003 headline meant by finished?",
+       "options": [
+        "The number of newspapers reprinting it",
+        "An undated drawing of DNA",
+        "The project's goals and contemporary completion report"
+       ],
+       "answer": 2,
+       "explain": "Project documents explain the standard used at the time."
+      },
+      {
+       "questionId": "h58.r2",
+       "objectiveId": "history.genome.reference",
+       "kind": "mcq",
+       "prompt": "Two individuals differ at a position represented in a reference. What follows?",
+       "options": [
+        "The 2003 project never ended",
+        "One of the individuals must be misidentified",
+        "The reference sequence does not exhaust human variation"
+       ],
+       "answer": 2,
+       "explain": "A reference can be valid as a comparison point while people differ."
+      },
+      {
+       "questionId": "h58.r3",
+       "objectiveId": "history.genome.reference",
+       "kind": "tf",
+       "statement": "A dated reference version lets historians ask what researchers could consult at that particular time.",
+       "answer": true,
+       "explain": "Later releases may contain information absent from the earlier one."
+      }
+     ]
+    },
+    {
+     "id": "h59",
+     "title": "Three marks left by one wave",
+     "icon": "water.waves",
+     "hook": "After the December 26, 2004 earthquake off northern Sumatra, a tide gauge traced the water level at a port. A survey team found marks inland. Which number from their notes belongs on a map?",
+     "outro": "Write the place, unit and reference level beside the number. Different marks can describe the same tsunami without being interchangeable.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A clock at one port",
+       "body": "The earthquake generated a tsunami that crossed the Indian Ocean. Coastal gauges recorded changes in water level through time at their own locations. A plotted model of waves across the ocean is a reconstruction that can be checked against observations.",
+       "source": {
+        "label": "NOAA, December 26, 2004 Indian Ocean tsunami event",
+        "url": "https://nctr.pmel.noaa.gov/sumatra20041226.html"
+       }
+      },
+      {
+       "questionId": "h59.q1",
+       "objectiveId": "history.tsunami.records",
+       "kind": "mcq",
+       "prompt": "Which record would directly help date when the water level changed at one instrumented port?",
+       "options": [
+        "A later regional drawing",
+        "The port's calibrated gauge trace",
+        "A ruler held next to one inland wall"
+       ],
+       "answer": 1,
+       "explain": "The gauge recorded level over time at that site."
+      },
+      {
+       "questionId": "h59.q2",
+       "objectiveId": "history.tsunami.records",
+       "kind": "tf",
+       "statement": "A modeled map can be checked against a gauge even though one is a reconstruction and the other an observation.",
+       "answer": true,
+       "explain": "They can be compared at the same place and time."
+      },
+      {
+       "kind": "concept",
+       "title": "A height and a distance",
+       "body": "Runup is the highest elevation reached by the water at a surveyed location, measured against a reference level. Inundation distance is how far inland the water traveled horizontally. Local coastline and terrain affect the marks that remain.",
+       "source": {
+        "label": "US Geological Survey, terms for tsunami measurements",
+        "url": "https://www.usgs.gov/media/images/terms-describe-measurement-tsunamis"
+       }
+      },
+      {
+       "questionId": "h59.q3",
+       "objectiveId": "history.tsunami.measures",
+       "kind": "match",
+       "prompt": "Give each survey measurement its direction.",
+       "pairs": [
+        [
+         "Runup elevation",
+         "Vertical, relative to a reference level"
+        ],
+        [
+         "Inundation distance",
+         "Horizontal, inland from the shore"
+        ]
+       ],
+       "explain": "A vertical elevation and a horizontal reach describe different features."
+      },
+      {
+       "questionId": "h59.q4",
+       "objectiveId": "history.tsunami.measures",
+       "kind": "mcq",
+       "prompt": "Two teams report different runup elevations on different coasts. What should an editor check before calling one wrong?",
+       "options": [
+        "Sites, local terrain and reference levels",
+        "Whether each report uses the same map color",
+        "Whether their notebooks have matching covers"
+       ],
+       "answer": 0,
+       "explain": "Different locations and measurement references can yield different values."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h59.r1",
+       "objectiveId": "history.tsunami.records",
+       "kind": "mcq",
+       "prompt": "A regional simulation has a color at an unmonitored beach. What should the caption call that value?",
+       "options": [
+        "An eyewitness's timed measurement",
+        "A modeled estimate at that location",
+        "A local gauge reading"
+       ],
+       "answer": 1,
+       "explain": "The model can provide a value where no local instrument recorded one."
+      },
+      {
+       "questionId": "h59.r2",
+       "objectiveId": "history.tsunami.measures",
+       "kind": "mcq",
+       "prompt": "A record lists the horizontal distance from the shoreline to inland debris. Which field fits?",
+       "options": [
+        "Runup elevation",
+        "Inundation distance",
+        "The earthquake's depth"
+       ],
+       "answer": 1,
+       "explain": "The field must match the direction and meaning of the measurement."
+      },
+      {
+       "questionId": "h59.r3",
+       "objectiveId": "history.tsunami.measures",
+       "kind": "tf",
+       "statement": "Two coastal surveys can both use meters yet measure different properties.",
+       "answer": true,
+       "explain": "Meters can express distance inland or elevation above a reference level."
+      }
+     ]
+    },
+    {
+     "id": "h60",
+     "title": "What the Kyoto calendar can prove",
+     "icon": "calendar",
+     "hook": "A 1997 photograph shows delegates in Kyoto. A 2005 calendar marks the Protocol entering into force. An emissions inventory lists yet another period. Which record could show whether a target was met?",
+     "outro": "An agreement has a start date and a scope. Evidence of performance comes from a comparable record over the relevant period.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Three milestones",
+       "body": "The Kyoto Protocol was adopted in 1997 and entered into force on February 16, 2005. Its first commitment period ran from 2008 through 2012. Adoption, legal effect and the period used to assess targets are distinct.",
+       "source": {
+        "label": "UNFCCC, the Kyoto Protocol",
+        "url": "https://unfccc.int/process-and-meetings/the-kyoto-protocol"
+       }
+      },
+      {
+       "questionId": "h60.q1",
+       "objectiveId": "history.kyoto.timeline",
+       "kind": "order",
+       "prompt": "Arrange the milestones.",
+       "items": [
+        "Adoption in Kyoto",
+        "Entry into force",
+        "Start of the first commitment period"
+       ],
+       "explain": "The milestones occurred in 1997, 2005 and 2008."
+      },
+      {
+       "questionId": "h60.q2",
+       "objectiveId": "history.kyoto.timeline",
+       "kind": "mcq",
+       "prompt": "Which year belongs on the entry-into-force label?",
+       "options": [
+        "2012",
+        "1997",
+        "2005"
+       ],
+       "answer": 2,
+       "explain": "The first commitment period finished in 2012, well after entry into force."
+      },
+      {
+       "kind": "concept",
+       "title": "Whose target is it?",
+       "body": "The Protocol set quantified commitments for specified industrialized countries and economies in transition. To interpret a claim about one party, identify its commitment, the period and the relevant emissions accounting records.",
+       "source": {
+        "label": "UNFCCC, Kyoto Protocol fact sheet",
+        "url": "https://unfccc.int/files/press/backgrounders/application/pdf/fact_sheet_the_kyoto_protocol.pdf"
+       }
+      },
+      {
+       "questionId": "h60.q3",
+       "objectiveId": "history.kyoto.coverage",
+       "kind": "tf",
+       "statement": "A single national emissions figure, without its scope or dates, establishes that a party met its Kyoto commitment.",
+       "answer": false,
+       "explain": "The claim needs the party's applicable commitment and comparable accounts."
+      },
+      {
+       "questionId": "h60.q4",
+       "objectiveId": "history.kyoto.coverage",
+       "kind": "match",
+       "prompt": "Choose the evidence for each question.",
+       "pairs": [
+        [
+         "What commitment applied?",
+         "The party's applicable target"
+        ],
+        [
+         "What was counted?",
+         "Emissions and accounting records for the period"
+        ]
+       ],
+       "explain": "A target sets the test. Accounts provide the basis for evaluating it."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h60.r1",
+       "objectiveId": "history.kyoto.timeline",
+       "kind": "mcq",
+       "prompt": "A 2006 news item says the Protocol was already in force although its first commitment period had yet to begin. Is its timing plausible?",
+       "options": [
+        "Yes, 2006 falls between the two milestones",
+        "No, adoption and the period began together",
+        "No, the treaty first entered into force in 2012"
+       ],
+       "answer": 0,
+       "explain": "The Protocol was in force from 2005, with the first period beginning in 2008."
+      },
+      {
+       "questionId": "h60.r2",
+       "objectiveId": "history.kyoto.coverage",
+       "kind": "mcq",
+       "prompt": "A chart claims to show compliance for every country using the same percentage target. What would you verify first?",
+       "options": [
+        "Which parties had quantified commitments and what each target covered",
+        "Whether each country appears in alphabetical order",
+        "The chart's font"
+       ],
+       "answer": 0,
+       "explain": "The commitments did not give every country an identical target."
+      },
+      {
+       "questionId": "h60.r3",
+       "objectiveId": "history.kyoto.coverage",
+       "kind": "tf",
+       "statement": "A speech supporting an agreement and an accounting record demonstrating results answer separate historical questions.",
+       "answer": true,
+       "explain": "Public commitment and measured performance leave different evidence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "public-records-2006",
+   "title": "Read the fine print on the record",
+   "blurb": "A referendum, a polar notebook, a seed deposit and two elections turn on what their records actually cover.",
+   "lessons": [
+    {
+     "id": "h61",
+     "title": "Could this ship fit through in 2006?",
+     "icon": "ferry",
+     "hook": "A shipping agent finds two Panama Canal clippings. One says voters approved new locks in 2006. The other shows a larger vessel passing through in 2016. Which clipping could the agent use to book a passage?",
+     "outro": "Authorization, opening and an available slot are three separate entries in a shipping agent's calendar.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What Panama voted on",
+       "body": "In October 2006 Panama's voters approved expanding the canal with a third set of locks. A referendum result records the electorate's decision on the project. It can establish authorization long before a ship uses the new facilities.",
+       "source": {
+        "label": "Panama Canal Authority, 2006 referendum",
+        "url": "https://pancanal.com/en/panama-votes-si-to-panama-canal-expansion/"
+       }
+      },
+      {
+       "questionId": "h61.q1",
+       "objectiveId": "history.canal.authority",
+       "kind": "mcq",
+       "prompt": "A historian says the new locks carried larger ships in 2006 and cites the referendum. What does that record actually establish?",
+       "options": [
+        "The number of ships booked in 2016",
+        "Approval of the expansion proposal",
+        "The sizes of ships that used it that year"
+       ],
+       "answer": 1,
+       "explain": "The ballot concerned a proposed project."
+      },
+      {
+       "questionId": "h61.q2",
+       "objectiveId": "history.canal.authority",
+       "kind": "tf",
+       "statement": "A forecast in an expansion proposal can reveal what its backers expected at the time.",
+       "answer": true,
+       "explain": "Expectations are part of the historical record even before results can be measured."
+      },
+      {
+       "kind": "concept",
+       "title": "What passed through",
+       "body": "On June 26, 2016 the container ship COSCO Shipping Panama made the inaugural transit of the expanded canal. Its transit documents use by a particular vessel. Routine throughput requires records from many sailings.",
+       "source": {
+        "label": "Panama Canal Authority, inaugural expanded-canal transit",
+        "url": "https://pancanal.com/en/inaugural-transit-of-the-expanded-panama-canal-begins/"
+       }
+      },
+      {
+       "questionId": "h61.q3",
+       "objectiveId": "history.canal.capacity",
+       "kind": "order",
+       "prompt": "Put the evidence in order.",
+       "items": [
+        "Voters authorize the project",
+        "A ship makes the inaugural transit",
+        "Operating records accumulate for later voyages"
+       ],
+       "explain": "Longer-run performance can only be assessed after operation begins."
+      },
+      {
+       "questionId": "h61.q4",
+       "objectiveId": "history.canal.capacity",
+       "kind": "mcq",
+       "prompt": "A photograph places one ship in the expanded locks. What additional record would test average monthly use?",
+       "options": [
+        "The ship's flag",
+        "Monthly transit logs over a stated period",
+        "A second image of the same transit"
+       ],
+       "answer": 1,
+       "explain": "Counts over time test sustained use."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h61.r1",
+       "objectiveId": "history.canal.authority",
+       "kind": "mcq",
+       "prompt": "Which source best answers whether the expansion had public authorization in 2006?",
+       "options": [
+        "The official referendum result and proposition",
+        "A shipbuilder's capacity table",
+        "A ten-year transit average"
+       ],
+       "answer": 0,
+       "explain": "The question asks what voters approved."
+      },
+      {
+       "questionId": "h61.r2",
+       "objectiveId": "history.canal.capacity",
+       "kind": "mcq",
+       "prompt": "A ship can fit the locks. What evidence still matters to a booking agent discussing a particular date?",
+       "options": [
+        "The name of the inaugural vessel",
+        "An available transit slot for that vessel",
+        "The date of the 2006 referendum alone"
+       ],
+       "answer": 1,
+       "explain": "Physical eligibility and scheduled access are different claims."
+      },
+      {
+       "questionId": "h61.r3",
+       "objectiveId": "history.canal.capacity",
+       "kind": "tf",
+       "statement": "A first transit shows a channel was used, but one transit gives no reliable long-run throughput rate.",
+       "answer": true,
+       "explain": "A rate needs counts and a time interval."
+      }
+     ]
+    },
+    {
+     "id": "h62",
+     "title": "A polar year with two summers",
+     "icon": "snowflake",
+     "hook": "An Antarctic field notebook dated early 2009 sits in a box marked International Polar Year 2007-08. Before returning it to the shelf, check what the word 'year' meant to the organizers.",
+     "outro": "Dates, hemisphere and season belong together in a polar archive. The label on the box cannot supply all three.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A coordinated observation campaign",
+       "body": "The International Polar Year coordinated observations in the Arctic and Antarctic. Its official observation period ran from March 2007 to March 2009. That window included full seasonal cycles in the two hemispheres.",
+       "source": {
+        "label": "US National Science Foundation, International Polar Year 2007-08",
+        "url": "https://www.nsf.gov/funding/information/dcl-nsfinternational-polar-year-07-08/nsf07-008"
+       }
+      },
+      {
+       "questionId": "h62.q1",
+       "objectiveId": "history.polar.window",
+       "kind": "mcq",
+       "prompt": "Which item belongs in the official observing window?",
+       "options": [
+        "A February 2006 log",
+        "A February 2009 field log",
+        "A February 2010 field log"
+       ],
+       "answer": 1,
+       "explain": "The campaign extended into March 2009."
+      },
+      {
+       "questionId": "h62.q2",
+       "objectiveId": "history.polar.window",
+       "kind": "tf",
+       "statement": "The label 2007-08 alone gives the exact start and finish of every participating expedition.",
+       "answer": false,
+       "explain": "The program name labels a wider campaign. Each expedition had its own dates."
+      },
+      {
+       "kind": "concept",
+       "title": "January is not the same season everywhere",
+       "body": "The two polar regions have opposite seasonal cycles. To compare reports, a historian needs their dates, locations and methods. Two summer field notes from opposite poles need not have the same month on their cover.",
+       "source": {
+        "label": "World Meteorological Organization, International Polar Year",
+        "url": "https://public.wmo.int/media/magazine-article/international-polar-year-2007-2008-0"
+       }
+      },
+      {
+       "questionId": "h62.q3",
+       "objectiveId": "history.polar.comparison",
+       "kind": "match",
+       "prompt": "Match the comparison to the metadata it needs.",
+       "pairs": [
+        [
+         "Same season at opposite poles",
+         "Hemisphere and local season"
+        ],
+        [
+         "Same moment at both poles",
+         "Dated observations on a common clock"
+        ]
+       ],
+       "explain": "Matching a season and matching an instant are different tasks."
+      },
+      {
+       "questionId": "h62.q4",
+       "objectiveId": "history.polar.comparison",
+       "kind": "mcq",
+       "prompt": "Two January notebooks describe very different daylight. Which missing detail should the archivist check first?",
+       "options": [
+        "Whether each notebook came from the Arctic or Antarctic",
+        "Which was cataloged first",
+        "Paper supplier"
+       ],
+       "answer": 0,
+       "explain": "January falls in opposite seasons at opposite poles."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h62.r1",
+       "objectiveId": "history.polar.window",
+       "kind": "mcq",
+       "prompt": "A 2009 observation is flagged as misfiled solely because of its year. What's the most direct check?",
+       "options": [
+        "Look only at earlier press reports",
+        "Compare its date with the official campaign window",
+        "Count the digits in the program label"
+       ],
+       "answer": 1,
+       "explain": "The announced dates define eligibility by time."
+      },
+      {
+       "questionId": "h62.r2",
+       "objectiveId": "history.polar.comparison",
+       "kind": "mcq",
+       "prompt": "A historian wants to compare summer work in both regions. Which selection is strongest?",
+       "options": [
+        "Two logs from January regardless of location",
+        "A local-summer log at each pole using comparable methods",
+        "Two reports with the same publication date"
+       ],
+       "answer": 1,
+       "explain": "Match local season and collection method to the question."
+      },
+      {
+       "questionId": "h62.r3",
+       "objectiveId": "history.polar.comparison",
+       "kind": "tf",
+       "statement": "A publication date can differ from the date a field observation was made.",
+       "answer": true,
+       "explain": "The date attached to the observation is the relevant one for seasonal comparisons."
+      }
+     ]
+    },
+    {
+     "id": "h63",
+     "title": "Who owns the box in the mountain?",
+     "icon": "shippingbox",
+     "hook": "A box arrives at the Svalbard Global Seed Vault, which opened in 2008. The address is Norwegian. A different institution's name is on the deposit agreement. Which one can request the box back?",
+     "outro": "A backup can travel far from its owner without changing hands. The deposit agreement explains who may retrieve it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Keep a second copy",
+       "body": "Genebanks deposit duplicate samples of crop seeds at Svalbard as a backup for their collections. A deposit documents material entrusted for safekeeping. It does not show that all holdings at the home genebank have been moved.",
+       "source": {
+        "label": "Crop Trust, Svalbard Global Seed Vault",
+        "url": "https://www.croptrust.org/what-we-do/programs/svalbard-global-seed-vault/"
+       }
+      },
+      {
+       "questionId": "h63.q1",
+       "objectiveId": "history.svalbard.backup",
+       "kind": "mcq",
+       "prompt": "A cataloger labels a shipment 'entire collection permanently moved to Norway.' What does the backup purpose suggest checking?",
+       "options": [
+        "Whether the deposited samples are duplicates",
+        "The month in which the vault opened",
+        "The national flag on the plane"
+       ],
+       "answer": 0,
+       "explain": "The vault is intended to hold safety duplicates."
+      },
+      {
+       "questionId": "h63.q2",
+       "objectiveId": "history.svalbard.backup",
+       "kind": "tf",
+       "statement": "A vault deposit list establishes that all crop diversity on Earth is represented in the building.",
+       "answer": false,
+       "explain": "It records what participating genebanks actually deposited."
+      },
+      {
+       "kind": "concept",
+       "title": "Read the deposit agreement",
+       "body": "Depositors retain ownership and control of their material. In 2015 ICARDA made the first withdrawal, using its backups to help rebuild working collections after its facility in Syria became inaccessible.",
+       "source": {
+        "label": "Crop Trust, Svalbard Global Seed Vault",
+        "url": "https://www.croptrust.org/what-we-do/programs/svalbard-global-seed-vault/"
+       }
+      },
+      {
+       "questionId": "h63.q3",
+       "objectiveId": "history.svalbard.custody",
+       "kind": "match",
+       "prompt": "Match each role to its responsibility.",
+       "pairs": [
+        [
+         "Depositing genebank",
+         "Retains control of deposited material"
+        ],
+        [
+         "Vault operator",
+         "Provides safeguarded storage"
+        ]
+       ],
+       "explain": "Holding the boxes and controlling access to their contents are distinct roles."
+      },
+      {
+       "questionId": "h63.q4",
+       "objectiveId": "history.svalbard.custody",
+       "kind": "mcq",
+       "prompt": "What did ICARDA's 2015 withdrawal demonstrate?",
+       "options": [
+        "A depositor could retrieve backups to restore a working collection",
+        "Norway acquired every stored sample",
+        "Anyone could collect another institution's box"
+       ],
+       "answer": 0,
+       "explain": "The withdrawal used the facility for its intended backup role."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h63.r1",
+       "objectiveId": "history.svalbard.backup",
+       "kind": "mcq",
+       "prompt": "Which pair of records would best test whether a working collection had a backup by a specific date?",
+       "options": [
+        "The home accession catalog and corresponding deposit inventory",
+        "A tourist's photo and a souvenir ticket",
+        "The latitude of the vault and a weather report"
+       ],
+       "answer": 0,
+       "explain": "Matching catalog entries tie named material to an actual deposit."
+      },
+      {
+       "questionId": "h63.r2",
+       "objectiveId": "history.svalbard.custody",
+       "kind": "mcq",
+       "prompt": "A museum wants to identify who could authorize release of a particular deposit. Which record matters most?",
+       "options": [
+        "The deposit agreement naming its depositor",
+        "The wording on the building's sign",
+        "Norway's postal directory"
+       ],
+       "answer": 0,
+       "explain": "The agreement sets out control of deposited material."
+      },
+      {
+       "questionId": "h63.r3",
+       "objectiveId": "history.svalbard.custody",
+       "kind": "tf",
+       "statement": "A change in physical custody automatically establishes transfer of ownership.",
+       "answer": false,
+       "explain": "The vault arrangement separates custody from ownership."
+      }
+     ]
+    },
+    {
+     "id": "h64",
+     "title": "A ballot in a kingdom",
+     "icon": "crown",
+     "hook": "In March 2008 voters elected Bhutan's new National Assembly. In July the king signed the constitution. A headline that says the March election abolished the monarchy needs another look.",
+     "outro": "A parliamentary ballot can change how a government is chosen while a king remains head of state.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the chamber name",
+       "body": "Bhutan held its first general election to the new 47-seat National Assembly on March 24, 2008. This was the lower house. Votes determined who occupied those seats, with the winning party positioned to form the government.",
+       "source": {
+        "label": "Inter-Parliamentary Union, Bhutan's 2008 National Assembly election",
+        "url": "https://data.ipu.org/election-summary/HTML/2035_08.htm"
+       }
+      },
+      {
+       "questionId": "h64.q1",
+       "objectiveId": "history.bhutan.chamber",
+       "kind": "mcq",
+       "prompt": "What offices did the March 24 result directly fill?",
+       "options": [
+        "Every seat in every institution",
+        "The monarch and royal household",
+        "Seats in the National Assembly"
+       ],
+       "answer": 2,
+       "explain": "The ballot elected the new lower house."
+      },
+      {
+       "questionId": "h64.q2",
+       "objectiveId": "history.bhutan.chamber",
+       "kind": "tf",
+       "statement": "A party's share of seats in the Assembly is necessarily identical to its share of votes nationwide.",
+       "answer": false,
+       "explain": "Seats are allocated through electoral rules. The two totals answer different questions."
+      },
+      {
+       "kind": "concept",
+       "title": "A constitutional monarchy",
+       "body": "Bhutan's constitution was adopted in July 2008. The transition established a democratic constitutional monarchy. The king remained head of state, alongside elected political institutions.",
+       "source": {
+        "label": "UNDP, Ten Years of Democracy in Bhutan",
+        "url": "https://hdr.undp.org/system/files/documents/nhdr-2019ii.pdf"
+       }
+      },
+      {
+       "questionId": "h64.q3",
+       "objectiveId": "history.bhutan.constitution",
+       "kind": "match",
+       "prompt": "Place each institution in Bhutan's post-transition arrangement.",
+       "pairs": [
+        [
+         "King",
+         "Head of state"
+        ],
+        [
+         "National Assembly",
+         "Elected lower chamber"
+        ]
+       ],
+       "explain": "The monarchy and representative legislature existed together."
+      },
+      {
+       "questionId": "h64.q4",
+       "objectiveId": "history.bhutan.constitution",
+       "kind": "mcq",
+       "prompt": "What would most directly settle whether the head of state was hereditary or elected under the new settlement?",
+       "options": [
+        "The ballot's ink color",
+        "The constitutional provisions on the monarchy",
+        "The result in one constituency"
+       ],
+       "answer": 1,
+       "explain": "The constitution defines the office."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h64.r1",
+       "objectiveId": "history.bhutan.chamber",
+       "kind": "mcq",
+       "prompt": "Which table is necessary before claiming a particular party won a majority of Assembly seats?",
+       "options": [
+        "A portrait of the king",
+        "A copy of the constitution's title page",
+        "Seat results by party"
+       ],
+       "answer": 2,
+       "explain": "Election results establish the composition of the chamber."
+      },
+      {
+       "questionId": "h64.r2",
+       "objectiveId": "history.bhutan.constitution",
+       "kind": "order",
+       "prompt": "Order these entries from the political transition.",
+       "items": [
+        "The March Assembly election takes place",
+        "The newly elected chamber can be identified from results",
+        "The constitution is adopted in July"
+       ],
+       "explain": "Bhutan's Assembly election preceded formal adoption of the constitution."
+      },
+      {
+       "questionId": "h64.r3",
+       "objectiveId": "history.bhutan.constitution",
+       "kind": "tf",
+       "statement": "Describing Bhutan's 2008 transition as the creation of a republic would misidentify its head-of-state arrangement.",
+       "answer": true,
+       "explain": "The new system retained a constitutional monarchy."
+      }
+     ]
+    },
+    {
+     "id": "h65",
+     "title": "The constituency still missing",
+     "icon": "checkmark.square",
+     "hook": "Near the end of Ghana's 2008 presidential runoff, a national tally was still missing Tain constituency. A newsroom had a leader. Did it already have an official winner?",
+     "outro": "Read the coverage of a tally before reading its headline. An outstanding constituency can matter more than yesterday's lead.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A second ballot",
+       "body": "No candidate secured the required majority in the December 2008 first round. Nana Akufo-Addo and John Atta Mills went to a runoff. Tain voted in early January 2009 after its runoff polling had been delayed.",
+       "source": {
+        "label": "Carter Center, Ghana's 2008 presidential and parliamentary elections",
+        "url": "https://www.cartercenter.org/resources/pdfs/news/peace_publications/election_reports/Ghana-2008-election-rpt.pdf"
+       }
+      },
+      {
+       "questionId": "h65.q1",
+       "objectiveId": "history.ghana.runoff",
+       "kind": "order",
+       "prompt": "Reconstruct the contest.",
+       "items": [
+        "First round leaves no majority winner",
+        "The two leading candidates contest a runoff",
+        "Delayed runoff polling takes place in Tain"
+       ],
+       "explain": "The Tain ballot completed part of the runoff."
+      },
+      {
+       "questionId": "h65.q2",
+       "objectiveId": "history.ghana.runoff",
+       "kind": "mcq",
+       "prompt": "Why do ballots from Tain dated January 2009 appear in a file on the 2008 election?",
+       "options": [
+        "Delayed polling completed the runoff there",
+        "They were a referendum on the result",
+        "They were ballots for the next national election"
+       ],
+       "answer": 0,
+       "explain": "The governing election cycle crossed New Year's Day."
+      },
+      {
+       "kind": "concept",
+       "title": "A lead and a declaration",
+       "body": "The margin was narrow enough for the outstanding constituency to matter. After voting in Tain, the Electoral Commission declared Mills the winner. An observer report describes the process, while the commission had authority to declare the result.",
+       "source": {
+        "label": "European Union Election Observation Mission, Ghana final report",
+        "url": "https://www.eods.eu/library/FR%20GHANA%2002.2009_en.pdf"
+       }
+      },
+      {
+       "questionId": "h65.q3",
+       "objectiveId": "history.ghana.certification",
+       "kind": "tf",
+       "statement": "An observer's estimate and an official declaration carry the same authority because their numbers may match.",
+       "answer": false,
+       "explain": "Observers assess the process. Ghana's Electoral Commission declares the result."
+      },
+      {
+       "questionId": "h65.q4",
+       "objectiveId": "history.ghana.certification",
+       "kind": "mcq",
+       "prompt": "Before calling a winner from a partial total, what should a newsroom compare?",
+       "options": [
+        "The leader's margin and the outstanding votes that could change it",
+        "Which party led the first round alone",
+        "The number of press photographers and candidates"
+       ],
+       "answer": 0,
+       "explain": "Missing votes can matter when they can overcome a lead."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h65.r1",
+       "objectiveId": "history.ghana.runoff",
+       "kind": "mcq",
+       "prompt": "Which evidence explains why two candidates faced voters again in December?",
+       "options": [
+        "A map of only Tain",
+        "The first-round totals and majority requirement",
+        "The inauguration program"
+       ],
+       "answer": 1,
+       "explain": "The first-round rule and outcome triggered a runoff."
+      },
+      {
+       "questionId": "h65.r2",
+       "objectiveId": "history.ghana.certification",
+       "kind": "mcq",
+       "prompt": "Which caption fits a report before all decisive returns were in?",
+       "options": [
+        "Final winner declared by the press",
+        "Leader in the counted returns, with Tain outstanding",
+        "Certified tie across Ghana"
+       ],
+       "answer": 1,
+       "explain": "The caption should preserve the count's incomplete status."
+      },
+      {
+       "questionId": "h65.r3",
+       "objectiveId": "history.ghana.certification",
+       "kind": "tf",
+       "statement": "A final national result can settle the winner while leaving a separate question about how polling went in one constituency.",
+       "answer": true,
+       "explain": "The nationwide outcome and the conduct of local voting require distinct evidence."
       }
      ]
     }
