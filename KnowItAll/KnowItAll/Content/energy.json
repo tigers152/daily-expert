@@ -8503,6 +8503,635 @@
      ]
     }
    ]
+  },
+  {
+   "id": "coal-at-the-gate",
+   "title": "Compare coal at the plant gate",
+   "blurb": "Translate a mine quote into usable heat, test rail exposure and choose a winter fuel offer.",
+   "lessons": [
+    {
+     "id": "e68",
+     "title": "What is a ton of fuel worth?",
+     "icon": "flame",
+     "hook": "In 2014 US spot coal prices moved differently in eastern and western markets. A buyer has two prices per short ton. Which ton buys more heat?",
+     "outro": "You can turn a coal offer into dollars per unit of heat before deciding which bid is cheaper.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Put heat in the denominator",
+       "body": "EIA records delivered coal heat content in million British thermal units per short ton. Price per short ton divided by its MMBtu per short ton gives dollars per MMBtu.",
+       "source": {
+        "label": "EIA, heat content of US coal and receipt-level data",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=72&t=11"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.heatcontent",
+       "prompt": "Fictional shipment. Coal costs $48 per short ton and supplies 24 MMBtu per short ton. Fuel price?",
+       "options": [
+        "$0.50/MMBtu",
+        "$2.00/MMBtu",
+        "$72/MMBtu"
+       ],
+       "answer": 1,
+       "explain": "Divide $48 by 24 MMBtu.",
+       "questionId": "e68.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.coal.heatcontent",
+       "prompt": "Match the quantities on the fuel receipt.",
+       "pairs": [
+        [
+         "Short tons",
+         "Mass received"
+        ],
+        [
+         "MMBtu per short ton",
+         "Heat per unit of mass"
+        ],
+        [
+         "Total MMBtu",
+         "Mass times heat content"
+        ]
+       ],
+       "explain": "The plant buys mass but its fuel plan requires heat.",
+       "questionId": "e68.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Keep the mass unit explicit",
+       "body": "One US short ton is 2,000 pounds. Fictional sample. At 9,000 Btu per pound it contains 18 million Btu per short ton, or 18 MMBtu.",
+       "source": {
+        "label": "EIA, heat content of US coal and receipt-level data",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=72&t=11"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.coal.heatcontent",
+       "statement": "Two coal lots priced equally per short ton need not cost the same per MMBtu.",
+       "answer": true,
+       "explain": "Each ton can contain a different amount of heat.",
+       "questionId": "e68.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.heatcontent",
+       "prompt": "Fictional bids. A is $45 for 18 MMBtu per short ton. B is $48 for 24 MMBtu. Which has cheaper heat?",
+       "options": [
+        "A at $2.50/MMBtu",
+        "They tie",
+        "B at $2.00/MMBtu"
+       ],
+       "answer": 2,
+       "explain": "A is cheaper by mass but costs $2.50 per MMBtu. B costs $2.00.",
+       "questionId": "e68.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Ask for delivered cost per short ton and heat content on the same receipt basis. Record both before converting to dollars per MMBtu.",
+       "source": {
+        "label": "EIA, heat content of US coal and receipt-level data",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=72&t=11"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.heatcontent",
+       "prompt": "Fictional receipt. A thousand short tons at 19 MMBtu each supply how much heat?",
+       "options": [
+        "19,000 MMBtu",
+        "1,019 MMBtu",
+        "19 MMBtu"
+       ],
+       "answer": 0,
+       "explain": "Multiply mass by energy per unit mass.",
+       "questionId": "e68.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.coal.heatcontent",
+       "statement": "A lower price per ton guarantees a lower price per MMBtu if both offers use the same ton definition.",
+       "answer": false,
+       "explain": "Lower heat content can outweigh the lower price per ton.",
+       "questionId": "e68.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.heatcontent",
+       "prompt": "Fictional sample. Which receipt has 20 MMBtu per short ton?",
+       "options": [
+        "20,000 Btu per pound",
+        "10,000 Btu per pound",
+        "2,000 Btu per pound"
+       ],
+       "answer": 1,
+       "explain": "10,000 times 2,000 pounds is 20 million Btu.",
+       "questionId": "e68.r3"
+      }
+     ]
+    },
+    {
+     "id": "e69",
+     "title": "The price at the mine gate",
+     "icon": "train.side.front.car",
+     "hook": "EIA's 2022 coal transport data showed costs moving differently by route and mode. A buyer sees a low mine price. How much of the trip is still on its bill?",
+     "outro": "You can put an origin quote and an all-in quote on the same plant-gate basis.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A transportation average is context",
+       "body": "EIA reports transportation costs alongside delivered coal costs. A buyer needs its actual route, mode, fees and delivery boundary to turn an origin price into a comparable plant price.",
+       "source": {
+        "label": "EIA, coal transport cost changes in 2022",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=61345"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.quotes.delivery",
+       "prompt": "Fictional bids per short ton. A is $32 at mine plus $19 rail and $2 transfer. B is $51 delivered to the same gate. Which is cheaper?",
+       "options": [
+        "B by $2",
+        "A by $19",
+        "They tie at $51"
+       ],
+       "answer": 0,
+       "explain": "A totals $53 per short ton. B is $51.",
+       "questionId": "e69.q1"
+      },
+      {
+       "kind": "order",
+       "objectiveId": "energy.quotes.delivery",
+       "prompt": "Normalize the two quotes.",
+       "items": [
+        "Set the common receiving gate and date",
+        "List transport and handling already included",
+        "Add uncovered charges to each offer once"
+       ],
+       "explain": "Each adjustment must close a specific gap to the same boundary.",
+       "questionId": "e69.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Read the transfer tariff once",
+       "body": "Fictional contract. A rail rate explicitly includes unloading at a transfer terminal. If your worksheet adds the same unloading fee again, it overstates the delivered total. A separate final truck leg could still be due.",
+       "source": {
+        "label": "EIA, coal transportation costs and delivered costs",
+        "url": "https://www.eia.gov/coal/transportationrates/"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.quotes.delivery",
+       "statement": "An all-in delivered bid should receive the national average rail cost as a separate add-on even if rail is included.",
+       "answer": false,
+       "explain": "That repeats an included service and substitutes an average for the actual deal.",
+       "questionId": "e69.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.quotes.delivery",
+       "prompt": "Which entry would most improve the accuracy of a multi-year quote with variable rail charges?",
+       "options": [
+        "The number of mines in the state",
+        "The escalation formula and base freight rate for the named route",
+        "The prior-year national delivered coal price alone"
+       ],
+       "answer": 1,
+       "explain": "The route and formula determine how this freight component moves.",
+       "questionId": "e69.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Draw the route with a price and responsible party on each leg. Reconcile mine, rail, transfer and receiving charges before comparing delivered heat.",
+       "source": {
+        "label": "EIA, coal transportation costs and delivered costs",
+        "url": "https://www.eia.gov/coal/transportationrates/"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.quotes.delivery",
+       "prompt": "Fictional bid. Gate price $57 includes $18 freight and $3 transfer per short ton, with no other charges. Implied mine component?",
+       "options": [
+        "$39",
+        "$42",
+        "$36"
+       ],
+       "answer": 2,
+       "explain": "Subtract both included charges from $57.",
+       "questionId": "e69.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.quotes.delivery",
+       "statement": "Two plants buying identical coal from the same mine can see different delivered unit costs.",
+       "answer": true,
+       "explain": "Routes, distances, services and contracted rates can differ.",
+       "questionId": "e69.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.quotes.delivery",
+       "prompt": "One quote is delivered by barge to a dock and the other by train to the plant. Which cost belongs only on the first if still outstanding?",
+       "options": [
+        "The movement from dock to plant",
+        "An average rail rate on both bids",
+        "The mine price a second time"
+       ],
+       "answer": 0,
+       "explain": "The dock-delivered quote stops short of the common gate.",
+       "questionId": "e69.r3"
+      }
+     ]
+    },
+    {
+     "id": "e70",
+     "title": "The sample changes the invoice",
+     "icon": "checkmark.seal",
+     "hook": "EIA's power-plant receipt records include coal heat content. A buyer's specification says what the seller promised. What happens if the delivered test comes in low?",
+     "outro": "You can apply a stated quality formula and still recognize when a shipment fails an acceptance limit.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A target and an acceptance limit do different jobs",
+       "body": "A contract can specify a target heat content for price adjustment and a separate rejection threshold. Actual rights depend on the written terms. EIA receipt data illustrate why deliveries need a measured heat content.",
+       "source": {
+        "label": "EIA, heat content of US coal and receipt-level data",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=72&t=11"
+       }
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.coal.qualityadjust",
+       "prompt": "Read the fictional quality schedule.",
+       "pairs": [
+        [
+         "Target heat content",
+         "Reference used in the price formula"
+        ],
+        [
+         "Tested receipt value",
+         "Measurement inserted into the formula"
+        ],
+        [
+         "Minimum acceptable quality",
+         "Threshold for an acceptance decision"
+        ]
+       ],
+       "explain": "A lower invoice price does not automatically cure failure of an acceptance condition.",
+       "questionId": "e70.q1"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.qualityadjust",
+       "prompt": "Fictional formula. Pay $60 per short ton times actual heat divided by a 20 MMBtu target. Accepted coal tests at 19. What price applies?",
+       "options": [
+        "$59",
+        "$57",
+        "$63"
+       ],
+       "answer": 1,
+       "explain": "$60 times 19/20 is $57.",
+       "questionId": "e70.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "A proportional credit has a limit",
+       "body": "Fictional case. The credited coal above costs $3 per MMBtu before freight. A fixed $10 freight charge per ton is spread over only 19 MMBtu, so lower heat can still increase the delivered cost per MMBtu.",
+       "source": {
+        "label": "EIA, coal transportation costs and delivered costs",
+        "url": "https://www.eia.gov/coal/transportationrates/"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.coal.qualityadjust",
+       "statement": "Under the stated fictional formula, a proportional commodity price adjustment alone preserves the commodity dollars per MMBtu.",
+       "answer": true,
+       "explain": "Both the price per ton and the delivered heat per ton change in the same proportion.",
+       "questionId": "e70.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.qualityadjust",
+       "prompt": "A fictional lot tests at 17.5 MMBtu. The contract allows rejection below 18. What should happen before treating the shipment as accepted at a discount?",
+       "options": [
+        "Average it with an unrelated seller's lot",
+        "Change the target to 17.5",
+        "Review the test and exercise the stated acceptance or waiver process"
+       ],
+       "answer": 2,
+       "explain": "The acceptance right is separate from the formula for accepted material.",
+       "questionId": "e70.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Specify the sampling point, testing method, dispute procedure, quality adjustment and right to reject. Price the freight consequence of an accepted off-target lot.",
+       "source": {
+        "label": "EIA, heat content of US coal and receipt-level data",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=72&t=11"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.qualityadjust",
+       "prompt": "Fictional accepted receipt. Target 24, actual 22 MMBtu per short ton, and proportional base price $72. Adjusted commodity price?",
+       "options": [
+        "$66 per ton",
+        "$70 per ton",
+        "$78 per ton"
+       ],
+       "answer": 0,
+       "explain": "$72 times 22/24 equals $66.",
+       "questionId": "e70.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.coal.qualityadjust",
+       "statement": "An assay from the mine and an as-received test at the plant may answer different contractual questions.",
+       "answer": true,
+       "explain": "The sampling point and basis must match the specification.",
+       "questionId": "e70.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.qualityadjust",
+       "prompt": "The buyer pays the original flat freight per ton after a low-heat delivery. Which denominator determines its effective freight cost per MMBtu?",
+       "options": [
+        "Reference heat at the mine",
+        "Actual accepted heat per delivered ton",
+        "Spot market price per ton"
+       ],
+       "answer": 1,
+       "explain": "That mass-based freight charge is spread across the heat actually received.",
+       "questionId": "e70.r3"
+      }
+     ]
+    },
+    {
+     "id": "e71",
+     "title": "Will the stockpile last until the train?",
+     "icon": "calendar",
+     "hook": "US plant coal stocks fell during the 2013-14 winter as burn rose and rail deliveries slowed. A plant manager has a train scheduled. Can the pile bridge the gap?",
+     "outro": "A dated burn-and-receipt ledger reveals a shortfall an end-of-week stock total can hide.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Count only usable stock and dated receipts",
+       "body": "Days of burn equals usable inventory divided by the assumed daily burn. If burn or deliveries vary, roll the stock forward day by day and distinguish a scheduled train from a received one.",
+       "source": {
+        "label": "EIA, winter 2013-14 drawdown and replenishment",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=15991"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.stockcover",
+       "prompt": "Fictional site. The usable pile is 9,000 short tons and burn is 1,500 per day. With no receipts how many days of burn?",
+       "options": [
+        "7.5 days",
+        "4.5 days",
+        "6 days"
+       ],
+       "answer": 2,
+       "explain": "9,000 divided by 1,500 equals six.",
+       "questionId": "e71.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.coal.stockcover",
+       "prompt": "Which record supports each assumption?",
+       "pairs": [
+        [
+         "Usable starting stock",
+         "Reconciled pile inventory"
+        ],
+        [
+         "Scheduled arrival",
+         "Carrier's delivery information"
+        ],
+        [
+         "Fuel actually received",
+         "Plant receipt record"
+        ]
+       ],
+       "explain": "A scheduled shipment does not add inventory until accepted at the plant.",
+       "questionId": "e71.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "A train can arrive after the shortfall",
+       "body": "Fictional schedule. Open with 4,000 tons and burn 2,000 daily. A train arriving after day three's burn cannot cover day three from opening inventory. Later receipts do not undo an earlier service gap.",
+       "source": {
+        "label": "EIA, 2014 stockpiles and rail deliveries",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=18711"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.coal.stockcover",
+       "statement": "A positive modeled week-end balance guarantees sufficient stock each day, regardless of the timing of receipts.",
+       "answer": false,
+       "explain": "An early deficit can be hidden by a late delivery.",
+       "questionId": "e71.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.stockcover",
+       "prompt": "Which stress case is most directly motivated by the 2014 experience?",
+       "options": [
+        "Higher burn coinciding with delayed rail receipts",
+        "Higher burn with all trains arriving early by assumption",
+        "A lower nominal coal price with burn held flat"
+       ],
+       "answer": 0,
+       "explain": "Demand for fuel and delivery difficulties occurred together.",
+       "questionId": "e71.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Request day-level starting stock, burn, arrival window and receipt confidence. Specify which backup delivery must arrive before the first uncovered shift.",
+       "source": {
+        "label": "EIA, 2014 stockpiles and rail deliveries",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=18711"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.stockcover",
+       "prompt": "Fictional plant. Start with 7,000 tons, burn 2,000 each day. A confirmed 1,000 arrives before burn on day three. Stock after three days?",
+       "options": [
+        "1,000 tons",
+        "2,000 tons",
+        "4,000 tons"
+       ],
+       "answer": 1,
+       "explain": "7,000 plus 1,000 minus 6,000 equals 2,000.",
+       "questionId": "e71.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.coal.stockcover",
+       "statement": "Reducing plant dispatch can extend days of cover even if usable stock stays the same.",
+       "answer": true,
+       "explain": "Lower daily fuel burn makes a given stock last longer.",
+       "questionId": "e71.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.stockcover",
+       "prompt": "Which metric explains why the same tonnage holds fewer days of cover this winter?",
+       "options": [
+        "The previous year's average freight rate",
+        "The nominal mine price",
+        "The revised daily burn forecast"
+       ],
+       "answer": 2,
+       "explain": "The rate in the denominator determines the duration.",
+       "questionId": "e71.r3"
+      }
+     ]
+    },
+    {
+     "id": "e72",
+     "title": "Award on usable heat and delivery",
+     "icon": "doc.text",
+     "hook": "In 2014 rail delays complicated efforts to rebuild plant inventories. Two fictional winter bids now land on the buyer's desk. Can the lower price per ton carry the plant through winter?",
+     "outro": "The award recommendation contains a common fuel cost per MWh, a freight break-even and dated evidence of supply.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Use one generation basis",
+       "body": "Fictional plant. Both fuels meet the specification and the plant needs 10 MMBtu per MWh on either fuel. A is $54 per delivered short ton at 18 MMBtu. B is $60 delivered at 24 MMBtu.",
+       "source": {
+        "label": "EIA, heat content of US coal and receipt-level data",
+        "url": "https://www.eia.gov/tools/faqs/faq.php?id=72&t=11"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.award",
+       "prompt": "Fictional bids. Which fuel costs less for each MWh of electricity generated?",
+       "options": [
+        "A at $30/MWh",
+        "B at $25/MWh",
+        "They tie at $27.50/MWh"
+       ],
+       "answer": 1,
+       "explain": "A costs $3/MMBtu and B $2.50. Multiply each by a heat rate of 10.",
+       "questionId": "e72.q1"
+      },
+      {
+       "kind": "order",
+       "objectiveId": "energy.coal.award",
+       "prompt": "Price one feasible fuel at the generator.",
+       "items": [
+        "Normalize to delivered dollars per short ton",
+        "Divide by delivered MMBtu per short ton",
+        "Multiply by plant fuel input per generated MWh"
+       ],
+       "explain": "The resulting dollars per MWh exclude other plant costs.",
+       "questionId": "e72.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Set a switching threshold",
+       "body": "Fictional analysis. At 24 MMBtu per short ton, B ties A's $3/MMBtu at $72 delivered. Starting at $60, B has $12 per ton of room for extra delivery costs before its fuel-cost advantage disappears.",
+       "source": {
+        "label": "EIA, coal transportation costs and delivered costs",
+        "url": "https://www.eia.gov/coal/transportationrates/"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.coal.award",
+       "statement": "If the two fuels produce different tested plant heat rates, the original equal-efficiency assumption needs revision.",
+       "answer": true,
+       "explain": "Fuel dollars per MWh depend on the heat rate as well as the price per MMBtu.",
+       "questionId": "e72.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.award",
+       "prompt": "Fictional case. B needs $15 per ton of emergency haulage on every ton. What is its revised fuel cost per MWh?",
+       "options": [
+        "$28.13",
+        "$30.00",
+        "$31.25"
+       ],
+       "answer": 2,
+       "explain": "($60+$15) divided by 24 times 10 equals $31.25.",
+       "questionId": "e72.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Separate the base award from the delayed-train case. Price backup on the volume needing it, and identify the receipt date that changes the recommendation.",
+       "source": {
+        "label": "EIA, 2014 stockpiles and rail deliveries",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=18711"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.award",
+       "prompt": "Fictional reprice. Half of B's tons need the $15 backup and half need none. Average delivered cost per ton?",
+       "options": [
+        "$67.50",
+        "$75.00",
+        "$63.75"
+       ],
+       "answer": 0,
+       "explain": "The weighted extra charge is half of $15, or $7.50 per ton.",
+       "questionId": "e72.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.coal.award",
+       "statement": "A favorable fuel price per MWh guarantees a feasible award even if no delivery reaches the plant before its usable stock runs out.",
+       "answer": false,
+       "explain": "The buyer still needs dated delivery coverage.",
+       "questionId": "e72.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.coal.award",
+       "prompt": "Which unresolved offer detail could reverse a recommendation even after route and heat content are established?",
+       "options": [
+        "The title of the supplier's annual report",
+        "A binding daily delivery limit below the plant's need",
+        "The unit names printed in the buyer's equivalent-cost worksheet"
+       ],
+       "answer": 1,
+       "explain": "An unfilled daily requirement can trigger backup or unserved output.",
+       "questionId": "e72.r3"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
