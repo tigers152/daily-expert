@@ -208,5 +208,15 @@
   "from": "e66",
   "to": "g25",
   "line": "A store can hold enough energy yet fall short on rate. How long can a pumped-storage plant run at its promised output?"
+ },
+ {
+  "from": "g74",
+  "to": "e13",
+  "line": "A storm can change what equipment is available in a model. What did Harvey actually do to Gulf Coast refineries?"
+ },
+ {
+  "from": "g75",
+  "to": "e6",
+  "line": "More transfer room can change which generator runs. Where did limited takeaway change the options for a gas producer?"
  }
 ]
