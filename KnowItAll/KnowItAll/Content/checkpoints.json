@@ -1469,14 +1469,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "A fictional report says 90 of 100 eligible accounts are restored. Another 20 affected accounts are excluded. What should accompany the 90% headline?",
+    "prompt": "A report says 90 of 100 eligible accounts have been restored. Another 20 affected accounts were excluded from that count. Which caption accurately describes the reported 90%?",
     "options": [
-     "The 100-account denominator and the 20 exclusions",
-     "A claim that every account waited the same time",
-     "A statement that only ten accounts remain affected"
+     "90% of the 100 eligible accounts; 20 other affected accounts excluded",
+     "90% of all 120 affected accounts",
+     "90% of customers at every stage of the restoration"
     ],
     "answer": 0,
-    "explain": "The denominator and exclusions show exactly what the percentage represents.",
+    "explain": "Identify which accounts the percentage describes and which accounts the report leaves outside that group.",
     "objectiveId": "grid.restoration.timeline",
     "questionId": "gc6.q2"
    },
