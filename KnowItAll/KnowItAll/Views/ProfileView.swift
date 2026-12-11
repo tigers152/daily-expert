@@ -71,6 +71,8 @@ struct ProfileView: View {
                 }
                 .accessibilityHint("Plays sounds for answers and rewards. Follows the silent switch.")
 
+                SyncSettingsView()
+
                 Button("Reset all progress", role: .destructive) { confirmReset = true }
                     .font(Typo.footnoteBold)
                     .frame(minHeight: Hit.min)

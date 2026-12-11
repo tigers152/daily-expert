@@ -60,6 +60,16 @@ final class AppModel {
 
     func persist() { save() }
 
+    /// Sync only: where the Mac mini sync stands.
+    var syncStatus: SyncStatus = .off
+
+    /// Sync safety net: a copy of the progress file before a replacement that would lose data.
+    func backupProgressFile() {
+        let stamp = ISO8601DateFormatter().string(from: .now).replacingOccurrences(of: ":", with: "")
+        let dest = saveURL.deletingLastPathComponent().appendingPathComponent("progress.backup-\(stamp).json")
+        try? FileManager.default.copyItem(at: saveURL, to: dest)
+    }
+
     // MARK: Persistence
 
     private func save() {
@@ -325,6 +335,7 @@ final class AppModel {
         state.receipts.append(receipt)
         if state.receipts.count > 50 { state.receipts.removeFirst(state.receipts.count - 50) }
         save()  // persist before any animation
+        syncSoon()
 
         let territoryFinished = terr.map { t in t.allLessons.allSatisfy { record($0) != nil } } ?? false
         let line = shieldsUsed > 0 ? voice.line(.shieldUsed)
