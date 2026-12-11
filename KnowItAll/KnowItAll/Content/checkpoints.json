@@ -295,7 +295,7 @@
      "The state commission's rates office"
     ],
     "answer": 1,
-    "explain": "The local distribution utility maintains its network after customers switch suppliers.",
+    "explain": "What changed when the household switched suppliers? Consider who still operates the equipment on the street.",
     "questionId": "gc3.q1"
    },
    {
@@ -310,14 +310,14 @@
    {
     "kind": "mcq",
     "objectiveId": "grid.rates.return",
-    "prompt": "Which amount is the annual allowed return component on this investment?",
+    "prompt": "The substation invoice was $2.5 million. The commission approved $2 million in rate base and a 5% annual return. How much annual return did it allow on this investment?",
     "options": [
      "$125,000",
      "$25,000",
      "$100,000"
     ],
     "answer": 2,
-    "explain": "Use the approved $2 million. Five percent is $100,000, one component of the revenue requirement.",
+    "explain": "First decide which dollar amount the order makes eligible to earn a return. Then apply the annual rate to that amount.",
     "questionId": "gc3.q2"
    },
    {
@@ -368,14 +368,14 @@
    {
     "kind": "mcq",
     "objectiveId": "grid.rates.return",
-    "prompt": "Approved net investment falls from $2 million to $1.8 million. At the same 5% rate, how does the annual allowed return component change?",
+    "prompt": "In a revised version of the hearing order, approved rate base is $1.8 million instead of $2 million. The annual rate stays at 5%. By how much does the annual allowed return decrease?",
     "options": [
-     "It falls by $10,000",
-     "It falls by $200,000",
-     "It stays at $100,000"
+     "$10,000",
+     "$200,000",
+     "$90,000"
     ],
     "answer": 0,
-    "explain": "The base falls by $200,000. Five percent of that difference is $10,000.",
+    "explain": "Calculate the annual return under each version of the order. What is the difference between those two amounts?",
     "questionId": "gc3.r2"
    },
    {
@@ -388,7 +388,7 @@
      "The utility's original request"
     ],
     "answer": 1,
-    "explain": "Testimony and the filing are evidence and proposals. The final order records the decision.",
+    "explain": "Check who authored each record and whether it proposes a figure or formally adopts one.",
     "questionId": "gc3.r3"
    }
   ]
