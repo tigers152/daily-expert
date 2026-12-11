@@ -48,7 +48,7 @@
       },
       {
        "kind": "mcq",
-       "prompt": "Which part of the grid carries power hundreds of miles?",
+       "prompt": "A wind farm is producing electricity. The damaged line carries its output across the region to a city substation. Which part of the grid needs repair?",
        "options": [
         "Distribution",
         "Transmission",
@@ -159,30 +159,31 @@
       {
        "kind": "concept",
        "title": "So raise the voltage",
-       "body": "Raise voltage and you can deliver the same power with less current. That cuts the heat lost in the wires, which is why transmission lines run at hundreds of thousands of volts.",
+       "body": "Raise voltage and you can deliver the same power with less current. That cuts the heat lost in the wires, which is why transmission lines run at hundreds of thousands of volts. To send the same power, a line operating at twice the voltage can carry half the current. On the same wire, half the current produces one quarter of the heating loss.",
        "source": {
         "label": "OpenStax: Transformers",
         "url": "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"
-       }
+       },
+       "deep": "The comparison assumes the same wire resistance, the same delivered power and the same power factor."
       },
       {
        "kind": "mcq",
-       "prompt": "Same line, same delivered power and same power factor. Double the voltage. Roughly how much resistive loss remains?",
+       "prompt": "The line was losing 40 kW as heat. Under those same conditions, what would it lose after the voltage doubles?",
        "options": [
-        "Half",
-        "A quarter",
-        "The same",
-        "Double"
+        "20 kW",
+        "10 kW",
+        "40 kW",
+        "80 kW"
        ],
        "answer": 1,
-       "explain": "Twice the voltage means half the current, and losses scale with current squared: one half squared is one quarter.",
+       "explain": "Half the current means one quarter of the loss. One quarter of 40 kW is 10 kW.",
        "objectiveId": "grid.transmission.losses",
        "questionId": "g2.q1"
       },
       {
        "kind": "concept",
        "title": "The War of the Currents",
-       "body": "Edison backed direct current, which couldn't easily change voltage. George Westinghouse and Nikola Tesla backed alternating current, which could be stepped up and down with transformers. In 1896, the Niagara plant sent power more than 20 miles to Buffalo. It showed how far AC could carry useful power.",
+       "body": "Edison championed direct-current lighting. Tesla developed patents for motors that used several alternating currents, called polyphase AC, and Westinghouse supplied AC generators for Niagara. In 1896 the plant sent electricity more than 20 miles to Buffalo.",
        "source": {
         "label": "NPS: Adams Power Plant history",
         "url": "https://npgallery.nps.gov/GetAsset/bccab15f-4fe0-4909-82a6-ca499a8883c2#page=11"
@@ -325,15 +326,15 @@
       },
       {
        "kind": "mcq",
-       "prompt": "What does a US home typically receive?",
+       "prompt": "A crew is checking the final transformer for a typical US single-family home. Which pair belongs on its household side?",
        "options": [
-        "12,470 volts",
-        "480 volts",
-        "120 and 240 volts",
-        "69,000 volts"
+        "120 and 208 V",
+        "277 and 480 V",
+        "120 and 240 V",
+        "240 and 480 V"
        ],
        "answer": 2,
-       "explain": "Outlets use 120 V. Big appliances like dryers and ranges use 240 V.",
+       "explain": "Typical US single-family service provides 120 V for common outlets and 240 V for larger loads.",
        "objectiveId": "grid.voltage.delivery",
        "questionId": "g3.q2"
       },
@@ -461,22 +462,22 @@
       },
       {
        "kind": "match",
-       "prompt": "Match each reading to what it tells the operator",
+       "prompt": "This grid targets 60 Hz. Match each reading to its position relative to that target.",
        "pairs": [
         [
-         "60 Hz",
-         "At the US target"
-        ],
-        [
          "59.8 Hz",
-         "Below the US target"
+         "Below target"
         ],
         [
-         "50 Hz",
-         "Normal target in much of Europe"
+         "60.0 Hz",
+         "At target"
+        ],
+        [
+         "60.2 Hz",
+         "Above target"
         ]
        ],
-       "explain": "Read a frequency against the target for that grid.",
+       "explain": "Use the target for the grid you are reading. Frequency tells you how fast the AC cycles repeat.",
        "objectiveId": "grid.frequency.measure",
        "questionId": "g4.q3"
       },
@@ -563,7 +564,7 @@
       {
        "kind": "concept",
        "title": "August 14, 2003",
-       "body": "Overgrown trees touched sagging power lines in Ohio, and a software failure kept a utility's control room alarms silent. The failures cascaded across the region, and about 50 million people in the US Northeast, Midwest and Ontario lost power.",
+       "body": "A tree contact tripped Ohio's Stuart-Atlanta line. FirstEnergy's control-room alarms then stopped updating, and another tree contact tripped the Harding-Chamberlin line. With operators missing key warnings, trouble spread across the region. About 50 million people in the US Northeast, Midwest and Ontario lost power.",
        "source": {
         "label": "US-Canada Task Force: 2003 blackout",
         "url": "https://eta-publications.lbl.gov/sites/default/files/2003-blackout-us-canada.pdf#page=54"
@@ -588,14 +589,14 @@
       },
       {
        "kind": "order",
-       "prompt": "Order the 2003 chain of events",
+       "prompt": "Rebuild the Ohio timeline through the start of the wider cascade.",
        "items": [
-        "Ohio control-room alarms stop updating",
-        "Later tree contacts trip several major lines",
-        "Outages spread rapidly across the region",
-        "About 50 million people lose service"
+        "A tree contact trips the Stuart-Atlanta line",
+        "FirstEnergy's control-room alarms stop updating",
+        "A tree contact trips the Harding-Chamberlin line",
+        "Outages cascade across the region"
        ],
-       "explain": "Small local failures plus blind operators let it spread.",
+       "explain": "Tree contacts occurred on both sides of the alarm failure. Investigators also found problems with operator awareness and coordination.",
        "objectiveId": "grid.cascade.sequence",
        "questionId": "g5.q3"
       },
@@ -785,15 +786,14 @@
       },
       {
        "kind": "mcq",
-       "prompt": "Two sites could share one spare transformer. What is the best first check?",
+       "prompt": "A replacement must take 12.47 kV in, supply 120/240 V out and fit a pole mount. All three spares meet the capacity requirement. Which should go to engineering for the next check?",
        "options": [
-        "Whether both units have similar purchase prices",
-        "Whether both sites have the same annual demand",
-        "Whether the suppliers quote the same lead time",
-        "Whether the spare meets both sites' electrical ratings and fits"
+        "12.47 kV in / 120/240 V out / pad mount",
+        "4.16 kV in / 120/240 V out / pole mount",
+        "12.47 kV in / 120/240 V out / pole mount"
        ],
-       "answer": 3,
-       "explain": "A shared spare only helps if either site can put it into service.",
+       "answer": 2,
+       "explain": "The third spare matches both voltages and the mount. Engineering still needs to verify the remaining site requirements.",
        "objectiveId": "grid.transformer.fit",
        "questionId": "g6.r3"
       }
