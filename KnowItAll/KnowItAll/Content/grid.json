@@ -9207,6 +9207,653 @@
      ]
     }
    ]
+  },
+  {
+   "id": "planning-cycle",
+   "title": "Read a regional transmission plan",
+   "blurb": "Read long-range scenarios, evaluate benefits and distinguish a planning decision from an enforceable equipment order.",
+   "lessons": [
+    {
+     "id": "g73",
+     "title": "Twenty years out, back in five",
+     "icon": "calendar",
+     "hook": "FERC issued Order 1920 in May 2024. A supplier sees a twenty-year transmission study and puts twenty years of orders in its forecast. Which clock did it misread?",
+     "outro": "Write three dates in your notes: the study horizon, the next reassessment and the date a particular project needs equipment.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A horizon looks forward",
+       "body": "The FERC framework described in its 2025 explainer uses a planning horizon of at least 20 years. That window lets planners consider long-lived infrastructure under different future conditions.",
+       "source": {
+        "label": "FERC, explainer for Orders 1920, 1920-A and 1920-B",
+        "url": "https://www.ferc.gov/explainer-transmission-planning-and-cost-allocation-final-rule"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g73.q1",
+       "objectiveId": "grid.planning.horizon",
+       "explain": "The horizon belongs to the study, not to an order or a lead time.",
+       "prompt": "A regional study looks ahead twenty years. What does that tell a transformer vendor?",
+       "options": [
+        "The time span over which needs are being considered",
+        "That the region signed a twenty-year supply contract",
+        "That each transformer takes twenty years to arrive"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g73.q2",
+       "objectiveId": "grid.planning.horizon",
+       "explain": "Planning can identify a future need before procurement is authorized.",
+       "statement": "A project need identified late in the planning horizon can appear in a study before anyone has released an equipment specification.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "A refresh looks again",
+       "body": "Under the described framework, scenarios are reassessed at least once every five years. A five-year reassessment cycle and a twenty-year horizon can apply to the same plan.",
+       "source": {
+        "label": "FERC, transmission planning explainer, April 2025",
+        "url": "https://www.ferc.gov/sites/default/files/2025-05/Explainer_Transmission%20Planning%20and%20Cost%20Allocation%20Final%20Rule%20April%202025_0.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g73.q3",
+       "objectiveId": "grid.planning.cycle",
+       "explain": "The three clocks answer distinct questions.",
+       "prompt": "Match the line on the calendar to its purpose.",
+       "pairs": [
+        [
+         "Planning horizon",
+         "How far the model looks ahead"
+        ],
+        [
+         "Reassessment cycle",
+         "When scenarios are revisited"
+        ],
+        [
+         "Need date",
+         "When a particular solution must deliver"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g73.q4",
+       "objectiveId": "grid.planning.cycle",
+       "explain": "A long outlook is refreshed more often than its full duration.",
+       "prompt": "A region says it will revisit its assumptions only when its twenty-year horizon expires. Which feature of the described framework is missing?",
+       "options": [
+        "Reassessment at least every five years",
+        "A twenty-year warranty on new equipment",
+        "A five-year delivery promise for every project"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Attach an as-of date and expected refresh to the demand signal. Request a project-specific need date before treating it as an input to a supplier delivery commitment.",
+       "source": {
+        "label": "FERC, explainer for Orders 1920, 1920-A and 1920-B",
+        "url": "https://www.ferc.gov/explainer-transmission-planning-and-cost-allocation-final-rule"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g73.r1",
+       "objectiveId": "grid.planning.horizon",
+       "explain": "Add the study's twenty-year span to its starting year.",
+       "prompt": "Fictional study: it starts in 2030 and evaluates a point twenty years later. Which year is that point?",
+       "options": [
+        "2035",
+        "2050",
+        "2040"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g73.r2",
+       "objectiveId": "grid.planning.cycle",
+       "explain": "Recording the study vintage makes the provenance of the forecast clear.",
+       "prompt": "New information arrives between planning cycles. What should a buyer distinguish in its forecast?",
+       "options": [
+        "The current published assumptions and the possible revision at the next update",
+        "The update date and an automatic order date as the same event",
+        "The length of the procurement contract and the age of the report as identical measures"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g73.r3",
+       "objectiveId": "grid.planning.cycle",
+       "explain": "At least once every five years permits a shorter interval.",
+       "statement": "The five-year reassessment interval in the cited framework is a minimum required frequency, so reassessment can occur more often.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g74",
+     "title": "Build three different futures",
+     "icon": "map",
+     "hook": "FERC's long-term planning framework asks regions to develop at least three distinct scenarios. A modeler hands you three files with different names and identical assumptions. How many futures do you actually have?",
+     "outro": "A scenario describes a plausible future. A sensitivity asks what happens if a condition changes inside it.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What makes a scenario distinct?",
+       "body": "A scenario combines assumptions about future load, resources and other drivers. Distinct combinations can expose transmission needs that a single forecast hides.",
+       "source": {
+        "label": "FERC, explainer for Orders 1920, 1920-A and 1920-B",
+        "url": "https://www.ferc.gov/explainer-transmission-planning-and-cost-allocation-final-rule"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g74.q1",
+       "objectiveId": "grid.planning.scenario",
+       "explain": "A scenario difference changes the modeled future.",
+       "prompt": "Which pair of files actually explores different futures?",
+       "options": [
+        "Two identical input decks with different cover dates",
+        "One assumes strong load growth and slower retirements, the other modest growth and faster retirements",
+        "The same outputs expressed once in dollars and once in cents"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "match",
+       "questionId": "g74.q2",
+       "objectiveId": "grid.planning.scenario",
+       "explain": "Inputs define the future. Results describe what the modeled grid does in it.",
+       "prompt": "Match each part of a fictional study to its function.",
+       "pairs": [
+        [
+         "Forecast load growth",
+         "Input about future demand"
+        ],
+        [
+         "Assumed resource mix",
+         "Input about future supply"
+        ],
+        [
+         "Modeled overload",
+         "Possible result of those assumptions"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Stress a future",
+       "body": "The FERC explainer also describes a sensitivity for each scenario, such as testing a wide-area outage during severe weather. A sensitivity supplies evidence about the consequences of that stress within the underlying future.",
+       "source": {
+        "label": "FERC, transmission planning explainer, April 2025",
+        "url": "https://www.ferc.gov/sites/default/files/2025-05/Explainer_Transmission%20Planning%20and%20Cost%20Allocation%20Final%20Rule%20April%202025_0.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g74.q3",
+       "objectiveId": "grid.planning.sensitivity",
+       "explain": "The result shows what happens under the assumed stress. Probability requires separate evidence.",
+       "statement": "A severe-weather sensitivity establishes the probability that the tested event will occur.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g74.q4",
+       "objectiveId": "grid.planning.sensitivity",
+       "explain": "Holding the underlying future steady helps isolate the stress effect.",
+       "prompt": "To isolate the effect of an outage assumption within a scenario, which comparison works?",
+       "options": [
+        "Compare a winter outage case with an unrelated summer load-growth scenario",
+        "Use the same scenario with and without the assumed outage",
+        "Change every assumption and assign all differences to the outage"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask for a short matrix listing the input changes, stress tested and resulting transmission need. Keep the scenario name attached to every demand estimate.",
+       "source": {
+        "label": "FERC, explainer for Orders 1920, 1920-A and 1920-B",
+        "url": "https://www.ferc.gov/explainer-transmission-planning-and-cost-allocation-final-rule"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g74.r1",
+       "objectiveId": "grid.planning.scenario",
+       "explain": "Repeated versions of one future do little to test different futures.",
+       "prompt": "What would make three long-range study results weak evidence of robustness?",
+       "options": [
+        "Their models used the same unit for power",
+        "They used a common map projection",
+        "All three used materially identical load and resource assumptions"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g74.r2",
+       "objectiveId": "grid.planning.sensitivity",
+       "explain": "A sensitivity result is conditional evidence.",
+       "prompt": "A stress case shows a larger shortfall only during a modeled storm. Which statement can a buyer defend?",
+       "options": [
+        "This shortfall is a firm order quantity",
+        "The stated shortfall is conditional on the tested storm and scenario",
+        "The storm will occur every planning cycle"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g74.r3",
+       "objectiveId": "grid.planning.scenario",
+       "explain": "The first result has been tested against materially different assumptions.",
+       "statement": "A need that appears across different, documented futures is a stronger planning signal than a result that appears only after changing file names.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g75",
+     "title": "Two names for the same savings?",
+     "icon": "chart.bar",
+     "hook": "FERC's planning explainer distinguishes production-cost savings from reduced transmission energy losses. Your fictional business case puts the same avoided fuel spend under both headings.",
+     "outro": "Trace each benefit to its physical change and counterfactual before adding the dollars.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Cheaper generation or less generation?",
+       "body": "A line can allow cheaper generators to displace costlier ones. It may also reduce energy lost in transit, so less generation is needed to deliver the same amount. These mechanisms can interact.",
+       "source": {
+        "label": "FERC, explainer for Orders 1920, 1920-A and 1920-B",
+        "url": "https://www.ferc.gov/explainer-transmission-planning-and-cost-allocation-final-rule"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g75.q1",
+       "objectiveId": "grid.planning.benefits",
+       "explain": "Start with the mechanism before assigning a monetary value.",
+       "prompt": "Identify the physical mechanism in each claim.",
+       "pairs": [
+        [
+         "Different generators serve the same load",
+         "Change in dispatch mix"
+        ],
+        [
+         "Less energy must be generated for the same delivery",
+         "Reduced network energy loss"
+        ],
+        [
+         "Construction project no longer needed on the same schedule",
+         "Avoided or deferred investment"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g75.q2",
+       "objectiveId": "grid.planning.benefits",
+       "explain": "The generation mix changes even if delivered energy does not.",
+       "prompt": "Customers receive the same MWh, but a higher-cost generator runs less and a cheaper one runs more. What does that directly describe?",
+       "options": [
+        "Dispatch-related production-cost savings",
+        "A drop in the number of utility customers",
+        "A reduction in the length of every line"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Ask what the model already captures",
+       "body": "An all-in production-cost model can reflect more than one physical effect. If reduced losses are already included, adding their full fuel value again can double-count the same dollars.",
+       "source": {
+        "label": "MISO, Tranche 1 planning study",
+        "url": "https://cdn.misoenergy.org/MTEP21%20Addendum-LRTP%20Tranche%201%20Report%20with%20Executive%20Summary625790.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g75.q3",
+       "objectiveId": "grid.planning.overlap",
+       "explain": "The underlying model and counterfactual determine whether the benefits overlap.",
+       "statement": "Labels alone prove that estimates in two benefit columns are independent and additive.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g75.q4",
+       "objectiveId": "grid.planning.overlap",
+       "explain": "The $3 million is already included in the $12 million total.",
+       "prompt": "Fictional model: total savings are $12 million, including $3 million of reduced-loss fuel savings. What total is supported if there are no other benefits?",
+       "options": [
+        "$15 million",
+        "$9 million",
+        "$12 million"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Request a bridge from physical effects to the monetary total. Ask which standalone estimates are already included in other model outputs.",
+       "source": {
+        "label": "FERC, transmission planning explainer, April 2025",
+        "url": "https://www.ferc.gov/sites/default/files/2025-05/Explainer_Transmission%20Planning%20and%20Cost%20Allocation%20Final%20Rule%20April%202025_0.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g75.r1",
+       "objectiveId": "grid.planning.benefits",
+       "explain": "The energy difference between generation and delivery has narrowed.",
+       "prompt": "A study shows fewer MWh generated to deliver the same MWh to customers. Which mechanism should be examined first?",
+       "options": [
+        "Reduced transmission energy losses",
+        "An increase in customer demand",
+        "A higher minimum bid quantity"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g75.r2",
+       "objectiveId": "grid.planning.overlap",
+       "explain": "The two unique components sum to $9 million. Count the shared $1 million once.",
+       "prompt": "Fictional evidence: $7 million unique production savings, $2 million unique loss savings and $1 million counted in both gross category totals. What is the unique total?",
+       "options": [
+        "$11 million",
+        "$9 million",
+        "$10 million"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g75.r3",
+       "objectiveId": "grid.planning.overlap",
+       "explain": "The analyst can reconcile the components to a nonduplicative total.",
+       "statement": "A worksheet that discloses overlapping savings can support a clean total once the overlap is counted only once.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g76",
+     "title": "Replace like for like, or buy more capacity?",
+     "icon": "ruler",
+     "hook": "FERC's transmission orders ask regions to examine certain planned replacements for right-sizing. A line already needs replacing. The buyer is offered a design that adds capacity during the same project.",
+     "outro": "Price the replacement already needed, then isolate the extra cost and value of doing more.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The reference case includes a replacement",
+       "body": "An in-kind replacement restores substantially the existing capability. A right-sized alternative adds capability to address expected needs. The comparison should identify which costs the utility would incur either way.",
+       "source": {
+        "label": "FERC, explainer for Orders 1920, 1920-A and 1920-B",
+        "url": "https://www.ferc.gov/explainer-transmission-planning-and-cost-allocation-final-rule"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g76.q1",
+       "objectiveId": "grid.planning.rightsize",
+       "explain": "The baseline should include the replacement already required.",
+       "prompt": "A line already needs a like-for-like replacement. What is the proper reference for judging a higher-capacity option?",
+       "options": [
+        "The expected in-kind replacement",
+        "An assumption that the old line lasts forever without cost",
+        "The total value of every line in the region"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g76.q2",
+       "objectiveId": "grid.planning.rightsize",
+       "explain": "Evaluation compares the alternative with other ways to meet the need.",
+       "statement": "Evaluating a right-sized design means it has already been selected for construction.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Compare the increment",
+       "body": "Consider a fictional choice where the cost estimate for both designs covers the same asset, time and cost basis. Subtract the in-kind cost from the higher-capacity cost to isolate the incremental investment.",
+       "source": {
+        "label": "FERC, transmission planning explainer, April 2025",
+        "url": "https://www.ferc.gov/sites/default/files/2025-05/Explainer_Transmission%20Planning%20and%20Cost%20Allocation%20Final%20Rule%20April%202025_0.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g76.q3",
+       "objectiveId": "grid.planning.increment",
+       "explain": "The $80 million base would be spent in either case.",
+       "prompt": "Fictional costs: $80 million in kind and $95 million right-sized. What extra investment buys the added capability?",
+       "options": [
+        "$95 million",
+        "$175 million",
+        "$15 million"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "match",
+       "questionId": "g76.q4",
+       "objectiveId": "grid.planning.increment",
+       "explain": "A total budget and an incremental business case answer different questions.",
+       "prompt": "Match the cost argument to the required comparison.",
+       "pairs": [
+        [
+         "Total replacement budget",
+         "Full cost of the selected design"
+        ],
+        [
+         "Premium for additional capacity",
+         "Right-sized cost less in-kind cost"
+        ],
+        [
+         "Value of the extra capability",
+         "Difference in outcomes against the in-kind case"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Make bidders identify common work, extra equipment and changed outage or construction requirements. Compare both scopes against the same replacement date.",
+       "source": {
+        "label": "FERC, explainer for Orders 1920, 1920-A and 1920-B",
+        "url": "https://www.ferc.gov/explainer-transmission-planning-and-cost-allocation-final-rule"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g76.r1",
+       "objectiveId": "grid.planning.increment",
+       "explain": "Subtract incremental cost from incremental benefit.",
+       "prompt": "Fictional case: a higher-capacity alternative costs $12 million extra and produces $16 million of additional discounted benefits on a common basis. What is incremental net benefit?",
+       "options": [
+        "$28 million",
+        "$4 million",
+        "$12 million"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g76.r2",
+       "objectiveId": "grid.planning.rightsize",
+       "explain": "Extra capacity at the wrong place may add little value for the stated need.",
+       "prompt": "A larger wire is proposed but the study shows no relief of the forecast constraint. Which part of the right-sizing case is missing?",
+       "options": [
+        "Evidence that the extra capability meets the identified need",
+        "Evidence that the old asset exists",
+        "A name for the replacement project"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g76.r3",
+       "objectiveId": "grid.planning.increment",
+       "explain": "The premium compares the alternatives after accounting for common work.",
+       "statement": "A project can require a large total budget and still have a small incremental premium over a replacement that was already necessary.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g77",
+     "title": "Who pays, and who placed an order?",
+     "icon": "doc.on.doc",
+     "hook": "On rehearing in November 2024, FERC expanded the role of states in long-term transmission planning and cost allocation. A vendor reads a regional cost-sharing proposal and books its share as sales. Find the missing document.",
+     "outro": "Cost allocation answers who bears an eligible project cost. A purchase commitment needs a buyer, supplier, scope and authority.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "How the cost will be shared",
+       "body": "An ex ante method sets out in advance how eligible costs will be allocated. The FERC framework links cost allocation to expected benefits and gives states a role in the process. A cost share is not a supplier award.",
+       "source": {
+        "label": "FERC, November 2024 rehearing and state provisions",
+        "url": "https://www.ferc.gov/news-events/news/ferc-strengthens-order-no-1920-expanded-state-provisions"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g77.q1",
+       "objectiveId": "grid.planning.allocation",
+       "explain": "Three parties can describe the same project from different decision points.",
+       "prompt": "Match the document to the question it answers.",
+       "pairs": [
+        [
+         "Study benefit estimate",
+         "What value might the facility create?"
+        ],
+        [
+         "Applicable cost-allocation method",
+         "How will eligible costs be apportioned?"
+        ],
+        [
+         "Executed equipment order",
+         "What has this supplier been authorized to deliver?"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g77.q2",
+       "objectiveId": "grid.planning.allocation",
+       "explain": "Multiply the eligible $20 million by 0.30. The result is a cost share.",
+       "prompt": "Fictional illustration: an accepted method assigns 30% of $20 million in eligible costs to one participant. What is its allocated share under that assumption?",
+       "options": [
+        "$14 million",
+        "$20 million",
+        "$6 million"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "From a regional decision to a package",
+       "body": "Even an approved regional plan leaves engineering, procurement and construction work ahead. A buying forecast should keep project selection, package scope, bid and award as separate statuses.",
+       "source": {
+        "label": "MISO, long-range transmission portfolios",
+        "url": "https://www.misoenergy.org/planning/long-range-transmission-planning/"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g77.q3",
+       "objectiveId": "grid.planning.milestones",
+       "explain": "A supplier commitment requires the relevant commercial record.",
+       "statement": "A regional cost-allocation record establishes that the transformer supplier has accepted a factory slot for this order.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g77.q4",
+       "objectiveId": "grid.planning.milestones",
+       "explain": "Selection is evidence of project progress, not a signed supplier order.",
+       "prompt": "A project is selected, but the equipment requirements are still being engineered. How should the vendor classify the opportunity?",
+       "options": [
+        "A firm order for its highest-capacity unit",
+        "A planning signal awaiting a defined package and award",
+        "Guaranteed revenue equal to the participant's cost share"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "In the demand forecast, link the regional decision and cost method separately from the procurement release. Record the party that can authorize the equipment order.",
+       "source": {
+        "label": "FERC, explainer for Orders 1920, 1920-A and 1920-B",
+        "url": "https://www.ferc.gov/explainer-transmission-planning-and-cost-allocation-final-rule"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g77.r1",
+       "objectiveId": "grid.planning.allocation",
+       "explain": "Exposure depends on both the costs being shared and the rule that shares them.",
+       "prompt": "Two regions use different approved cost-sharing methods. What should a reviewer check before comparing a participant's dollar exposure?",
+       "options": [
+        "Only the number of bidders in each region",
+        "Only the length of the public comment period",
+        "Eligible cost base and applicable allocation method in each region"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g77.r2",
+       "objectiveId": "grid.planning.milestones",
+       "explain": "The purchase document establishes the commercial commitment under its terms.",
+       "prompt": "Which item most directly supports treating a transformer quantity as ordered?",
+       "options": [
+        "A slide showing an expected regional need",
+        "A binding purchase document identifying the supplier, quantity and scope",
+        "An illustrative market-share estimate"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g77.r3",
+       "objectiveId": "grid.planning.allocation",
+       "explain": "Cost responsibility and supplier selection are distinct decisions.",
+       "statement": "A large allocated share can coexist with competitive procurement in which no equipment supplier has yet been selected.",
+       "answer": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }
