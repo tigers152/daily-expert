@@ -263,5 +263,15 @@
   "from": "g87",
   "to": "e18",
   "line": "A cable invoice depends on the agreed price basis. What else must match before you compare two bunker-fuel offers?"
+ },
+ {
+  "from": "h77",
+  "to": "g35",
+  "line": "Cassini's event time and reception time differ. Which two times would you compare to check delivery of a meter alert?"
+ },
+ {
+  "from": "h80",
+  "to": "e3",
+  "line": "A definition tells you what a kilogram means. What measurement records would you ask for before accepting the volume on a crude invoice?"
  }
 ]

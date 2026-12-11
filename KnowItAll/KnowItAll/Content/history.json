@@ -8887,6 +8887,586 @@
      ]
     }
    ]
+  },
+  {
+   "id": "authority-and-measure",
+   "title": "Who speaks for the record?",
+   "blurb": "Read the authority and time basis behind a river settlement, a signal from Saturn, a reopened flight, a radio image and a kilogram.",
+   "lessons": [
+    {
+     "id": "h76",
+     "title": "Who can speak for a river?",
+     "icon": "drop",
+     "hook": "In 2017 New Zealand recognized Te Awa Tupua as a legal person. An archivist files the settlement under 'a new owner buys a river.' Read what the act actually created before accepting that label.",
+     "outro": "Find the entity, its representative and the decision being documented. Those can be three different entries in the same file.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the statutory name",
+       "body": "The settlement recognizes Te Awa Tupua as an indivisible living whole, from the mountains to the sea, with physical and metaphysical elements. The act declares it a legal person. This is part of a settlement of Whanganui iwi river claims.",
+       "source": {
+        "label": "New Zealand legislation, Te Awa Tupua settlement act as enacted",
+        "url": "https://www.legislation.govt.nz/act/public/2017/7/en/2017-03-20/"
+       }
+      },
+      {
+       "questionId": "h76.q1",
+       "objectiveId": "history.whanganui.status",
+       "kind": "mcq",
+       "prompt": "Which wording belongs in a catalog of the 2017 act?",
+       "options": [
+        "An engineering report on water flow",
+        "A sale agreement naming a private purchaser",
+        "Statutory recognition of Te Awa Tupua's legal personality"
+       ],
+       "answer": 2,
+       "explain": "The act recognizes a legal entity within a Treaty settlement."
+      },
+      {
+       "questionId": "h76.q2",
+       "objectiveId": "history.whanganui.status",
+       "kind": "tf",
+       "statement": "A flow measurement at one gauge is enough to convey everything the act means by Te Awa Tupua.",
+       "answer": false,
+       "explain": "The act recognizes a whole with physical and metaphysical dimensions."
+      },
+      {
+       "kind": "concept",
+       "title": "An office represents the whole",
+       "body": "The act establishes Te Pou Tupua to act as the human face of Te Awa Tupua. Two people serve together, one nominated by iwi with interests in the river and one by the Crown. The office acts on behalf of Te Awa Tupua.",
+       "source": {
+        "label": "New Zealand legislation, nominations to Te Pou Tupua",
+        "url": "https://www.legislation.govt.nz/act/public/2017/7/en/latest/sections/DLM6831471/"
+       }
+      },
+      {
+       "questionId": "h76.q3",
+       "objectiveId": "history.whanganui.representative",
+       "kind": "match",
+       "prompt": "Distinguish the names in the record.",
+       "pairs": [
+        [
+         "Te Awa Tupua",
+         "Recognized legal person"
+        ],
+        [
+         "Te Pou Tupua",
+         "Office acting on its behalf"
+        ]
+       ],
+       "explain": "The entity and the office through which people represent it have different names."
+      },
+      {
+       "questionId": "h76.q4",
+       "objectiveId": "history.whanganui.representative",
+       "kind": "mcq",
+       "prompt": "A document is issued by Te Pou Tupua. Which byline is most accurate?",
+       "options": [
+        "A statement by a purchaser of the river",
+        "A statement by the office representing Te Awa Tupua",
+        "A statement by a single gauging station"
+       ],
+       "answer": 1,
+       "explain": "The office represents the legally recognized whole."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h76.r1",
+       "objectiveId": "history.whanganui.status",
+       "kind": "mcq",
+       "prompt": "Which source would most directly establish how the settlement defined its subject in 2017?",
+       "options": [
+        "A tourism brochure using the river's name",
+        "A later photograph of one reach",
+        "The enacted settlement and its definitions"
+       ],
+       "answer": 2,
+       "explain": "The wording in force at the time supplies the legal definition."
+      },
+      {
+       "questionId": "h76.r2",
+       "objectiveId": "history.whanganui.representative",
+       "kind": "mcq",
+       "prompt": "Why record both nominations when explaining how the office is constituted?",
+       "options": [
+        "To identify the river's northern and southern ends",
+        "To identify two competing owners",
+        "To show how the two-person representative office is formed"
+       ],
+       "answer": 2,
+       "explain": "The iwi and Crown nominations concern representation."
+      },
+      {
+       "questionId": "h76.r3",
+       "objectiveId": "history.whanganui.representative",
+       "kind": "tf",
+       "statement": "An officeholder's appointment record and a document showing an action taken by that office answer different questions.",
+       "answer": true,
+       "explain": "Appointment establishes who serves. A dated action records what was done."
+      }
+     ]
+    },
+    {
+     "id": "h77",
+     "title": "Two clocks for Cassini's last signal",
+     "icon": "antenna.radiowaves.left.and.right",
+     "hook": "On September 15, 2017, controllers watched Cassini's last signal disappear. By the time the signal reached their antennas, the spacecraft's entry into Saturn's atmosphere was already history.",
+     "outro": "Write the clock's location next to the time. A perfectly accurate receiver can still report news from the past.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Travel time counts",
+       "body": "Cassini transmitted data during its final approach into Saturn's atmosphere. Radio signals needed about 83 minutes to travel from Saturn to Earth that day. NASA distinguishes the event time at the spacecraft from the Earth-received time.",
+       "source": {
+        "label": "NASA, Cassini end-of-mission timeline",
+        "url": "https://science.nasa.gov/mission/cassini/grand-finale/cassini-end-of-mission-timeline/"
+       }
+      },
+      {
+       "questionId": "h77.q1",
+       "objectiveId": "history.cassini.clocks",
+       "kind": "mcq",
+       "prompt": "Two logs differ by about 83 minutes for the final signal. Which column headings could explain the difference?",
+       "options": [
+        "Launch day and return day",
+        "Spacecraft event time and Earth-received time",
+        "Official name and working name"
+       ],
+       "answer": 1,
+       "explain": "The gap reflects the signal's travel time."
+      },
+      {
+       "questionId": "h77.q2",
+       "objectiveId": "history.cassini.clocks",
+       "kind": "tf",
+       "statement": "Changing both clocks to the same time zone removes the physical travel time of the signal.",
+       "answer": false,
+       "explain": "One clock convention can simplify comparison, but the information still crossed space."
+      },
+      {
+       "kind": "concept",
+       "title": "A planned ending leaves several records",
+       "body": "Controllers planned the atmospheric entry as the mission neared the end of its propellant supply, safeguarding moons of interest from a later uncontrolled encounter. Planning files record intent. The last received signals document the end of contact.",
+       "source": {
+        "label": "NASA, Cassini end-of-mission account",
+        "url": "https://www.nasa.gov/news-release/nasas-cassini-spacecraft-ends-its-historic-exploration-of-saturn/"
+       }
+      },
+      {
+       "questionId": "h77.q3",
+       "objectiveId": "history.cassini.sources",
+       "kind": "match",
+       "prompt": "Choose the document best suited to each caption.",
+       "pairs": [
+        [
+         "What mission planners intended",
+         "Final-orbit plan"
+        ],
+        [
+         "When Earth lost the signal",
+         "Receiving station log"
+        ]
+       ],
+       "explain": "Intent and the recorded loss of contact come from different evidence."
+      },
+      {
+       "questionId": "h77.q4",
+       "objectiveId": "history.cassini.sources",
+       "kind": "mcq",
+       "prompt": "Which observation came from Earth's equipment at the end of the mission?",
+       "options": [
+        "Loss of the spacecraft's radio signal at the receiver",
+        "Direct human observation at the spacecraft",
+        "A photograph taken from inside Saturn"
+       ],
+       "answer": 0,
+       "explain": "The receiver recorded what reached it."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h77.r1",
+       "objectiveId": "history.cassini.clocks",
+       "kind": "mcq",
+       "prompt": "A broadcast labels its estimate 'time at Saturn.' What should be done before comparing it with an antenna recording?",
+       "options": [
+        "Treat the earlier value as a typographical error",
+        "Translate the records to the same time basis, allowing for signal travel",
+        "Assume every mission clock reports Earth reception"
+       ],
+       "answer": 1,
+       "explain": "The comparison needs a common reference event."
+      },
+      {
+       "questionId": "h77.r2",
+       "objectiveId": "history.cassini.sources",
+       "kind": "mcq",
+       "prompt": "Which archive would best explain why the entry was chosen instead of leaving Cassini in orbit indefinitely?",
+       "options": [
+        "The final signal amplitude alone",
+        "Mission planning and planetary protection records",
+        "A later exhibition's opening-hours sheet"
+       ],
+       "answer": 1,
+       "explain": "The rationale belongs to the planning record."
+      },
+      {
+       "questionId": "h77.r3",
+       "objectiveId": "history.cassini.sources",
+       "kind": "tf",
+       "statement": "A plan and a received signal can support different parts of a single end-of-mission account.",
+       "answer": true,
+       "explain": "Together they can document the intended event and its observed communications outcome."
+      }
+     ]
+    },
+    {
+     "id": "h78",
+     "title": "The declaration and the boarding pass",
+     "icon": "airplane",
+     "hook": "In July 2018 Ethiopian and Eritrean leaders signed a declaration in Asmara. Soon afterward passengers flew from Addis Ababa to Asmara again. Which record belongs in a diplomat's file and which in a travel history?",
+     "outro": "A decision to reconnect two countries leaves a diplomatic record. A particular journey needs a dated service or passenger record.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A statement by two governments",
+       "body": "The July 9 Joint Declaration of Peace and Friendship said the state of war had ended. It called for diplomatic ties, transportation, trade and communications links to resume. Its text records what the two governments agreed.",
+       "source": {
+        "label": "UN Peacemaker, Eritrea and Ethiopia's joint declaration",
+        "url": "https://peacemaker.un.org/en/node/9811"
+       }
+      },
+      {
+       "questionId": "h78.q1",
+       "objectiveId": "history.horn.declaration",
+       "kind": "mcq",
+       "prompt": "Which source can establish the leaders' agreed wording about reopening ties?",
+       "options": [
+        "The signed joint declaration",
+        "A passenger's baggage receipt",
+        "A boarding announcement"
+       ],
+       "answer": 0,
+       "explain": "The declaration records their public commitments."
+      },
+      {
+       "questionId": "h78.q2",
+       "objectiveId": "history.horn.declaration",
+       "kind": "tf",
+       "statement": "Signing the declaration establishes that every trade and transport link was operating that day.",
+       "answer": false,
+       "explain": "An agreement to restore links precedes or accompanies many separate implementation steps."
+      },
+      {
+       "kind": "concept",
+       "title": "Service returns to the timetable",
+       "body": "Ethiopian Airlines resumed passenger flights between Addis Ababa and Asmara in July 2018. An airline's launch record supports a claim about that route; evidence of who traveled and how often requires further records.",
+       "source": {
+        "label": "Ethiopian Airlines, July 2018 operational newsletter",
+        "url": "https://corporate.ethiopianairlines.com/docs/default-source/what-s-up-%40-et-monthly-newsletter/what-s-up-et-in-july-2018-.pdf"
+       }
+      },
+      {
+       "questionId": "h78.q3",
+       "objectiveId": "history.horn.connection",
+       "kind": "match",
+       "prompt": "Give each claim a suitable record.",
+       "pairs": [
+        [
+         "A regular flight was advertised",
+         "Published timetable"
+        ],
+        [
+         "A particular aircraft flew the route",
+         "Dated flight or arrival log"
+        ],
+        [
+         "A passenger describes the reunion",
+         "Attributed passenger interview"
+        ]
+       ],
+       "explain": "Schedule, movement and personal experience each leave a distinct record."
+      },
+      {
+       "questionId": "h78.q4",
+       "objectiveId": "history.horn.connection",
+       "kind": "mcq",
+       "prompt": "An airline announces a planned return before the first departure. What would strengthen a caption saying the flight actually operated?",
+       "options": [
+        "Only the agreement's title",
+        "Another copy of the advertisement",
+        "A dated arrival or completion record"
+       ],
+       "answer": 2,
+       "explain": "An operational record distinguishes a completed service from a plan."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h78.r1",
+       "objectiveId": "history.horn.declaration",
+       "kind": "mcq",
+       "prompt": "Which claim best fits a diplomatic file dated July 9?",
+       "options": [
+        "The governments committed to restoring ties and communications",
+        "All border traffic had returned to a long-run average",
+        "Every separated family had reunited"
+       ],
+       "answer": 0,
+       "explain": "The declaration states governmental decisions and intentions."
+      },
+      {
+       "questionId": "h78.r2",
+       "objectiveId": "history.horn.connection",
+       "kind": "mcq",
+       "prompt": "Does one passenger account establish traffic volume for the whole year?",
+       "options": [
+        "No, use dated service and passenger counts across the year",
+        "Yes, if a newspaper printed the story twice",
+        "Yes, if the passenger flew first class"
+       ],
+       "answer": 0,
+       "explain": "One personal account and an annual movement series support different scales of claim."
+      },
+      {
+       "questionId": "h78.r3",
+       "objectiveId": "history.horn.connection",
+       "kind": "tf",
+       "statement": "A passenger's account can add historical evidence even when an airline's movement log already proves the flight occurred.",
+       "answer": true,
+       "explain": "It can show the significance of travel to people on board."
+      }
+     ]
+    },
+    {
+     "id": "h79",
+     "title": "An image with two dates",
+     "icon": "circle.circle",
+     "hook": "An orange ring appeared on newspaper front pages in April 2019. A telescope log dates the M87 observing campaign to April 2017. Which date belongs below the picture?",
+     "outro": "A good image caption can carry both dates. It also tells the reader what kind of signal became the picture.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Observing takes place before publication",
+       "body": "The Event Horizon Telescope combined radio observations from widely separated sites. The M87 data were collected in 2017. The collaboration released the resulting image to the public on April 10, 2019.",
+       "source": {
+        "label": "European Southern Observatory, M87 result and observing campaign",
+        "url": "https://eso.org/public/news/eso1907/"
+       }
+      },
+      {
+       "questionId": "h79.q1",
+       "objectiveId": "history.m87.dates",
+       "kind": "order",
+       "prompt": "Put the image records in order.",
+       "items": [
+        "Observatories record radio signals",
+        "Researchers combine and reconstruct the data",
+        "The image is publicly released"
+       ],
+       "explain": "Observation, processing and publication were separate steps."
+      },
+      {
+       "questionId": "h79.q2",
+       "objectiveId": "history.m87.dates",
+       "kind": "mcq",
+       "prompt": "A museum is dating the public's first opportunity to see this image. Which date should it use?",
+       "options": [
+        "April 2017, the campaign",
+        "April 2019, the release",
+        "The date M87 first formed"
+       ],
+       "answer": 1,
+       "explain": "The question asks about circulation of the result."
+      },
+      {
+       "kind": "concept",
+       "title": "Read the ring",
+       "body": "The image represents radio emission in the region around M87's central black hole. Brighter emission surrounds a dark central region associated with the black hole's shadow. Display colors represent radio intensity rather than an observer's view in visible light.",
+       "source": {
+        "label": "Event Horizon Telescope, first M87 image announcement",
+        "url": "https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole"
+       }
+      },
+      {
+       "questionId": "h79.q3",
+       "objectiveId": "history.m87.image",
+       "kind": "tf",
+       "statement": "The orange display color establishes what a human eye at a telescope would have seen.",
+       "answer": false,
+       "explain": "The observations were made at radio wavelengths; the display encodes their signal."
+      },
+      {
+       "questionId": "h79.q4",
+       "objectiveId": "history.m87.image",
+       "kind": "match",
+       "prompt": "Connect the displayed feature to its interpretation.",
+       "pairs": [
+        [
+         "Bright ring",
+         "Stronger radio emission around the dark region"
+        ],
+        [
+         "Dark central region",
+         "The black hole's shadow"
+        ]
+       ],
+       "explain": "The image represents emission and a shadow, rather than light emerging from inside the black hole."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h79.r1",
+       "objectiveId": "history.m87.dates",
+       "kind": "mcq",
+       "prompt": "Which archive should a historian consult to identify a participating site's observation time?",
+       "options": [
+        "The site's dated observing log",
+        "The press conference seating chart",
+        "A 2019 newspaper's distribution record"
+       ],
+       "answer": 0,
+       "explain": "The observing log dates data collection."
+      },
+      {
+       "questionId": "h79.r2",
+       "objectiveId": "history.m87.image",
+       "kind": "mcq",
+       "prompt": "A caption calls the picture an unprocessed visible-light snapshot. Which correction matters most?",
+       "options": [
+        "The orange ring is the telescope's lens",
+        "It is an image reconstructed from radio observations",
+        "The signal was recorded only by one optical camera"
+       ],
+       "answer": 1,
+       "explain": "Explaining the method lets readers interpret what the colors and shapes represent."
+      },
+      {
+       "questionId": "h79.r3",
+       "objectiveId": "history.m87.dates",
+       "kind": "tf",
+       "statement": "A result can be new to the public even when the observations behind it are older.",
+       "answer": true,
+       "explain": "Release and acquisition dates describe separate actions."
+      }
+     ]
+    },
+    {
+     "id": "h80",
+     "title": "The kilogram leaves the vault",
+     "icon": "scalemass",
+     "hook": "On May 20, 2019 a shop's kilogram of flour still weighed a kilogram. A metrologist's reference book, however, had changed. What moved from a metal object to a definition?",
+     "outro": "Ask separately what the unit means, how a laboratory realizes it and whether a particular scale is calibrated.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "What defined the kilogram",
+       "body": "For more than a century the international prototype kilogram, a metal artifact, served as the defining reference. In 2018 an international conference voted to revise the SI. From May 20, 2019, the kilogram's definition rests on a fixed value of the Planck constant.",
+       "source": {
+        "label": "International Bureau of Weights and Measures, 2018 CGPM resolution",
+        "url": "https://www.bipm.org/en/-/resolution-cgpm-26-1"
+       }
+      },
+      {
+       "questionId": "h80.q1",
+       "objectiveId": "history.kilogram.definition",
+       "kind": "match",
+       "prompt": "Place the reference on the correct side of the change.",
+       "pairs": [
+        [
+         "International prototype kilogram",
+         "Earlier defining artifact"
+        ],
+        [
+         "Fixed numerical value of the Planck constant",
+         "Basis of the revised definition"
+        ]
+       ],
+       "explain": "The defining authority moved from an artifact to a constant-based system."
+      },
+      {
+       "questionId": "h80.q2",
+       "objectiveId": "history.kilogram.definition",
+       "kind": "mcq",
+       "prompt": "A museum owns a copy of the 2018 resolution. Which label fits the year 2018?",
+       "options": [
+        "The decision to adopt the revised SI",
+        "The year the international prototype was first made",
+        "The first full year the new definition was in force"
+       ],
+       "answer": 0,
+       "explain": "The decision preceded its May 2019 effective date."
+      },
+      {
+       "kind": "concept",
+       "title": "Carry the scale forward",
+       "body": "The new definition was chosen to preserve continuity with the previous kilogram. Laboratories can realize the unit through measurements linked to physical constants. Instruments and working weights still need calibration.",
+       "source": {
+        "label": "BIPM, FAQs on revision of the SI",
+        "url": "https://www.bipm.org/documents/20126/41483022/SI-FAQs-EN.pdf"
+       }
+      },
+      {
+       "questionId": "h80.q3",
+       "objectiveId": "history.kilogram.realization",
+       "kind": "tf",
+       "statement": "The change required an ordinary kilogram of flour to become appreciably heavier on May 20.",
+       "answer": false,
+       "explain": "The revised unit was chosen to preserve continuity."
+      },
+      {
+       "questionId": "h80.q4",
+       "objectiveId": "history.kilogram.realization",
+       "kind": "mcq",
+       "prompt": "A shop's scale gives an unexpected reading after 2019. What local evidence matters?",
+       "options": [
+        "The scale's calibration record and checks",
+        "The inscription on an old prototype alone",
+        "The conference photograph"
+       ],
+       "answer": 0,
+       "explain": "A unit definition does not by itself certify a particular instrument."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h80.r1",
+       "objectiveId": "history.kilogram.definition",
+       "kind": "mcq",
+       "prompt": "What question can the resolution answer directly?",
+       "options": [
+        "What a particular bag of flour contained",
+        "What definition applied from May 2019",
+        "How accurately a given shop weighed a sale"
+       ],
+       "answer": 1,
+       "explain": "The international decision defines units, rather than documenting individual measurements."
+      },
+      {
+       "questionId": "h80.r2",
+       "objectiveId": "history.kilogram.realization",
+       "kind": "mcq",
+       "prompt": "What would connect a local standard weight to the international unit in practice?",
+       "options": [
+        "A matching label on its box",
+        "A documented chain of calibrations",
+        "An undated photo of the shop"
+       ],
+       "answer": 1,
+       "explain": "Traceable calibration connects a working standard to a realization of the unit."
+      },
+      {
+       "questionId": "h80.r3",
+       "objectiveId": "history.kilogram.realization",
+       "kind": "tf",
+       "statement": "An old prototype can remain historically important after it ceases to define the kilogram.",
+       "answer": true,
+       "explain": "Its role in the earlier measurement system is part of the history."
+      }
+     ]
+    }
+   ]
   }
  ],
  "campaigns": [
