@@ -308,5 +308,15 @@
   "from": "e86",
   "to": "h16",
   "line": "A longer voyage changes the economics of this cargo. How did an ancient loan allocate risk on a sea journey?"
+ },
+ {
+  "from": "g95",
+  "to": "e3",
+  "line": "A register increment needs a unit before you can bill it. How does a volume of oil turn into barrels on an invoice?"
+ },
+ {
+  "from": "g97",
+  "to": "h1",
+  "line": "An energy ledger records quantities for a period. What question could a barley ledger answer about an ancient delivery?"
  }
 ]
