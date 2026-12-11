@@ -79,3 +79,31 @@ Assumed:
 
 ### 5. ID map
 `KnowItAll/ID_MAP.md` and `tools/id-map.json` hold the old to new map. Next free IDs: e68, g73, h66.
+
+## Phase 4: progress sync (Dec 10 to 11, 2026)
+
+Verified (commands run, output seen):
+- `ProgressMergeTests` (7 tests): commutative, associative and idempotent over 300 randomized state triples (seeded), never drops progress over 200 pairs, two offline devices both appear, a replayed receipt changes nothing, an older save with missing fields merges, envelope round trip, backup rule. Whole suite: 53 tests, 0 failures, with the real XCTest on Xcode 27.2.
+- End to end on localhost with the real server and kia-merge: no token gives 401, a bad learner name 400, a newer schema 409, two devices' lessons and daily XP merge, a replay returns an identical state, snapshots are written, the token file is mode 600 and the token never appears in the server log.
+- macOS and iOS Simulator builds succeed. The settings card renders in the simulator and matches the Sounds card.
+- Validator: 0 errors.
+
+Assumed or not done:
+- No phone or second device has synced yet. The server is not installed as a LaunchAgent and is not running: starting a listener on the home network is left until the phone is ready (see the Todoist card).
+- Date precision: the wire format uses ISO 8601 to the second, so sub-second differences in `lastReviewed` can round. Harmless for the merge rules.
+- The event log is not built (see SYNC_SPEC.md, Decisions). Totals use max.
+- iOS exempts `.local` names and IP addresses from App Transport Security, so `http://mini.local:8765` should work. A Tailscale name or other address may need `https` or an exception, which is not added. The app now declares a Local Network usage description (`NSLocalNetworkUsageDescription`) so iOS can show its permission prompt. Both are untested on a device.
+
+To start syncing, on the mini: `cd KnowItAll && swift build -c release --product kia-merge -Xswiftc -enable-testing`, then `python3 tools/sync-server/server.py init-token` and `python3 tools/sync-server/server.py serve`. Enter the address and token in the app's settings.
+
+## Tiers and badges (Dec 11, 2026)
+
+Buck's idea: course style tiers per learning territory, bronze, silver, gold and platinum, "101 completion would be bronze, 202 silver and so forth". Decisions Claude made (easy to change, thresholds live in `Engine/Tiers.swift`):
+- Applies to Grid and Utilities, Energy Markets and History. Field Book Discoveries are extras and carry no tiers.
+- Bronze 101 = 15 lessons completed in the territory, Silver 201 = 35, Gold 301 = 60. Counts, not a share of the territory, so new lessons never revoke a badge. The content has no 101/201/301 levels of its own, so these are milestones in lesson count.
+- Platinum = mastery, so it cannot be rushed: every lesson in the territory done, at least 80% of its skills at Steady or Surveyed, and no completed lesson fading. It also needs the territory to have at least 60 lessons. Badges are kept once earned (`tierAwards` in progress, merged by earliest date across devices).
+- Awarded in `AppModel.complete`. A badge shows as a "Silver 201 badge" row in the reward sequence with a sparkle, and Atlas has a new situation `tier_up` (12 lines). Medals and a one line caption show on each territory card on the map and in the Field Book ranks.
+- Existing progress is credited at the next lesson finished in a territory, so a returning player gets the badges already earned.
+
+Verified: 8 new tests (61 total, 0 failures, real XCTest), merge laws still hold with the new field, macOS and iOS Simulator builds succeed, validator 0 errors. Seen in the simulator with a seeded save (`-kiaSeed 150`): bronze and silver earned and gold and platinum locked on the map and Field Book, one line caption, and the badge row in the Results sequence.
+Assumed: the thresholds feel right for Buck. The current content gives 72, 67 and 65 lessons, so gold is reachable and platinum is far off (it needs every lesson and skill mastery). Platinum was not seen on screen, only unit tested. VoiceOver labels are written, not heard.

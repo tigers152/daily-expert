@@ -1,6 +1,6 @@
 # Progress sync spec (phase 2)
 
-Status: proposal. Nothing here is implemented. It describes how the Mac mini becomes the source of truth for `ProgressState` and how the phone and laptop stay in step with it.
+Status: first release built (Dec 10, 2026). The merge, the mini's server and the app client are implemented as described below, except the event log (see Decisions). It describes how the Mac mini becomes the source of truth for `ProgressState` and how the phone and laptop stay in step with it.
 
 ## Goals
 
@@ -88,11 +88,24 @@ None are planned. Every rule above favors keeping more progress. If a rule ever 
 - A client refuses a response with a higher `schema` than it knows and shows a plain update prompt
 - A client never overwrites local state with a response that has lower `xp` and fewer `lessons` entries without keeping a backup copy first
 
-## Open questions for Buck
+## Decisions (Dec 10, 2026)
 
-- Is Tailscale acceptable for away-from-home sync, or should the phone only sync at home?
-- Is one learner enough, or does Christine or Brooks get a profile on the same mini?
-- Can the event log replace the stored counters in the same release as sync?
+Buck asked Claude to decide without checking in, so these are defaults, easy to change later:
+
+- **Away from home:** the server address in the app is any URL, so a Tailscale name works the same as `http://mini.local:8765`. Nothing is installed for it. Tailscale is optional and has not been set up.
+- **Learners:** one learner. The envelope carries `learnerId` (default `default`) and the mini stores each learner in its own folder, so a second profile is a settings change later, not a format change.
+- **Event log:** not in this release. Counters (`xp`, `answered`, `answeredCorrect`, `fragments`) use max, the spec's own fallback, so two devices used offline on the same day can under-count totals. Lessons, objectives, checkpoints, bridges and artifacts merge without loss. The event log is the next step.
+- **Streak and shields:** taken from the device that reached the daily goal most recently, not recomputed from history, because shield spending is not stored. This keeps the merge a pure function. Recomputing arrives with the event log.
+- **Auth:** the mini requires a shared token (header `X-KIA-Token`), created by `server.py init-token`. The app keeps it in the Keychain. The spec had no auth. Anyone on the home network could otherwise write progress.
+
+## Built
+
+- `Engine/ProgressMerge.swift`: `SyncEnvelope` and `ProgressMerge.merge`, a pure function. Rules follow the table above.
+- `Engine/SyncClient.swift`: settings, Keychain token, one POST round trip. The app merges the reply into local state instead of replacing it, so a lesson finished mid-request is kept. A failed sync changes nothing. It runs at launch, on returning to the foreground and after each completed lesson.
+- `Views/SyncSettingsView.swift`: the settings card in the Field Book. Sync stays off until an address is entered.
+- `Tools/kia-merge`: the mini's merge step, built from the same `ProgressMerge` (`swift build -c release --product kia-merge -Xswiftc -enable-testing`).
+- `tools/sync-server/server.py`: stdlib HTTP service. Token check, body limit, learner name check, atomic writes, daily snapshots (newest 30 kept).
+- Receipts are now `<deviceId>:<uuid>`.
 
 ## Test plan
 

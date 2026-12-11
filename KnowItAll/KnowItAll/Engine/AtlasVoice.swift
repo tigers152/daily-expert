@@ -33,7 +33,7 @@ enum Situation: String {
     case missClose = "miss_close", missUnits = "miss_units", missSequence = "miss_sequence"
     case missScope = "miss_scope", missAgain = "miss_again", repaired
     case comeback, shieldUsed = "shield_used", dailyGoal = "daily_goal"
-    case heavyPreview = "heavy_preview", heavyEarned = "heavy_earned", rankUp = "rank_up"
+    case heavyPreview = "heavy_preview", heavyEarned = "heavy_earned", rankUp = "rank_up", tierUp = "tier_up"
     case artifactFound = "artifact_found", morning, midday, evening
     case regionRelit = "region_relit", bossArrival = "boss_arrival", bossClear = "boss_clear"
     case contentEnd = "content_end", checkpointRetry = "checkpoint_retry"
@@ -41,7 +41,7 @@ enum Situation: String {
     var mood: AtlasMood {
         switch self {
         case .comboThree, .comboFive, .comboEight, .heavyEarned: .excited
-        case .rankUp, .artifactFound, .bossClear, .regionRelit, .dailyGoal: .proud
+        case .rankUp, .tierUp, .artifactFound, .bossClear, .regionRelit, .dailyGoal: .proud
         case .missClose, .missUnits, .missSequence, .missAgain, .bossArrival, .checkpointRetry: .thinking
         case .missScope: .teasing
         case .evening: .sleepy
@@ -131,7 +131,8 @@ final class AtlasVoice {
     }
 
     /// One line for the results screen, highest priority first.
-    func lessonComplete(artifact: Bool, rankUp: Bool, relit: Bool, nodesToday: Int, territoryFinished: Bool) -> AtlasLine? {
+    func lessonComplete(artifact: Bool, rankUp: Bool, tierUp: Bool = false, relit: Bool, nodesToday: Int, territoryFinished: Bool) -> AtlasLine? {
+        if tierUp, let l = line(.tierUp) { return l }
         if rankUp, let l = line(.rankUp) { return l }
         if artifact, let l = line(.artifactFound) { return l }
         if relit, let l = line(.regionRelit) { return l }

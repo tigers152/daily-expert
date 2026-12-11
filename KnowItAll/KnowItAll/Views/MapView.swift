@@ -143,6 +143,7 @@ struct TerritoryMap: View {
                     Spacer()
                     Text(model.rank(territory).title).eyebrow(Theme.tealText)
                 }
+                TierStrip(territory: territory)
                 GeometryReader { geo in
                     let r = hexRadius(width: geo.size.width)
                     ZStack(alignment: .topLeading) {

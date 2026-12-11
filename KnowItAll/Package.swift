@@ -8,6 +8,7 @@ let package = Package(
     platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "KnowItAllCore", targets: ["KnowItAllCore"]),
+        .executable(name: "kia-merge", targets: ["kia-merge"]),
     ],
     targets: [
         .target(
@@ -15,6 +16,13 @@ let package = Package(
             path: "KnowItAll",
             exclude: ["App", "Views", "Content", "Assets.xcassets"],
             sources: ["Engine", "Models"]
+        ),
+        // The Mac mini's merge step. Build with: swift build -c release --product kia-merge -Xswiftc -enable-testing
+        // (-enable-testing because the engine types are internal and the tool imports them with @testable).
+        .executableTarget(
+            name: "kia-merge",
+            dependencies: ["KnowItAllCore"],
+            path: "Tools/kia-merge"
         ),
         .testTarget(
             name: "KnowItAllCoreTests",

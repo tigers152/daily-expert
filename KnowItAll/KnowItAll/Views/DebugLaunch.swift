@@ -194,7 +194,7 @@ enum DebugSamples {
             newArtifacts: Array(Artifact.all.prefix(1)), scoutedLesson: nil, rankUp: nil,
             atlas: AtlasLine(text: "Three in one day. The map's going to need a bigger table.", mood: .proud),
             fragments: 2, fragmentEarned: true, shieldsCapped: false, shieldsUsed: 0,
-            heavyPreview: nil)
+            heavyPreview: nil, tierUp: TierUp(territoryName: "Grid and Utilities", tier: .silver))
     }
 }
 #endif

@@ -25,6 +25,8 @@ struct LessonOutcome {
     var shieldsUsed: Int
     /// After the second eligible session: what one more lesson earns today.
     var heavyPreview: String?
+    /// A course tier (bronze, silver, gold or platinum) earned by this lesson.
+    var tierUp: TierUp? = nil
 }
 
 @Observable
@@ -59,6 +61,16 @@ final class AppModel {
     }
 
     func persist() { save() }
+
+    /// Sync only: where the Mac mini sync stands.
+    var syncStatus: SyncStatus = .off
+
+    /// Sync safety net: a copy of the progress file before a replacement that would lose data.
+    func backupProgressFile() {
+        let stamp = ISO8601DateFormatter().string(from: .now).replacingOccurrences(of: ":", with: "")
+        let dest = saveURL.deletingLastPathComponent().appendingPathComponent("progress.backup-\(stamp).json")
+        try? FileManager.default.copyItem(at: saveURL, to: dest)
+    }
 
     // MARK: Persistence
 
@@ -137,6 +149,11 @@ final class AppModel {
     }
 
     func rank(_ territory: Territory) -> Rank { Rank.from(score: rankScore(territory)) }
+
+    /// Tier badges for a territory, or nil for territories without tiers (Field Book Discoveries).
+    func tierStatus(_ territory: Territory) -> TierStatus? {
+        Tier.applies(to: territory.id) ? TierCalc.status(territory: territory, state: state) : nil
+    }
 
     func territory(for lesson: Lesson) -> Territory? {
         territories.first { $0.allLessons.contains(lesson) }
@@ -322,20 +339,25 @@ final class AppModel {
             return a
         }()
 
+        var tierUp: TierUp?
+        if let terr { tierUp = TierCalc.award(territory: terr, state: &state) }
+
         state.receipts.append(receipt)
         if state.receipts.count > 50 { state.receipts.removeFirst(state.receipts.count - 50) }
         save()  // persist before any animation
+        syncSoon()
 
         let territoryFinished = terr.map { t in t.allLessons.allSatisfy { record($0) != nil } } ?? false
         let line = shieldsUsed > 0 ? voice.line(.shieldUsed)
-            : voice.lessonComplete(artifact: !unlocked.isEmpty, rankUp: rankUp != nil, relit: wasFaded,
+            : voice.lessonComplete(artifact: !unlocked.isEmpty, rankUp: rankUp != nil, tierUp: tierUp != nil, relit: wasFaded,
                                    nodesToday: state.nodesToday, territoryFinished: territoryFinished)
         let outcome = LessonOutcome(
             xpEarned: xp, accuracy: accuracy, bestCombo: bestCombo, streak: state.streak,
             streakIncreased: streakIncreased, shieldEarned: shieldEarned, goalMetToday: true,
             nodesToday: state.nodesToday, newArtifacts: unlocked, scoutedLesson: scoutedLesson,
             rankUp: rankUp, atlas: line, fragments: state.fragments, fragmentEarned: fragmentEarned,
-            shieldsCapped: shieldsCapped, shieldsUsed: shieldsUsed, heavyPreview: heavyPreview
+            shieldsCapped: shieldsCapped, shieldsUsed: shieldsUsed, heavyPreview: heavyPreview,
+            tierUp: tierUp
         )
         lastOutcome = (receipt, outcome)
         return outcome

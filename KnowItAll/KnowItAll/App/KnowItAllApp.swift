@@ -52,8 +52,9 @@ struct RootView: View {
                 }
             }
         }
+        .task { model.syncSoon() }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { model.rollDayIfNeeded() }
+            if phase == .active { model.rollDayIfNeeded(); model.syncSoon() }
         }
     }
 }

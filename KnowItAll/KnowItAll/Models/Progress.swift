@@ -32,6 +32,8 @@ struct ProgressState: Codable {
     var checkpoints: [String: CheckpointRecord] = [:]
     var pendingBridge: String?
     var seenBridges: Set<String> = []
+    /// Tier badges, keyed "grid.bronze". Kept once earned.
+    var tierAwards: [String: Date] = [:]
 
     /// KIA-005: two banked shields max. Users who already hold more keep them.
     static let maxShields = 2
@@ -72,6 +74,7 @@ struct ProgressState: Codable {
         checkpoints = try c.decodeIfPresent([String: CheckpointRecord].self, forKey: .checkpoints) ?? [:]
         pendingBridge = try c.decodeIfPresent(String.self, forKey: .pendingBridge)
         seenBridges = try c.decodeIfPresent(Set<String>.self, forKey: .seenBridges) ?? []
+        tierAwards = try c.decodeIfPresent([String: Date].self, forKey: .tierAwards) ?? [:]
     }
 }
 

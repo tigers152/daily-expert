@@ -71,6 +71,8 @@ struct ProfileView: View {
                 }
                 .accessibilityHint("Plays sounds for answers and rewards. Follows the silent switch.")
 
+                SyncSettingsView()
+
                 Button("Reset all progress", role: .destructive) { confirmReset = true }
                     .font(Typo.footnoteBold)
                     .frame(minHeight: Hit.min)
@@ -252,6 +254,7 @@ struct RankRow: View {
                     }
                 }
                 .accessibilityHidden(true)
+                TierStrip(territory: territory)
                 if let next = rank.next {
                     Text("Next: \(next.title). Chart more regions and keep them from fading.")
                         .font(Typo.caption).foregroundStyle(Theme.inkSoft)

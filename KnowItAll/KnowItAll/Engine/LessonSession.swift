@@ -53,7 +53,7 @@ final class LessonSession {
     let lesson: Lesson
     let isReview: Bool
     /// Unique completion receipt so a replayed callback never pays twice.
-    let receipt = UUID().uuidString
+    let receipt = "\(SyncConfig.deviceId):\(UUID().uuidString)"
     private(set) var queue: [PresentedCard]
     private(set) var index = 0
     private let totalQuestions: Int
