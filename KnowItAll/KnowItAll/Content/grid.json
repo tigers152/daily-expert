@@ -4461,15 +4461,15 @@
      "review": [
       {
        "kind": "mcq",
-       "prompt": "Vendor A offers ten months from drawing approval. Vendor B offers twelve months from the order. What do you need before ranking them by site arrival?",
+       "prompt": "Vendor A quotes ten months from drawing approval to factory shipment. Vendor B quotes twelve months from order to site receipt. What additional information makes the site-arrival estimates comparable?",
        "options": [
-        "The vendors' relative sizes",
-        "Drawing approval timing and the delivery endpoint for both",
-        "The midpoint of the 2023 industry range",
-        "The number of bids from each vendor"
+        "The unit count on each purchase order",
+        "Expected drawing approval date and transit time from A's factory to the site",
+        "The calendar month in which B prepared its quote",
+        "The number of other suppliers that submitted bids"
        ],
        "answer": 1,
-       "explain": "Starting events and destination milestones must be comparable.",
+       "explain": "Put both offers on one timeline from order placement through site receipt. Which intervals are missing?",
        "objectiveId": "grid.transformer.commit",
        "questionId": "g36.r1"
       },
@@ -4553,7 +4553,7 @@
         "400%"
        ],
        "answer": 2,
-       "explain": "Divide actual output by the maximum possible output. 18,000 divided by 72,000 is 25%.",
+       "explain": "Use actual energy as the numerator and the maximum possible energy for the same month as the denominator.",
        "objectiveId": "grid.capacity.factor",
        "questionId": "g37.q2"
       },
@@ -4986,7 +4986,7 @@
        "kind": "mcq",
        "questionId": "g40.r1",
        "objectiveId": "grid.transformer.commit",
-       "explain": "The two consecutive intervals use the same start and total eight weeks.",
+       "explain": "Mark drawing approval, shipment and site receipt on a timeline. Which interval starts at each milestone?",
        "prompt": "Fictional bid: six weeks after drawing approval to ship, then two weeks in transit. Approval is today. When is site arrival expected?",
        "options": [
         "Six weeks from today",
@@ -5399,7 +5399,7 @@
        "questionId": "g43.r1",
        "objectiveId": "grid.planning.ratio",
        "explain": "Subtract for net benefit and divide benefits by costs for the ratio.",
-       "prompt": "Fictional bids: $120 million of discounted benefits and $80 million of discounted costs. What is the net benefit and ratio?",
+       "prompt": "A project has $120 million in discounted benefits and $80 million in discounted costs, on the same valuation date. What are its net benefit and benefit-cost ratio?",
        "options": [
         "$40 million and 0.67",
         "$40 million and 1.5",
@@ -5797,12 +5797,12 @@
        "kind": "mcq",
        "questionId": "g46.r1",
        "objectiveId": "grid.conductor.clearance",
-       "explain": "The bid with greater sag may need additional work to satisfy clearance.",
-       "prompt": "Two bids quote the same ampacity. One predicts more sag at the proposed operating temperature. Which comparison could change the award?",
+       "explain": "Trace the consequence of a larger sag at the same span. Which acceptance requirement does that affect?",
+       "prompt": "Two bids meet the specified ampacity but predict different conductor sag at operating temperature. Which comparison directly tests whether either bid leaves insufficient space beneath the line?",
        "options": [
-        "The colors used on the two drawings",
-        "Clearance at the controlling span",
-        "The count of lines on the quote"
+        "The quoted ampacity of each conductor",
+        "The predicted clearance at the controlling span against the required minimum",
+        "The total conductor length priced in each bid"
        ],
        "answer": 1
       },
@@ -6188,7 +6188,7 @@
        "kind": "mcq",
        "questionId": "g49.r1",
        "objectiveId": "grid.storage.duration",
-       "explain": "The load needs 200 kWh. Subtract the available 180 kWh.",
+       "explain": "Calculate the energy the load needs over the full test, then compare it with the energy the battery can deliver.",
        "prompt": "Fictional test: a steady 40 kW load needs five hours. The battery can deliver 180 kWh at that load and no generation is available. What is the energy shortfall?",
        "options": [
         "40 kW",
@@ -6426,7 +6426,7 @@
        "kind": "mcq",
        "questionId": "g51.q4",
        "objectiveId": "grid.demand.window",
-       "explain": "A misses the final hour even though its three-hour energy total matches B.",
+       "explain": "Compare each offer with the minimum in each hour. A total for the evening can hide a missed interval.",
        "prompt": "Fictional need: 5 MW in each of three hours. A offers 10, 5 and 0 MW. B offers 5, 5 and 5 MW. Which meets every hour?",
        "options": [
         "A only",
@@ -6924,8 +6924,8 @@
        "kind": "mcq",
        "questionId": "g55.q3",
        "objectiveId": "grid.transformer.loadLoss",
-       "explain": "Half squared is one quarter. One quarter of 400 W is 100 W.",
-       "prompt": "Fictional practice: full-load loss is 400 W. At half rated current, what is approximate load loss at the same temperature?",
+       "explain": "Apply the square of the current fraction to the rated load-dependent loss.",
+       "prompt": "The load-dependent loss at rated current is 400 W. At half rated current and the same temperature, what is the approximate load-dependent loss?",
        "options": [
         "200 W",
         "400 W",
@@ -6983,8 +6983,8 @@
        "kind": "mcq",
        "questionId": "g55.r2",
        "objectiveId": "grid.transformer.loadLoss",
-       "explain": "One-quarter squared is one-sixteenth. Divide 800 W by 16.",
-       "prompt": "Fictional practice: full-load loss is 800 W. At one-quarter rated current, what approximate load loss should be used?",
+       "explain": "Scale only the load-dependent component. How does the current fraction enter the calculation?",
+       "prompt": "The load-dependent loss at rated current is 800 W. At one-quarter rated current and the same temperature, what approximate load-dependent loss should the evaluator use?",
        "options": [
         "50 W",
         "200 W",
@@ -7361,7 +7361,7 @@
        "kind": "mcq",
        "questionId": "g58.r1",
        "objectiveId": "grid.meter.registration",
-       "explain": "19.90 divided by 20.00 is 0.995. The indication is below the reference.",
+       "explain": "Calculate registration as indicated energy divided by reference energy, expressed as a percentage. Check which reading is smaller.",
        "prompt": "Fictional test: the reference is 20.00 kWh and the indication is 19.90 kWh. Which reading is correct?",
        "options": [
         "100.5% registration, reading high",
@@ -7893,8 +7893,8 @@
        "kind": "mcq",
        "questionId": "g62.r2",
        "objectiveId": "grid.materials.reconcile",
-       "explain": "Both conditions apply. Two accepted pieces have no receipt at the yard.",
-       "prompt": "Fictional order: 15 pieces are accepted at the mill but only 13 accepted pieces arrive. How many can the yard record as both accepted and received?",
+       "explain": "Count only the poles supported by both an acceptance record and a yard receipt.",
+       "prompt": "Of 15 mill-accepted poles, two remain at the mill. All other accepted poles reached the yard. How many should be entered as both accepted and received?",
        "options": [
         "15",
         "13",
@@ -8143,7 +8143,7 @@
        "kind": "mcq",
        "questionId": "g64.r1",
        "objectiveId": "grid.stores.landed",
-       "explain": "A lands at $10,200, compared with B at $10,050.",
+       "explain": "Put both quotes on a delivered-cost basis before comparing them. Check whether freight is already included in either price.",
        "prompt": "Fictional equal-scope bids: A costs $9,700 plus $500 freight. B costs $10,050 delivered. Which costs less at receipt?",
        "options": [
         "A by $350",
@@ -8918,7 +8918,7 @@
        "kind": "mcq",
        "questionId": "g70.r1",
        "objectiveId": "grid.cable.length",
-       "explain": "The job needs 1,520 ft. The reel is 20 ft short.",
+       "explain": "Add the required allowance to the continuous run length, then compare that total with the usable footage on the reel.",
        "prompt": "Fictional delivery: a 1,500 ft reel must serve a 1,460 ft continuous run plus 60 ft allowance. What is the shortfall?",
        "options": [
         "40 ft",
