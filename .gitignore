@@ -1,0 +1,8 @@
+# Build output and caches, never commit these
+.build/
+build-cli/
+.build-cache/
+__pycache__/
+*.pyc
+.DS_Store
+DerivedData/
