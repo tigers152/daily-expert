@@ -143,7 +143,14 @@ def main():
     # at the very end of a territory, with ids above everything already there.
     if env.get("units") and env.get("territory") in territories:
         tt = territories[env["territory"]]
-        top = max((int(l["id"][1:]) for u in tt["units"] for l in u["lessons"]), default=0)
+        # Discovery uses topic-and-letter IDs (d12a). Only spine lessons have numeric ranks.
+        spine_numbers = (
+            int(lesson["id"][1:])
+            for unit in tt["units"]
+            for lesson in unit["lessons"]
+            if re.fullmatch(r"[egh]\d+", lesson["id"])
+        )
+        top = max(spine_numbers, default=0)
         for u in env["units"]:
             if u["id"] in {x["id"] for x in tt["units"]} and tt["units"][-1]["id"] != u["id"]:
                 errs.append(f"unit {u['id']} is not the last unit of {env['territory']}: appending would reorder lessons")
