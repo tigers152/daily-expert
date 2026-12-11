@@ -916,7 +916,7 @@
      "A reliable worker count tied to that construction"
     ],
     "answer": 2,
-    "explain": "A worker count could test a specific figure. The scale of the structure alone establishes a much broader claim about labor.",
+    "explain": "Compare evidence about the size of the building with evidence that directly counts the people who worked on it.",
     "questionId": "hc1.r3"
    }
   ]
@@ -1031,7 +1031,7 @@
      "A clay tablet from either court with its address missing"
     ],
     "answer": 1,
-    "explain": "A linked Egyptian response documents the return exchange. The surviving outgoing letter alone establishes one direction.",
+    "explain": "What would connect an Egyptian document to this particular Assyrian letter, beyond showing that both courts corresponded?",
     "questionId": "hc2.r2"
    },
    {
@@ -1135,7 +1135,7 @@
      "The city sent the named person into exile"
     ],
     "answer": 1,
-    "explain": "Count what is in the tray. To establish the overall result you would also need evidence about the rest of the vote.",
+    "explain": "Identify the group you actually counted. What would you need before extending that result to the whole vote?",
     "questionId": "hc3.q3"
    }
   ],
@@ -2123,7 +2123,7 @@
    {
     "kind": "tf",
     "answer": false,
-    "explain": "Its date directly places the act of commemoration.",
+    "explain": "Which act produced the dated object, and which earlier event does the inscription describe?",
     "objectiveId": "history.evidence.commemoration",
     "questionId": "hc4.r1",
     "statement": "A dated marker honoring an earlier birth gives the birth year simply by being dated."
@@ -2266,7 +2266,7 @@
    {
     "kind": "tf",
     "answer": false,
-    "explain": "A contractual undertaking directly records an obligation, while completion requires separate evidence.",
+    "explain": "Read the document for the action it records. What later record could show the outcome of the voyage?",
     "objectiveId": "history.muziris.records",
     "questionId": "hc5.r3",
     "statement": "A surviving promise to transport goods is sufficient evidence that every leg of the voyage was completed."
@@ -2328,7 +2328,7 @@
      "The issuing monarchy used Christian imagery"
     ],
     "answer": 2,
-    "explain": "The issuer chose the symbol, while a coin holder’s beliefs require other evidence.",
+    "explain": "Who chose the design that appeared on the coin? Whose beliefs would require a different source?",
     "objectiveId": "history.aksum.inference",
     "questionId": "hc6.q2"
    },
@@ -2460,7 +2460,7 @@
      "The number of coins in every prior transaction"
     ],
     "answer": 0,
-    "explain": "The issuing authority shifted from private merchants to the state.",
+    "explain": "Compare who stood behind the paper before and after the takeover. Which feature of the arrangement changed?",
     "objectiveId": "history.song.issue",
     "questionId": "hc7.q3"
    },
