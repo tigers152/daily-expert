@@ -143,6 +143,28 @@ final class AppModel {
         return true
     }
 
+    /// Spends ink on a permanent map palette and switches to it.
+    @discardableResult
+    func buyPalette(_ id: MapPaletteID) -> Bool {
+        guard MapPaletteRules.canBuy(id, ink: state.ink, owned: state.unlockedPalettes) else { return false }
+        state.ink -= MapPaletteRules.cost
+        state.unlockedPalettes.insert(id.rawValue)
+        state.selectedPalette = id.rawValue
+        save()
+        return true
+    }
+
+    /// Switches to an owned palette, or back to the default with nil. Free.
+    func selectPalette(_ id: MapPaletteID?) {
+        if let id, !state.unlockedPalettes.contains(id.rawValue) { return }
+        state.selectedPalette = id?.rawValue
+        save()
+    }
+
+    var activePalette: MapPaletteID? {
+        MapPaletteRules.active(selected: state.selectedPalette, owned: state.unlockedPalettes)
+    }
+
     var campaignSpotlight: CampaignSpotlight {
         CampaignSpotlight(featured: state.featuredCampaignID, since: state.featuredCampaignSince, archived: state.archivedCampaigns)
     }

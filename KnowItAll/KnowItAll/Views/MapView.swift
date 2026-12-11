@@ -329,7 +329,7 @@ struct HexTile: View {
 
     @State private var pulse = false
 
-    private static let unitColors: [Color] = [Theme.teal, Theme.sky, Theme.gold, Theme.coral]
+    private var unitColors: [Color] { MapPaletteColors.unitColors(model.activePalette) }
 
     var body: some View {
         let style = tileStyle
@@ -366,7 +366,8 @@ struct HexTile: View {
         guard let lesson = cell.lesson, let state else {
             return (Theme.fog.opacity(0.55 + shade), Theme.background, 1, "fog")
         }
-        let color = Self.unitColors[cell.unitIndex % Self.unitColors.count]
+        let colors = unitColors
+        let color = colors[cell.unitIndex % colors.count]
         switch state {
         case .done:
             let retention = model.record(lesson)?.retention() ?? 1

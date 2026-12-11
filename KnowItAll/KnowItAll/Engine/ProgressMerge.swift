@@ -44,6 +44,9 @@ enum ProgressMerge {
         r.heavyDaysAwarded = a.heavyDaysAwarded.union(b.heavyDaysAwarded)
         r.seenBridges = a.seenBridges.union(b.seenBridges)
         r.previewedLessons = a.previewedLessons.union(b.previewedLessons)
+        r.unlockedPalettes = a.unlockedPalettes.union(b.unlockedPalettes)
+        // Both sides picked something: the larger name wins, so the choice is the same whichever way the merge runs.
+        r.selectedPalette = [a.selectedPalette, b.selectedPalette].compactMap { $0 }.max()
         // Stamps: one per window, keeping the earliest date. Sorted so the order never depends on the merge order.
         var stamps: [String: ExpeditionStamp] = [:]
         for st in a.expeditionStamps + b.expeditionStamps {

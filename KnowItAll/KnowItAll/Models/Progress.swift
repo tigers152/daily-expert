@@ -38,6 +38,9 @@ struct ProgressState: Codable {
     var inkSessionsToday: Int = 0
     var quest: DailyQuest?
     var previewedLessons: Set<String> = []
+    /// Map palettes bought with ink (kept for good) and the one in use. Nil means the default colors.
+    var unlockedPalettes: Set<String> = []
+    var selectedPalette: String?
     /// KIA-005 item 6: the current weekly expedition and every stamp earned so far (stamps are never removed).
     var expedition: Expedition?
     var expeditionStamps: [ExpeditionStamp] = []
@@ -91,6 +94,8 @@ struct ProgressState: Codable {
         inkDay = try c.decodeIfPresent(String.self, forKey: .inkDay)
         inkSessionsToday = try c.decodeIfPresent(Int.self, forKey: .inkSessionsToday) ?? 0
         quest = try c.decodeIfPresent(DailyQuest.self, forKey: .quest)
+        unlockedPalettes = try c.decodeIfPresent(Set<String>.self, forKey: .unlockedPalettes) ?? []
+        selectedPalette = try c.decodeIfPresent(String.self, forKey: .selectedPalette)
         previewedLessons = try c.decodeIfPresent(Set<String>.self, forKey: .previewedLessons) ?? []
         expedition = try c.decodeIfPresent(Expedition.self, forKey: .expedition)
         expeditionStamps = try c.decodeIfPresent([ExpeditionStamp].self, forKey: .expeditionStamps) ?? []
