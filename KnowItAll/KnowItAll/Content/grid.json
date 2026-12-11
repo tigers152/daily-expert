@@ -10501,6 +10501,644 @@
      ]
     }
    ]
+  },
+  {
+   "id": "equipment-escalation",
+   "title": "Audit a materials price adjustment",
+   "blurb": "Reproduce an equipment price adjustment from a contract clause, published index records and a supplier invoice.",
+   "lessons": [
+    {
+     "id": "g83",
+     "title": "One extra digit changes the benchmark",
+     "icon": "magnifyingglass",
+     "hook": "BLS publishes a series for power and distribution transformers that excludes parts. Its code ends in an extra digit compared with the overall transformer manufacturing industry series. Which one did the bidder put in its contract?",
+     "outro": "Specify the full series ID and title, then check that its scope fits the thing being priced.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A series has boundaries",
+       "body": "PCU3353113353111 is the BLS series for power and distribution transformers except parts within the named industry. A parts-only order and a whole transformer can face different price movements.",
+       "source": {
+        "label": "BLS via FRED, power and distribution transformers except parts",
+        "url": "https://fred.stlouisfed.org/series/PCU3353113353111"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g83.q1",
+       "objectiveId": "grid.ppi.series",
+       "explain": "A genuine published index can still be a poor match for the purchased item.",
+       "prompt": "A supplier quotes replacement parts and points to a series explicitly excluding parts. What should the buyer examine?",
+       "options": [
+        "Whether the series has enough digits to look official",
+        "Whether that proxy represents the exposure being adjusted",
+        "Whether the index happens to rise this month"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "match",
+       "questionId": "g83.q2",
+       "objectiveId": "grid.ppi.series",
+       "explain": "The three fields let another reviewer retrieve and interpret the same observation.",
+       "prompt": "Match each index reference to its job.",
+       "pairs": [
+        [
+         "Series ID",
+         "Identifies the exact published series"
+        ],
+        [
+         "Series title and scope",
+         "Describe the represented products"
+        ],
+        [
+         "Observation month",
+         "Identifies the period being measured"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "An index measures change",
+       "body": "A producer price index tracks changes in producers' selling prices for a defined group. It is an index level, not a dollar quote for an individual unit or a record of one supplier's actual input cost.",
+       "source": {
+        "label": "BLS, Producer Price Index questions and answers",
+        "url": "https://www.bls.gov/ppi/faqs/questions-and-answers.htm"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g83.q3",
+       "objectiveId": "grid.ppi.proxy",
+       "explain": "It tracks relative price movement across the defined coverage.",
+       "statement": "A published transformer PPI is an invoice price in dollars for one transformer.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g83.q4",
+       "objectiveId": "grid.ppi.proxy",
+       "explain": "A contract proxy and the seller's individual costs can diverge.",
+       "prompt": "Why might the chosen series and a supplier's actual costs move differently?",
+       "options": [
+        "BLS publishes each supplier's individual factory invoice",
+        "The series covers a defined market while the supplier has its own product and input mix",
+        "Every transformer has the same production mix"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Write the title, series ID, publisher, adjustment status and intended exposure into the pricing schedule. Identify who handles a discontinued or materially changed series.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g83.r1",
+       "objectiveId": "grid.ppi.series",
+       "explain": "Published values cannot choose the intended contractual reference.",
+       "prompt": "The contract names “transformer PPI” and two plausible series return different movements. What would resolve the ambiguity?",
+       "options": [
+        "Selecting whichever series gives the lower price",
+        "Averaging the two without contract authority",
+        "A documented agreement on the precise series and scope"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g83.r2",
+       "objectiveId": "grid.ppi.proxy",
+       "explain": "Finished equipment combines multiple elements and the index covers a broader population.",
+       "prompt": "The supplier's copper invoice fell while the agreed finished-equipment series rose. Which conclusion is justified?",
+       "options": [
+        "The published index must be erroneous",
+        "The proxy and one input cost moved differently",
+        "The single copper invoice defines the price of the completed transformer"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g83.r3",
+       "objectiveId": "grid.ppi.series",
+       "explain": "Checking scope helps determine how well the series represents the proposed exposure.",
+       "statement": "A buyer can compare an index's stated exclusions with the bid's bill of materials before accepting it as a proxy.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g84",
+     "title": "Twelve points is how many percent?",
+     "icon": "number",
+     "hook": "BLS's escalation guide uses a contract base month and a comparison month. A fictional supplier sees its index move from 120 to 132 and asks for 12 percent. Run the calculation on the back of the invoice.",
+     "outro": "Subtract to find index points. Divide the change by the starting level to find the percentage change.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Put the base in the denominator",
+       "body": "The index ratio is comparison level divided by base level. Subtract one from that ratio for the fractional change. A point change happens to equal a percent change only in particular cases.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g84.q1",
+       "objectiveId": "grid.ppi.change",
+       "explain": "The 12-point rise divided by the base of 120 equals 0.10.",
+       "prompt": "Fictional series: February 120, August 132. What change applies to a fully indexed price under this simple clause?",
+       "options": [
+        "12%",
+        "9.09%",
+        "10%"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g84.q2",
+       "objectiveId": "grid.ppi.change",
+       "explain": "Ten divided by the base of 200 is 5%.",
+       "statement": "Fictional calculation: a drop from 200 to 190 is a ten-point drop and a 5% decline.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "Pair the price and its base month",
+       "body": "A price adjustment applies to the base price and observation months named in the agreement. An index's published reference base is the publisher's scale. It need not be the contract's agreed starting month.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g84.q3",
+       "objectiveId": "grid.ppi.base",
+       "explain": "The contract month can have an index level other than 100.",
+       "prompt": "Match each input to its meaning.",
+       "pairs": [
+        [
+         "Contract base price",
+         "Starting dollars to which the clause applies"
+        ],
+        [
+         "Contract base month",
+         "Starting observation for the ratio"
+        ],
+        [
+         "Index reference base",
+         "Period used to scale the publisher's series"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g84.q4",
+       "objectiveId": "grid.ppi.base",
+       "explain": "Use the index observation matching the base price period.",
+       "prompt": "The index table says its reference base equals 100. The contract starts in a later month with index 125. Which denominator belongs in this contract's ratio?",
+       "options": [
+        "100 solely because it anchors the published scale",
+        "The supplier's quoted unit price",
+        "125 from the contract base month"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "State the base price and observation month together. Save both observations on one consistent published scale and show the ratio on the invoice.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g84.r1",
+       "objectiveId": "grid.ppi.change",
+       "explain": "168 divided by 160 equals 1.05. Multiply $400 by 1.05.",
+       "prompt": "Fictional contract: a fully indexed $400 unit uses levels 160 and 168. What is the adjusted unit price?",
+       "options": [
+        "$420",
+        "$408",
+        "$432"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g84.r2",
+       "objectiveId": "grid.ppi.base",
+       "explain": "Mixing origins can apply movement already embedded in the revised price.",
+       "prompt": "A supplier pairs last week's revised offer price with an index base month from an unrelated earlier bid. What is the first issue?",
+       "options": [
+        "Whether the index values have decimal points",
+        "Whether the supplier has issued two invoices",
+        "Whether the base price and base month form the agreed pair"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g84.r3",
+       "objectiveId": "grid.ppi.change",
+       "explain": "Each change equals one tenth of its own base level.",
+       "statement": "Fictional case: a move from 80 to 88 and a move from 200 to 220 both represent 10% increases.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g85",
+     "title": "How much of the cable price moves?",
+     "icon": "scalemass",
+     "hook": "BLS's contracting guide shows how to weight cost components. In a fictional cable agreement only the metal share floats. The vendor applies a metal increase to the whole reel. How much did it overstate?",
+     "outro": "A component's contribution is its agreed share multiplied by its own price movement.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Leave fixed dollars fixed",
+       "body": "If 40% of a base price is tied to an index and 60% is fixed, only the 40% moves. The assumed shares are fictional contract terms, not a claim about any manufacturer's cost structure.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g85.q1",
+       "objectiveId": "grid.ppi.weights",
+       "explain": "The indexed $400 increases by $40. The other $600 stays fixed.",
+       "prompt": "Fictional price: $1,000, with 40% indexed. The index rises 10%. What is the revised price?",
+       "options": [
+        "$1,040",
+        "$1,100",
+        "$1,400"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g85.q2",
+       "objectiveId": "grid.ppi.weights",
+       "explain": "The contribution is one-half times 6%.",
+       "statement": "Fictional clause: if exactly half the base price tracks a metal index, a 6% index rise raises the total base price by 3%, all else fixed.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "Combine changes on the same basis",
+       "body": "With several components, calculate each index's change from its own base observation. Multiply each change by its agreed share and add the contributions. Fixed shares contribute zero change.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g85.q3",
+       "objectiveId": "grid.ppi.composite",
+       "explain": "Raw index levels can use different scales. Their relative movements are comparable.",
+       "prompt": "Match each step to its purpose.",
+       "pairs": [
+        [
+         "Divide each current index by its own base",
+         "Normalize the movement"
+        ],
+        [
+         "Apply the contractual share",
+         "Measure its contribution"
+        ],
+        [
+         "Sum the contributions",
+         "Find the total effect"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g85.q4",
+       "objectiveId": "grid.ppi.composite",
+       "explain": "Metal contributes four percentage points and labor contributes one.",
+       "prompt": "Fictional clause: 50% metal rises 8%, 20% labor rises 5%, and 30% is fixed. What is the total price increase?",
+       "options": [
+        "5%",
+        "13%",
+        "6.5%"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask for the fixed and adjustable weights, their basis and a worked example. Make sure the complete price decomposition sums to 100%.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g85.r1",
+       "objectiveId": "grid.ppi.weights",
+       "explain": "The indexed $500 declines by $60.",
+       "prompt": "Fictional reel: $2,000 base, 25% indexed to a series that falls 12%, with decreases permitted. What is the adjusted price?",
+       "options": [
+        "$1,760",
+        "$1,940",
+        "$1,975"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g85.r2",
+       "objectiveId": "grid.ppi.composite",
+       "explain": "Four percentage points of increase less three of decline leaves one.",
+       "prompt": "Fictional clause: 40% metal rises 10%, 30% labor falls 10%, and 30% is fixed. What is the net price movement?",
+       "options": [
+        "Up 1%",
+        "Unchanged",
+        "Up 7%"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g85.r3",
+       "objectiveId": "grid.ppi.composite",
+       "explain": "The formula combines normalized movements, not the raw levels.",
+       "statement": "Two component indexes that happen to display different raw index levels can still be used together after their relative changes are calculated consistently.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g86",
+     "title": "Which version of September?",
+     "icon": "clock",
+     "hook": "BLS released its September 2024 producer-price report in October. Contracting parties can agree on first-published or later values. A supplier and buyer both type “September” and get different answers.",
+     "outro": "Name the observation period, release vintage and adjustment date. They are three different entries.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Vintage means which release",
+       "body": "A preliminary observation can be revised. The contract can specify a data version or the exact date used for the adjustment. Reproducing a historical invoice may require the archived release available at the time.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g86.q1",
+       "objectiveId": "grid.ppi.vintage",
+       "explain": "One month can be reported in more than one publication vintage.",
+       "prompt": "Match each time label to its purpose.",
+       "pairs": [
+        [
+         "Observation month",
+         "Period measured"
+        ],
+        [
+         "Release date",
+         "When the value became public"
+        ],
+        [
+         "Invoice adjustment date",
+         "When the contractual calculation is made"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g86.q2",
+       "objectiveId": "grid.ppi.vintage",
+       "explain": "The named vintage controls the calculation.",
+       "prompt": "A fictional clause fixes the first-published value. The current database now displays a revision. What does the reviewer need?",
+       "options": [
+        "Whichever value currently appears highest",
+        "An average of every published vintage",
+        "The first-release observation and its publication record"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "One more choice about the data",
+       "body": "Seasonal adjustment removes estimated recurring seasonal patterns. BLS generally advises against using seasonally adjusted PPI data in escalation clauses. The contract should identify the actual series treatment.",
+       "source": {
+        "label": "BLS, seasonal adjustment in the PPI",
+        "url": "https://www.bls.gov/ppi/seasonal-adjustment/"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g86.q3",
+       "objectiveId": "grid.ppi.seasonal",
+       "explain": "The methods and resulting values may differ. Apply the specified treatment.",
+       "statement": "Seasonally adjusted and unadjusted observations for the same month are interchangeable in every contract.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g86.q4",
+       "objectiveId": "grid.ppi.seasonal",
+       "explain": "The record must match the clause as well as the product.",
+       "prompt": "A clause specifies the unadjusted series. Which record should the reviewer retrieve?",
+       "options": [
+        "The seasonally adjusted headline because it is easier to find",
+        "The named unadjusted series for the required period and vintage",
+        "An average of the adjusted and unadjusted values"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Keep a dated snapshot or archived release with the invoice. Specify revision treatment and an action if the named period has not yet been published.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g86.r1",
+       "objectiveId": "grid.ppi.vintage",
+       "explain": "The clause chooses final data, so the confirmed final value applies.",
+       "prompt": "Fictional data: first release 151, later revision 153. The clause explicitly uses final data and 153 is confirmed final. Which enters the calculation?",
+       "options": [
+        "151",
+        "152",
+        "153"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g86.r2",
+       "objectiveId": "grid.ppi.seasonal",
+       "explain": "Seasonal treatment affects the index observations themselves.",
+       "prompt": "The exact product and month match but one workbook uses the adjusted series and the other unadjusted. What explains a possible discrepancy?",
+       "options": [
+        "A different unit price for the actual transformer in every case",
+        "Different treatment of estimated seasonal patterns",
+        "A guaranteed change in the contract weights"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g86.r3",
+       "objectiveId": "grid.ppi.vintage",
+       "explain": "The exact series, treatment and vintage can all matter.",
+       "statement": "A memo that records only “September PPI” may be insufficient for another reviewer to recreate the invoice.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g87",
+     "title": "What should the buyer actually pay?",
+     "icon": "doc.text.magnifyingglass",
+     "hook": "BLS's price-adjustment guide ends in dollars, not index points. A fictional cable supplier has the right series and the right percentage but sends the wrong invoice. Check the eligible quantity and any amount already billed.",
+     "outro": "Recompute the permitted unit price, extend it over eligible units and reconcile the difference to prior billing.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Recalculate the eligible lines",
+       "body": "Assume the fictional clause adjusts the base unit price on listed quantities only. With a partial index weight, compute the unit adjustment first. Freight or other separately priced items move only if their own terms provide for it.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g87.q1",
+       "objectiveId": "grid.ppi.settle",
+       "explain": "Each unit rises $4. Thirty eligible units create $120 of adjustment.",
+       "prompt": "Fictional bid: $100 per unit, 50% indexed, index rises 8%, 30 eligible units. What total price adjustment is due before prior billing?",
+       "options": [
+        "$240",
+        "$312",
+        "$120"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g87.q2",
+       "objectiveId": "grid.ppi.settle",
+       "explain": "The clause defines which unit prices and charges participate.",
+       "statement": "The supplier can apply an equipment-only escalation formula to a separately fixed freight line simply because both appear on one invoice.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Separate revised value from amount due",
+       "body": "A revised total includes the original price. A supplemental invoice for adjustment should claim only the unpaid increment. Deduct amounts already settled under the same clause and covered deliveries.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       }
+      },
+      {
+       "kind": "order",
+       "questionId": "g87.q3",
+       "objectiveId": "grid.ppi.reconcile",
+       "explain": "The steps reconstruct the gross adjustment and the outstanding balance.",
+       "prompt": "For a fictional supplemental invoice, put the checks in a workable order.",
+       "items": [
+        "Recalculate the approved unit price adjustment",
+        "Extend it over the accepted eligible quantity",
+        "Deduct prior payments of that same adjustment"
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g87.q4",
+       "objectiveId": "grid.ppi.reconcile",
+       "explain": "Deduct the $45 payment against the same adjustment.",
+       "prompt": "Fictional file: verified gross adjustment is $120 and $45 of it was already paid. What remains payable under these assumptions?",
+       "options": [
+        "$120",
+        "$165",
+        "$75"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Attach the contractual formula, series observations, weights, eligible quantities, prior adjustment payments and rounding rule. Have the reviewer reproduce the amount due.",
+       "source": {
+        "label": "BLS, Producer Price Index guide for price adjustment",
+        "url": "https://www.bls.gov/ppi/publications/price-adjustment-guide-for-contracting-parties.htm"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g87.r1",
+       "objectiveId": "grid.ppi.settle",
+       "explain": "Each unit gains $10. Ten units total $5,100, including the original $5,000.",
+       "prompt": "Fictional agreement: $500 base per unit, 20% indexed, 10% index rise, ten eligible units. What is the revised value of those units?",
+       "options": [
+        "$5,100",
+        "$5,500",
+        "$100"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g87.r2",
+       "objectiveId": "grid.ppi.reconcile",
+       "explain": "Reconcile the credit already received against the total credit due.",
+       "prompt": "Fictional agreement allows decreases. A recalculation gives a $90 credit and the buyer already received $30 of that credit. What remains to credit?",
+       "options": [
+        "$120",
+        "$90",
+        "$60"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g87.r3",
+       "objectiveId": "grid.ppi.reconcile",
+       "explain": "The percentage determines unit movement. The eligible quantity determines the extended adjustment.",
+       "statement": "A correct percentage change can still produce a wrong amount due if the supplier uses the wrong accepted quantity.",
+       "answer": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }

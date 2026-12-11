@@ -9132,6 +9132,644 @@
      ]
     }
    ]
+  },
+  {
+   "id": "before-first-power",
+   "title": "Price the offer before first power",
+   "blurb": "Test project maturity, yield, capture price, negative-hour terms and the cost of a delayed PPA.",
+   "lessons": [
+    {
+     "id": "e73",
+     "title": "The project has a queue number",
+     "icon": "calendar",
+     "hook": "Berkeley Lab found that about one in five interconnection requests submitted from 2000 through 2018 had reached commercial operation by the end of 2023 in the data it analyzed. What can a bidder's queue number prove?",
+     "outro": "Your supply forecast distinguishes a position in the development process from contractual delivery and accepted commercial operation.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Three dates can appear on one slide",
+       "body": "A queue request starts an interconnection process. An estimated commercial operation date is a forecast. A power contract can define its own tests and documentation for declaring commercial operation.",
+       "source": {
+        "label": "Berkeley Lab, Queued Up 2024 edition, request outcomes through 2023",
+        "url": "https://emp.lbl.gov/sites/default/files/2024-04/Queued%20Up%202024%20Edition_R1.pdf#page=27"
+       }
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.ppa.commissioning",
+       "prompt": "Match the evidence to the claim.",
+       "pairs": [
+        [
+         "Queue record",
+         "A project requested interconnection"
+        ],
+        [
+         "Dated schedule",
+         "Developer's current forecast"
+        ],
+        [
+         "Contract-defined completion evidence",
+         "Milestone satisfied under the agreement"
+        ]
+       ],
+       "explain": "Each record supports a different level of confidence.",
+       "questionId": "e73.q1"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.commissioning",
+       "prompt": "A seller says its queue entry proves power will start next winter. Which evidence best tests that sales claim?",
+       "options": [
+        "Its latest advertising date",
+        "The regional total of projects queued",
+        "Project-specific studies, agreements, critical milestones and schedule"
+       ],
+       "answer": 2,
+       "explain": "Project-specific evidence is needed to assess the start date.",
+       "questionId": "e73.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "A cohort statistic is not a project probability",
+       "body": "Berkeley Lab's completion share describes a historical cohort at a cutoff. Technology, project stage, region and elapsed time can differ substantially for a specific bidder.",
+       "source": {
+        "label": "Berkeley Lab, Queued Up 2024 edition, request outcomes through 2023",
+        "url": "https://emp.lbl.gov/sites/default/files/2024-04/Queued%20Up%202024%20Edition_R1.pdf#page=27"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.commissioning",
+       "statement": "It is valid to assign exactly the historical cohort completion share as the on-time probability for any individual project.",
+       "answer": false,
+       "explain": "Eventual completion by a historical cutoff and on-time completion of a specific project are different outcomes.",
+       "questionId": "e73.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.commissioning",
+       "prompt": "Which clause addresses a buyer's exposure if the contractual start slips?",
+       "options": [
+        "Defined delivery start, delay process and replacement-cost allocation",
+        "Nameplate capacity alone",
+        "Site acreage and module count alone"
+       ],
+       "answer": 0,
+       "explain": "It ties a missed commercial milestone to a defined commercial response.",
+       "questionId": "e73.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Record promised start, latest forecast, evidence date, remaining dependencies and who bears replacement costs before commercial operation.",
+       "source": {
+        "label": "Berkeley Lab, Queued Up 2024 edition, request outcomes through 2023",
+        "url": "https://emp.lbl.gov/sites/default/files/2024-04/Queued%20Up%202024%20Edition_R1.pdf#page=27"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.commissioning",
+       "prompt": "The developer has executed an interconnection agreement. What can still affect the buyer's first contractual supply?",
+       "options": [
+        "Whether the original queue entry was numbered",
+        "Construction, testing and the contract's readiness conditions",
+        "Whether its historic cohort finished on average"
+       ],
+       "answer": 1,
+       "explain": "Agreement execution is an important milestone but further work can remain.",
+       "questionId": "e73.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.commissioning",
+       "statement": "A buyer can require independent verification of a defined commissioning milestone in its procurement terms.",
+       "answer": true,
+       "explain": "The requested evidence can be specified as part of the acceptance process.",
+       "questionId": "e73.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.commissioning",
+       "prompt": "Which dashboard change makes delay risk visible without inventing precision?",
+       "options": [
+        "Keep one date and remove its source",
+        "Mark all active requests as complete",
+        "Separate the contractual deadline from the evidence-backed current forecast"
+       ],
+       "answer": 2,
+       "explain": "The gap between those dates tells the buyer when to investigate interim supply.",
+       "questionId": "e73.r3"
+      }
+     ]
+    },
+    {
+     "id": "e74",
+     "title": "Why P90 is lower",
+     "icon": "chart.bar",
+     "hook": "NREL's assessment of solar yield uncertainty explains why a bid can show two different annual production numbers for the same plant. Why might the more conservative figure be called P90?",
+     "outro": "You can explain two energy forecasts without turning either one into a delivery guarantee.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read P as probability of exceedance",
+       "body": "For the stated horizon and model, P90 output is the amount generation is expected to meet or exceed with 90% probability. P50 is the median under the same assumptions.",
+       "source": {
+        "label": "NREL, Quantifying Uncertainty in PV Energy Estimates",
+        "url": "https://www.nrel.gov/docs/fy23osti/84993.pdf#page=9"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.yield",
+       "prompt": "Fictional annual study. P50 is 100 GWh and P90 is 86 GWh. Which interpretation fits?",
+       "options": [
+        "Output will be 90% of nameplate",
+        "Under the model there is a 90% chance of meeting or exceeding 86 GWh for the defined horizon",
+        "Exactly 86 GWh is guaranteed"
+       ],
+       "answer": 1,
+       "explain": "The percentage is an exceedance probability, not a percentage of capacity.",
+       "questionId": "e74.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.ppa.yield",
+       "prompt": "Read three different promises.",
+       "pairs": [
+        [
+         "P50 estimate",
+         "Median modeled energy"
+        ],
+        [
+         "P90 estimate",
+         "Higher-confidence modeled exceedance level"
+        ],
+        [
+         "Guaranteed volume",
+         "Contract obligation with defined conditions"
+        ]
+       ],
+       "explain": "The first two come from a model. The third comes from contract terms.",
+       "questionId": "e74.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Use the right horizon",
+       "body": "A one-year distribution and a distribution for the average of many years are different. Ask what conditions, losses, uncertainty and time horizon the model includes before comparing two bids.",
+       "source": {
+        "label": "NREL, Quantifying Uncertainty in PV Energy Estimates",
+        "url": "https://www.nrel.gov/docs/fy23osti/84993.pdf#page=9"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.yield",
+       "statement": "Two P90 figures can be compared fairly without checking whether one is for a single year and one is for a long-run average.",
+       "answer": false,
+       "explain": "The quantity and distribution being estimated differ.",
+       "questionId": "e74.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.yield",
+       "prompt": "What could make two independent modelers report different P90s on the same site?",
+       "options": [
+        "Different weather, loss and uncertainty assumptions",
+        "A change in the number of MWh in a GWh",
+        "A requirement that P90 always equal 90% of P50"
+       ],
+       "answer": 0,
+       "explain": "The estimated distribution depends on the inputs and model.",
+       "questionId": "e74.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Request the independent yield assessment, horizon, loss bridge and uncertainty assumptions. Separately list contractual volume protections and remedies.",
+       "source": {
+        "label": "NREL, Quantifying Uncertainty in PV Energy Estimates",
+        "url": "https://www.nrel.gov/docs/fy23osti/84993.pdf#page=9"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.yield",
+       "prompt": "Fictional bid. A P90 estimate is 90 GWh against planned purchases of 100 GWh. What does the 10 GWh difference measure?",
+       "options": [
+        "An amount automatically owed under the contract",
+        "A fixed penalty due from the seller",
+        "A planning gap at the P90 scenario"
+       ],
+       "answer": 2,
+       "explain": "A difference between modeled output and need does not create a warranty.",
+       "questionId": "e74.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.yield",
+       "statement": "A correctly estimated P90 annual level can still be missed in a particular year.",
+       "answer": true,
+       "explain": "The exceedance probability allows outcomes below that level.",
+       "questionId": "e74.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.yield",
+       "prompt": "Which comparison best isolates differences in the outlook for two projects?",
+       "options": [
+        "Both estimates using the same horizon, probability level and net delivery boundary",
+        "A gross P50 from one and net P90 from the other",
+        "One nameplate MW figure and one annual GWh estimate"
+       ],
+       "answer": 0,
+       "explain": "Aligned definitions make the model outputs comparable.",
+       "questionId": "e74.r3"
+      }
+     ]
+    },
+    {
+     "id": "e75",
+     "title": "A sunny hour earns a different price",
+     "icon": "sun.max",
+     "hook": "Berkeley Lab matched local prices with generation profiles at thousands of US wind and solar plants. Why does a project's average realized price differ from the plain average market quote?",
+     "outro": "You can measure the market value of as-generated energy and spot when a low strike still leaves a cost at the meter.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Weight prices by generation",
+       "body": "A project's capture price is total market value of its generation divided by total generated MWh over the chosen period. Production concentrated in low-price hours pulls the average toward those hours.",
+       "source": {
+        "label": "Berkeley Lab, solar and wind value, generation profiles and curtailment",
+        "url": "https://energyanalysis.lbl.gov/publications/solar-and-wind-grid-system-value"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.outputshape",
+       "prompt": "Fictional hour pair. A project generates 8 MWh at $20 and 2 at $80. Capture price?",
+       "options": [
+        "$50/MWh",
+        "$32/MWh",
+        "$60/MWh"
+       ],
+       "answer": 1,
+       "explain": "($160 + $160) divided by 10 MWh gives $32.",
+       "questionId": "e75.q1"
+      },
+      {
+       "kind": "order",
+       "objectiveId": "energy.ppa.outputshape",
+       "prompt": "Calculate a project's capture price.",
+       "items": [
+        "Match output and market price by interval and location",
+        "Sum output times price across intervals",
+        "Divide by total output over the same intervals"
+       ],
+       "explain": "The price weights reflect the project's generation profile.",
+       "questionId": "e75.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Generation and load can have opposite shapes",
+       "body": "Fictional buyer. Its meter uses 2 MWh in the $20 hour and 8 in the $80 hour. The load costs $680 for 10 MWh, or $68/MWh, while the project's 10 MWh earn only $320.",
+       "source": {
+        "label": "Berkeley Lab, solar and wind value, generation profiles and curtailment",
+        "url": "https://energyanalysis.lbl.gov/publications/solar-and-wind-grid-system-value"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.outputshape",
+       "statement": "Equal annual MWh from generation and load are enough to guarantee equal market value at interval prices.",
+       "answer": false,
+       "explain": "The MWh may occur at different prices.",
+       "questionId": "e75.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.outputshape",
+       "prompt": "Fictional on-site economic comparison with no other charges or losses. Generation market value $320 and load market cost $680. Value gap?",
+       "options": [
+        "$1,000",
+        "$32",
+        "$360"
+       ],
+       "answer": 2,
+       "explain": "The buyer's consumption costs $360 more than the market value of that generation.",
+       "questionId": "e75.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Request an interval generation profile, a site load profile and a common price series. Report generation-weighted and load-weighted prices separately.",
+       "source": {
+        "label": "Berkeley Lab, solar and wind value, generation profiles and curtailment",
+        "url": "https://energyanalysis.lbl.gov/publications/solar-and-wind-grid-system-value"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.outputshape",
+       "prompt": "Fictional project. It generated 4 MWh at $0 and 4 at $60. Capture price?",
+       "options": [
+        "$30/MWh",
+        "$60/MWh",
+        "$0/MWh"
+       ],
+       "answer": 0,
+       "explain": "$240 over 8 MWh equals $30/MWh.",
+       "questionId": "e75.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.outputshape",
+       "statement": "Holding interval prices fixed, moving generation into higher-priced hours can increase its capture price.",
+       "answer": true,
+       "explain": "More of the weighted output earns the higher price.",
+       "questionId": "e75.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.outputshape",
+       "prompt": "Which bid term most directly changes who bears the difference between variable generation and a fixed hourly profile?",
+       "options": [
+        "Only the annual REC volume",
+        "Whether the seller supplies as generated or commits a defined delivery shape",
+        "The project's annual nameplate factor alone"
+       ],
+       "answer": 1,
+       "explain": "The delivery obligation assigns responsibility for shaping the output.",
+       "questionId": "e75.r3"
+      }
+     ]
+    },
+    {
+     "id": "e76",
+     "title": "A settlement below zero",
+     "icon": "arrow.down.circle",
+     "hook": "Berkeley Lab documented negative wholesale prices and wind curtailment in its 2012 market report. A project later offers a buyer a settlement floor. What changes in a negative-price hour?",
+     "outro": "You can run a negative-price test without mistaking a settlement convention for a physical dispatch instruction.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the formula below zero",
+       "body": "Fictional financial PPA. Buyer cash receipt equals (reference minus $40 strike) times metered MWh. If the result is negative, the buyer pays. Contract clauses may change the reference or suspend settlement in specified hours.",
+       "source": {
+        "url": "https://www.epa.gov/green-power-markets/financial-ppa",
+        "label": "EPA, financial power purchase agreements"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.negativehour",
+       "prompt": "Fictional hour. Raw reference is -$10/MWh, output is 2 MWh, and there is no floor. What happens?",
+       "options": [
+        "Buyer receives $100",
+        "Buyer pays $60",
+        "Buyer pays $100"
+       ],
+       "answer": 2,
+       "explain": "(-10 - 40) times 2 is -$100 to the buyer.",
+       "questionId": "e76.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.ppa.negativehour",
+       "prompt": "Which input does each fictional clause change?",
+       "pairs": [
+        [
+         "Use max(reference, zero)",
+         "Index entering the formula"
+        ],
+        [
+         "Settle only metered output",
+         "Quantity entering the formula"
+        ],
+        [
+         "Skip settlement in a defined hour",
+         "Whether the formula applies"
+        ]
+       ],
+       "explain": "The three clauses can produce different results.",
+       "questionId": "e76.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Flooring a price does not turn off the generator",
+       "body": "Fictional reprice. With a zero floor on the reference, 2 MWh at a $40 strike costs the buyer $80 in that hour. The floor alone neither orders curtailment nor establishes compensation for energy that was not produced.",
+       "source": {
+        "label": "Berkeley Lab, 2012 Wind Technologies Market Report, negative prices and curtailment",
+        "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-6356e.pdf#page=79"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.negativehour",
+       "statement": "Under the stated fictional terms, flooring the reference at zero gives the same result as skipping settlement entirely.",
+       "answer": false,
+       "explain": "A zero reference still leaves a $40 strike differential on each metered MWh.",
+       "questionId": "e76.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.negativehour",
+       "prompt": "The project was curtailed and metered zero MWh. Which clause could still create a payment?",
+       "options": [
+        "A defined deemed-generation payment for the curtailment event",
+        "A header stating annual capacity",
+        "The invoice date by itself"
+       ],
+       "answer": 0,
+       "explain": "Deemed generation can assign a quantity different from metered output if the contract provides for it.",
+       "questionId": "e76.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Run a negative-price hour with actual generation and another with curtailment. State who can instruct curtailment, which MWh settle and whether the reference has a floor.",
+       "source": {
+        "url": "https://www.epa.gov/green-power-markets/financial-ppa",
+        "label": "EPA, financial power purchase agreements"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.negativehour",
+       "prompt": "Fictional case. Strike $30, raw reference -$5, zero reference floor, 3 metered MWh. Buyer payment?",
+       "options": [
+        "$105",
+        "$90",
+        "$15"
+       ],
+       "answer": 1,
+       "explain": "Use zero as the reference. The buyer pays $30 per MWh times three.",
+       "questionId": "e76.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.negativehour",
+       "statement": "A price floor on the financial reference by itself guarantees the buyer's retail electricity price never falls below zero.",
+       "answer": false,
+       "explain": "The floor applies to one contract's reference, not the separate retail supply price.",
+       "questionId": "e76.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.negativehour",
+       "prompt": "Which single field distinguishes 'no production' from 'production was deemed and settled' on a disputed statement?",
+       "options": [
+        "Market area averaged over the year",
+        "Project nameplate MW",
+        "The contract-defined settlement quantity with its supporting record"
+       ],
+       "answer": 2,
+       "explain": "Settlement may use metered or expressly deemed MWh, depending on the terms.",
+       "questionId": "e76.r3"
+      }
+     ]
+    },
+    {
+     "id": "e77",
+     "title": "The cheap PPA starts late",
+     "icon": "doc.text",
+     "hook": "Berkeley Lab's queue study tracks projects reaching commercial operation years after their requests. A fictional utility compares a lower-priced project with a later expected start. What does the gap cost?",
+     "outro": "The award memo names the delay length or replacement price that changes the preferred project.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Model the missing delivery",
+       "body": "Fictional physical offers. Buy 100 MWh per month for twelve months. A delivers from month one at $60/MWh. B starts in month four at $50. Replace B's first three months at $80/MWh, with equal delivery scope and no delay compensation.",
+       "source": {
+        "label": "Berkeley Lab, Queued Up 2024 edition, request outcomes through 2023",
+        "url": "https://emp.lbl.gov/sites/default/files/2024-04/Queued%20Up%202024%20Edition_R1.pdf#page=27"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.delayaward",
+       "prompt": "Which fictional annual cost matches the offer with delayed delivery?",
+       "options": [
+        "$69,000",
+        "$60,000",
+        "$75,000"
+       ],
+       "answer": 0,
+       "explain": "Three hundred MWh at $80 plus nine hundred at $50 equals $69,000.",
+       "questionId": "e77.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.ppa.delayaward",
+       "prompt": "Read the fictional award comparison.",
+       "pairs": [
+        [
+         "A at $60 all year",
+         "$72,000 total"
+        ],
+        [
+         "B plus replacement at $80",
+         "$69,000 total"
+        ],
+        [
+         "B's modeled advantage",
+         "$3,000"
+        ]
+       ],
+       "explain": "Putting interim supply on B's side leaves equal annual MWh on both sides.",
+       "questionId": "e77.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Find the threshold",
+       "body": "Fictional sensitivity. With the same three-month gap, replacement at $90/MWh makes B tie A. At $80 replacement, an extra delayed month adds $3,000 relative to buying that month's output at $50.",
+       "source": {
+        "label": "Berkeley Lab, Queued Up 2024 edition, request outcomes through 2023",
+        "url": "https://emp.lbl.gov/sites/default/files/2024-04/Queued%20Up%202024%20Edition_R1.pdf#page=27"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.delayaward",
+       "statement": "In this example a fourth delayed month at $80 replacement eliminates B's original modeled advantage.",
+       "answer": true,
+       "explain": "The extra 100 MWh times the $30 difference adds $3,000.",
+       "questionId": "e77.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.delayaward",
+       "prompt": "Which evidence would most change the risk assigned to the start date?",
+       "options": [
+        "A lower headline price without a schedule",
+        "A verified missed interconnection milestone tied to commercial operation",
+        "A forecast of national renewable capacity alone"
+       ],
+       "answer": 1,
+       "explain": "The missed milestone directly affects the project's delivery schedule.",
+       "questionId": "e77.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Quote break-even delay and replacement price. Show any contract recovery separately, with its eligibility, cap and counterparty assumptions.",
+       "source": {
+        "label": "Berkeley Lab, Queued Up 2024 edition, request outcomes through 2023",
+        "url": "https://emp.lbl.gov/sites/default/files/2024-04/Queued%20Up%202024%20Edition_R1.pdf#page=27"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.delayaward",
+       "prompt": "Fictional reprice. Replacement for the first three months costs $100/MWh and B costs $50 afterward. Difference versus A's $72,000?",
+       "options": [
+        "B cheaper by $3,000",
+        "They tie",
+        "B costs $3,000 more"
+       ],
+       "answer": 2,
+       "explain": "$30,000 plus $45,000 equals $75,000.",
+       "questionId": "e77.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.ppa.delayaward",
+       "statement": "Any promised delay compensation can automatically be deducted in full before checking eligibility, cap and collectibility.",
+       "answer": false,
+       "explain": "The award case needs the recovery the buyer can reasonably collect under the defined terms.",
+       "questionId": "e77.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.ppa.delayaward",
+       "prompt": "The procurement committee wants a single condition for preferring A in this fictional three-month delay case, all else equal. Which is correct?",
+       "options": [
+        "Replacement above $90/MWh",
+        "Replacement below $90/MWh",
+        "Any positive replacement price"
+       ],
+       "answer": 0,
+       "explain": "Above the $90 break-even, B's combined supply and replacement cost exceeds A's.",
+       "questionId": "e77.r3"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
