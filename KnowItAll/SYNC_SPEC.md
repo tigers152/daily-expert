@@ -92,7 +92,7 @@ None are planned. Every rule above favors keeping more progress. If a rule ever 
 
 Buck asked Claude to decide without checking in, so these are defaults, easy to change later:
 
-- **Away from home:** the server address in the app is any URL, so a Tailscale name works the same as `http://mini.local:8765`. Nothing is installed for it. Tailscale is optional and has not been set up.
+- **Away from home:** the server address in the app is any URL, so a Tailscale name works the same as `http://mini.local:8791`. Nothing is installed for it. Tailscale is optional and has not been set up.
 - **Learners:** one learner. The envelope carries `learnerId` (default `default`) and the mini stores each learner in its own folder, so a second profile is a settings change later, not a format change.
 - **Event log:** not in this release. Counters (`xp`, `answered`, `answeredCorrect`, `fragments`) use max, the spec's own fallback, so two devices used offline on the same day can under-count totals. Lessons, objectives, checkpoints, bridges and artifacts merge without loss. The event log is the next step.
 - **Streak and shields:** taken from the device that reached the daily goal most recently, not recomputed from history, because shield spending is not stored. This keeps the merge a pure function. Recomputing arrives with the event log.
