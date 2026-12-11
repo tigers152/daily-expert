@@ -253,5 +253,15 @@
   "from": "e75",
   "to": "g28",
   "line": "Solar output peaks in a low-value hour. What can a customer do with the surplus at noon?"
+ },
+ {
+  "from": "g83",
+  "to": "e19",
+  "line": "A transformer series defines which products count. What changed when a Texas crude entered the Brent benchmark?"
+ },
+ {
+  "from": "g87",
+  "to": "e18",
+  "line": "A cable invoice depends on the agreed price basis. What else must match before you compare two bunker-fuel offers?"
  }
 ]
