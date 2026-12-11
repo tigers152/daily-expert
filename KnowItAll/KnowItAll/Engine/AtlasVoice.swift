@@ -37,13 +37,14 @@ enum Situation: String {
     case artifactFound = "artifact_found", morning, midday, evening
     case regionRelit = "region_relit", bossArrival = "boss_arrival", bossClear = "boss_clear"
     case contentEnd = "content_end", checkpointRetry = "checkpoint_retry"
+    case bridgeOpen = "bridge_open", dueReviewStart = "due_review_start"
 
     var mood: AtlasMood {
         switch self {
         case .comboThree, .comboFive, .comboEight, .heavyEarned: .excited
         case .rankUp, .tierUp, .artifactFound, .bossClear, .regionRelit, .dailyGoal: .proud
         case .missClose, .missUnits, .missSequence, .missAgain, .bossArrival, .checkpointRetry: .thinking
-        case .missScope: .teasing
+        case .missScope, .bridgeOpen: .teasing
         case .evening: .sleepy
         default: .happy
         }

@@ -295,7 +295,10 @@ struct HookView: View {
     var checkpointTitle: String? = nil
     var onGo: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(AppModel.self) private var model
     @State private var shown = false
+    /// The Atlas line that opens a review session (KIA-053). Picked once, with a fixed fallback.
+    @State private var reviewLine: AtlasLine?
 
     private var isCheckpoint: Bool { checkpointTitle != nil }
 
@@ -317,7 +320,10 @@ struct HookView: View {
         .padding(.horizontal, Space.xxl)
         .padding(.bottom, Space.xxl)
         .frame(maxWidth: Space.column)
-        .onAppear { shown = true }
+        .onAppear {
+            shown = true
+            if review, !isCheckpoint, reviewLine == nil { reviewLine = model.voice.line(.dueReviewStart) }
+        }
     }
 
     private var intro: some View {
@@ -366,7 +372,7 @@ struct HookView: View {
                 .animation(Motion.pick(Motion.gentle.delay(0.22), reduce: reduceMotion), value: shown)
             }
 
-            AtlasBubble(line: AtlasLine(text: review && !lesson.cards.isEmpty ? "This one's fading. Quick questions, fresh order. Let's relight it." : lesson.hook,
+            AtlasBubble(line: AtlasLine(text: review && !lesson.cards.isEmpty ? (reviewLine?.text ?? "This one's fading. Quick questions, fresh order. Let's relight it.") : lesson.hook,
                                         mood: isCheckpoint ? .thinking : (review ? .thinking : .excited)), size: 60)
                 .padding(.horizontal, Space.s)
                 .opacity(shown ? 1 : 0)
