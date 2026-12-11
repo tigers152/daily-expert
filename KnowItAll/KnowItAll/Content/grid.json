@@ -11139,6 +11139,644 @@
      ]
     }
    ]
+  },
+  {
+   "id": "equipment-schedule",
+   "title": "Read a supplier delivery schedule",
+   "blurb": "Follow a fictional transformer order through approvals, factory work and site readiness. Decide whether expediting actually buys time.",
+   "lessons": [
+    {
+     "id": "g88",
+     "title": "When does the factory clock start?",
+     "icon": "calendar",
+     "hook": "DOE's transformer workshop showed why a market lead-time range can move. A supplier now promises a fictional factory slot “after drawing approval.” The purchase order is signed. Has its clock started?",
+     "outro": "Put the controlling event, its owner and its evidence beside every promised duration.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Write a real dependency",
+       "body": "A dependency states what must happen before a later activity can start or finish. In this fictional purchase the contract requires approval of drawings before fabrication can start. A purchase order and an approved drawing are different records.",
+       "source": {
+        "label": "GAO, Schedule Assessment Guide (2015)",
+        "url": "https://www.gao.gov/products/gao-16-89g"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g88.q1",
+       "objectiveId": "grid.schedule.logic",
+       "explain": "The clause names drawing approval as the necessary predecessor.",
+       "prompt": "The purchase order is signed, but drawings still await approval. In this example, which event releases fabrication?",
+       "options": [
+        "Approval of the required drawings",
+        "The date the bid was opened",
+        "The date the supplier sent a draft"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "order",
+       "questionId": "g88.q2",
+       "objectiveId": "grid.schedule.logic",
+       "explain": "Submission comes before approval, which releases the work.",
+       "prompt": "Put the events in the order required by this fictional agreement.",
+       "items": [
+        "Supplier submits its drawings",
+        "Buyer approves the required drawings",
+        "Factory starts the released work"
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Separate history from the order",
+       "body": "DOE's historic market ranges help test whether a planning assumption looks plausible. A live schedule needs the supplier's specific start, end and duration, plus what happens if the buyer delays an approval.",
+       "source": {
+        "label": "DOE, distribution transformer supply chain",
+        "url": "https://www.energy.gov/oe/supply-chain-and-market-analysis"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g88.q3",
+       "objectiveId": "grid.transformer.commit",
+       "explain": "Industry observations and order-specific approval evidence come from different records.",
+       "statement": "A historical distribution-transformer market range supplies the signed drawing approval date for today's order.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g88.q4",
+       "objectiveId": "grid.transformer.commit",
+       "explain": "Add the approval period and the factory period measured to shipment.",
+       "prompt": "Fictional terms: three weeks to approve drawings and eight weeks after approval to ship. Both run consecutively from today with no delays. What is planned shipment time?",
+       "options": [
+        "Eleven weeks from today",
+        "Eight weeks from today",
+        "Five weeks from today"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Assign an owner and a decision date to each approval. State whether the quoted duration ends at release, shipment or site receipt.",
+       "source": {
+        "label": "GAO, Schedule Assessment Guide (2015)",
+        "url": "https://www.gao.gov/products/gao-16-89g"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g88.r1",
+       "objectiveId": "grid.schedule.logic",
+       "explain": "The schedule needs either the dependency or an authorized change to it.",
+       "prompt": "A schedule begins factory work before a contractually required approval. Which assumption would make that logic valid?",
+       "options": [
+        "A shorter factory duration in the spreadsheet",
+        "A documented authorization that permits the specified early work",
+        "A new font for the approval milestone"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g88.r2",
+       "objectiveId": "grid.transformer.commit",
+       "explain": "Identical durations can point to different calendar dates.",
+       "prompt": "Two suppliers quote the same number of weeks. One starts at order, the other after approvals. What is missing for a fair comparison?",
+       "options": [
+        "The approval timing and a common delivery endpoint",
+        "Only their plant floor areas",
+        "An average of the two durations"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g88.r3",
+       "objectiveId": "grid.schedule.logic",
+       "explain": "The buyer's activity can control when supplier work is allowed to start.",
+       "statement": "A contractual approval can be on the delivery path even if no supplier employee performs that approval.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g89",
+     "title": "Add the weeks or take the longer path?",
+     "icon": "map",
+     "hook": "GAO's schedule guide says the longest valid path through a network can drive its finish. A fictional substation team can prepare the site while the factory builds the transformer. Does the project need the sum of both durations?",
+     "outro": "At a join, wait for every required predecessor. Add consecutive work after that join.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Parallel work runs side by side",
+       "body": "Two activities that start together and use independent resources can proceed in parallel. If both must finish before installation begins, the later finish sets the earliest installation start.",
+       "source": {
+        "label": "GAO, schedule assessment practices for critical paths and float",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=94"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g89.q1",
+       "objectiveId": "grid.schedule.parallel",
+       "explain": "The longer parallel branch controls the join.",
+       "prompt": "Fictional plan: transformer delivery takes ten weeks, site preparation takes seven, and both start today. When can installation start if both are required?",
+       "options": [
+        "After seventeen weeks",
+        "After ten weeks",
+        "After seven weeks"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g89.q2",
+       "objectiveId": "grid.schedule.parallel",
+       "explain": "Elapsed time to the join is the longer duration when they start together and can run independently.",
+       "statement": "Adding two fully parallel durations always gives the earliest date when both branches are finished.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Find the finish milestone",
+       "body": "After both predecessors are ready, a further task can still be required. Be clear whether the schedule tracks delivery, installation or completion of acceptance.",
+       "source": {
+        "label": "GAO, Schedule Assessment Guide (2015)",
+        "url": "https://www.gao.gov/products/gao-16-89g"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g89.q3",
+       "objectiveId": "grid.schedule.finish",
+       "explain": "Ten weeks to the join plus two weeks afterward gives week 12.",
+       "prompt": "Fictional case: delivery and site work finish in ten and seven weeks respectively. Installation and acceptance then take two consecutive weeks in total. When is acceptance complete?",
+       "options": [
+        "Week 12",
+        "Week 19",
+        "Week 10"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "match",
+       "questionId": "g89.q4",
+       "objectiveId": "grid.schedule.finish",
+       "explain": "Using the wrong finish milestone can shorten the apparent schedule on paper.",
+       "prompt": "Which fact does each milestone establish?",
+       "pairs": [
+        [
+         "Site ready",
+         "Site preparation is complete"
+        ],
+        [
+         "Equipment delivered",
+         "The named equipment arrived"
+        ],
+        [
+         "Acceptance complete",
+         "The defined acceptance work passed"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Request a network that joins site readiness and delivery ahead of installation. Check whether supposedly parallel tasks need the same crew or resource.",
+       "source": {
+        "label": "GAO, schedule assessment practices for critical paths and float",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=94"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g89.r1",
+       "objectiveId": "grid.schedule.parallel",
+       "explain": "Both must finish, so the thirteen-week path controls.",
+       "prompt": "Fictional change: delivery is eight weeks and site work is now thirteen. Both start together. Which path controls the join?",
+       "options": [
+        "Delivery",
+        "The average of the two durations",
+        "Site work"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g89.r2",
+       "objectiveId": "grid.schedule.finish",
+       "explain": "The factory path totals seven, the site path four, and the final week follows the longer path.",
+       "prompt": "Fictional plan: an approved drawing takes two weeks, fabrication then takes five, and an independent site path takes four from day one. One final week follows the join. What is the finish?",
+       "options": [
+        "Week twelve",
+        "Week eight",
+        "Week six"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g89.r3",
+       "objectiveId": "grid.schedule.parallel",
+       "explain": "A shared capacity constraint can invalidate the assumed parallel work.",
+       "statement": "Parallel bars in a schedule still need a resource check if the same specialist is assigned to both at the same time.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g90",
+     "title": "How much slip can the project absorb?",
+     "icon": "clock",
+     "hook": "GAO asks reviewers to check the reasonableness of schedule float. A fictional site path finishes two weeks before the transformer arrives. A vendor calls those two weeks a project-wide cushion. Are they?",
+     "outro": "Float belongs to a path or activity relative to a milestone. Once used, it cannot protect the same milestone a second time.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Calculate the gap to the join",
+       "body": "In a simple unconstrained network with two independent branches and one common finish, the shorter branch can slip by their finish-time difference before it pushes the join later. More complex dependencies require a full schedule calculation.",
+       "source": {
+        "label": "GAO, schedule assessment practices for critical paths and float",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=94"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g90.q1",
+       "objectiveId": "grid.schedule.float",
+       "explain": "The gap between the two forecast finishes is two weeks.",
+       "prompt": "Fictional paths: factory takes ten weeks and site takes eight. Both are required. How much can site slip without delaying their join?",
+       "options": [
+        "Eight weeks",
+        "Ten weeks",
+        "Two weeks"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g90.q2",
+       "objectiveId": "grid.schedule.float",
+       "explain": "The other required branch still finishes last.",
+       "statement": "A delay smaller than the available float on the shorter branch can leave the common milestone date unchanged in this simple case.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "The controlling path can switch",
+       "body": "When a shorter path uses all its float, it can tie the former critical path. If it slips further, it controls the join. The critical path should be checked after status changes.",
+       "source": {
+        "label": "GAO, schedule assessment practices for critical paths and float",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=94"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g90.q3",
+       "objectiveId": "grid.schedule.critical",
+       "explain": "The controlling path follows the updated finish dates.",
+       "prompt": "Match the condition to its effect in a simple two-branch join.",
+       "pairs": [
+        [
+         "Shorter branch finishes early",
+         "Other branch controls"
+        ],
+        [
+         "Both branches finish together",
+         "Both may drive the join"
+        ],
+        [
+         "Formerly shorter branch finishes later",
+         "It now controls"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g90.q4",
+       "objectiveId": "grid.schedule.critical",
+       "explain": "Two weeks consume float, and the third pushes the milestone one week.",
+       "prompt": "Fictional change: the eight-week site path slips three weeks while the ten-week factory path holds. When is the join now?",
+       "options": [
+        "Week thirteen",
+        "Week ten",
+        "Week eleven"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask which milestone the float is measured against. Show near-critical paths and refresh them when the supplier or site forecast changes.",
+       "source": {
+        "label": "GAO, schedule assessment practices for critical paths and float",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=94"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g90.r1",
+       "objectiveId": "grid.schedule.float",
+       "explain": "It now finishes in week eight, one week before the other branch.",
+       "prompt": "Fictional schedule: a six-week branch joins a nine-week branch, both starting today. The shorter branch slips two weeks. How much simple float remains?",
+       "options": [
+        "One week",
+        "Two weeks",
+        "Three weeks"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g90.r2",
+       "objectiveId": "grid.schedule.critical",
+       "explain": "Speeding up a noncontrolling branch may produce no finish-date gain.",
+       "prompt": "A buyer expedites only the original critical path after another branch has overtaken it. What should be recalculated?",
+       "options": [
+        "Only the original signed schedule's file date",
+        "The total number of suppliers registered",
+        "Which branch now drives the required milestone"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g90.r3",
+       "objectiveId": "grid.schedule.float",
+       "explain": "Their delays can consume the same time before the common milestone.",
+       "statement": "Two teams on consecutive activities along the same branch should not each spend the full branch float as if the allowances were independent.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g91",
+     "title": "What does a P80 date promise?",
+     "icon": "chart.bar",
+     "hook": "GAO's schedule guide describes using a risk analysis to estimate completion dates at different confidence levels. A fictional supplier marks a date “P80.” A buyer copies it into the contract as guaranteed.",
+     "outro": "Read the percentile as a statement about the model. Then find the separately agreed delivery commitment.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A percentile describes outcomes",
+       "body": "A P80 completion date is a date by which about 80% of the modeled outcomes finish. It depends on the schedule logic, duration assumptions and risks included. A later finish remains possible.",
+       "source": {
+        "label": "GAO, Schedule Assessment Guide, schedule risk analysis",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=120"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g91.q1",
+       "objectiveId": "grid.schedule.confidence",
+       "explain": "The count is cumulative through the date and conditional on the model.",
+       "prompt": "Fictional simulation: 800 of 1,000 scenarios finish by the end of June. How should that date be described for these outcomes?",
+       "options": [
+        "About an 80% modeled chance of finishing by then",
+        "An 80% chance of finishing on that precise day",
+        "A contractual guarantee for all deliveries"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g91.q2",
+       "objectiveId": "grid.schedule.confidence",
+       "explain": "The percentile describes modeled finish timing, not current physical progress.",
+       "statement": "Calling a date P80 proves that exactly 80% of the work is physically complete.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Inspect what can move together",
+       "body": "If the same delay can affect several tasks, treating all durations as independent can distort the forecast. Ask which shared risks, dependencies and assumptions the model uses.",
+       "source": {
+        "label": "GAO, Schedule Assessment Guide, schedule risk analysis",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=120"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g91.q3",
+       "objectiveId": "grid.schedule.risk",
+       "explain": "A useful forecast needs credible uncertainty and credible dependencies.",
+       "prompt": "Match each risk input to the question it answers.",
+       "pairs": [
+        [
+         "Duration range",
+         "How long might an activity take?"
+        ],
+        [
+         "Shared risk",
+         "Which tasks might move together?"
+        ],
+        [
+         "Schedule logic",
+         "Which delayed work can move the finish?"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g91.q4",
+       "objectiveId": "grid.schedule.risk",
+       "explain": "Linked resource uncertainty may affect several activities together.",
+       "prompt": "Factory testing and another activity depend on the same specialist. What should the buyer ask of the risk analysis?",
+       "options": [
+        "How shared availability affects both tasks and completion",
+        "Whether the two tasks have different names",
+        "Whether its chart uses a smooth curve"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Record the modeled percentile, scope, status date and major assumptions. Put any binding delivery date and remedy in the commercial record.",
+       "source": {
+        "label": "GAO, Schedule Assessment Guide, schedule risk analysis",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=120"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g91.r1",
+       "objectiveId": "grid.schedule.confidence",
+       "explain": "P50 and P80 describe cumulative completion probabilities.",
+       "prompt": "Fictional model: P50 is June 10 and P80 is July 1. Which interpretation is correct?",
+       "options": [
+        "The unit is 80% built by July 1",
+        "More modeled outcomes finish by July 1 than by June 10",
+        "June 10 and July 1 are equally likely exact delivery days"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g91.r2",
+       "objectiveId": "grid.schedule.risk",
+       "explain": "A missing activity can make the modeled completion distribution misleading.",
+       "prompt": "A schedule risk run omitted a newly required factory test. What should happen before relying on its percentile dates?",
+       "options": [
+        "Add the test and its dependencies, then reassess risk",
+        "Keep the dates because simulation already ran",
+        "Change the graph title to reflect the test"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g91.r3",
+       "objectiveId": "grid.schedule.confidence",
+       "explain": "One is an estimate from a risk model. The other comes from the agreement.",
+       "statement": "A modeled P80 date can differ from the supplier's binding delivery date.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g92",
+     "title": "Should you pay to expedite?",
+     "icon": "list.clipboard",
+     "hook": "GAO tells schedule reviewers to update actual progress against a status date. In a fictional transformer order, the factory offers paid expediting. Site readiness moved last week. Does buying two factory weeks save two project weeks?",
+     "outro": "Price the change against the current controlling milestone and the value of the time actually recovered.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Use today's logic and yesterday's evidence",
+       "body": "The status date separates recorded progress from forecasts. Before evaluating expediting, verify completed milestones and update the durations and dependencies of remaining work.",
+       "source": {
+        "label": "GAO, Schedule Assessment Guide, status and actual progress",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=136"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g92.q1",
+       "objectiveId": "grid.schedule.status",
+       "explain": "An update preserves the baseline while showing what has happened and what remains.",
+       "prompt": "Match the date to its meaning.",
+       "pairs": [
+        [
+         "Original baseline",
+         "Approved reference plan"
+        ],
+        [
+         "Actual finish",
+         "Documented end of completed work"
+        ],
+        [
+         "Current forecast",
+         "Expected finish of remaining work"
+        ]
+       ]
+      },
+      {
+       "kind": "tf",
+       "questionId": "g92.q2",
+       "objectiveId": "grid.schedule.status",
+       "explain": "Actuals describe completed events. Future dates are forecasts or targets.",
+       "statement": "A date that is still in the future relative to the schedule's status date should be recorded as an actual completion.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Pay for project time gained",
+       "body": "In a simple join, reducing the longer branch helps only until another branch controls. The commercial value depends on how far the actual target milestone moves and what that time is worth.",
+       "source": {
+        "label": "GAO, schedule assessment practices for critical paths and float",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=94"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g92.q3",
+       "objectiveId": "grid.schedule.recovery",
+       "explain": "The join moves from week 12 to week 11, when the site is ready.",
+       "prompt": "Fictional plan: factory finish in week 12, site ready in week 11. Expediting moves factory to week 10. How much earlier can the join occur?",
+       "options": [
+        "One week",
+        "Two weeks",
+        "Zero weeks"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g92.q4",
+       "objectiveId": "grid.schedule.recovery",
+       "explain": "The single recovered week is worth $30,000 against a $40,000 premium.",
+       "prompt": "Fictional decision: a premium of $40,000 saves one project week worth $30,000, with no other benefits. What is the net value?",
+       "options": [
+        "Positive $20,000",
+        "Negative $10,000",
+        "Positive $30,000"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask for the before-and-after schedule, resource commitment, target milestone and incremental price. Use the net project gain in the decision memo.",
+       "source": {
+        "label": "GAO, schedule assessment practices for critical paths and float",
+        "url": "https://www.gao.gov/assets/gao-16-89g.pdf#page=94"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g92.r1",
+       "objectiveId": "grid.schedule.status",
+       "explain": "A forecast built on stale progress is a weak basis for spending.",
+       "prompt": "A factory forecast changed, but the workbook retains the old status date and has no evidence of recent progress. What needs checking first?",
+       "options": [
+        "Whether the quoted premium is rounded to whole dollars",
+        "The name of the person who formatted the file",
+        "Which work is actually complete and what remains at the current status date"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g92.r2",
+       "objectiveId": "grid.schedule.recovery",
+       "explain": "Site readiness still controls the twelve-week join.",
+       "prompt": "Fictional plan: delivery now takes nine weeks and the site takes twelve, starting together. Paying to reduce delivery to seven weeks changes the join by how much?",
+       "options": [
+        "Two weeks",
+        "Zero weeks",
+        "Five weeks"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g92.r3",
+       "objectiveId": "grid.schedule.recovery",
+       "explain": "A lower late-delivery risk is a different benefit from a deterministic date gain and should be evaluated separately.",
+       "statement": "Fictional case: an expediting premium might still have value as a risk reduction even when it does not advance the most likely finish, if that separate value is evidenced.",
+       "answer": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }
