@@ -77,9 +77,12 @@ final class LessonSession {
     var onShown: ((Card) -> Void)?
     private(set) var dueAnswered = 0
     private(set) var isCheckpoint = false
+    /// The easy opener after a few days away (KIA-005), so the view can label it.
+    let warmUpQuestionID: String?
 
-    init(lesson: Lesson, review: Bool, startingCombo: Int, voice: AtlasVoice, reviewSlots: [ReviewSlot] = [], checkpointCards: [Card]? = nil, onAnswer: @escaping (Bool, Int) -> Void) {
+    init(lesson: Lesson, review: Bool, startingCombo: Int, voice: AtlasVoice, reviewSlots: [ReviewSlot] = [], checkpointCards: [Card]? = nil, warmUp: Card? = nil, onAnswer: @escaping (Bool, Int) -> Void) {
         self.lesson = lesson
+        self.warmUpQuestionID = (review || checkpointCards != nil) ? nil : warmUp?.questionId
         self.isReview = review
         self.voice = voice
         self.onAnswer = onAnswer
@@ -106,6 +109,8 @@ final class LessonSession {
             if let c = concept { cards.insert(c, at: 0) }
         } else {
             cards = lesson.cards
+            // KIA-005: after a few days away the lesson opens with one easy question already answered right.
+            if let w = warmUp { cards.insert(w, at: 0) }
         }
         self.totalQuestions = cards.filter { $0.kind.isQuestion }.count
         self.queue = cards.map { PresentedCard(card: $0) }
