@@ -1232,14 +1232,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "Both offers use PJM real-time prices. One settles at a hub and one at the site node. What still differs?",
+    "prompt": "Both offers bill the same real-time load in PJM. One uses the hub price and the other the site-node price. Which quote field must the analyst keep distinct?",
     "options": [
-     "The point whose price sets the invoice",
-     "The number of hours in a day",
-     "The service voltage required by the plant"
+     "Settlement location",
+     "Settlement interval",
+     "Contracted quantity"
     ],
     "answer": 0,
-    "explain": "A hub and a site node can have different prices in the same interval.",
+    "explain": "Compare the pricing references while holding the load and time period fixed.",
     "objectiveId": "grid.market.location",
     "questionId": "gc4.q2"
    },
@@ -1291,7 +1291,7 @@
    {
     "kind": "tf",
     "answer": false,
-    "explain": "A queue number alone establishes neither commissioning nor a firm delivery date.",
+    "explain": "Which milestone does the document record? Compare that milestone with the one the buyer needs by the delivery date.",
     "objectiveId": "grid.queue.milestones",
     "questionId": "gc4.r3",
     "statement": "A proposed supplier shows a queue number as proof that its plant will operate by the buyer’s first delivery date. Is that sufficient?"
@@ -1346,14 +1346,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "The same ten accounts each lose power twice in this town. What does that add to SAIFI?",
+    "prompt": "A utility serves 100 accounts. Ten accounts each experience two sustained interruptions. What do these interruptions add to system SAIFI?",
     "options": [
      "0.10",
      "2.00",
      "0.20"
     ],
     "answer": 2,
-    "explain": "Twenty customer interruptions divided by 100 accounts gives 0.20 per account.",
+    "explain": "Count each customer interruption, including repeat interruptions, before choosing the denominator.",
     "objectiveId": "grid.reliability.indices",
     "questionId": "gc5.q2"
    },
@@ -1390,7 +1390,7 @@
      "They are equal"
     ],
     "answer": 0,
-    "explain": "The first has 10 minutes per account and the second has five.",
+    "explain": "Keep customer-minutes fixed and compare what happens when they are spread across different numbers of accounts.",
     "objectiveId": "grid.reliability.saidi",
     "questionId": "gc5.r1"
    },
@@ -1469,14 +1469,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "A fictional report says 90 of 100 eligible accounts are restored. Another 20 affected accounts are excluded. What should accompany the 90% headline?",
+    "prompt": "A report says 90 of 100 eligible accounts have been restored. Another 20 affected accounts were excluded from that count. Which caption accurately describes the reported 90%?",
     "options": [
-     "The 100-account denominator and the 20 exclusions",
-     "A claim that every account waited the same time",
-     "A statement that only ten accounts remain affected"
+     "90% of the 100 eligible accounts; 20 other affected accounts excluded",
+     "90% of all 120 affected accounts",
+     "90% of customers at every stage of the restoration"
     ],
     "answer": 0,
-    "explain": "The denominator and exclusions show exactly what the percentage represents.",
+    "explain": "Identify which accounts the percentage describes and which accounts the report leaves outside that group.",
     "objectiveId": "grid.restoration.timeline",
     "questionId": "gc6.q2"
    },
@@ -1576,7 +1576,7 @@
      "6 MW and 30 usable MWh"
     ],
     "answer": 2,
-    "explain": "Five hours at 6 MW requires 30 MWh and the full 6 MW output rating.",
+    "explain": "Check the output rating first. Then calculate how much usable energy the buyer needs over the full dispatch.",
     "objectiveId": "grid.storage.duration",
     "questionId": "gc7.q1"
    },
@@ -1598,7 +1598,7 @@
      "80 MWh"
     ],
     "answer": 1,
-    "explain": "Forty MWh divided by 0.80 gives 50 MWh of charging energy.",
+    "explain": "Write the relationship between charging energy, efficiency and energy returned. Which quantity is unknown?",
     "objectiveId": "grid.storage.cycle",
     "questionId": "gc7.q2"
    },
@@ -1635,7 +1635,7 @@
      "27 hours"
     ],
     "answer": 0,
-    "explain": "Dividing usable MWh by the sustained MW gives three hours.",
+    "explain": "Which operation on usable energy and sustained output leaves a result in hours?",
     "objectiveId": "grid.storage.duration",
     "questionId": "gc7.r1"
    },
@@ -2541,14 +2541,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "During one hour the array produces 7 kWh and the home uses 4 kWh. With export allowed, no battery and no losses, what crosses the meter?",
+    "prompt": "Over one hour the array produces 7 kWh and the home uses 4 kWh. With export allowed, no battery and no losses, what is the net flow across the meter for the hour?",
     "options": [
      "7 kWh exported",
      "3 kWh exported",
      "4 kWh imported"
     ],
     "answer": 1,
-    "explain": "Four of the seven kWh are used on site, leaving three to export.",
+    "explain": "Compare total generation with total consumption over the same interval to determine the net direction and amount.",
     "objectiveId": "grid.solar.flows",
     "questionId": "gc8.q1"
    },
@@ -2583,7 +2583,7 @@
      "$42"
     ],
     "answer": 1,
-    "explain": "The amount due is $24 minus $10 plus $8.",
+    "explain": "Start with the import charge. Decide which of the other two entries credits the customer and which adds a charge.",
     "objectiveId": "grid.solar.bill",
     "questionId": "gc8.q3"
    },
@@ -2600,14 +2600,14 @@
   "review": [
    {
     "kind": "mcq",
-    "prompt": "On another hour the home uses 9 kWh and its array supplies 5 kWh. What does the no-battery home import?",
+    "prompt": "Over another hour the home uses 9 kWh and the array produces 5 kWh. With no battery or losses, what is the net import for the hour?",
     "options": [
      "4 kWh",
      "5 kWh",
      "14 kWh"
     ],
     "answer": 0,
-    "explain": "The meter supplies the four-kWh gap between consumption and solar production.",
+    "explain": "Subtract the energy produced on site from total consumption over the same interval.",
     "objectiveId": "grid.solar.flows",
     "questionId": "gc8.r1"
    },
@@ -2655,14 +2655,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "The event runs 5 to 7 p.m. Which change directly reduces load during it?",
+    "prompt": "Each proposed change moves a 15-minute process with constant demand. The event runs 5 to 7 p.m. Which change lowers average load during the event?",
     "options": [
      "Delay a 6 p.m. process until 8 p.m.",
      "Move a 9 p.m. process to 10 p.m.",
      "Move a noon process to 5:30 p.m."
     ],
     "answer": 0,
-    "explain": "Only the first change moves demand from inside to outside the event window.",
+    "explain": "Compare the original and revised run times against both ends of the event window.",
     "objectiveId": "grid.demand.window",
     "questionId": "gc9.q1"
    },
@@ -2684,7 +2684,7 @@
      "3 MW"
     ],
     "answer": 2,
-    "explain": "Baseline less measured average load gives three MW for that hour.",
+    "explain": "Compare the average power expected without the event with the average power actually measured during it.",
     "objectiveId": "grid.demand.baseline",
     "questionId": "gc9.q2"
    },
@@ -2722,7 +2722,7 @@
     "explain": "Both times fall inside the stated window.",
     "objectiveId": "grid.demand.window",
     "questionId": "gc9.r1",
-    "statement": "Delaying a load from 5:15 to 6:15 entirely removes it from a 5 to 7 p.m. event window."
+    "statement": "Moving an entire 15-minute run from 5:15 p.m. to 6:15 p.m. removes its demand from a 5 to 7 p.m. event window."
    },
    {
     "kind": "mcq",
@@ -2815,7 +2815,7 @@
      "About 96%"
     ],
     "answer": 1,
-    "explain": "Eighty-eight timely deliveries divided by 100 eligible events equals 88%.",
+    "explain": "Start with the population named in the question. Which count belongs in the numerator, and which belongs in the denominator?",
     "objectiveId": "grid.meter.delivery",
     "questionId": "gc10.q3"
    },
@@ -2847,7 +2847,7 @@
      "Every appliance in the home is working"
     ],
     "answer": 0,
-    "explain": "The reply provides time-specific evidence for that endpoint.",
+    "explain": "Check the scope of the reply. Which endpoint answered, and when was its status observed?",
     "objectiveId": "grid.meter.ping",
     "questionId": "gc10.r2"
    },
