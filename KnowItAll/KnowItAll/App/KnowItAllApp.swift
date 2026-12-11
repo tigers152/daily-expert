@@ -6,7 +6,9 @@ struct KnowItAllApp: App {
 
     init() {
         let model = AppModel()
-        DebugLaunch.seedIfAsked(model)  // debug screenshot launches only; a no-op otherwise
+        DebugLaunch.seedIfAsked(model)
+        DebugLaunch.paletteDemoIfAsked(model)
+        // debug screenshot launches only; a no-op otherwise
         _model = State(initialValue: model)
         // Debug macOS CI only: runs even if no window ever appears, and logs what it finds.
         DebugLaunch.snapshotIfAsked {

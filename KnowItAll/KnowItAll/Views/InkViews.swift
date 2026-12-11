@@ -95,9 +95,46 @@ struct InkShopSheet: View {
                 .disabled(model.state.ink < InkRules.previewCost)
                 .accessibilityHint("Shows this region's title on the path")
             }
+            Text("Map palette, \(MapPaletteRules.cost) ink each, yours for good").eyebrow()
+            Text("A palette only recolors the map. Switching between palettes you own is free.")
+                .font(Typo.footnote).foregroundStyle(Theme.inkSoft)
+                .fixedSize(horizontal: false, vertical: true)
+            paletteRow(nil)
+            ForEach(MapPaletteID.allCases, id: \.self) { paletteRow($0) }
         }
         .padding(Space.page)
         }
         .presentationDetents([.medium, .large])
+    }
+
+    @ViewBuilder
+    private func paletteRow(_ id: MapPaletteID?) -> some View {
+        let owned = id.map { model.state.unlockedPalettes.contains($0.rawValue) } ?? true
+        let selected = model.activePalette == id
+        Button {
+            if let id, !owned { model.buyPalette(id) } else { model.selectPalette(id) }
+        } label: {
+            HStack(spacing: Space.s) {
+                HStack(spacing: 3) {
+                    ForEach(Array(MapPaletteColors.unitColors(id).enumerated()), id: \.offset) { _, c in
+                        Circle().fill(c).frame(width: 14, height: 14)
+                    }
+                }
+                .accessibilityHidden(true)
+                Text(id?.title ?? "Classic").font(Typo.body).foregroundStyle(Theme.ink)
+                Spacer()
+                if selected {
+                    Label("In use", systemImage: "checkmark").font(Typo.footnoteBold).foregroundStyle(Theme.tealText)
+                } else if owned {
+                    Text("Use").font(Typo.footnoteBold).foregroundStyle(Theme.skyText)
+                } else {
+                    Text("\(MapPaletteRules.cost) ink").font(Typo.footnoteBold).foregroundStyle(Theme.skyText)
+                }
+            }
+            .padding(Space.m)
+        }
+        .buttonStyle(PressableCardStyle(radius: Radius.card))
+        .disabled(!owned && model.state.ink < MapPaletteRules.cost)
+        .accessibilityLabel("\(id?.title ?? "Classic") map palette, \(selected ? "in use" : owned ? "owned" : "\(MapPaletteRules.cost) ink")")
     }
 }

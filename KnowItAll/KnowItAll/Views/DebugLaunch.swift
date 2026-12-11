@@ -158,6 +158,16 @@ enum DebugLaunch {
         #endif
     }
 
+    /// `-kiaPaletteDemo ember`: owns and selects that map palette and tops up ink. Debug only.
+    static func paletteDemoIfAsked(_ model: AppModel) {
+        #if DEBUG
+        guard let raw = value(after: "-kiaPaletteDemo"), let id = MapPaletteID(rawValue: raw) else { return }
+        model.state.ink = 12
+        model.state.unlockedPalettes.insert(id.rawValue)
+        model.state.selectedPalette = id.rawValue
+        #endif
+    }
+
     /// With `-kiaScreen onboarding`: `-kiaPage 2` opens on that page (0 based). Debug only.
     static var onboardingPage: Int {
         #if DEBUG
