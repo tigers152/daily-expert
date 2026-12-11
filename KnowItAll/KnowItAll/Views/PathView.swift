@@ -94,6 +94,11 @@ struct PathView: View {
             StatsHeader()
             if let greeting { AtlasBubble(line: greeting) }
             DailyGoalCard(onStart: startNext)
+            if let quick = model.quickPlay() {
+                QuickPlayCard(quick: quick) {
+                    activeLesson = ActiveLesson(lesson: quick.lesson, review: true, reviewScope: quick.scope)
+                }
+            }
             if let active = model.activeBridge {
                 let fromTerritory = model.lesson(id: active.bridge.from).flatMap { model.territory(for: $0) }
                 BridgeCard(bridge: active.bridge, target: active.target,
@@ -360,6 +365,37 @@ struct BridgeRoute: View {
             guard !reduceMotion else { return }
             withAnimation(Motion.travelLoop) { travel = true }
         }
+    }
+}
+
+// MARK: - Quick play
+
+/// One tap to a short mixed review. Always there once something has been learned, so a spare minute has a use.
+struct QuickPlayCard: View {
+    let quick: QuickPlay
+    var onStart: () -> Void
+
+    var body: some View {
+        Button(action: onStart) {
+            HStack(spacing: Space.m) {
+                IconBadge(symbol: "bolt.fill", fill: Theme.sky, foreground: Theme.onSky, size: 48)
+                VStack(alignment: .leading, spacing: Space.xxs) {
+                    Text("Quick play").eyebrow(Theme.skyText)
+                    Text(quick.dueCount == 0 ? "A minute to keep skills warm" : "\(quick.dueCount) due, a minute")
+                        .font(Typo.headline).foregroundStyle(Theme.ink)
+                    Text("Three questions from across the map")
+                        .font(Typo.footnote).foregroundStyle(Theme.inkSoft)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(Typo.iconS).foregroundStyle(Theme.skyText)
+            }
+            .padding(Space.l)
+        }
+        .buttonStyle(PressableCardStyle(border: Theme.sky.opacity(0.6), ledge: Theme.skyDeep.opacity(0.5)))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(quick.dueCount == 0 ? "Quick play, a minute to keep skills warm" : "Quick play, \(quick.dueCount) skills due")
+        .accessibilityHint("Starts a three question review across every territory")
+        .accessibilityAddTraits(.isButton)
     }
 }
 
