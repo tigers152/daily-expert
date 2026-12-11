@@ -9467,6 +9467,596 @@
      ]
     }
    ]
+  },
+  {
+   "id": "everyday-records-2021",
+   "title": "The date on the everyday object",
+   "blurb": "Follow a census form, a shipping queue, a medal, a royal throne and a presidential inauguration through 2020 and 2021.",
+   "lessons": [
+    {
+     "id": "h81",
+     "title": "Whom did Mexico count that night?",
+     "icon": "person.3",
+     "hook": "A newspaper in January 2021 reported Mexico's population as 126,014,024. Put that figure in a timeline. Should it sit on the date the newspaper arrived or the date the census described?",
+     "outro": "Keep reference date, interview date and release date in separate columns. A population count can have all three.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "One reference date, many visits",
+       "body": "Mexico's 2020 census used March 15, 2020 as its reference date. Census workers gathered information over a period of time. A common reference lets separate household returns contribute to a population count for the same moment.",
+       "source": {
+        "label": "INEGI, 2020 Population and Housing Census methodology",
+        "url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2020/doc/Censo2020_acuerdo.pdf"
+       }
+      },
+      {
+       "questionId": "h81.q1",
+       "objectiveId": "history.census.reference",
+       "kind": "mcq",
+       "prompt": "Which date belongs in a chart column labeled 'population as of'?",
+       "options": [
+        "The census reference date in March 2020",
+        "The latest household interview date",
+        "The date the newspaper printed it"
+       ],
+       "answer": 0,
+       "explain": "The reference date establishes the time represented by the estimate or count."
+      },
+      {
+       "questionId": "h81.q2",
+       "objectiveId": "history.census.reference",
+       "kind": "tf",
+       "statement": "A 2021 publication date makes the published count a count of the population living there in 2021.",
+       "answer": false,
+       "explain": "Publication can follow the population reference date by months."
+      },
+      {
+       "kind": "concept",
+       "title": "Residents and dwellings",
+       "body": "INEGI reported 126,014,024 residents in its January 2021 release. The census also described housing. A number of residents, a number of occupied dwellings and an average number of people per dwelling are different measures.",
+       "source": {
+        "label": "INEGI, January 2021 release of the 2020 census results",
+        "url": "https://www.inegi.org.mx/Contenidos/Saladeprensa/Boletines/2021/Estsociodemo/Resultcenso2020_Nal.Pdf"
+       }
+      },
+      {
+       "questionId": "h81.q3",
+       "objectiveId": "history.census.units",
+       "kind": "match",
+       "prompt": "Match each measure to its unit.",
+       "pairs": [
+        [
+         "Residents",
+         "People"
+        ],
+        [
+         "Occupied dwellings",
+         "Housing units"
+        ],
+        [
+         "Residents per occupied dwelling",
+         "People per dwelling"
+        ]
+       ],
+       "explain": "A ratio must identify both the numerator and the denominator."
+      },
+      {
+       "questionId": "h81.q4",
+       "objectiveId": "history.census.units",
+       "kind": "mcq",
+       "prompt": "Fictional practice: a block has 12 residents in 4 occupied dwellings. What is the average?",
+       "options": [
+        "8 residents per dwelling",
+        "4 dwellings per resident",
+        "3 residents per dwelling"
+       ],
+       "answer": 2,
+       "explain": "Divide 12 residents by 4 occupied dwellings."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h81.r1",
+       "objectiveId": "history.census.reference",
+       "kind": "mcq",
+       "prompt": "A historian wants to compare two Mexican census totals over time. Which dates should anchor the interval?",
+       "options": [
+        "The two censuses' reference dates",
+        "The dates the historian downloaded each table",
+        "The first day a newspaper mentioned each census"
+       ],
+       "answer": 0,
+       "explain": "Use the dates represented by the counts."
+      },
+      {
+       "questionId": "h81.r2",
+       "objectiveId": "history.census.units",
+       "kind": "mcq",
+       "prompt": "A chart divides residents by occupied dwellings but labels the result 'total population.' Which edit fits the calculation?",
+       "options": [
+        "Occupied dwellings per resident",
+        "Population growth since the last census",
+        "Average residents per occupied dwelling"
+       ],
+       "answer": 2,
+       "explain": "The quotient is a per-dwelling average."
+      },
+      {
+       "questionId": "h81.r3",
+       "objectiveId": "history.census.units",
+       "kind": "tf",
+       "statement": "Two cities with equal numbers of occupied dwellings can have different numbers of residents.",
+       "answer": true,
+       "explain": "Their average number of residents per dwelling can differ."
+      }
+     ]
+    },
+    {
+     "id": "h82",
+     "title": "The canal is open. Is the queue gone?",
+     "icon": "ferry",
+     "hook": "When Ever Given was refloated on March 29, 2021, ships had been waiting at the Suez Canal for days. The channel could reopen in a moment. The queue could not.",
+     "outro": "A reopening notice dates access. To date recovery, count the ships still waiting and the ones joining them.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Grounding, refloating, resumption",
+       "body": "Ever Given grounded in the Suez Canal on March 23, 2021 and obstructed traffic. The vessel was refloated on March 29. Transit resumed, allowing waiting ships to start moving through.",
+       "source": {
+        "label": "Port Economics, Management and Policy, Suez Canal blockage",
+        "url": "https://porteconomicsmanagement.org/pemp/contents/part10/port-resilience/suez-canal-blockage-2021/"
+       }
+      },
+      {
+       "questionId": "h82.q1",
+       "objectiveId": "history.suez.sequence",
+       "kind": "order",
+       "prompt": "Order three separate events from the canal's history.",
+       "items": [
+        "Container ship grounds",
+        "The grounded ship is refloated",
+        "Waiting vessels resume transit"
+       ],
+       "explain": "Opening the route allowed the accumulated queue to start moving."
+      },
+      {
+       "questionId": "h82.q2",
+       "objectiveId": "history.suez.sequence",
+       "kind": "tf",
+       "statement": "An official notice that Ever Given was refloated can date that vessel's release without dating every other ship's passage.",
+       "answer": true,
+       "explain": "Other ships had separate positions and movement records."
+      },
+      {
+       "kind": "concept",
+       "title": "A backlog is a stock",
+       "body": "Count waiting ships at a particular time. Arrivals add to the queue and completed transits remove ships from it. A reopened route may still have significant delay while that stock clears.",
+       "source": {
+        "label": "Port Economics, Management and Policy, Suez Canal blockage",
+        "url": "https://porteconomicsmanagement.org/pemp/contents/part10/port-resilience/suez-canal-blockage-2021/"
+       }
+      },
+      {
+       "questionId": "h82.q3",
+       "objectiveId": "history.suez.queue",
+       "kind": "mcq",
+       "prompt": "Fictional practice: 40 ships are waiting. Twelve pass and five more arrive. How many remain in the queue?",
+       "options": [
+        "47",
+        "28",
+        "33"
+       ],
+       "answer": 2,
+       "explain": "Start with 40, subtract 12 departures from the queue and add 5 arrivals."
+      },
+      {
+       "questionId": "h82.q4",
+       "objectiveId": "history.suez.queue",
+       "kind": "match",
+       "prompt": "Match each quantity to its unit.",
+       "pairs": [
+        [
+         "Queue at noon",
+         "Ships waiting"
+        ],
+        [
+         "Transit rate",
+         "Ships per day"
+        ],
+        [
+         "One vessel's delay",
+         "Hours or days"
+        ]
+       ],
+       "explain": "A stock, a rate and a duration cannot be used interchangeably."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h82.r1",
+       "objectiveId": "history.suez.sequence",
+       "kind": "mcq",
+       "prompt": "Which pair best dates a particular ship's wait through the blockage?",
+       "options": [
+        "Its arrival in the queue and its own transit time",
+        "Only the date Ever Given was refloated",
+        "The grounding time and a later newspaper headline"
+       ],
+       "answer": 0,
+       "explain": "Ship-specific timestamps determine that ship's delay."
+      },
+      {
+       "questionId": "h82.r2",
+       "objectiveId": "history.suez.queue",
+       "kind": "mcq",
+       "prompt": "Fictional practice: a reopened waterway admits 18 ships per day and 18 join the queue daily. What happens to an existing backlog at those rates?",
+       "options": [
+        "It doubles every day",
+        "It falls by 18 per day",
+        "It stays the same size"
+       ],
+       "answer": 2,
+       "explain": "Equal inflows and outflows leave the queue unchanged."
+      },
+      {
+       "questionId": "h82.r3",
+       "objectiveId": "history.suez.queue",
+       "kind": "tf",
+       "statement": "A declining queue needs more ships to leave than join over the interval being measured.",
+       "answer": true,
+       "explain": "The change in the backlog is arrivals less departures."
+      }
+     ]
+    },
+    {
+     "id": "h83",
+     "title": "The medal that says Tokyo 2020",
+     "icon": "medal",
+     "hook": "A medal says Tokyo 2020. Its winner's competition record is dated July 2021. A museum can keep both pieces exactly as they are if it gives them the right labels.",
+     "outro": "An edition name identifies a Games. A dated result identifies a performance. They can belong to different calendar years.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "An edition keeps its name",
+       "body": "The Tokyo Olympic Games were postponed because of the COVID-19 pandemic. The organizers retained the Tokyo 2020 name. The rescheduled Olympic opening ceremony took place on July 23, 2021, and the closing ceremony on August 8.",
+       "source": {
+        "label": "IOC, new dates for Tokyo 2020 Olympic and Paralympic Games",
+        "url": "https://www.olympics.com/ioc/news/ioc-ipc-tokyo-2020-organising-committee-and-tokyo-metropolitan-government-announce-new-dates-for-the-olympic-and-paralympic-games-tokyo-2020"
+       }
+      },
+      {
+       "questionId": "h83.q1",
+       "objectiveId": "history.tokyo.edition",
+       "kind": "mcq",
+       "prompt": "For a catalog field labeled 'official edition,' which entry fits the medal?",
+       "options": [
+        "Tokyo 2021",
+        "Tokyo 2020",
+        "Tokyo 2020 and Tokyo 2021 as two separate Olympics"
+       ],
+       "answer": 1,
+       "explain": "The edition kept its name after postponement."
+      },
+      {
+       "questionId": "h83.q2",
+       "objectiveId": "history.tokyo.edition",
+       "kind": "tf",
+       "statement": "The opening ceremony date documents when every Olympic competition at Tokyo began.",
+       "answer": false,
+       "explain": "A specific event has its own schedule and competition record."
+      },
+      {
+       "kind": "concept",
+       "title": "A result has its own date",
+       "body": "Use the official competition result for the date and performance of an athlete. A schedule issued before postponement records an earlier plan. Olympic and Paralympic competitions also had separate schedules.",
+       "source": {
+        "label": "IOC Olympic Studies Centre, report on the Tokyo 2020 Games",
+        "url": "https://library.olympics.com/digitalCollection/DigitalCollectionAttachmentDownloadHandler.ashx?documentId=2874879&parentDocumentId=2874878&skipCopyright=true&skipWatermark=true"
+       }
+      },
+      {
+       "questionId": "h83.q3",
+       "objectiveId": "history.tokyo.records",
+       "kind": "match",
+       "prompt": "Choose a record for each museum caption.",
+       "pairs": [
+        [
+         "When an athlete competed",
+         "Dated results sheet for the event"
+        ],
+        [
+         "When organizers had originally planned the event",
+         "Schedule issued before postponement"
+        ],
+        [
+         "Name printed on the medal",
+         "The artifact or its catalog record"
+        ]
+       ],
+       "explain": "Each record supports a different date or label."
+      },
+      {
+       "questionId": "h83.q4",
+       "objectiveId": "history.tokyo.records",
+       "kind": "mcq",
+       "prompt": "A pre-postponement program gives a 2020 race date. Which document should settle when the race actually occurred?",
+       "options": [
+        "The final official event result",
+        "A bid document for hosting the Games",
+        "The same program in another language"
+       ],
+       "answer": 0,
+       "explain": "A result records the competition as held."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h83.r1",
+       "objectiveId": "history.tokyo.edition",
+       "kind": "mcq",
+       "prompt": "An almanac lists the event under both 'Tokyo 2020' and 'competitions held in 2021.' How many editions does this identify?",
+       "options": [
+        "An Olympic and a Paralympic edition automatically",
+        "One edition indexed in two ways",
+        "Two separate editions"
+       ],
+       "answer": 1,
+       "explain": "The official name and the year of competition refer to the same Olympic edition."
+      },
+      {
+       "questionId": "h83.r2",
+       "objectiveId": "history.tokyo.records",
+       "kind": "mcq",
+       "prompt": "Two Tokyo results sheets give different dates for the same sport. What should a researcher compare before flagging an error?",
+       "options": [
+        "The year on the medals alone",
+        "Event, round and whether the sheet is Olympic or Paralympic",
+        "The countries' time zones alone"
+       ],
+       "answer": 1,
+       "explain": "Similar sports can have different events, rounds and competitions."
+      },
+      {
+       "questionId": "h83.r3",
+       "objectiveId": "history.tokyo.records",
+       "kind": "tf",
+       "statement": "A postponement announcement is evidence about a decision even if it contains no results.",
+       "answer": true,
+       "explain": "The announcement records a change of plan. The results were produced when the events took place."
+      }
+     ]
+    },
+    {
+     "id": "h84",
+     "title": "The royal treasures on the return list",
+     "icon": "shippingbox",
+     "hook": "In November 2021 France returned 26 works to the Republic of Benin. You have a wooden throne, two similar place names and an old museum number. Which evidence gets the throne into the right history?",
+     "outro": "Start with the inventory number and Abomey. The modern receiving country, the historic kingdom and the collecting museum each have their own place in the record.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Start in Abomey",
+       "body": "The returned objects came from the royal palaces of Abomey in the kingdom of Dahomey, in today's Republic of Benin. French forces took them during the 1892 campaign. Objects including thrones and royal figures later entered French museum collections.",
+       "source": {
+        "label": "Musée du quai Branly, restitution of 26 works to the Republic of Benin",
+        "url": "https://www.quaibranly.fr/en/collections/living-collections/news/restitution-of-26-works-to-the-republic-of-benin"
+       }
+      },
+      {
+       "questionId": "h84.q1",
+       "objectiveId": "history.abomey.provenance",
+       "kind": "match",
+       "prompt": "Place the three names.",
+       "pairs": [
+        [
+         "Abomey",
+         "Royal palace center"
+        ],
+        [
+         "Dahomey",
+         "Historic kingdom"
+        ],
+        [
+         "Republic of Benin",
+         "Present-day receiving state"
+        ]
+       ],
+       "explain": "A city, a historic polity and a modern state are related but distinct."
+      },
+      {
+       "questionId": "h84.q2",
+       "objectiveId": "history.abomey.provenance",
+       "kind": "mcq",
+       "prompt": "Which field best identifies the historical origin of these royal works?",
+       "options": [
+        "The airport used in 2021",
+        "The museum's Paris address",
+        "The palace collection at Abomey"
+       ],
+       "answer": 2,
+       "explain": "Provenance includes where the objects came from before removal."
+      },
+      {
+       "kind": "concept",
+       "title": "Trace the numbered transfer",
+       "body": "France returned a specified group of 26 works in 2021. A museum inventory or transfer list can identify a particular object in that group. The count applies to this transfer, and says little about the total number of Dahomean objects elsewhere.",
+       "source": {
+        "label": "Republic of Benin, return of the royal treasures",
+        "url": "https://bpe.bj/en/reformes/restitution-tresors-royaux"
+       }
+      },
+      {
+       "questionId": "h84.q3",
+       "objectiveId": "history.abomey.return",
+       "kind": "tf",
+       "statement": "The figure 26 establishes how many works were in this documented transfer.",
+       "answer": true,
+       "explain": "It counts a defined group rather than all works from the historical kingdom."
+      },
+      {
+       "questionId": "h84.q4",
+       "objectiveId": "history.abomey.return",
+       "kind": "mcq",
+       "prompt": "Two thrones share a similar description. What most directly ties one to the 2021 return?",
+       "options": [
+        "Its height rounded to the nearest meter",
+        "Its color in a press photo",
+        "A matching object identifier on the return inventory"
+       ],
+       "answer": 2,
+       "explain": "A stable inventory number resolves ambiguity in a general description."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h84.r1",
+       "objectiveId": "history.abomey.provenance",
+       "kind": "order",
+       "prompt": "Put these episodes in order.",
+       "items": [
+        "Works are held at the royal palaces",
+        "French forces remove them in 1892",
+        "Specified works return to the Republic of Benin"
+       ],
+       "explain": "The historical sequence spans a royal collection, colonial seizure and modern restitution."
+      },
+      {
+       "questionId": "h84.r2",
+       "objectiveId": "history.abomey.return",
+       "kind": "mcq",
+       "prompt": "A headline says the return list inventories every object ever taken from Dahomey. Which word needs changing?",
+       "options": [
+        "Every",
+        "Dahomey",
+        "List"
+       ],
+       "answer": 0,
+       "explain": "The list documents the named group of 26, not an exhaustive history of removals."
+      },
+      {
+       "questionId": "h84.r3",
+       "objectiveId": "history.abomey.return",
+       "kind": "tf",
+       "statement": "A transfer list and an object's older catalog can be read together to trace its movement across institutions.",
+       "answer": true,
+       "explain": "Matching identifiers and provenance let the records be linked."
+      }
+     ]
+    },
+    {
+     "id": "h85",
+     "title": "Two November thirtieths in Barbados",
+     "icon": "calendar",
+     "hook": "On November 30, 2021, Sandra Mason became the first president of Barbados. The island had also celebrated independence on November 30, 1966. What happened on the anniversary 55 years later?",
+     "outro": "File the island's independence under 1966 and the change of head of state under 2021. The shared day and month make the distinction especially easy to miss.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Independence in 1966",
+       "body": "Barbados became independent of the United Kingdom on November 30, 1966. It retained the monarch as its head of state, represented in Barbados by a governor-general. Sovereign independence and the type of head of state are distinct questions.",
+       "source": {
+        "label": "Barbados Independence Act and Order, 1966",
+        "url": "https://www.barbadoslawcourts.gov.bb/assets/content/pdfs/statutes/BarbadosIndependenceAct%26Order%2C1966.pdf"
+       }
+      },
+      {
+       "questionId": "h85.q1",
+       "objectiveId": "history.barbados.independence",
+       "kind": "mcq",
+       "prompt": "Where should an atlas date Barbados's independence?",
+       "options": [
+        "At a later Commonwealth summit",
+        "At Sandra Mason's presidential inauguration in 2021",
+        "At the 1966 independence settlement"
+       ],
+       "answer": 2,
+       "explain": "Barbados had been independent for 55 years when it became a republic."
+      },
+      {
+       "questionId": "h85.q2",
+       "objectiveId": "history.barbados.independence",
+       "kind": "tf",
+       "statement": "An independent country can retain a monarch as its head of state.",
+       "answer": true,
+       "explain": "Barbados did so after independence and before the republican transition."
+      },
+      {
+       "kind": "concept",
+       "title": "A new head of state",
+       "body": "On November 30, 2021 Barbados became a republic. Sandra Mason, previously governor-general, took office as president. The change left Barbados a member of the Commonwealth, which includes republics as well as monarchies.",
+       "source": {
+        "label": "UK House of Commons Library, Barbados becomes a republic",
+        "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-11314/"
+       }
+      },
+      {
+       "questionId": "h85.q3",
+       "objectiveId": "history.barbados.republic",
+       "kind": "match",
+       "prompt": "Match the description to the office.",
+       "pairs": [
+        [
+         "Represented the monarch before transition",
+         "Governor-general"
+        ],
+        [
+         "Became head of state of the republic",
+         "President"
+        ]
+       ],
+       "explain": "Sandra Mason occupied the former office before becoming the first president."
+      },
+      {
+       "questionId": "h85.q4",
+       "objectiveId": "history.barbados.republic",
+       "kind": "mcq",
+       "prompt": "Which label is accurate for Barbados immediately after the 2021 change?",
+       "options": [
+        "Newly admitted British colony",
+        "Independent republic and Commonwealth member",
+        "Independent state expelled from the Commonwealth"
+       ],
+       "answer": 1,
+       "explain": "Republican status did not require leaving the Commonwealth."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h85.r1",
+       "objectiveId": "history.barbados.independence",
+       "kind": "order",
+       "prompt": "Order the changes in Barbados.",
+       "items": [
+        "British colonial rule",
+        "Independent country with monarch as head of state",
+        "Independent republic"
+       ],
+       "explain": "The second and third stages both involve independence."
+      },
+      {
+       "questionId": "h85.r2",
+       "objectiveId": "history.barbados.republic",
+       "kind": "mcq",
+       "prompt": "A proposed exhibit uses only an independence document to identify the first president. Which second record should it acquire?",
+       "options": [
+        "A 1960 map of Bridgetown",
+        "A second copy of the 1966 document",
+        "The 2021 election or inauguration record"
+       ],
+       "answer": 2,
+       "explain": "The presidency and its first holder belong to the later constitutional change."
+      },
+      {
+       "questionId": "h85.r3",
+       "objectiveId": "history.barbados.republic",
+       "kind": "tf",
+       "statement": "The 2021 date is appropriate for a label about Barbados becoming a republic.",
+       "answer": true,
+       "explain": "It dates the change in head-of-state arrangement."
+      }
+     ]
+    }
+   ]
   }
  ],
  "campaigns": [
