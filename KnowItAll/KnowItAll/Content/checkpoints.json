@@ -34,7 +34,7 @@
      "Bulk transmission line",
      "Town distribution feeder"
     ],
-    "explain": "The plant generates power. The bulk line carries it to the town, and the feeder distributes it locally.",
+    "explain": "Start where electricity is produced. Which part of the route serves several neighborhoods, and which serves this street?",
     "questionId": "gc1.q1"
    },
    {
@@ -49,14 +49,14 @@
    {
     "kind": "mcq",
     "objectiveId": "grid.transmission.losses",
-    "prompt": "Bid A loses 80 kW as heat in the line. How much does bid B lose?",
+    "prompt": "Bid A loses 80 kW as heat. Bid B carries half the current on a line with the same resistance. How much heat does B lose?",
     "options": [
      "40 kW",
      "20 kW",
      "160 kW"
     ],
     "answer": 1,
-    "explain": "Heating scales with current squared. Half the current gives one quarter of 80 kW.",
+    "explain": "Start with the ratio of the two currents. How does that ratio enter the resistive loss calculation?",
     "questionId": "gc1.q2"
    },
    {
@@ -69,7 +69,7 @@
      "The service transformer near the homes"
     ],
     "answer": 2,
-    "explain": "The service transformer makes the final step down to household voltage.",
+    "explain": "Follow the feeder toward the homes. Which device changes voltage at that end of the line?",
     "questionId": "gc1.q3"
    },
    {
@@ -108,27 +108,27 @@
    {
     "kind": "mcq",
     "objectiveId": "grid.transmission.losses",
-    "prompt": "On the same wire, current rises from 100 A to 200 A. What happens to resistive heating?",
+    "prompt": "Now consider a different operating point on bid A. Its current rises from 100 A to 200 A at the same resistance. What happens to its resistive heating?",
     "options": [
      "It doubles",
      "It stays the same",
      "It quadruples"
     ],
     "answer": 2,
-    "explain": "Doubling current multiplies resistive heating by four.",
+    "explain": "Work out the current ratio first. How does resistive heating depend on it?",
     "questionId": "gc1.r2"
    },
    {
     "kind": "mcq",
     "objectiveId": "grid.voltage.delivery",
-    "prompt": "A new home needs 120/240 V service. Which entry confirms the proposed transformer has the required output voltage?",
+    "prompt": "The feeder supplies 12,470 V and the homes need 120/240 V. Which transformer listing has the correct input (primary) and output (secondary)?",
     "options": [
-     "Secondary voltage: 120/240 V",
-     "Primary voltage: 12,470 V",
-     "Rated frequency: 60 Hz"
+     "Primary 12,470 V / secondary 120/240 V",
+     "Primary 120/240 V / secondary 12,470 V",
+     "Primary 12,470 V / secondary 480 V"
     ],
     "answer": 0,
-    "explain": "The secondary supplies the home. The primary rating describes the feeder connection.",
+    "explain": "Trace the power from the feeder into the transformer, then out to the homes. Check both sides of the listing.",
     "questionId": "gc1.r3"
    }
   ]
