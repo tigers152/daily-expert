@@ -70,6 +70,8 @@ final class ProgressMergeTests: XCTestCase {
         for x in ["2026-12-01", "2026-12-02"] where Bool.random(using: &g) { s.heavyDaysAwarded.insert(x) }
         for x in ["b1", "b2"] where Bool.random(using: &g) { s.seenBridges.insert(x) }
         for x in ["art1", "art2", "art3"] where Bool.random(using: &g) { s.artifacts[x] = date() }
+        if Bool.random(using: &g) { s.featuredCampaignID = pick(["rulers", "cargo", "voice"]); s.featuredCampaignSince = day() }
+        for x in ["rulers", "cargo", "calendar"] where Bool.random(using: &g) { s.archivedCampaigns.insert(x) }
         for x in ["grid.bronze", "grid.silver", "energy.bronze"] where Bool.random(using: &g) { s.tierAwards[x] = date() }
         for x in ["t1", "t2", "t3"] {
             if Bool.random(using: &g) { s.acceptedTopics.append(x) }

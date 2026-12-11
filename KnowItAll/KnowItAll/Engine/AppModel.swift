@@ -90,6 +90,23 @@ final class AppModel {
             state.nodesToday = 0
             save()
         }
+        advanceCampaignSpotlight()
+    }
+
+    /// KIA-005: features one campaign for 7 days, then archives it. Cheap and idempotent.
+    func advanceCampaignSpotlight() {
+        let before = CampaignSpotlight(featured: state.featuredCampaignID, since: state.featuredCampaignSince,
+                                       archived: state.archivedCampaigns)
+        let after = CampaignFeature.advance(before, campaigns: territories.flatMap { $0.campaigns ?? [] }, today: DayKey.today)
+        guard after != before else { return }
+        state.featuredCampaignID = after.featured
+        state.featuredCampaignSince = after.since
+        state.archivedCampaigns = after.archived
+        save()
+    }
+
+    var campaignSpotlight: CampaignSpotlight {
+        CampaignSpotlight(featured: state.featuredCampaignID, since: state.featuredCampaignSince, archived: state.archivedCampaigns)
     }
 
     // MARK: Derived state

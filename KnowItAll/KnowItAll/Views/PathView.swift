@@ -1088,18 +1088,43 @@ struct CampaignStrip: View {
     @Environment(AppModel.self) private var model
     let campaigns: [Campaign]
     var onOpen: (Lesson) -> Void
+    @State private var showArchive = false
 
+    /// KIA-005: one campaign is featured for 7 days, then archived. Archived ones stay playable here.
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.s) {
-            Text("Story campaigns").eyebrow()
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: Space.m) {
-                    ForEach(campaigns) { c in
-                        CampaignCard(campaign: c, onOpen: onOpen)
+        let spot = model.campaignSpotlight
+        let featured = campaigns.first { $0.id == spot.featured }
+        let archived = campaigns.filter { spot.archived.contains($0.id) }
+        if featured != nil || !archived.isEmpty {
+            VStack(alignment: .leading, spacing: Space.s) {
+                if let featured {
+                    Text("Story of the week").eyebrow()
+                    CampaignCard(campaign: featured, onOpen: onOpen)
+                        .padding(.bottom, Depth.button)
+                    if let left = spot.daysLeft(today: DayKey.today) {
+                        Text(left <= 1 ? "Last day, then it moves to the archive" : "\(left) days left, then it moves to the archive")
+                            .font(Typo.caption)
+                            .foregroundStyle(Theme.inkSoft)
                     }
                 }
-                .padding(.bottom, Depth.button)
+                if !archived.isEmpty {
+                    DisclosureGroup(isExpanded: $showArchive) {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: Space.m) {
+                                ForEach(archived) { c in CampaignCard(campaign: c, onOpen: onOpen) }
+                            }
+                            .padding(.vertical, Space.s)
+                            .padding(.bottom, Depth.button)
+                        }
+                    } label: {
+                        Text("Campaign archive (\(archived.count))")
+                            .font(Typo.footnoteBold)
+                            .foregroundStyle(Theme.inkSoft)
+                    }
+                    .tint(Theme.inkSoft)
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }

@@ -43,6 +43,7 @@ enum ProgressMerge {
         r.scouted = a.scouted.union(b.scouted)
         r.heavyDaysAwarded = a.heavyDaysAwarded.union(b.heavyDaysAwarded)
         r.seenBridges = a.seenBridges.union(b.seenBridges)
+        r.archivedCampaigns = a.archivedCampaigns.union(b.archivedCampaigns)
         r.artifacts = a.artifacts.merging(b.artifacts) { min($0, $1) }
         r.tierAwards = a.tierAwards.merging(b.tierAwards) { min($0, $1) }
         let dismissed = Set(a.dismissedTopics).union(b.dismissedTopics)
@@ -81,6 +82,10 @@ enum ProgressMerge {
         let s = atLeast(streakKey(a), streakKey(b)) ? a : b
         r.streak = s.streak
         r.shields = s.shields
+        // The featured campaign comes from the device that put its campaign up most recently
+        let f = atLeast([a.featuredCampaignSince ?? "", a.featuredCampaignID ?? ""], [b.featuredCampaignSince ?? "", b.featuredCampaignID ?? ""]) ? a : b
+        r.featuredCampaignID = f.featuredCampaignID
+        r.featuredCampaignSince = f.featuredCampaignSince
         // Per-day device fields come from the device whose day is later
         let d = atLeast(dayKey(a), dayKey(b)) ? a : b
         r.todayKey = d.todayKey
