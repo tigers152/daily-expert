@@ -142,10 +142,10 @@
        "kind": "mcq",
        "questionId": "d12b.q1",
        "objectiveId": "discovery.d12b.weight-distribution",
-       "prompt": "Which fact is missing from a total shipping weight?",
+       "prompt": "The carrier knows the total shipping mass in metric tonnes. Which additional fact does it need to assess how that mass is supported?",
        "options": [
-        "The mass unit written on the ticket if marked in tons",
-        "Whether the ticket lists a total",
+        "The invoice currency",
+        "The date the invoice was paid",
         "How the load bears on the selected car"
        ],
        "answer": 2,
@@ -230,8 +230,8 @@
        "kind": "tf",
        "questionId": "d12b.r3",
        "objectiveId": "discovery.d12b.carrier-review",
-       "statement": "A shipping estimate can be prepared before carrier acceptance is documented.",
-       "answer": true,
+       "statement": "A freight estimate for the proposed rail move establishes that the carrier has accepted the load.",
+       "answer": false,
        "explain": "A quote and a clearance decision answer different questions."
       }
      ]
@@ -344,8 +344,8 @@
        "kind": "tf",
        "questionId": "d12c.r3",
        "objectiveId": "discovery.d12c.delivery-boundary",
-       "statement": "A siding-to-foundation gap can survive even when both rail and equipment prices are firm.",
-       "answer": true,
+       "statement": "A firm rail price to the siding and a firm transformer purchase price together establish the cost of delivery to the foundation.",
+       "answer": false,
        "explain": "A named handoff point lets the buyer see exactly where a price and a responsibility end."
       }
      ]
@@ -579,8 +579,8 @@
        "kind": "tf",
        "questionId": "d16a.r3",
        "objectiveId": "discovery.d16a.density-joins-two-measurements",
-       "statement": "A lighter barrel on the scale can still contain a full 42 US gallons.",
-       "answer": true,
+       "statement": "Two full 42-US-gallon lots of crude must weigh the same, even if their densities differ.",
+       "answer": false,
        "explain": "Equal volumes can hold different masses."
       }
      ]
@@ -794,14 +794,14 @@
        "kind": "mcq",
        "questionId": "d16c.r2",
        "objectiveId": "discovery.d16c.check-with-a-unit-balance",
-       "prompt": "Fictional practice: 85 tonnes at the same density occupies how much space?",
+       "prompt": "A crude lot weighs 85 tonnes. At a density of 0.85 tonnes per cubic meter under the same conditions, what volume does it occupy?",
        "options": [
         "72.25 cubic meters",
         "85 cubic meters",
         "100 cubic meters"
        ],
        "answer": 2,
-       "explain": "Fictional practice lot: 100 cubic meters at 0.85 tonnes per cubic meter contains 85 tonnes. Work the conversion backwards to catch a reversed operation."
+       "explain": "Choose the operation that cancels tonnes and leaves cubic meters."
       },
       {
        "kind": "tf",
@@ -921,8 +921,8 @@
        "kind": "tf",
        "questionId": "d16d.r3",
        "objectiveId": "discovery.d16d.compare-like-with-like",
-       "statement": "Two lots can tie on API gravity and differ on an assay property that matters to a refinery.",
-       "answer": true,
+       "statement": "Matching API gravity establishes that two crude lots have the same sulfur content.",
+       "answer": false,
        "explain": "A complete quality comparison retains both density and sulfur."
       }
      ]
@@ -1042,8 +1042,8 @@
        "kind": "tf",
        "questionId": "d14a.r3",
        "objectiveId": "discovery.d14a.read-the-document",
-       "statement": "Matching the delivery date leaves the price lookup incomplete if the settlement point is missing.",
-       "answer": true,
+       "statement": "A delivery date and market name are sufficient to look up the contract price when the designated settlement point is missing.",
+       "answer": false,
        "explain": "A price record needs a place as well as a period."
       }
      ]
@@ -1270,8 +1270,8 @@
        "kind": "tf",
        "questionId": "d14c.r3",
        "objectiveId": "discovery.d14c.align-the-observation",
-       "statement": "Even two correctly downloaded series can be unsuitable for a direct comparison if their periods differ.",
-       "answer": true,
+       "statement": "A daily average from one hub can be compared directly with a single interval at another hub to isolate the location effect.",
+       "answer": false,
        "explain": "Check the timestamp and the aggregation before interpreting a difference."
       }
      ]
@@ -1296,14 +1296,14 @@
        "kind": "mcq",
        "questionId": "d14d.q1",
        "objectiveId": "discovery.d14d.state-the-convention",
-       "prompt": "Fictional practice: at those prices, what is node minus hub?",
+       "prompt": "For one interval, a node settles at $34/MWh and its hub at $40/MWh. What is node minus hub?",
        "options": [
         "Positive $74/MWh",
         "Negative $6/MWh",
         "Positive $6/MWh"
        ],
        "answer": 1,
-       "explain": "A basis calculation needs an explicit subtraction order. For fictional practice, a node at $34/MWh and hub at $40/MWh gives node minus hub of negative $6/MWh."
+       "explain": "Write the two prices in the requested subtraction order and keep the sign."
       },
       {
        "kind": "match",
@@ -1619,8 +1619,8 @@
        "kind": "tf",
        "questionId": "d13b.r3",
        "objectiveId": "discovery.d13b.resolve-a-mismatch",
-       "statement": "A corridor can remain described in a document when its edges are hard to see on the ground.",
-       "answer": true,
+       "statement": "If an aerial photograph shows no visible corridor edge, that establishes where the recorded easement ends.",
+       "answer": false,
        "explain": "A visible clearing and a documented right are different kinds of evidence."
       }
      ]
@@ -1733,8 +1733,8 @@
        "kind": "tf",
        "questionId": "d13c.r3",
        "objectiveId": "discovery.d13c.separate-access-needs",
-       "statement": "Confirming the facility location can still leave the staging area unresolved.",
-       "answer": true,
+       "statement": "Confirming that the existing facility lies within the described strip also confirms the right to stage equipment on an adjoining parcel.",
+       "answer": false,
        "explain": "Each activity needs support for its particular use and location."
       }
      ]
@@ -1968,8 +1968,8 @@
        "kind": "tf",
        "questionId": "d11a.r3",
        "objectiveId": "discovery.d11a.two-load-curves",
-       "statement": "Storage can change when the plant uses electricity even if occupants follow the same schedule.",
-       "answer": true,
+       "statement": "If occupants keep the same cooling schedule, chilled-water storage must leave the chiller’s operating schedule unchanged.",
+       "answer": false,
        "explain": "The tank moves the timing of cooling production."
       }
      ]
@@ -2310,8 +2310,8 @@
        "kind": "tf",
        "questionId": "d11d.r3",
        "objectiveId": "discovery.d11d.read-the-tariff",
-       "statement": "A project can reduce a demand charge while its net energy savings remain an open question.",
-       "answer": true,
+       "statement": "A lower billed peak in kW establishes that the plant also used fewer kWh for the month.",
+       "answer": false,
        "explain": "The peak, the hours of energy use and the plant's efficiency all enter the bill."
       }
      ]
@@ -2545,8 +2545,8 @@
        "kind": "tf",
        "questionId": "d26b.r3",
        "objectiveId": "discovery.d26b.reconstruct-a-quiet-interval",
-       "statement": "A radio transcript can omit an event that happened aboard the spacecraft.",
-       "answer": true,
+       "statement": "A gap in Earth’s direct radio contact with Columbia establishes that activity aboard Columbia stopped during the gap.",
+       "answer": false,
        "explain": "A ground recording has a viewpoint just as a photograph does."
       }
      ]
@@ -2773,8 +2773,8 @@
        "kind": "tf",
        "questionId": "d26d.r3",
        "objectiveId": "discovery.d26d.trace-the-surviving-hardware",
-       "statement": "Collins returned in the same command module that he had occupied in lunar orbit.",
-       "answer": true,
+       "statement": "After rejoining Collins in lunar orbit, the crew returned through Earth’s atmosphere in Eagle.",
+       "answer": false,
        "explain": "Columbia's role connected the solo orbit, the reunited crew and the final splashdown."
       }
      ]
@@ -2894,8 +2894,8 @@
        "kind": "tf",
        "questionId": "d27a.r3",
        "objectiveId": "discovery.d27a.follow-the-energy",
-       "statement": "A plumbing diagram and a wiring diagram can show different outputs of the same fuel cell.",
-       "answer": true,
+       "statement": "The electrical wiring diagram alone shows where the water produced by an Apollo fuel cell was routed.",
+       "answer": false,
        "explain": "One reaction supplied electrical energy, produced water and released heat."
       }
      ]
@@ -3008,8 +3008,8 @@
        "kind": "tf",
        "questionId": "d27b.r3",
        "objectiveId": "discovery.d27b.count-two-flows",
-       "statement": "Water storage lets the crew draw on water produced earlier in the mission.",
-       "answer": true,
+       "statement": "A draw from the spacecraft water tank had to match the fuel cells’ water production at that same instant.",
+       "answer": false,
        "explain": "A tank links two flows that can occur at different times."
       }
      ]
@@ -3357,8 +3357,8 @@
        "kind": "tf",
        "questionId": "d28a.r3",
        "objectiveId": "discovery.d28a.read-the-transcript",
-       "statement": "An air-to-ground transcript can capture a final call while omitting its backroom analysis.",
-       "answer": true,
+       "statement": "Hearing CAPCOM relay a decision on the crew channel establishes that CAPCOM originated the analysis.",
+       "answer": false,
        "explain": "A named speaker identifies one link in the decision chain."
       }
      ]
@@ -3699,8 +3699,8 @@
        "kind": "tf",
        "questionId": "d28d.r3",
        "objectiveId": "discovery.d28d.build-the-sequence",
-       "statement": "The same decision can leave different evidence in a crew transmission and a controller's recollection.",
-       "answer": true,
+       "statement": "An air-to-ground recording and a controller’s later recollection provide identical evidence about how a decision was reached.",
+       "answer": false,
        "explain": "Match each historical claim to a record that could actually capture it."
       }
      ]
@@ -4035,7 +4035,7 @@
        "kind": "mcq",
        "questionId": "d08c.r2",
        "objectiveId": "discovery.d08c.compare-paired-records",
-       "prompt": "A synchronized hub reads slightly lower. What does that alone prove?",
+       "prompt": "A pedal meter and a synchronized hub meter report different mean powers for the same interval. What does that comparison alone establish?",
        "options": [
         "The chain accounts for every watt",
         "The two readings differ by that amount",
@@ -4612,14 +4612,14 @@
        "kind": "mcq",
        "questionId": "d05d.r2",
        "objectiveId": "discovery.d05d.separate-evidence",
-       "prompt": "Which observation alone cannot establish that a course was mislaid?",
+       "prompt": "A runner’s watch records more than the certified distance. Which finding provides the strongest reason to check whether race-day setup changed the permitted route?",
        "options": [
-        "One runner's long GPS reading",
-        "A measured boundary discrepancy",
-        "A documented moved turn"
+        "A turnaround was set away from the fixed point in the course record",
+        "A single runner recorded a longer GPS track",
+        "Several runners took wide lines through a turn"
        ],
        "answer": 0,
-       "explain": "A watch estimates an individual's track using its sensors. To investigate a course setup concern, compare race-day boundaries and turns with the official measurement record."
+       "explain": "Compare evidence of the route officials set out with evidence of the path an individual runner took."
       },
       {
        "kind": "tf",
@@ -4961,7 +4961,7 @@
        "kind": "mcq",
        "questionId": "d10c.r2",
        "objectiveId": "discovery.d10c.equal-distance-is-unequal-time",
-       "prompt": "Which average applies over the two equal distances?",
+       "prompt": "A swimmer completes two equal-distance legs at different speeds over ground. How should the overall average speed be calculated?",
        "options": [
         "The faster leg's speed",
         "Simple mean of both speeds",
@@ -5424,7 +5424,7 @@
        "kind": "mcq",
        "questionId": "d09c.r2",
        "objectiveId": "discovery.d09c.measure-development",
-       "prompt": "Fictional practice: 2 m wheel rollout times a 3:1 ratio gives what travel per crank turn?",
+       "prompt": "The wheel travels 2 m per wheel revolution, and it turns three times per crank revolution. How far does the bicycle travel per crank revolution?",
        "options": [
         "5 m",
         "6 m",
