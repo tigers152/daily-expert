@@ -3238,14 +3238,14 @@
       {
        "kind": "mcq",
        "objectiveId": "energy.futures.carry",
-       "prompt": "Fictional example. Two months are $6 apart. Holding and delivery cost $4 per barrel in total. Assume both trades and storage are secured. What margin remains?",
+       "prompt": "The later sale price is $6 per barrel above the purchase price. Storage and delivery together cost $4 per barrel. With both trades and storage secured, what margin remains?",
        "options": [
         "$10 per barrel",
         "$2 per barrel",
         "$6 per barrel"
        ],
        "answer": 1,
-       "explain": "The $6 spread covers $4 of costs and leaves $2.",
+       "explain": "Compare the extra sale proceeds with the costs incurred to reach the later delivery date.",
        "questionId": "e26.r2"
       },
       {
@@ -5174,7 +5174,7 @@
       {
        "kind": "mcq",
        "objectiveId": "energy.load.demandfloor",
-       "prompt": "Two facilities use equal MWh at equal energy prices, but one has a larger binding demand floor. Which bill line explains the difference?",
+       "prompt": "Two sites use equal MWh at the same energy price. They pay the same demand rate, but one has a higher binding minimum billing demand. Which bill line explains the difference?",
        "options": [
         "The energy quantity",
         "The hours in the calendar month",
@@ -6564,14 +6564,14 @@
       {
        "kind": "mcq",
        "objectiveId": "energy.block.award",
-       "prompt": "Fictional change. The seller eliminates the surplus credit. At what shortage rate would B tie A's unchanged $660?",
+       "prompt": "Offer A costs $660. Offer B costs $600 before shortages, has no surplus credit, and must buy 2 MWh of shortage energy. At what shortage price would B tie A?",
        "options": [
         "$50/MWh",
         "$30/MWh",
         "$60/MWh"
        ],
        "answer": 1,
-       "explain": "With zero credit, $600 plus two times the shortage rate must equal $660.",
+       "explain": "Set the fixed block cost plus the cost of the two uncovered MWh equal to A's total.",
        "questionId": "e52.r1"
       },
       {
@@ -6587,8 +6587,8 @@
        "objectiveId": "energy.block.award",
        "prompt": "Which change would most justify rerunning this award analysis?",
        "options": [
-        "Receiving identical bids in another font",
-        "A rounding change below one cent on the model total",
+        "A change in the supplier's invoice formatting",
+        "A change to a published price index that neither offer uses",
         "A shifted operating schedule that moves MWh into expensive short hours"
        ],
        "answer": 2,
@@ -7202,14 +7202,14 @@
       {
        "kind": "mcq",
        "objectiveId": "energy.escalator.audit",
-       "prompt": "Fictional change. Carrier A uses 4 miles/gallon and the same $3 baseline. At what diesel price does A tie B at $2.25/mile?",
+       "prompt": "Carrier A charges $2.00/mile plus (diesel price minus $3.00/gallon) divided by 4 miles/gallon. At what diesel price does A tie B's $2.25/mile?",
        "options": [
         "$3.25/gallon",
         "$4.00/gallon",
         "$5.00/gallon"
        ],
        "answer": 1,
-       "explain": "The required $0.25/mile times 4 miles/gallon is $1/gallon above base.",
+       "explain": "Find the per-mile adjustment needed for a tie, then convert it to a per-gallon change from the baseline.",
        "questionId": "e57.r1"
       },
       {
@@ -7223,14 +7223,14 @@
       {
        "kind": "mcq",
        "objectiveId": "energy.escalator.audit",
-       "prompt": "Fictional downward test. A's formula is symmetrical with no floor. At $2.50/gallon and 5 miles/gallon, what adjustment applies?",
+       "prompt": "A carrier adjusts its rate by (observed diesel price minus $3.00/gallon) divided by 5 miles/gallon, with no floor. At $2.50/gallon, what adjustment applies?",
        "options": [
         "-$0.10/mile",
         "+$0.10/mile",
         "-$0.50/mile"
        ],
        "answer": 0,
-       "explain": "-$0.50/gallon divided by 5 miles/gallon is -$0.10/mile.",
+       "explain": "Keep the sign of the change from the contract baseline when converting dollars per gallon to dollars per mile.",
        "questionId": "e57.r3"
       }
      ]
