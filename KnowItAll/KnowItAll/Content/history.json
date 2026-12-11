@@ -7730,6 +7730,581 @@
      ]
     }
    ]
+  },
+  {
+   "id": "witness-and-record",
+   "title": "Who witnessed this?",
+   "blurb": "Follow a handwritten note, a ballot, a land map, a manuscript and an apology back to the people who made or kept them.",
+   "lessons": [
+    {
+     "id": "h66",
+     "title": "A note from underground",
+     "icon": "note.text",
+     "hook": "In August 2010 a handwritten message reached the surface from Chile's San José mine. All 33 miners were alive. To a family waiting above ground, what had changed that day, and what still lay ahead?",
+     "outro": "Date the note and the rescue separately. Then ask whose waiting time each account describes.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Contact before rescue",
+       "body": "The mine collapsed on August 5. Contact with the trapped miners was established 17 days later. Their note confirmed they were alive together. They remained underground until the October rescue, 69 days after the collapse.",
+       "source": {
+        "label": "Contemporary report, miners' first message from San José",
+        "url": "https://www.latimes.com/archives/la-xpm-2010-aug-23-la-fg-chile-miners-20100823-story.html"
+       }
+      },
+      {
+       "questionId": "h66.q1",
+       "objectiveId": "history.chile.contact",
+       "kind": "order",
+       "prompt": "Follow the messages a family received.",
+       "items": [
+        "The mine has collapsed",
+        "A message confirms the miners are alive",
+        "The miners return to the surface"
+       ],
+       "explain": "The middle report was vital news while rescue was still weeks away."
+      },
+      {
+       "questionId": "h66.q2",
+       "objectiveId": "history.chile.contact",
+       "kind": "mcq",
+       "prompt": "One report counts 17 days, another 69. What resolves the apparent disagreement?",
+       "options": [
+        "One counts the number of people",
+        "The figures count different groups of miners",
+        "They end at first contact and at rescue, respectively"
+       ],
+       "answer": 2,
+       "explain": "Both intervals start with the collapse but end at different milestones."
+      },
+      {
+       "kind": "concept",
+       "title": "Put a name beside the account",
+       "body": "NASA's oral-history archive includes recollections from its advisers who assisted Chile's effort. Their interviews document particular roles and memories. To study the miners' experience underground, seek their own accounts as well.",
+       "source": {
+        "label": "NASA History, Chilean miners rescue oral histories",
+        "url": "https://www.nasa.gov/history/history-publications-and-resources/oral-histories/chilean-miners-rescue/"
+       }
+      },
+      {
+       "questionId": "h66.q3",
+       "objectiveId": "history.chile.witness",
+       "kind": "match",
+       "prompt": "Connect each record with the firsthand knowledge it can offer.",
+       "pairs": [
+        [
+         "Miners' note",
+         "The group's message from underground"
+        ],
+        [
+         "Adviser's later interview",
+         "That adviser's work and recollections"
+        ]
+       ],
+       "explain": "Who produced a record helps define its vantage point."
+      },
+      {
+       "questionId": "h66.q4",
+       "objectiveId": "history.chile.witness",
+       "kind": "tf",
+       "statement": "A rescue adviser speaking later can be a firsthand witness to advice they personally gave.",
+       "answer": true,
+       "explain": "An oral history can report direct experience even if recorded years later."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h66.r1",
+       "objectiveId": "history.chile.contact",
+       "kind": "mcq",
+       "prompt": "What could a newspaper responsibly report immediately upon receiving the note?",
+       "options": [
+        "All miners had already surfaced",
+        "The group had made contact and reported all 33 alive",
+        "The rescue date was established"
+       ],
+       "answer": 1,
+       "explain": "The message confirmed contact and survival at that moment."
+      },
+      {
+       "questionId": "h66.r2",
+       "objectiveId": "history.chile.witness",
+       "kind": "mcq",
+       "prompt": "A historian wants to know what relatives heard before the note arrived. Which source adds a missing viewpoint?",
+       "options": [
+        "A duplicate of the translated note",
+        "A later list of advisers",
+        "Contemporaneous accounts from relatives waiting at the site"
+       ],
+       "answer": 2,
+       "explain": "Families witnessed what information reached the surface and when."
+      },
+      {
+       "questionId": "h66.r3",
+       "objectiveId": "history.chile.witness",
+       "kind": "tf",
+       "statement": "The day an oral-history interview was recorded can differ from the day of the event described.",
+       "answer": true,
+       "explain": "An archive should preserve both dates."
+      }
+     ]
+    },
+    {
+     "id": "h67",
+     "title": "Which way did yes point?",
+     "icon": "checkmark.square",
+     "hook": "A January 2011 ballot in southern Sudan offered unity or secession. Compare that with East Timor's earlier vote on a proposed autonomy arrangement. A shorthand headline about a 'yes' needs one more word.",
+     "outro": "Name the option before interpreting a percentage. Then find the later record that established the new country's status.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the options in their own terms",
+       "body": "In the January referendum, voters in southern Sudan chose between continued unity with Sudan and secession. The final result overwhelmingly favored secession. The question came out of the 2005 Comprehensive Peace Agreement.",
+       "source": {
+        "label": "United Nations Mission in Sudan, southern Sudan referendum",
+        "url": "https://peacekeeping.un.org/sites/default/files/past/unmis/referendum.shtml"
+       }
+      },
+      {
+       "questionId": "h67.q1",
+       "objectiveId": "history.sudan.referendum",
+       "kind": "mcq",
+       "prompt": "Which label gives the winning option its actual meaning?",
+       "options": [
+        "A vote to change only the regional capital",
+        "A vote to postpone the decision",
+        "Secession from Sudan"
+       ],
+       "answer": 2,
+       "explain": "The vote asked about unity or secession."
+      },
+      {
+       "questionId": "h67.q2",
+       "objectiveId": "history.sudan.referendum",
+       "kind": "tf",
+       "statement": "An unlabeled percentage from a referendum is enough to compare political choices across countries.",
+       "answer": false,
+       "explain": "Question wording and options can point in different directions."
+      },
+      {
+       "kind": "concept",
+       "title": "Independence, then admission",
+       "body": "South Sudan became independent on July 9, 2011. The UN General Assembly admitted it as a member on July 14. The referendum, the independence ceremony and admission record mark three different actions.",
+       "source": {
+        "label": "United Nations, South Sudan membership record",
+        "url": "https://www.un.org/en/node/122910"
+       }
+      },
+      {
+       "questionId": "h67.q3",
+       "objectiveId": "history.sudan.status",
+       "kind": "order",
+       "prompt": "Order the three records.",
+       "items": [
+        "January vote on unity or secession",
+        "Independence on July 9",
+        "Admission to the UN on July 14"
+       ],
+       "explain": "The referendum expressed a choice, followed by independence and then membership."
+      },
+      {
+       "questionId": "h67.q4",
+       "objectiveId": "history.sudan.status",
+       "kind": "mcq",
+       "prompt": "A July 14 document admits South Sudan to an organization. What happened five days earlier?",
+       "options": [
+        "The referendum opened",
+        "South Sudan became independent",
+        "The 2005 peace agreement was signed"
+       ],
+       "answer": 1,
+       "explain": "The independence date preceded UN admission."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h67.r1",
+       "objectiveId": "history.sudan.referendum",
+       "kind": "mcq",
+       "prompt": "An editor uses 'reject autonomy' as the label for the Sudan count. What should replace it?",
+       "options": [
+        "The name of the 2005 mediator",
+        "The wording from a different referendum",
+        "The actual ballot option, secession"
+       ],
+       "answer": 2,
+       "explain": "Similar outcomes can follow differently worded choices."
+      },
+      {
+       "questionId": "h67.r2",
+       "objectiveId": "history.sudan.status",
+       "kind": "mcq",
+       "prompt": "Which record would establish who publicly received the new country into the UN?",
+       "options": [
+        "A January campaign poster",
+        "The ballot tally alone",
+        "The General Assembly admission record"
+       ],
+       "answer": 2,
+       "explain": "The UN's own proceedings record the admission."
+      },
+      {
+       "questionId": "h67.r3",
+       "objectiveId": "history.sudan.status",
+       "kind": "tf",
+       "statement": "A map dated between July 9 and July 14 could show an independent South Sudan before its admission to the UN.",
+       "answer": true,
+       "explain": "The two status changes had distinct dates."
+      }
+     ]
+    },
+    {
+     "id": "h68",
+     "title": "A red line on a Christchurch street",
+     "icon": "map",
+     "hook": "After the Canterbury earthquakes, New Zealand published residential land-zone decisions in June 2011. One home could still be standing inside a red zone. What was the government actually classifying?",
+     "outro": "Give the map a date and a legend. Land classification, a house's condition and a family's eventual decision are separate records.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the layer named land",
+       "body": "The red-zone decision addressed areas with severe land damage where rebuilding on the land was uncertain or impractical in the near term. The residential land classification was different from an inspection of an individual building.",
+       "source": {
+        "label": "New Zealand Government, June 23, 2011 Canterbury land announcement",
+        "url": "https://www.dpmc.govt.nz/sites/default/files/2024-04/govt-outlines-next-steps-for-people-of-canterbury-23-june-2011.pdf"
+       }
+      },
+      {
+       "questionId": "h68.q1",
+       "objectiveId": "history.canterbury.zone",
+       "kind": "mcq",
+       "prompt": "What should appear in the legend of the June residential zoning map?",
+       "options": [
+        "The structural inspection result for each wall",
+        "Land classifications used in recovery decisions",
+        "Each family's later address"
+       ],
+       "answer": 1,
+       "explain": "The map described areas of land for recovery purposes."
+      },
+      {
+       "questionId": "h68.q2",
+       "objectiveId": "history.canterbury.zone",
+       "kind": "tf",
+       "statement": "A standing house can appear in a residential red zone without the photograph contradicting the map.",
+       "answer": true,
+       "explain": "The land decision and a building's appearance measure different things."
+      },
+      {
+       "kind": "concept",
+       "title": "An offer and a household's response",
+       "body": "The government announced purchase options for eligible insured residential property owners in red zones. The map indicates the area's classification. An offer or a completed property transaction documents what happened to a particular property.",
+       "source": {
+        "label": "New Zealand Government, June 23, 2011 Canterbury land announcement",
+        "url": "https://www.dpmc.govt.nz/sites/default/files/2024-04/govt-outlines-next-steps-for-people-of-canterbury-23-june-2011.pdf"
+       }
+      },
+      {
+       "questionId": "h68.q3",
+       "objectiveId": "history.canterbury.household",
+       "kind": "match",
+       "prompt": "Choose a record for each claim.",
+       "pairs": [
+        [
+         "Property qualified for an offer",
+         "Eligibility and offer records"
+        ],
+        [
+         "Owner completed a sale",
+         "Dated transaction record"
+        ],
+        [
+         "Family's reasons for a decision",
+         "Household testimony"
+        ]
+       ],
+       "explain": "Eligibility, action and experience require different evidence."
+      },
+      {
+       "questionId": "h68.q4",
+       "objectiveId": "history.canterbury.household",
+       "kind": "mcq",
+       "prompt": "A researcher counts all eligible properties as completed sales. What should replace that count?",
+       "options": [
+        "Recorded completed transactions for the period",
+        "The number of press releases",
+        "The number of colored map polygons"
+       ],
+       "answer": 0,
+       "explain": "An offered option may be taken up later or under different circumstances."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h68.r1",
+       "objectiveId": "history.canterbury.zone",
+       "kind": "mcq",
+       "prompt": "Two maps give different colors for a street. What is the first comparison to make?",
+       "options": [
+        "Which one has a longer street name",
+        "Their issue dates, layer names and legends",
+        "Whether they use the same paper size"
+       ],
+       "answer": 1,
+       "explain": "Recovery decisions and mapping layers can change across editions."
+      },
+      {
+       "questionId": "h68.r2",
+       "objectiveId": "history.canterbury.household",
+       "kind": "mcq",
+       "prompt": "Which source adds the most to a history of why a household moved?",
+       "options": [
+        "A larger-scale zone boundary alone",
+        "An interview with the household alongside its dated property records",
+        "A count of all streets in the city"
+       ],
+       "answer": 1,
+       "explain": "The records anchor the action while the household can explain its circumstances."
+      },
+      {
+       "questionId": "h68.r3",
+       "objectiveId": "history.canterbury.household",
+       "kind": "tf",
+       "statement": "A government announcement of an offer and a signed sale can legitimately have different dates.",
+       "answer": true,
+       "explain": "The policy announcement and individual transaction are separate events."
+      }
+     ]
+    },
+    {
+     "id": "h69",
+     "title": "A manuscript's second address",
+     "icon": "books.vertical",
+     "hook": "A catalog lists a manuscript from Timbuktu, but a 2012 storage record places it in Bamako. Did a cataloger confuse two cities, or did someone keep the manuscript safe?",
+     "outro": "Keep origin, ownership and present location in separate fields. Otherwise a successful rescue can erase the manuscript's earlier history on paper.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A library can move",
+       "body": "As conflict threatened Timbuktu in 2012, custodians moved many manuscripts to Bamako. The collections included manuscripts from private libraries and the Ahmed Baba Institute. Identifying a manuscript's home collection preserves part of its history.",
+       "source": {
+        "label": "UNESCO, safeguarding manuscripts moved from Timbuktu to Bamako",
+        "url": "https://whc.unesco.org/en/news/1228"
+       }
+      },
+      {
+       "questionId": "h69.q1",
+       "objectiveId": "history.timbuktu.provenance",
+       "kind": "mcq",
+       "prompt": "A label has space for old collection and current location. What belongs in the two fields?",
+       "options": [
+        "The documented home collection and the storage site for that date",
+        "The city where a later article was printed twice",
+        "The same city in both fields by default"
+       ],
+       "answer": 0,
+       "explain": "The fields record different parts of the object's journey."
+      },
+      {
+       "questionId": "h69.q2",
+       "objectiveId": "history.timbuktu.provenance",
+       "kind": "tf",
+       "statement": "A manuscript's move to Bamako proves that it was written there.",
+       "answer": false,
+       "explain": "Later storage is evidence of movement, not necessarily of composition."
+      },
+      {
+       "kind": "concept",
+       "title": "Safe arrival creates a new task",
+       "body": "A later conservation conference in Bamako called for better storage, suitable boxes and digitization. A digital copy can improve access to text. Conservators still need the original to examine paper, bindings and physical deterioration.",
+       "source": {
+        "label": "UNESCO, safeguarding manuscripts moved from Timbuktu to Bamako",
+        "url": "https://whc.unesco.org/en/news/1228"
+       }
+      },
+      {
+       "questionId": "h69.q3",
+       "objectiveId": "history.timbuktu.preservation",
+       "kind": "match",
+       "prompt": "Match the task to the material it needs.",
+       "pairs": [
+        [
+         "Read a legible passage remotely",
+         "A good digital image"
+        ],
+        [
+         "Inspect a binding's stitching and condition",
+         "The physical manuscript"
+        ]
+       ],
+       "explain": "Digitization and conservation preserve access to different features."
+      },
+      {
+       "questionId": "h69.q4",
+       "objectiveId": "history.timbuktu.preservation",
+       "kind": "mcq",
+       "prompt": "What does a rescue inventory establish most directly?",
+       "options": [
+        "No further conservation work is needed",
+        "Every page will remain stable forever",
+        "A recorded item was accounted for at a particular stage"
+       ],
+       "answer": 2,
+       "explain": "Inventory documents custody or presence, while condition requires inspection."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h69.r1",
+       "objectiveId": "history.timbuktu.provenance",
+       "kind": "mcq",
+       "prompt": "Two libraries held similarly titled works. Which detail best keeps the copies distinct after evacuation?",
+       "options": [
+        "Their collection and item identifiers",
+        "Only the shared title",
+        "Only the destination city"
+       ],
+       "answer": 0,
+       "explain": "Stable identifiers and provenance preserve individual identities."
+      },
+      {
+       "questionId": "h69.r2",
+       "objectiveId": "history.timbuktu.preservation",
+       "kind": "mcq",
+       "prompt": "A collection has been photographed. Why still budget for suitable boxes?",
+       "options": [
+        "To protect the physical sheets and bindings",
+        "To replace the inventory with images",
+        "To change the author's name"
+       ],
+       "answer": 0,
+       "explain": "Digital access does not prevent deterioration of the originals."
+      },
+      {
+       "questionId": "h69.r3",
+       "objectiveId": "history.timbuktu.preservation",
+       "kind": "tf",
+       "statement": "An image may preserve a readable text while leaving a question about the original material unresolved.",
+       "answer": true,
+       "explain": "A photograph cannot substitute for every physical examination."
+      }
+     ]
+    },
+    {
+     "id": "h70",
+     "title": "Who is speaking in the apology?",
+     "icon": "mic",
+     "hook": "In Canberra on March 21, 2013, Prime Minister Julia Gillard delivered a national apology for past forced adoptions. Read it beside testimony from the Senate inquiry. Whose voice is on each page?",
+     "outro": "Attribute testimony to the person who gave it and the apology to the government that made it. Each belongs in the record on its own terms.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A public inquiry hears evidence",
+       "body": "A Senate inquiry examined past forced adoption policies and practices in Australia. Submissions and hearings brought personal experiences into the record. Different people's accounts should retain their own attribution and circumstances.",
+       "source": {
+        "label": "Australian Senate, forced adoptions inquiry, chapter one",
+        "url": "https://www.aph.gov.au/parliamentary_business/committees/senate/community_affairs/completed_inquiries/2010-13/commcontribformerforcedadoption/report/~/media/wopapub/senate/committee/clac_ctte/completed_inquiries/2010-13/comm_contrib_former_forced_adoption/report/c01.ashx"
+       }
+      },
+      {
+       "questionId": "h70.q1",
+       "objectiveId": "history.australia.voice",
+       "kind": "mcq",
+       "prompt": "A quotation describes the experience of one mother. How should a museum identify it?",
+       "options": [
+        "As a census of every affected family",
+        "As the wording of the national apology",
+        "As her attributed testimony, with its context"
+       ],
+       "answer": 2,
+       "explain": "Personal testimony should retain the identity or agreed attribution and circumstances of its source."
+      },
+      {
+       "questionId": "h70.q2",
+       "objectiveId": "history.australia.voice",
+       "kind": "tf",
+       "statement": "Two people affected by the same policy can describe different experiences without making one account inherently invalid.",
+       "answer": true,
+       "explain": "Differences can reflect distinct events, settings and perspectives."
+      },
+      {
+       "kind": "concept",
+       "title": "A government speaks",
+       "body": "In March 2013 the prime minister delivered the national apology on behalf of the Australian people. Its words document public acknowledgment of harms. Following support or redress afterward requires separate policy and implementation records.",
+       "source": {
+        "label": "Australian Government, transcript of the national apology",
+        "url": "https://pmtranscripts.pmc.gov.au/release/transcript-19165"
+       }
+      },
+      {
+       "questionId": "h70.q3",
+       "objectiveId": "history.australia.response",
+       "kind": "match",
+       "prompt": "Match the question with its source.",
+       "pairs": [
+        [
+         "What did the prime minister acknowledge?",
+         "Apology transcript"
+        ],
+        [
+         "What support was later delivered?",
+         "Implementation records and accounts from people affected"
+        ]
+       ],
+       "explain": "Public recognition and later action leave different evidence."
+      },
+      {
+       "questionId": "h70.q4",
+       "objectiveId": "history.australia.response",
+       "kind": "mcq",
+       "prompt": "A display claims the apology resolved every family's concerns. Which evidence would be needed to assess that claim?",
+       "options": [
+        "Only a second printed copy of the speech",
+        "Evidence from affected people and subsequent actions",
+        "The seating plan of the ceremony"
+       ],
+       "answer": 1,
+       "explain": "The speaker's acknowledgment cannot establish every recipient's later experience."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h70.r1",
+       "objectiveId": "history.australia.voice",
+       "kind": "mcq",
+       "prompt": "Which practice preserves the most historical value when editing several submissions for a display?",
+       "options": [
+        "Keep distinct voices attributed and show where each account came from",
+        "Use only sentences that match exactly",
+        "Merge them into one anonymous speaker"
+       ],
+       "answer": 0,
+       "explain": "Provenance allows readers to understand whose experience each passage describes."
+      },
+      {
+       "questionId": "h70.r2",
+       "objectiveId": "history.australia.response",
+       "kind": "mcq",
+       "prompt": "Which timeline label belongs to March 21, 2013?",
+       "options": [
+        "The first day any affected person gave testimony",
+        "Every instance of past forced adoption ended that day",
+        "National apology delivered in Canberra"
+       ],
+       "answer": 2,
+       "explain": "The dated transcript documents the particular public act."
+      },
+      {
+       "questionId": "h70.r3",
+       "objectiveId": "history.australia.response",
+       "kind": "tf",
+       "statement": "The apology itself can establish official acknowledgment even when questions about subsequent support remain open.",
+       "answer": true,
+       "explain": "A speech records what government said at that time."
+      }
+     ]
+    }
+   ]
   }
  ],
  "campaigns": [
