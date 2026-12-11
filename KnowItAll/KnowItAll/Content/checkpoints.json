@@ -2541,14 +2541,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "During one hour the array produces 7 kWh and the home uses 4 kWh. With export allowed, no battery and no losses, what crosses the meter?",
+    "prompt": "Over one hour the array produces 7 kWh and the home uses 4 kWh. With export allowed, no battery and no losses, what is the net flow across the meter for the hour?",
     "options": [
      "7 kWh exported",
      "3 kWh exported",
      "4 kWh imported"
     ],
     "answer": 1,
-    "explain": "Four of the seven kWh are used on site, leaving three to export.",
+    "explain": "Compare total generation with total consumption over the same interval to determine the net direction and amount.",
     "objectiveId": "grid.solar.flows",
     "questionId": "gc8.q1"
    },
@@ -2583,7 +2583,7 @@
      "$42"
     ],
     "answer": 1,
-    "explain": "The amount due is $24 minus $10 plus $8.",
+    "explain": "Start with the import charge. Decide which of the other two entries credits the customer and which adds a charge.",
     "objectiveId": "grid.solar.bill",
     "questionId": "gc8.q3"
    },
@@ -2600,14 +2600,14 @@
   "review": [
    {
     "kind": "mcq",
-    "prompt": "On another hour the home uses 9 kWh and its array supplies 5 kWh. What does the no-battery home import?",
+    "prompt": "Over another hour the home uses 9 kWh and the array produces 5 kWh. With no battery or losses, what is the net import for the hour?",
     "options": [
      "4 kWh",
      "5 kWh",
      "14 kWh"
     ],
     "answer": 0,
-    "explain": "The meter supplies the four-kWh gap between consumption and solar production.",
+    "explain": "Subtract the energy produced on site from total consumption over the same interval.",
     "objectiveId": "grid.solar.flows",
     "questionId": "gc8.r1"
    },
