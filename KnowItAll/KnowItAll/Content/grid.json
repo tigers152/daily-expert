@@ -9854,6 +9854,653 @@
      ]
     }
    ]
+  },
+  {
+   "id": "storm-assistance",
+   "title": "Cost a storm mutual-assistance deployment",
+   "blurb": "Follow a request for outside crews from a storm forecast to the final invoice.",
+   "lessons": [
+    {
+     "id": "g78",
+     "title": "How many crews did the phone call buy?",
+     "icon": "list.clipboard",
+     "hook": "Ahead of Sandy in 2012, National Grid called established contractors and sought help through electric utilities' mutual-assistance network. A sourcing analyst adds every contact on both lists. What is she counting?",
+     "outro": "Count confirmed resources by source and status. A call for availability is still a request.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two ways to reach outside help",
+       "body": "A contract crew can be supplied by a vendor under commercial terms. Mutual assistance draws on another utility's available resources under the applicable agreement. The supplying organization and agreement matter when tracking each request.",
+       "source": {
+        "label": "National Grid, Hurricane Sandy report to Rhode Island regulators",
+        "url": "https://ripuc.ri.gov/sites/g/files/xkgbur841/files/eventsactions/docket/2509-NGrid-SandyRept%281-31-13%29.pdf#page=20"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g78.q1",
+       "objectiveId": "grid.mutual.source",
+       "explain": "The three sources need separate tracking to avoid omissions and duplicates.",
+       "prompt": "Match the storm resource to the record that identifies its source.",
+       "pairs": [
+        [
+         "Host's own employees",
+         "Internal roster"
+        ],
+        [
+         "Alliance contractor",
+         "Vendor commitment"
+        ],
+        [
+         "Crew sent by a neighboring utility",
+         "Mutual-assistance deployment agreement"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g78.q2",
+       "objectiveId": "grid.mutual.source",
+       "explain": "Count the actual resource once.",
+       "prompt": "A vendor and the host dispatcher both list the same contract crew. What is the sound count?",
+       "options": [
+        "One crew with a cross-reference to both records",
+        "Two crews because two parties named it",
+        "No crews because the records overlap"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Describe a request that can be filled",
+       "body": "Give the coordinator the type and quantity needed, associated equipment, expected timing and contact. An answer to an availability inquiry still needs a deployment arrangement.",
+       "source": {
+        "label": "APPA, Mutual Aid Playbook, utility coordination job aid",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_D_Utility_Coordination_Job_Aid.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g78.q3",
+       "objectiveId": "grid.mutual.status",
+       "explain": "The inquiry signals a need. Confirmation requires a supplier response and agreed deployment.",
+       "statement": "An inquiry sent to a vendor proves that the requested crew has confirmed arrival.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g78.q4",
+       "objectiveId": "grid.mutual.status",
+       "explain": "Availability is progress but does not establish arrival or performance.",
+       "prompt": "A neighboring utility offers an available crew but has not agreed the deployment details. Which status is defensible?",
+       "options": [
+        "Checked in at the host",
+        "Work complete and billable",
+        "Offered, pending confirmation"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Track the resource ID, source organization, request, response and confirmed deployment separately. Reconcile contacts that describe the same people.",
+       "source": {
+        "label": "APPA, Mutual Aid Playbook, utility coordination job aid",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_D_Utility_Coordination_Job_Aid.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g78.r1",
+       "objectiveId": "grid.mutual.source",
+       "explain": "Use the agreement governing the actual supplier.",
+       "prompt": "A crew arrives under a vendor's standing emergency contract. Where should the reviewer first look for billing terms?",
+       "options": [
+        "The applicable vendor contract and deployment terms",
+        "An unrelated neighbor's mutual-aid agreement",
+        "The utility's retail tariff"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g78.r2",
+       "objectiveId": "grid.mutual.status",
+       "explain": "The gap is requested minus confirmed, with no other changes stated.",
+       "prompt": "Fictional request: six crews needed, four confirmed, two still being sought. What remains unconfirmed?",
+       "options": [
+        "Four crews",
+        "Six crews",
+        "Two crews"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g78.r3",
+       "objectiveId": "grid.mutual.status",
+       "explain": "Confirmation and physical arrival establish different things.",
+       "statement": "A utility may count an arriving crew as confirmed while tracking on-site check-in as a later milestone.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g79",
+     "title": "The same crew cannot go to two storms",
+     "icon": "map",
+     "hook": "In 2017, mutual-assistance groups supported the Harvey response while keeping some crews available for Irma. A dispatcher has two live requests for the same crew. Which plan survives a phone call?",
+     "outro": "A confirmed allocation needs one destination and a time window. Preserve the sending utility's own coverage when estimating how much help it can offer.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Availability changes with the forecast",
+       "body": "A sending utility considers its own system and existing commitments before releasing crews. A regional coordinator can match resources to needs as the storm picture changes.",
+       "source": {
+        "label": "Edison Electric Institute, lessons from Sandy, Harvey and Irma",
+        "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues-and-Policy/Reliability-and-Emergency-Response/From_Sandy_to_Today_Lessons_Learned.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g79.q1",
+       "objectiveId": "grid.mutual.capacity",
+       "explain": "A crew offered elsewhere cannot simultaneously provide the same coverage at home.",
+       "prompt": "Why might a utility hold crews despite a valid request from a neighbor?",
+       "options": [
+        "It expects to need those crews for an approaching storm in its own territory",
+        "A regional request permanently bars it from helping",
+        "Every person on its payroll is automatically deployable"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g79.q2",
+       "objectiveId": "grid.mutual.capacity",
+       "explain": "The physical crew has one available shift to allocate.",
+       "statement": "Two requesters can each count the same crew for the same shift simply because each has an open request.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Reconcile capacity before dispatch",
+       "body": "Start with eligible crews, subtract those retained locally and those already committed. Then verify availability for the destination and window. Headcount and crew count use different units.",
+       "source": {
+        "label": "APPA, Mutual Aid Playbook, utility coordination job aid",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_D_Utility_Coordination_Job_Aid.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g79.q3",
+       "objectiveId": "grid.mutual.capacity",
+       "explain": "Twelve minus five minus three leaves four crews.",
+       "prompt": "Fictional roster: 12 eligible crews, five retained at home and three already committed elsewhere. How many are still uncommitted?",
+       "options": [
+        "Seven",
+        "Nine",
+        "Four"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "match",
+       "questionId": "g79.q4",
+       "objectiveId": "grid.mutual.status",
+       "explain": "The statuses keep demand, assignment and arrival distinct.",
+       "prompt": "Match the dispatch entry to what has happened.",
+       "pairs": [
+        [
+         "Requested",
+         "Host asked for support"
+        ],
+        [
+         "Allocated",
+         "A named resource was assigned"
+        ],
+        [
+         "Checked in",
+         "Host recorded arrival"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask the coordinator for the current allocation and update time. Count open requests and confirmed assignments in separate columns.",
+       "source": {
+        "label": "Edison Electric Institute, lessons from Sandy, Harvey and Irma",
+        "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues-and-Policy/Reliability-and-Emergency-Response/From_Sandy_to_Today_Lessons_Learned.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g79.r1",
+       "objectiveId": "grid.mutual.capacity",
+       "explain": "Six crews less two retained crews leaves four crews available.",
+       "prompt": "Fictional practice: 18 workers form six intact three-person crews. Two crews remain at home. How many whole crews could be offered before any other commitments?",
+       "options": [
+        "Sixteen",
+        "Four",
+        "Twelve"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g79.r2",
+       "objectiveId": "grid.mutual.status",
+       "explain": "A documented change makes the current destination clear.",
+       "prompt": "Two host rosters still show a crew as allocated after it was reassigned. What resolves the conflict?",
+       "options": [
+        "A time-stamped release and updated assignment agreed with the coordinators",
+        "Leaving both counts until invoicing ends",
+        "Assigning half credit to each site for the same shift"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g79.r3",
+       "objectiveId": "grid.mutual.capacity",
+       "explain": "Retained home coverage reduces deployable capacity.",
+       "statement": "A resource estimate can fall even without a change in headcount when the sending utility's own expected need rises.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g80",
+     "title": "Crews are coming. Are the rooms booked?",
+     "icon": "house",
+     "hook": "APPA's utility coordination guide puts lodging, food and fuel on the deployment call. A fictional host has confirmed the crews but reserved beds by crew count. Who sleeps on the floor?",
+     "outro": "Convert crews to people, people to nights, and the agreed room occupancy to room-nights.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Translate the roster",
+       "body": "A crew is a working group. A worker-night is one person's lodging for one night. A room-night is one room for one night. A booking requires occupancy rules and arrival and departure dates.",
+       "source": {
+        "label": "APPA, Mutual Aid Playbook, utility coordination job aid",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_D_Utility_Coordination_Job_Aid.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g80.q1",
+       "objectiveId": "grid.mutual.lodging",
+       "explain": "Three times four gives 12 people. Twelve single rooms for two nights gives 24 room-nights.",
+       "prompt": "Fictional roster: three crews of four people stay two nights, one person per room. How many room-nights are needed?",
+       "options": [
+        "12",
+        "24",
+        "6"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "match",
+       "questionId": "g80.q2",
+       "objectiveId": "grid.mutual.lodging",
+       "explain": "Crew count alone cannot answer the hotel question.",
+       "prompt": "Match the planning unit to the reservation question.",
+       "pairs": [
+        [
+         "People on the roster",
+         "How many guests might arrive?"
+        ],
+        [
+         "Nights per person",
+         "How long will each guest stay?"
+        ],
+        [
+         "Room occupancy rule",
+         "How many rooms does that roster need?"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Avoid overlapping promises",
+       "body": "If the host pays a hotel directly, confirm whether the responding utility is also claiming lodging. Record who arranges meals and what costs are included in a rate to avoid duplicating the same expense.",
+       "source": {
+        "label": "APPA, response resources and documentation practices",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_G_Response_Resources_Best_Practices_0.pdf"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g80.q3",
+       "objectiveId": "grid.mutual.support",
+       "explain": "The two parties can reserve or pay twice for one requirement.",
+       "statement": "Assigning both the host and responder to book the same rooms without coordination can duplicate a real cost.",
+       "answer": true
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g80.q4",
+       "objectiveId": "grid.mutual.support",
+       "explain": "The reviewer needs the covered meals and the contractual cost treatment.",
+       "prompt": "The host has a meal contract and the responder expects per diem. What needs reconciliation before approval?",
+       "options": [
+        "Only the names of the hotels",
+        "Which meals are supplied and how the agreement treats overlapping allowances",
+        "The size of each truck's engine"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Confirm headcount, shifts, occupancy, arrival windows and who pays each support cost before releasing reservations.",
+       "source": {
+        "label": "APPA, Mutual Aid Playbook, utility coordination job aid",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_D_Utility_Coordination_Job_Aid.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g80.r1",
+       "objectiveId": "grid.mutual.lodging",
+       "explain": "Eight people need four rooms per night. Multiply by three nights.",
+       "prompt": "Fictional case: eight people share two per room for three nights. All have identical arrival and departure. What is the booking?",
+       "options": [
+        "24 room-nights",
+        "Six room-nights",
+        "12 room-nights"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g80.r2",
+       "objectiveId": "grid.mutual.support",
+       "explain": "Those details establish whether the same expense is being claimed twice.",
+       "prompt": "One hotel receipt appears in the host's direct-pay file and the responder's expense claim. What should be matched?",
+       "options": [
+        "Only the two document titles",
+        "Vendor, stay dates, rooms, payment and who bore the cost",
+        "Only the storm name"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g80.r3",
+       "objectiveId": "grid.mutual.lodging",
+       "explain": "The nightly roster, occupancy and actual stay determine the correct total.",
+       "statement": "Fictional case: if half a crew departs a night early, a fixed full-stay headcount can overstate the room-nights needed.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g81",
+     "title": "Which hours belong on the invoice?",
+     "icon": "clock",
+     "hook": "APPA's deployment checklist tells utilities to settle rates for work, travel and rest. A fictional crew submits a single total for its day. Can the reviewer reproduce the charge?",
+     "outro": "Hours need a category, a rate and a record that ties them to the deployment.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read the agreed categories",
+       "body": "An agreement can treat travel and working hours differently. Find the agreed rates and classifications before extending the time sheet. This exercise uses fictional rates and assumes no premiums beyond those stated.",
+       "source": {
+        "label": "APPA, Mutual Aid Playbook, utility coordination job aid",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_D_Utility_Coordination_Job_Aid.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g81.q1",
+       "objectiveId": "grid.mutual.rates",
+       "explain": "Work costs $560 and travel costs $80.",
+       "prompt": "Fictional agreement: eight work hours at $70/hour and two travel hours at $40/hour for one worker. What is the charge?",
+       "options": [
+        "$700",
+        "$560",
+        "$640"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g81.q2",
+       "objectiveId": "grid.mutual.rates",
+       "explain": "Time categories or equivalent source records are needed to apply different rates.",
+       "statement": "A combined ten-hour entry by itself proves which portion qualifies for a separate travel rate.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Link the separate records",
+       "body": "The roster identifies who deployed. Signed time records support the hours and activities. Equipment logs and receipts support separate equipment and expense lines where the agreement permits them.",
+       "source": {
+        "label": "APPA, response resources and documentation practices",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_G_Response_Resources_Best_Practices_0.pdf"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g81.q3",
+       "objectiveId": "grid.mutual.evidence",
+       "explain": "The right document depends on what the claimed charge represents.",
+       "prompt": "Match the disputed item to the best supporting detail.",
+       "pairs": [
+        [
+         "Worker hours",
+         "Dated time record and activity"
+        ],
+        [
+         "Equipment use",
+         "Identified equipment and use log"
+        ],
+        [
+         "Hotel cost",
+         "Itemized stay and payment evidence"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g81.q4",
+       "objectiveId": "grid.mutual.evidence",
+       "explain": "Presence alone does not document activity under that rate.",
+       "prompt": "A bucket truck appears on the roster but the fictional contract pays only for documented use. What is missing for its use charge?",
+       "options": [
+        "An extra copy of the roster",
+        "The color of the vehicle",
+        "The qualifying use record for the billed period"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Request a daily record of people, activities, equipment and exceptions. Agree on sign-off responsibility before the crews depart.",
+       "source": {
+        "label": "APPA, response resources and documentation practices",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_G_Response_Resources_Best_Practices_0.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g81.r1",
+       "objectiveId": "grid.mutual.rates",
+       "explain": "Two workers times three hours times $50 equals $300.",
+       "prompt": "Fictional contract: two workers each log three travel hours at $50 per worker-hour. What is the permitted travel charge?",
+       "options": [
+        "$300",
+        "$150",
+        "$100"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g81.r2",
+       "objectiveId": "grid.mutual.evidence",
+       "explain": "An auditable resolution preserves the evidence behind the decision.",
+       "prompt": "A supervisor's log conflicts with an invoice on the service date. What should the reviewer do?",
+       "options": [
+        "Choose the date on the larger charge",
+        "Delete the log and use the invoice alone",
+        "Reconcile the dated source records and document the resolved event"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g81.r3",
+       "objectiveId": "grid.mutual.rates",
+       "explain": "One applies per person. The other applies once per crew-hour.",
+       "statement": "A worker-hour rate and a whole-crew-hour rate require different quantity calculations even when their dollar amounts look similar.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g82",
+     "title": "Can finance reproduce the storm bill?",
+     "icon": "doc.on.doc",
+     "hook": "FEMA's historical Public Assistance guide asks requesting entities to document aid requested and received, with its associated costs. A fictional host's final bill has a duplicate hotel line. What amount can finance substantiate?",
+     "outro": "Reconcile the deployment before seeking recovery. Payment under an agreement and eligibility for outside funding are separate decisions.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Rebuild the supported amount",
+       "body": "Match invoice lines to agreed terms, deployment records and receipts. Flag duplicates and unexplained differences explicitly. Keep the original claim and the adjustment visible.",
+       "source": {
+        "label": "APPA, response resources and documentation practices",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_G_Response_Resources_Best_Practices_0.pdf"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g82.q1",
+       "objectiveId": "grid.mutual.reconcile",
+       "explain": "Add the three unique costs and exclude only the repeated $600.",
+       "prompt": "Fictional invoice: $4,800 labor, $1,200 equipment and $600 lodging appear once each. Another $600 repeats the identical lodging receipt. What is the supported total if all original lines qualify?",
+       "options": [
+        "$6,600",
+        "$7,200",
+        "$6,000"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "match",
+       "questionId": "g82.q2",
+       "objectiveId": "grid.mutual.reconcile",
+       "explain": "A duplication, a payment-source issue and an evidence gap call for different work.",
+       "prompt": "Match the finding to its treatment in a fictional audit.",
+       "pairs": [
+        [
+         "Same hotel receipt billed twice",
+         "Remove the duplicate claim"
+        ],
+        [
+         "Valid charge paid directly by host",
+         "Reconcile to the actual payer"
+        ],
+        [
+         "Unexplained equipment hours",
+         "Seek supporting logs"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Which decision are you making?",
+       "body": "Mutual-assistance contracts and outside reimbursement programs have their own criteria. The historical FEMA guide illustrates the need for the requesting entity to document the assistance and its costs. Real claims use the applicable incident's rules.",
+       "source": {
+        "label": "FEMA, Public Assistance Program and Policy Guide, historical version 4",
+        "url": "https://www.fema.gov/sites/default/files/documents/fema_pappg-v4-updated-links_policy_6-1-2020.pdf#page=87"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g82.q3",
+       "objectiveId": "grid.mutual.recovery",
+       "explain": "The funding program makes a separate eligibility decision under its own rules.",
+       "statement": "A cost admitted under a mutual-assistance invoice is automatically eligible under any public reimbursement program.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g82.q4",
+       "objectiveId": "grid.mutual.recovery",
+       "explain": "The reviewer must connect the cost, the work and the governing program.",
+       "prompt": "What should a reviewer retain before submitting a request for outside recovery?",
+       "options": [
+        "Applicable agreement, request and receipt of aid, and support for the eligible costs claimed",
+        "Only the paid invoice total",
+        "Only a press release describing the storm"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Keep a reconciliation showing claimed, adjusted, supported and paid amounts. Record the program basis separately if reimbursement is sought.",
+       "source": {
+        "label": "APPA, response resources and documentation practices",
+        "url": "https://www.publicpower.org/system/files/documents/Attachment_G_Response_Resources_Best_Practices_0.pdf"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g82.r1",
+       "objectiveId": "grid.mutual.reconcile",
+       "explain": "Subtract both the duplicate and the unresolved line. The hold can be revisited when evidence arrives.",
+       "prompt": "Fictional invoice: $8,000 claimed, $500 confirmed duplicate and $300 held for missing logs. What amount is currently supported?",
+       "options": [
+        "$7,500",
+        "$7,200",
+        "$7,700"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g82.r2",
+       "objectiveId": "grid.mutual.recovery",
+       "explain": "Funding decisions depend on the governing program and incident.",
+       "prompt": "A later incident uses a different version of a funding guide. Which rules should govern its claim review?",
+       "options": [
+        "The program rules and incident-specific terms applicable to that claim",
+        "The guide used in an unrelated historic event by default",
+        "Whichever version yields the largest amount"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g82.r3",
+       "objectiveId": "grid.mutual.reconcile",
+       "explain": "The two adjustments have different causes and can be resolved independently.",
+       "statement": "Receiving the missing equipment log may change an evidence hold while leaving the confirmed hotel duplicate excluded.",
+       "answer": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }
