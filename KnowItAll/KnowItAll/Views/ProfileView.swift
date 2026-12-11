@@ -254,6 +254,7 @@ struct RankRow: View {
                     }
                 }
                 .accessibilityHidden(true)
+                TierStrip(territory: territory)
                 if let next = rank.next {
                     Text("Next: \(next.title). Chart more regions and keep them from fading.")
                         .font(Typo.caption).foregroundStyle(Theme.inkSoft)

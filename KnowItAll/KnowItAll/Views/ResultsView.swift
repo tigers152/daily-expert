@@ -11,6 +11,7 @@ enum RewardBeat: Identifiable {
     case heavyPreview(String)
     case scouted(String)
     case rankUp(Rank)
+    case tierUp(TierUp)
     case artifact(Artifact)
 
     var id: String {
@@ -24,6 +25,7 @@ enum RewardBeat: Identifiable {
         case .heavyPreview: "heavy-preview"
         case .scouted: "scouted"
         case .rankUp: "rank"
+        case .tierUp: "tier"
         case .artifact(let a): "artifact-" + a.id
         }
     }
@@ -31,7 +33,7 @@ enum RewardBeat: Identifiable {
     /// Big beats get a longer pause, confetti and the reward haptic instead of the reveal tap.
     var isBig: Bool {
         switch self {
-        case .heavyDay, .artifact, .rankUp: true
+        case .heavyDay, .artifact, .rankUp, .tierUp: true
         default: false
         }
     }
@@ -53,6 +55,7 @@ enum RewardBeat: Identifiable {
         if let preview = o.heavyPreview { beats.append(.heavyPreview(preview)) }
         if let scouted = o.scoutedLesson { beats.append(.scouted(scouted.title)) }
         if let rank = o.rankUp { beats.append(.rankUp(rank)) }
+        if let tier = o.tierUp { beats.append(.tierUp(tier)) }
         for a in o.newArtifacts { beats.append(.artifact(a)) }
         return beats
     }
@@ -94,7 +97,7 @@ struct ResultsView: View {
 
     private var mood: AtlasMood {
         if landmark != nil || outcome.isHeavyDay || !outcome.newArtifacts.isEmpty { return .excited }
-        if outcome.accuracy >= 0.999 || outcome.rankUp != nil { return .proud }
+        if outcome.accuracy >= 0.999 || outcome.rankUp != nil || outcome.tierUp != nil { return .proud }
         return .happy
     }
 
@@ -266,6 +269,11 @@ struct ResultsView: View {
             RewardRow(symbol: rank.symbol, color: Theme.teal, ink: Theme.onTeal,
                       title: "Rank up: \(rank.title)",
                       detail: "Your standing in this territory just went up.",
+                      sparkle: true)
+        case .tierUp(let up):
+            RewardRow(symbol: up.tier.symbol, color: up.tier.color, ink: up.tier.ink,
+                      title: "\(up.title) badge",
+                      detail: up.detail,
                       sparkle: true)
         case .artifact(let a):
             ArtifactReveal(artifact: a)

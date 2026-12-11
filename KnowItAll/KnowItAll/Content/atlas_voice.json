@@ -1803,6 +1803,59 @@
      "text": "Different case, same finish line."
     }
    ]
+  },
+  "tier_up": {
+   "trigger": "A course tier badge was earned (bronze 101, silver 201, gold 301 or platinum mastery)",
+   "lines": [
+    {
+     "id": "tier_up_01",
+     "text": "That badge is earned. It goes on the map."
+    },
+    {
+     "id": "tier_up_02",
+     "text": "A new tier for this territory. Well charted."
+    },
+    {
+     "id": "tier_up_03",
+     "text": "The tier marker moves up today."
+    },
+    {
+     "id": "tier_up_04",
+     "text": "That one took real work. Wear it."
+    },
+    {
+     "id": "tier_up_05",
+     "text": "A tier like this is not handed out. You earned it."
+    },
+    {
+     "id": "tier_up_06",
+     "text": "The map has a new badge in this corner."
+    },
+    {
+     "id": "tier_up_07",
+     "text": "You finished the course for this tier."
+    },
+    {
+     "id": "tier_up_08",
+     "text": "Mark it in the field book. This tier is yours."
+    },
+    {
+     "id": "tier_up_09",
+     "text": "Steady work adds up to a badge."
+    },
+    {
+     "id": "tier_up_10",
+     "text": "One more tier on the territory marker."
+    },
+    {
+     "id": "tier_up_11",
+     "text": "This badge shows what you actually covered."
+    },
+    {
+     "id": "tier_up_12",
+     "text": "Another tier done. The next one is on the map."
+    }
+   ]
   }
  },
  "discoveryTopics": [

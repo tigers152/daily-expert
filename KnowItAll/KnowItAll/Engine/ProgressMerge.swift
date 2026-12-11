@@ -44,6 +44,7 @@ enum ProgressMerge {
         r.heavyDaysAwarded = a.heavyDaysAwarded.union(b.heavyDaysAwarded)
         r.seenBridges = a.seenBridges.union(b.seenBridges)
         r.artifacts = a.artifacts.merging(b.artifacts) { min($0, $1) }
+        r.tierAwards = a.tierAwards.merging(b.tierAwards) { min($0, $1) }
         let dismissed = Set(a.dismissedTopics).union(b.dismissedTopics)
         r.dismissedTopics = dismissed.sorted()
         r.acceptedTopics = Set(a.acceptedTopics).union(b.acceptedTopics).subtracting(dismissed).sorted()
