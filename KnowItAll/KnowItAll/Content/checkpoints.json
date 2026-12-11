@@ -2815,7 +2815,7 @@
      "About 96%"
     ],
     "answer": 1,
-    "explain": "Eighty-eight timely deliveries divided by 100 eligible events equals 88%.",
+    "explain": "Start with the population named in the question. Which count belongs in the numerator, and which belongs in the denominator?",
     "objectiveId": "grid.meter.delivery",
     "questionId": "gc10.q3"
    },
@@ -2847,7 +2847,7 @@
      "Every appliance in the home is working"
     ],
     "answer": 0,
-    "explain": "The reply provides time-specific evidence for that endpoint.",
+    "explain": "Check the scope of the reply. Which endpoint answered, and when was its status observed?",
     "objectiveId": "grid.meter.ping",
     "questionId": "gc10.r2"
    },
