@@ -99,6 +99,7 @@ struct PathView: View {
                     activeLesson = ActiveLesson(lesson: quick.lesson, review: true, reviewScope: quick.scope)
                 }
             }
+            ExpeditionCard()
             if let quest = model.state.quest, quest.day == DayKey.today {
                 QuestCard(quest: quest) {
                     if quest.kind == .review, let quick = model.quickPlay() {

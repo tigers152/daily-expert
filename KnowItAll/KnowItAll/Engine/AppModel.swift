@@ -30,6 +30,8 @@ struct LessonOutcome {
     /// Ink this session paid (0 after the third session of the day) and whether it finished today's quest.
     var inkEarned: Int = 0
     var questDone: Bool = false
+    /// A weekly expedition stamp earned by this session.
+    var expeditionStamp: ExpeditionStamp? = nil
 }
 
 @Observable
@@ -117,6 +119,17 @@ final class AppModel {
                                   hasDueReview: totalDueObjectives > 0, hasNewLesson: nextLesson != nil)
         guard q != state.quest else { return }
         state.quest = q
+        save()
+    }
+
+    var expeditionPhase: ExpeditionRules.Phase {
+        ExpeditionRules.phase(state.expedition, xpByDay: state.xpByDay, today: DayKey.today)
+    }
+
+    /// Starts a seven day window with the learner's own target (3, 5 or 7 sessions).
+    func startExpedition(target: Int) {
+        guard expeditionPhase == .chooseTarget, let e = ExpeditionRules.start(target: target, today: DayKey.today) else { return }
+        state.expedition = e
         save()
     }
 
@@ -399,6 +412,13 @@ final class AppModel {
             inkEarned += InkRules.questBonus
             questDone = true
         }
+        // KIA-005 item 6: every reward-bearing session (the first three of a day) counts toward the weekly expedition.
+        var expeditionStamp: ExpeditionStamp?
+        if InkRules.earnedForSession(index: state.inkSessionsToday - 1) > 0, let e = state.expedition {
+            let (updated, stamp) = ExpeditionRules.record(e, today: today)
+            state.expedition = updated
+            if let stamp { state.expeditionStamps.append(stamp); expeditionStamp = stamp }
+        }
         let inkBefore = state.ink
         state.ink = InkRules.add(inkEarned, to: state.ink)
         inkEarned = state.ink - inkBefore
@@ -421,7 +441,7 @@ final class AppModel {
             nodesToday: state.nodesToday, newArtifacts: unlocked, scoutedLesson: scoutedLesson,
             rankUp: rankUp, atlas: line, fragments: state.fragments, fragmentEarned: fragmentEarned,
             shieldsCapped: shieldsCapped, shieldsUsed: shieldsUsed, heavyPreview: heavyPreview,
-            tierUp: tierUp, inkEarned: inkEarned, questDone: questDone
+            tierUp: tierUp, inkEarned: inkEarned, questDone: questDone, expeditionStamp: expeditionStamp
         )
         lastOutcome = (receipt, outcome)
         return outcome

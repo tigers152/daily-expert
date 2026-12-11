@@ -44,6 +44,27 @@ enum ProgressMerge {
         r.heavyDaysAwarded = a.heavyDaysAwarded.union(b.heavyDaysAwarded)
         r.seenBridges = a.seenBridges.union(b.seenBridges)
         r.previewedLessons = a.previewedLessons.union(b.previewedLessons)
+        // Stamps: one per window, keeping the earliest date. Sorted so the order never depends on the merge order.
+        var stamps: [String: ExpeditionStamp] = [:]
+        for st in a.expeditionStamps + b.expeditionStamps {
+            if let have = stamps[st.start] { if [st.earnedOn, String(st.target)].lexicographicallyPrecedes([have.earnedOn, String(have.target)]) { stamps[st.start] = st } }
+            else { stamps[st.start] = st }
+        }
+        r.expeditionStamps = stamps.values.sorted { $0.start < $1.start }
+        switch (a.expedition, b.expedition) {
+        case let (p?, q?):
+            if p.start != q.start { r.expedition = p.start > q.start ? p : q }
+            else {
+                var m = p
+                m.sessions = max(p.sessions, q.sessions)
+                m.target = max(p.target, q.target)
+                m.stampedOn = [p.stampedOn, q.stampedOn].compactMap { $0 }.min()
+                r.expedition = m
+            }
+        case let (p?, nil): r.expedition = p
+        case let (nil, q?): r.expedition = q
+        default: r.expedition = nil
+        }
         // Ink is a balance, so a plain max is the safe choice: two devices can never invent ink, but ink spent on one
         // device can come back from the other. Rare with one learner, and documented.
         r.ink = max(a.ink, b.ink)

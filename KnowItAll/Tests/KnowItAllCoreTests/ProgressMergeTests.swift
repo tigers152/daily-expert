@@ -75,6 +75,8 @@ final class ProgressMergeTests: XCTestCase {
         if Bool.random(using: &g) { s.inkDay = day(); s.inkSessionsToday = Int.random(in: 0...3, using: &g) }
         if Bool.random(using: &g) { s.quest = DailyQuest(day: day(), kind: pick([.review, .newLesson]), done: Bool.random(using: &g)) }
         for x in ["g9", "e4", "h7"] where Bool.random(using: &g) { s.previewedLessons.insert(x) }
+        if Bool.random(using: &g) { s.expedition = Expedition(start: day(), target: pick([3, 5, 7]), sessions: Int.random(in: 0...7, using: &g), stampedOn: Bool.random(using: &g) ? day() : nil) }
+        for i in 0..<Int.random(in: 0...3, using: &g) { s.expeditionStamps.append(ExpeditionStamp(start: String(format: "2026-11-%02d", i + 1), target: pick([3, 5, 7]), earnedOn: day())) }
         for x in ["rulers", "cargo", "calendar"] where Bool.random(using: &g) { s.archivedCampaigns.insert(x) }
         for x in ["grid.bronze", "grid.silver", "energy.bronze"] where Bool.random(using: &g) { s.tierAwards[x] = date() }
         for x in ["t1", "t2", "t3"] {

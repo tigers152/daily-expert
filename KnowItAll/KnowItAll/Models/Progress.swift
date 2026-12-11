@@ -38,6 +38,9 @@ struct ProgressState: Codable {
     var inkSessionsToday: Int = 0
     var quest: DailyQuest?
     var previewedLessons: Set<String> = []
+    /// KIA-005 item 6: the current weekly expedition and every stamp earned so far (stamps are never removed).
+    var expedition: Expedition?
+    var expeditionStamps: [ExpeditionStamp] = []
     /// Tier badges, keyed "grid.bronze". Kept once earned.
     var tierAwards: [String: Date] = [:]
     /// KIA-005: the story campaign featured on the path, the day it went up, and the ones already archived.
@@ -89,6 +92,8 @@ struct ProgressState: Codable {
         inkSessionsToday = try c.decodeIfPresent(Int.self, forKey: .inkSessionsToday) ?? 0
         quest = try c.decodeIfPresent(DailyQuest.self, forKey: .quest)
         previewedLessons = try c.decodeIfPresent(Set<String>.self, forKey: .previewedLessons) ?? []
+        expedition = try c.decodeIfPresent(Expedition.self, forKey: .expedition)
+        expeditionStamps = try c.decodeIfPresent([ExpeditionStamp].self, forKey: .expeditionStamps) ?? []
         tierAwards = try c.decodeIfPresent([String: Date].self, forKey: .tierAwards) ?? [:]
         featuredCampaignID = try c.decodeIfPresent(String.self, forKey: .featuredCampaignID)
         featuredCampaignSince = try c.decodeIfPresent(String.self, forKey: .featuredCampaignSince)

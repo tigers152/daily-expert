@@ -13,6 +13,7 @@ enum RewardBeat: Identifiable {
     case rankUp(Rank)
     case tierUp(TierUp)
     case ink(earned: Int, questDone: Bool)
+    case stamp(ExpeditionStamp)
     case artifact(Artifact)
 
     var id: String {
@@ -28,6 +29,7 @@ enum RewardBeat: Identifiable {
         case .rankUp: "rank"
         case .tierUp: "tier"
         case .ink: "ink"
+        case .stamp: "stamp"
         case .artifact(let a): "artifact-" + a.id
         }
     }
@@ -35,7 +37,7 @@ enum RewardBeat: Identifiable {
     /// Big beats get a longer pause, confetti and the reward haptic instead of the reveal tap.
     var isBig: Bool {
         switch self {
-        case .heavyDay, .artifact, .rankUp, .tierUp: true
+        case .heavyDay, .artifact, .rankUp, .tierUp, .stamp: true
         default: false
         }
     }
@@ -59,6 +61,7 @@ enum RewardBeat: Identifiable {
         if let rank = o.rankUp { beats.append(.rankUp(rank)) }
         if let tier = o.tierUp { beats.append(.tierUp(tier)) }
         if o.inkEarned > 0 || o.questDone { beats.append(.ink(earned: o.inkEarned, questDone: o.questDone)) }
+        if let stamp = o.expeditionStamp { beats.append(.stamp(stamp)) }
         for a in o.newArtifacts { beats.append(.artifact(a)) }
         return beats
     }
@@ -272,6 +275,11 @@ struct ResultsView: View {
             RewardRow(symbol: rank.symbol, color: Theme.teal, ink: Theme.onTeal,
                       title: "Rank up: \(rank.title)",
                       detail: "Your standing in this territory just went up.",
+                      sparkle: true)
+        case .stamp(let stamp):
+            RewardRow(symbol: "seal.fill", color: Theme.gold, ink: Theme.onGold,
+                      title: "Expedition stamp",
+                      detail: "You reached \(stamp.target) sessions this week. The stamp is in your Field Book.",
                       sparkle: true)
         case .ink(let earned, let questDone):
             RewardRow(symbol: "drop.fill", color: Theme.sky, ink: Theme.onSky,
