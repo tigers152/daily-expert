@@ -238,5 +238,10 @@
   "from": "e72",
   "to": "g12",
   "line": "A delivered fuel bid changes the cost of producing the next MWh. How does a grid operator decide which generator runs?"
+ },
+ {
+  "from": "h74",
+  "to": "g32",
+  "line": "A national pledge names a future reduction. What baseline and measured result would you ask for before crediting a demand-response event?"
  }
 ]
