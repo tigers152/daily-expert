@@ -27,6 +27,9 @@ struct LessonOutcome {
     var heavyPreview: String?
     /// A course tier (bronze, silver, gold or platinum) earned by this lesson.
     var tierUp: TierUp? = nil
+    /// Ink this session paid (0 after the third session of the day) and whether it finished today's quest.
+    var inkEarned: Int = 0
+    var questDone: Bool = false
 }
 
 @Observable
@@ -90,6 +93,8 @@ final class AppModel {
             state.nodesToday = 0
             save()
         }
+        if state.inkDay != today { state.inkDay = today; state.inkSessionsToday = 0 }
+        refreshQuest()
         advanceCampaignSpotlight()
     }
 
@@ -103,6 +108,26 @@ final class AppModel {
         state.featuredCampaignSince = after.since
         state.archivedCampaigns = after.archived
         save()
+    }
+
+    /// Offers today's quest once it is unlocked. Idempotent.
+    func refreshQuest() {
+        let today = DayKey.today
+        let q = QuestPicker.offer(existing: state.quest, xpByDay: state.xpByDay, today: today,
+                                  hasDueReview: totalDueObjectives > 0, hasNewLesson: nextLesson != nil)
+        guard q != state.quest else { return }
+        state.quest = q
+        save()
+    }
+
+    /// Spends ink to show a locked region's title on the path. It never opens the region.
+    @discardableResult
+    func previewRegion(_ lesson: Lesson) -> Bool {
+        guard state.ink >= InkRules.previewCost, !state.previewedLessons.contains(lesson.id) else { return false }
+        state.ink -= InkRules.previewCost
+        state.previewedLessons.insert(lesson.id)
+        save()
+        return true
     }
 
     var campaignSpotlight: CampaignSpotlight {
@@ -363,6 +388,21 @@ final class AppModel {
             return a
         }()
 
+        // KIA-005 item 3: ink for the first three sessions of the day, plus the quest bonus.
+        var inkEarned = InkRules.earnedForSession(index: state.inkSessionsToday)
+        state.inkSessionsToday += 1
+        var questDone = false
+        if var q = state.quest, q.day == today, !q.done,
+           QuestPicker.matches(q, wasReview: wasReview, firstCompletion: !wasReview && state.lessons[lesson.id]?.completions == 1) {
+            q.done = true
+            state.quest = q
+            inkEarned += InkRules.questBonus
+            questDone = true
+        }
+        let inkBefore = state.ink
+        state.ink = InkRules.add(inkEarned, to: state.ink)
+        inkEarned = state.ink - inkBefore
+
         var tierUp: TierUp?
         if let terr { tierUp = TierCalc.award(territory: terr, state: &state) }
 
@@ -381,7 +421,7 @@ final class AppModel {
             nodesToday: state.nodesToday, newArtifacts: unlocked, scoutedLesson: scoutedLesson,
             rankUp: rankUp, atlas: line, fragments: state.fragments, fragmentEarned: fragmentEarned,
             shieldsCapped: shieldsCapped, shieldsUsed: shieldsUsed, heavyPreview: heavyPreview,
-            tierUp: tierUp
+            tierUp: tierUp, inkEarned: inkEarned, questDone: questDone
         )
         lastOutcome = (receipt, outcome)
         return outcome

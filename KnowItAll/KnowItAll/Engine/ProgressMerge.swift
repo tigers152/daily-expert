@@ -43,6 +43,20 @@ enum ProgressMerge {
         r.scouted = a.scouted.union(b.scouted)
         r.heavyDaysAwarded = a.heavyDaysAwarded.union(b.heavyDaysAwarded)
         r.seenBridges = a.seenBridges.union(b.seenBridges)
+        r.previewedLessons = a.previewedLessons.union(b.previewedLessons)
+        // Ink is a balance, so a plain max is the safe choice: two devices can never invent ink, but ink spent on one
+        // device can come back from the other. Rare with one learner, and documented.
+        r.ink = max(a.ink, b.ink)
+        let i = atLeast([a.inkDay ?? "", String(format: "%09d", a.inkSessionsToday)], [b.inkDay ?? "", String(format: "%09d", b.inkSessionsToday)]) ? a : b
+        r.inkDay = i.inkDay
+        r.inkSessionsToday = i.inkSessionsToday
+        switch (a.quest, b.quest) {
+        case let (p?, q?):
+            r.quest = atLeast([p.day, p.done ? "1" : "0", p.kind.rawValue], [q.day, q.done ? "1" : "0", q.kind.rawValue]) ? p : q
+        case let (p?, nil): r.quest = p
+        case let (nil, q?): r.quest = q
+        default: r.quest = nil
+        }
         r.archivedCampaigns = a.archivedCampaigns.union(b.archivedCampaigns)
         r.artifacts = a.artifacts.merging(b.artifacts) { min($0, $1) }
         r.tierAwards = a.tierAwards.merging(b.tierAwards) { min($0, $1) }

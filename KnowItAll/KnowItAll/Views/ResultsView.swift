@@ -12,6 +12,7 @@ enum RewardBeat: Identifiable {
     case scouted(String)
     case rankUp(Rank)
     case tierUp(TierUp)
+    case ink(earned: Int, questDone: Bool)
     case artifact(Artifact)
 
     var id: String {
@@ -26,6 +27,7 @@ enum RewardBeat: Identifiable {
         case .scouted: "scouted"
         case .rankUp: "rank"
         case .tierUp: "tier"
+        case .ink: "ink"
         case .artifact(let a): "artifact-" + a.id
         }
     }
@@ -56,6 +58,7 @@ enum RewardBeat: Identifiable {
         if let scouted = o.scoutedLesson { beats.append(.scouted(scouted.title)) }
         if let rank = o.rankUp { beats.append(.rankUp(rank)) }
         if let tier = o.tierUp { beats.append(.tierUp(tier)) }
+        if o.inkEarned > 0 || o.questDone { beats.append(.ink(earned: o.inkEarned, questDone: o.questDone)) }
         for a in o.newArtifacts { beats.append(.artifact(a)) }
         return beats
     }
@@ -270,6 +273,11 @@ struct ResultsView: View {
                       title: "Rank up: \(rank.title)",
                       detail: "Your standing in this territory just went up.",
                       sparkle: true)
+        case .ink(let earned, let questDone):
+            RewardRow(symbol: "drop.fill", color: Theme.sky, ink: Theme.onSky,
+                      title: earned > 0 ? "+\(earned) ink" : "Quest done",
+                      detail: questDone ? "Today's quest is done. Spend ink on a peek at a locked region."
+                                        : "Spend ink on a peek at a locked region. The wallet holds \(InkRules.cap).")
         case .tierUp(let up):
             RewardRow(symbol: up.tier.symbol, color: up.tier.color, ink: up.tier.ink,
                       title: "\(up.title) badge",

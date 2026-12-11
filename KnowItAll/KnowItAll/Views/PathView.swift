@@ -99,6 +99,15 @@ struct PathView: View {
                     activeLesson = ActiveLesson(lesson: quick.lesson, review: true, reviewScope: quick.scope)
                 }
             }
+            if let quest = model.state.quest, quest.day == DayKey.today {
+                QuestCard(quest: quest) {
+                    if quest.kind == .review, let quick = model.quickPlay() {
+                        activeLesson = ActiveLesson(lesson: quick.lesson, review: true, reviewScope: quick.scope)
+                    } else {
+                        startNext()
+                    }
+                }
+            }
             if let active = model.activeBridge {
                 let fromTerritory = model.lesson(id: active.bridge.from).flatMap { model.territory(for: $0) }
                 BridgeCard(bridge: active.bridge, target: active.target,
@@ -556,6 +565,7 @@ struct StatsHeader: View {
         StatPill(symbol: "shield.lefthalf.filled", value: "\(model.state.shields)",
                  color: Theme.sky, label: "Streak shields")
         StatPill(symbol: "star.fill", value: "\(model.state.xp)", color: Theme.gold, label: "Total XP")
+        InkPill()
     }
 
     @ViewBuilder
@@ -834,6 +844,7 @@ struct TrailSegment: Shape {
 }
 
 struct NodeButton: View {
+    @Environment(AppModel.self) private var model
     var lesson: Lesson
     var state: NodeState
     var isNext: Bool
@@ -941,7 +952,7 @@ struct NodeButton: View {
             .accessibilityValue(stateDescription)
             .accessibilityHint(hint)
 
-            Text(state == .locked ? "???" : lesson.title)
+            Text(state == .locked && !model.state.previewedLessons.contains(lesson.id) ? "???" : lesson.title)
                 .font(Typo.footnoteBold)
                 .foregroundStyle(state == .locked ? Theme.inkSoft : Theme.ink)
                 .multilineTextAlignment(.center)
