@@ -273,5 +273,15 @@
   "from": "h80",
   "to": "e3",
   "line": "A definition tells you what a kilogram means. What measurement records would you ask for before accepting the volume on a crude invoice?"
+ },
+ {
+  "from": "e79",
+  "to": "g24",
+  "line": "A battery returns fewer MWh than it buys. What does a pumped-storage plant use to put its water back uphill?"
+ },
+ {
+  "from": "e81",
+  "to": "g26",
+  "line": "A cycle allowance limits annual throughput. Which separate test shows whether a storage bid can cover one long peak?"
  }
 ]

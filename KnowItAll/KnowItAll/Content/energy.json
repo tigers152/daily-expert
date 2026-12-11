@@ -9770,6 +9770,644 @@
      ]
     }
    ]
+  },
+  {
+   "id": "battery-toll",
+   "title": "Price a battery tolling agreement",
+   "blurb": "Trace dispatch rights, charging losses and throughput limits into the choice between a fixed toll and a shared margin.",
+   "lessons": [
+    {
+     "id": "e78",
+     "title": "Who owns the dispatch decision?",
+     "icon": "bolt.circle",
+     "hook": "Anaheim's 2017 storage report described a utility controlling a third-party battery under a tolling contract. Which party would feel a poor day in the power market?",
+     "outro": "You can trace the energy, the dispatch decision and the money without assuming the utility owns the battery.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Pay for specified rights",
+       "body": "A tolling agreement can let a buyer direct charging and discharging within agreed limits while a developer owns the equipment. The capacity payment, charging bill and claim to market revenues are separate terms.",
+       "source": {
+        "label": "Clean Energy States Alliance, Energy Storage Best Practice Guide, tolling terms",
+        "url": "https://www.cesa.org/wp-content/uploads/ACES-Energy-Storage-Best-Practice-Guide.pdf#page=82"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.dispatch",
+       "prompt": "Fictional toll. The utility buys charging energy, directs dispatch and keeps energy-sale proceeds. Who bears a narrow buy-sell spread before guarantees?",
+       "options": [
+        "The equipment owner solely because it owns the battery",
+        "The utility under the stated allocation",
+        "The wholesale market operator"
+       ],
+       "answer": 1,
+       "explain": "The utility pays the purchase price and receives the resale value.",
+       "questionId": "e78.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.toll.dispatch",
+       "prompt": "Attach each question to the clause that answers it.",
+       "pairs": [
+        [
+         "Who can call a discharge?",
+         "Dispatch authority"
+        ],
+        [
+         "Who pays for imports?",
+         "Charging energy allocation"
+        ],
+        [
+         "Who receives energy-market proceeds?",
+         "Revenue allocation"
+        ]
+       ],
+       "explain": "Legal title alone does not answer those questions.",
+       "questionId": "e78.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "A right has operating limits",
+       "body": "A buyer with dispatch authority still has to observe state-of-charge, power, throughput and availability terms. Any other services promised from the battery must be compatible with those limits.",
+       "source": {
+        "label": "Clean Energy States Alliance, Energy Storage Best Practice Guide, tolling terms",
+        "url": "https://www.cesa.org/wp-content/uploads/ACES-Energy-Storage-Best-Practice-Guide.pdf#page=82"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.dispatch",
+       "statement": "Holding dispatch rights for contracted capacity automatically transfers title to the equipment.",
+       "answer": false,
+       "explain": "The utility can control contracted operations while the seller retains ownership.",
+       "questionId": "e78.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.dispatch",
+       "prompt": "Which issue matters before counting two storage revenues in the same hour?",
+       "options": [
+        "Whether the same capacity can satisfy both commitments at once",
+        "The order in which the two rows appear in Excel",
+        "Whether both revenues have the same annual average"
+       ],
+       "answer": 0,
+       "explain": "Both commitments draw on the battery's power and stored energy.",
+       "questionId": "e78.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Mark owner, dispatcher, charging payer and revenue beneficiary separately. Add the operating limits and conflicting commitments to the same offer comparison.",
+       "source": {
+        "label": "City of Anaheim, 2017 Energy Storage System Report, tolling alternatives",
+        "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=65816&tn=233326#page=100"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.dispatch",
+       "prompt": "The developer promises a fixed availability service and keeps all market revenue under the fictional deal. Should the buyer count energy sales in its forecast?",
+       "options": [
+        "Yes, whenever prices are positive",
+        "Yes, proportional to nameplate MW",
+        "Only if another term actually grants that revenue to the buyer"
+       ],
+       "answer": 2,
+       "explain": "Revenue follows the negotiated rights.",
+       "questionId": "e78.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.dispatch",
+       "statement": "Two battery bids with identical capacity payments can allocate very different market risks.",
+       "answer": true,
+       "explain": "Charging, dispatch, performance and revenue terms can differ.",
+       "questionId": "e78.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.dispatch",
+       "prompt": "Which requested document best tests a seller's claim that the buyer may follow any profitable signal?",
+       "options": [
+        "The manufacturer's founding date",
+        "The dispatch and operating-limits exhibit",
+        "A chart of last year's average power prices"
+       ],
+       "answer": 1,
+       "explain": "The exhibit defines the dispatch rights actually available.",
+       "questionId": "e78.r3"
+      }
+     ]
+    },
+    {
+     "id": "e79",
+     "title": "The MWh that does not come back",
+     "icon": "battery.75",
+     "hook": "EIA found that the US utility-scale battery fleet averaged 82% monthly round-trip efficiency in 2019. What does that mean for a buyer paying for the charging meter?",
+     "outro": "You can state whether a storage cost is per MWh charged or per MWh delivered.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Measure a complete cycle",
+       "body": "Round-trip efficiency is energy retrieved divided by energy put into storage at the specified measurement boundary. Compare cycles with matching initial and final stored energy and the agreed treatment of auxiliary loads.",
+       "source": {
+        "label": "EIA, reported utility-scale round-trip efficiencies in 2019",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=46756"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.efficiency",
+       "prompt": "Fictional cycle. Start and finish at the same state of charge. Buy 100 MWh at the input meter and deliver 80 MWh at the output meter. Efficiency?",
+       "options": [
+        "125%",
+        "20%",
+        "80%"
+       ],
+       "answer": 2,
+       "explain": "80 out divided by 100 in equals 0.80.",
+       "questionId": "e79.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.toll.efficiency",
+       "prompt": "Match each quantity in the fictional cycle.",
+       "pairs": [
+        [
+         "100 MWh",
+         "Energy purchased to charge"
+        ],
+        [
+         "80 MWh",
+         "Energy delivered on discharge"
+        ],
+        [
+         "20 MWh",
+         "Difference across the stated boundary"
+        ]
+       ],
+       "explain": "Using one boundary accounts for the full input-output difference.",
+       "questionId": "e79.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Price the output unit",
+       "body": "Fictional cycle at 80% efficiency. One delivered MWh needs 1.25 purchased MWh. At $32 per charging MWh, energy input costs $40 per delivered MWh before other fees.",
+       "source": {
+        "label": "EIA, reported utility-scale round-trip efficiencies in 2019",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=46756"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.efficiency",
+       "statement": "A historical fleet average is itself a performance guarantee for a new vendor's battery.",
+       "answer": false,
+       "explain": "A guarantee needs the contracted measurement boundary, test and threshold.",
+       "questionId": "e79.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.efficiency",
+       "prompt": "Fictional requirement. Deliver 18 MWh at 90% efficiency. How much charging energy is needed for a complete cycle?",
+       "options": [
+        "20 MWh",
+        "16.2 MWh",
+        "18.9 MWh"
+       ],
+       "answer": 0,
+       "explain": "18 divided by 0.90 equals 20.",
+       "questionId": "e79.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Name the meters, auxiliary-load treatment, test conditions and state-of-charge boundary. Price the input needed for the guaranteed output.",
+       "source": {
+        "label": "Clean Energy States Alliance, Energy Storage Best Practice Guide, tolling terms",
+        "url": "https://www.cesa.org/wp-content/uploads/ACES-Energy-Storage-Best-Practice-Guide.pdf#page=82"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.efficiency",
+       "prompt": "Fictional cycle. Input costs $24/MWh at 75% efficiency. What is charging cost per delivered MWh?",
+       "options": [
+        "$18",
+        "$32",
+        "$24"
+       ],
+       "answer": 1,
+       "explain": "$24 divided by 0.75 equals $32.",
+       "questionId": "e79.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.efficiency",
+       "statement": "If the ending state of charge is materially lower, dividing one hour's output by that hour's purchases can overstate cycle efficiency.",
+       "answer": true,
+       "explain": "Some output could come from energy stored before the interval.",
+       "questionId": "e79.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.efficiency",
+       "prompt": "Two bidders claim the same efficiency. What could still make their delivered-energy costs differ?",
+       "options": [
+        "The order of their names in the bid log",
+        "The unit symbol on the nameplate alone",
+        "Different meter boundaries or charging prices"
+       ],
+       "answer": 2,
+       "explain": "Those differences change the energy counted or the dollars paid.",
+       "questionId": "e79.r3"
+      }
+     ]
+    },
+    {
+     "id": "e80",
+     "title": "How wide must the spread be?",
+     "icon": "arrow.up.right",
+     "hook": "Anaheim's storage study asked what margin a utility could earn by dispatching a battery. A price goes up between noon and evening. Is that enough to justify a cycle?",
+     "outro": "You can state the minimum sale price for an incremental cycle under the bid's actual assumptions.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Calculate on one delivered MWh",
+       "body": "Fictional contract. Charging costs $40/MWh, round-trip efficiency is 80%, and the variable discharge fee is $5 per delivered MWh. One delivered MWh costs $50 in charging energy plus $5 in variable fees.",
+       "source": {
+        "label": "EIA, reported utility-scale round-trip efficiencies in 2019",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=46756"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.breakspread",
+       "prompt": "Under the fictional terms, what sale price covers these incremental costs?",
+       "options": [
+        "$45/MWh",
+        "$55/MWh",
+        "$37/MWh"
+       ],
+       "answer": 1,
+       "explain": "$40 divided by 0.80 plus $5 equals $55 per delivered MWh.",
+       "questionId": "e80.q1"
+      },
+      {
+       "kind": "order",
+       "objectiveId": "energy.toll.breakspread",
+       "prompt": "Find the incremental dispatch margin.",
+       "items": [
+        "Divide charging price by round-trip efficiency",
+        "Add fees assessed per delivered MWh",
+        "Subtract that total from sale price per delivered MWh"
+       ],
+       "explain": "The sale price and costs must use the same output unit.",
+       "questionId": "e80.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Separate an operating decision from the award",
+       "body": "A fixed toll already committed for the month does not change the incremental cash cost of one additional permitted cycle. The award decision still has to recover the toll and any other fixed commitments.",
+       "source": {
+        "label": "City of Anaheim, 2017 Energy Storage System Report, tolling alternatives",
+        "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=65816&tn=233326#page=100"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.breakspread",
+       "statement": "If the permitted cycle adds cash after variable costs, it necessarily recovers the full monthly toll.",
+       "answer": false,
+       "explain": "A positive incremental margin may be smaller than the fixed monthly commitment.",
+       "questionId": "e80.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.breakspread",
+       "prompt": "Fictional evening sale at $62/MWh under the original terms. What incremental margin is left on 10 delivered MWh?",
+       "options": [
+        "$70",
+        "$170",
+        "$220"
+       ],
+       "answer": 0,
+       "explain": "$62 minus $55 is $7. Multiply by ten.",
+       "questionId": "e80.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Use gross sell price, input-equivalent charging cost and variable fee per delivered MWh. Track fixed toll and any value of preserving limited cycles separately.",
+       "source": {
+        "label": "Clean Energy States Alliance, Energy Storage Best Practice Guide, tolling terms",
+        "url": "https://www.cesa.org/wp-content/uploads/ACES-Energy-Storage-Best-Practice-Guide.pdf#page=82"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.breakspread",
+       "prompt": "Fictional offer. Off-peak $30, efficiency 75%, discharge fee $2. Which sale price breaks even on incremental cash?",
+       "options": [
+        "$32/MWh",
+        "$38/MWh",
+        "$42/MWh"
+       ],
+       "answer": 2,
+       "explain": "$30 divided by 0.75 plus $2 is $42.",
+       "questionId": "e80.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.breakspread",
+       "statement": "If a dispatch consumes the last available cycle allowance, the buyer should also consider what later opportunity it gives up.",
+       "answer": true,
+       "explain": "A binding throughput limit makes the remaining right scarce.",
+       "questionId": "e80.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.breakspread",
+       "prompt": "Which bid change raises the incremental break-even price, all else equal and charging price positive?",
+       "options": [
+        "Lower fixed monthly toll only",
+        "Lower guaranteed round-trip efficiency",
+        "Lower variable discharge fee"
+       ],
+       "answer": 1,
+       "explain": "Lower efficiency requires more purchased energy for each delivered MWh.",
+       "questionId": "e80.r3"
+      }
+     ]
+    },
+    {
+     "id": "e81",
+     "title": "Two half-cycles on the ledger",
+     "icon": "gauge",
+     "hook": "The DOE/EPRI storage handbook highlighted cycle limits in operating agreements. A procurement analyst sees two half-discharges in the log. How much of the annual allowance did the utility use?",
+     "outro": "You can calculate throughput under the actual contract definition and protect the remaining dispatch allowance.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Write the counting rule",
+       "body": "Fictional agreement. One equivalent full cycle equals 20 MWh discharged at the delivery meter. It counts discharge energy only. Different agreements may measure energy, time, starts, depth of discharge or other conditions.",
+       "source": {
+        "label": "DOE/EPRI, 2013 Electricity Storage Handbook, operating agreements",
+        "url": "https://www.energy.gov/oe/articles/doeepri-2013-electricity-storage-handbook-collaboration-nreca-july-2013#page=156"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.throughput",
+       "prompt": "Fictional log. Discharge 8 MWh on Monday and 12 on Tuesday. Equivalent cycles under the 20 MWh rule?",
+       "options": [
+        "Two cycles",
+        "Half a cycle",
+        "One cycle"
+       ],
+       "answer": 2,
+       "explain": "The 20 MWh combined discharge uses one equivalent cycle.",
+       "questionId": "e81.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.toll.throughput",
+       "prompt": "Read the contract ledger.",
+       "pairs": [
+        [
+         "Discharge meter MWh",
+         "Numerator in this rule"
+        ],
+        [
+         "Contract reference MWh",
+         "Denominator for equivalent cycles"
+        ],
+        [
+         "Annual permitted cycles less used cycles",
+         "Remaining allowance"
+        ]
+       ],
+       "explain": "The rule defines the numerator, denominator and annual limit separately.",
+       "questionId": "e81.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "A cap can bind before the machine does",
+       "body": "Fictional year. A 20 MWh reference and 100-cycle limit allow 2,000 discharged MWh. A technically possible dispatch can still exceed that allowance or invoke an additional fee.",
+       "source": {
+        "label": "Clean Energy States Alliance, Energy Storage Best Practice Guide, tolling terms",
+        "url": "https://www.cesa.org/wp-content/uploads/ACES-Energy-Storage-Best-Practice-Guide.pdf#page=82"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.throughput",
+       "statement": "Under the stated discharge-only rule, adding charging MWh again would overstate counted throughput.",
+       "answer": true,
+       "explain": "The numerator includes only discharged energy.",
+       "questionId": "e81.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.throughput",
+       "prompt": "Fictional year. The same contract has recorded 1,800 discharge MWh. How many equivalent cycles remain?",
+       "options": [
+        "10 cycles",
+        "90 cycles",
+        "20 cycles"
+       ],
+       "answer": 0,
+       "explain": "The remaining 200 MWh divided by 20 is 10.",
+       "questionId": "e81.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Define equivalent cycles, usable reference MWh, measurement period and any overage charge. Check whether degradation changes the contractual denominator.",
+       "source": {
+        "label": "DOE/EPRI, 2013 Electricity Storage Handbook, operating agreements",
+        "url": "https://www.energy.gov/oe/articles/doeepri-2013-electricity-storage-handbook-collaboration-nreca-july-2013#page=156"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.throughput",
+       "prompt": "Fictional contract. Reference energy 25 MWh, logged discharge 625 MWh. Equivalent cycles?",
+       "options": [
+        "15",
+        "25",
+        "50"
+       ],
+       "answer": 1,
+       "explain": "625 divided by 25 equals 25.",
+       "questionId": "e81.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.throughput",
+       "statement": "Counting dispatch instructions instead of discharged MWh always gives the same result under an equivalent-energy rule.",
+       "answer": false,
+       "explain": "Instructions may request different amounts or result in different delivered output.",
+       "questionId": "e81.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.throughput",
+       "prompt": "Which new term could change the award value of a modeled high-frequency strategy?",
+       "options": [
+        "The date on the PDF cover",
+        "A change in settlement currency symbol with no change in currency",
+        "A binding annual throughput cap below modeled dispatch"
+       ],
+       "answer": 2,
+       "explain": "The buyer may lose revenue or incur costs on cycles beyond the cap.",
+       "questionId": "e81.r3"
+      }
+     ]
+    },
+    {
+     "id": "e82",
+     "title": "Fixed toll or share the margin?",
+     "icon": "scalemass",
+     "hook": "Anaheim evaluated the capacity price of a third-party asset against the margin the utility might earn. Two fictional bidders now split that margin differently. Which one wins?",
+     "outro": "The award sheet can state exactly which operating margin favors each contract, and whether the modeled cycles are feasible.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Define the margin pool once",
+       "body": "Fictional monthly offers for identical feasible service. A lets the buyer keep 100% of operating margin and charges a $60,000 toll. B has no fixed toll and lets the buyer keep 40% of the same margin. Margin is after charging energy and all variable fees.",
+       "source": {
+        "label": "City of Anaheim, 2017 Energy Storage System Report, tolling alternatives",
+        "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=65816&tn=233326#page=100"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.award",
+       "prompt": "At a fictional operating margin of $120,000, what does the buyer retain under each offer?",
+       "options": [
+        "A $60,000 and B $48,000",
+        "A $120,000 and B $72,000",
+        "A $48,000 and B $60,000"
+       ],
+       "answer": 0,
+       "explain": "Subtract A's $60,000 toll, or multiply the common margin by 40% under B.",
+       "questionId": "e82.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.toll.award",
+       "prompt": "Compare the fictional allocations.",
+       "pairs": [
+        [
+         "A net value",
+         "Margin less fixed toll"
+        ],
+        [
+         "B net value",
+         "40% of the common margin"
+        ],
+        [
+         "A's extra share before its toll",
+         "60% of the common margin"
+        ]
+       ],
+       "explain": "A's extra 60% must cover the fixed payment.",
+       "questionId": "e82.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Find the switch point",
+       "body": "Fictional offers. The buyer is indifferent when 60% of the common margin covers the $60,000 toll, so the margin threshold is $100,000. Volume caps, outages or worse charging prices can move realized margin across that threshold.",
+       "source": {
+        "label": "Clean Energy States Alliance, Energy Storage Best Practice Guide, tolling terms",
+        "url": "https://www.cesa.org/wp-content/uploads/ACES-Energy-Storage-Best-Practice-Guide.pdf#page=82"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.award",
+       "statement": "At the fictional tie point, either offer leaves $40,000 with the buyer.",
+       "answer": true,
+       "explain": "A leaves $100,000 minus $60,000. B leaves 40% of $100,000.",
+       "questionId": "e82.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.award",
+       "prompt": "Fictional low-margin month. If common margin is $50,000, how much better is B for the buyer?",
+       "options": [
+        "$10,000",
+        "$30,000",
+        "$20,000"
+       ],
+       "answer": 1,
+       "explain": "A leaves -$10,000 and B leaves +$20,000, a $30,000 difference.",
+       "questionId": "e82.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Compare offers on the same meter boundary, throughput and charging assumptions. Keep capacity payments, shared margin and excluded revenue streams on separate lines.",
+       "source": {
+        "label": "City of Anaheim, 2017 Energy Storage System Report, tolling alternatives",
+        "url": "https://efiling.energy.ca.gov/GetDocument.aspx?DocumentContentId=65816&tn=233326#page=100"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.award",
+       "prompt": "Fictional revision. A's toll rises to $72,000 while B still gives the buyer 40%. New common-margin tie point?",
+       "options": [
+        "$108,000",
+        "$180,000",
+        "$120,000"
+       ],
+       "answer": 2,
+       "explain": "$72,000 divided by the 60% incremental share equals $120,000.",
+       "questionId": "e82.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.toll.award",
+       "statement": "Subtracting charging energy again after using the stated after-charging margin would understate both bids' economics.",
+       "answer": true,
+       "explain": "The common margin already includes that cost.",
+       "questionId": "e82.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.toll.award",
+       "prompt": "Which evidence could invalidate a projected $120,000 margin even with a correct price series?",
+       "options": [
+        "The model schedules more cycles than the contract permits",
+        "The toll is quoted per month",
+        "Both offers share a common settlement point"
+       ],
+       "answer": 0,
+       "explain": "Unusable dispatch opportunities cannot earn the modeled margin.",
+       "questionId": "e82.r3"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
