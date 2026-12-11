@@ -10408,6 +10408,635 @@
      ]
     }
    ]
+  },
+  {
+   "id": "lng-voyage-clock",
+   "title": "When an LNG vessel waits",
+   "blurb": "Reconcile the port clock, price a longer voyage and decide what a guaranteed delivery window is worth.",
+   "lessons": [
+    {
+     "id": "e83",
+     "title": "The ship is here. Is it ready?",
+     "icon": "clock",
+     "hook": "In its 2011 LNG agreement with GAIL, Sabine Pass distinguished an estimated arrival from a notice of readiness. At the buyer's desk the two messages arrive only minutes apart. Which one belongs on the claims file?",
+     "outro": "You can separate a schedule update, a valid notice and the time when the contract gives that notice effect.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "A notice has conditions",
+       "body": "The filed agreement separately describes in-transit ETA notices and a formal notice of readiness (NOR). Its NOR depends on location, approvals and readiness. The agreement also says when a valid NOR becomes effective.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       }
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.voyage.notice",
+       "prompt": "Place each event on the voyage record.",
+       "pairs": [
+        [
+         "ETA update",
+         "Forecast arrival"
+        ],
+        [
+         "NOR tendered",
+         "Vessel communicates readiness"
+        ],
+        [
+         "NOR effective",
+         "Contract timing rule takes effect"
+        ]
+       ],
+       "explain": "Separate the message received from the conditions it must satisfy.",
+       "questionId": "e83.q1"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.notice",
+       "prompt": "The file contains a revised ETA but no readiness message. What should the buyer seek?",
+       "options": [
+        "A later weather forecast as a substitute",
+        "The notice and evidence required by the specific agreement",
+        "The invoice's exchange rate"
+       ],
+       "answer": 1,
+       "explain": "An ETA forecasts travel. The NOR documents a different contractual event.",
+       "questionId": "e83.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "An early arrival can wait on the calendar",
+       "body": "Fictional clause. A valid early NOR becomes effective at the start of the loading window. A vessel tenders a valid notice at 06:00 UTC and the window opens at 10:00 UTC. The effective time is 10:00 UTC.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.notice",
+       "statement": "Under that fictional clause, a valid early notice automatically makes every hour before the loading window chargeable.",
+       "answer": false,
+       "explain": "The clause defers effectiveness until the window opens.",
+       "questionId": "e83.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.notice",
+       "prompt": "Fictional clause. If the arrival window opens at noon and a valid NOR is tendered at 14:00, effective immediately when tendered in-window, what time governs?",
+       "options": [
+        "12:00",
+        "00:00",
+        "14:00"
+       ],
+       "answer": 2,
+       "explain": "The notice was tendered after opening and the in-window rule applies.",
+       "questionId": "e83.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Keep the ETA, NOR tender, proof of readiness, effective time, time zone and agreed window in separate fields. Record the contract rule next to the event.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.notice",
+       "prompt": "The vessel reached the designated location but lacked an approval expressly required for valid NOR. Which conclusion follows?",
+       "options": [
+        "Arrival alone does not establish a valid NOR",
+        "A valid NOR is presumed from the original ETA",
+        "All later port time is automatically recoverable"
+       ],
+       "answer": 0,
+       "explain": "One of the stated prerequisites was outstanding.",
+       "questionId": "e83.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.notice",
+       "statement": "An archived message can establish when notice was sent without proving every readiness condition was met.",
+       "answer": true,
+       "explain": "Timestamp and substantive validity are distinct.",
+       "questionId": "e83.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.notice",
+       "prompt": "Two systems show different clock times for the same NOR. Which first check can resolve an apparent mismatch?",
+       "options": [
+        "Average the times",
+        "Convert both timestamped records to their common time zone",
+        "Use the earlier screen regardless of zone"
+       ],
+       "answer": 1,
+       "explain": "Time-zone normalization can show two records refer to one instant.",
+       "questionId": "e83.r3"
+      }
+     ]
+    },
+    {
+     "id": "e84",
+     "title": "Which hours count at the berth?",
+     "icon": "hourglass",
+     "hook": "The GAIL contract filed in 2011 gave its own rules for allotted laytime and extensions. A port log shows a long stay. How much of that stay belongs in a claim?",
+     "outro": "You can make the claim reproducible from start, stop, excluded intervals and the time allowance.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Build a counted-time ledger",
+       "body": "Laytime is the time allowed under the contract for the specified operation. Record the applicable start and stop events, then apply the agreed extensions or exclusions once using their actual durations.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       }
+      },
+      {
+       "kind": "order",
+       "objectiveId": "energy.voyage.laytime",
+       "prompt": "Reconcile a fictional berth claim.",
+       "items": [
+        "Identify the contract's start and stop timestamps",
+        "Mark the union of qualifying excluded intervals",
+        "Compare counted hours with the allowance"
+       ],
+       "explain": "The same elapsed hour must not be deducted twice.",
+       "questionId": "e84.q1"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.laytime",
+       "prompt": "Fictional terms. From effective start to stop is 40 hours, including 6 qualifying excluded hours. Allowance is 30 hours. Excess?",
+       "options": [
+        "4 hours",
+        "10 hours",
+        "16 hours"
+       ],
+       "answer": 0,
+       "explain": "40 minus 6 leaves 34 counted hours, 4 over the allowance.",
+       "questionId": "e84.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Overlapping exceptions are not additive",
+       "body": "Fictional ledger. Qualifying intervals run 09:00 to 12:00 and 11:00 to 14:00 UTC. Their union is 09:00 to 14:00, or five hours, despite six hours on the two event lines.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.laytime",
+       "statement": "Under a clause excluding elapsed time once, the same hour can be deducted twice if two qualifying events occurred simultaneously.",
+       "answer": false,
+       "explain": "Count each elapsed hour only once.",
+       "questionId": "e84.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.laytime",
+       "prompt": "Fictional case. Gross time 32 hours, excluded intervals together cover 5 distinct hours, allowance 30. Excess time?",
+       "options": [
+        "2 hours",
+        "0 hours",
+        "7 hours"
+       ],
+       "answer": 1,
+       "explain": "Only 27 hours count, less than the 30-hour allowance.",
+       "questionId": "e84.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Attach the statement of facts, clause and timeline. Show excluded intervals with reasons and reconcile overlaps before signing off the hour count.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.laytime",
+       "prompt": "Fictional case. A 28-hour allowance is expressly extended by 3 hours. Actual elapsed time is 35 hours with no other adjustment. Excess?",
+       "options": [
+        "7 hours",
+        "10 hours",
+        "4 hours"
+       ],
+       "answer": 2,
+       "explain": "Extended allowance is 31 hours. 35 minus 31 is four.",
+       "questionId": "e84.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.laytime",
+       "statement": "If a contract permits an extension for an event, adding that time to the allowance and also deducting it from elapsed time double-counts relief.",
+       "answer": true,
+       "explain": "Use one equivalent treatment for the same time.",
+       "questionId": "e84.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.laytime",
+       "prompt": "A timestamped log says loading paused. What else is needed to exclude the interval?",
+       "options": [
+        "Evidence the cause meets the agreement's exclusion and its duration",
+        "A larger vessel nameplate",
+        "The number of other vessels at sea"
+       ],
+       "answer": 0,
+       "explain": "A recorded pause is not automatically an excused pause.",
+       "questionId": "e84.r3"
+      }
+     ]
+    },
+    {
+     "id": "e85",
+     "title": "Turn excess hours into dollars",
+     "icon": "dollarsign.circle",
+     "hook": "The public GAIL agreement provided a daily demurrage rate and prorating for part of a day. On a fictional voyage the two parties agree the vessel was delayed. They still disagree on the bill.",
+     "outro": "You can reconcile eligible billed time and capture what evidence the claimant needs to get paid.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "The rate needs a time basis",
+       "body": "Demurrage compensates specified excess time under the relevant contract. For a rate prorated per 24-hour day, multiply eligible excess hours by the daily rate divided by 24. The payer and any caps depend on the agreement.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.demurrage",
+       "prompt": "Fictional agreement. Six eligible excess hours at $48,000 per 24-hour day, prorated. Amount?",
+       "options": [
+        "$48,000",
+        "$12,000",
+        "$8,000"
+       ],
+       "answer": 1,
+       "explain": "Six hours is a quarter of a day.",
+       "questionId": "e85.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.voyage.demurrage",
+       "prompt": "Assemble the claim file.",
+       "pairs": [
+        [
+         "Prorated daily rate",
+         "Converts eligible hours into dollars"
+        ],
+        [
+         "Time ledger",
+         "Shows eligible excess"
+        ],
+        [
+         "Claim notice and supporting file",
+         "Tests procedural requirements"
+        ]
+       ],
+       "explain": "Arithmetic and recoverability both need evidence.",
+       "questionId": "e85.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "A genuine cost is not always recoverable",
+       "body": "The archived sale agreement describes conditions and invoicing for a demurrage event. A charter-party cost the buyer owes its vessel owner and a recovery from the LNG seller can follow different triggers and time limits.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.demurrage",
+       "statement": "Paying a vessel owner under one agreement automatically proves the same amount is recoverable from the LNG seller under a different agreement.",
+       "answer": false,
+       "explain": "Check the underlying events and the terms of each contract.",
+       "questionId": "e85.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.demurrage",
+       "prompt": "Fictional hire exposure $30,000. A valid seller recovery applies to only $18,000 of that same delay. Net unrecovered exposure?",
+       "options": [
+        "$48,000",
+        "$18,000",
+        "$12,000"
+       ],
+       "answer": 2,
+       "explain": "Subtract the confirmed recovery from what the buyer owes.",
+       "questionId": "e85.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Show gross vessel exposure, eligible seller recovery, filing deadline and open evidence separately. Use the agreed rounding rule on fractional days.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.demurrage",
+       "prompt": "Fictional claim. At $72,000 per prorated day, how much are nine eligible excess hours?",
+       "options": [
+        "$27,000",
+        "$8,000",
+        "$72,000"
+       ],
+       "answer": 0,
+       "explain": "$72,000 divided by 24 is $3,000 an hour.",
+       "questionId": "e85.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.demurrage",
+       "statement": "A buyer can reserve a disputed recovery as a scenario without counting it as certain cash in the base award case.",
+       "answer": true,
+       "explain": "That keeps an unresolved entitlement visible without assuming payment.",
+       "questionId": "e85.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.demurrage",
+       "prompt": "Fictional invoice uses 1 full day for 10 eligible hours. Which clause would most directly resolve the challenge?",
+       "options": [
+        "The cargo's heat content",
+        "The time unit and treatment of partial days",
+        "The loading port's published storage capacity"
+       ],
+       "answer": 1,
+       "explain": "The clause determines whether the charge is prorated or rounded.",
+       "questionId": "e85.r3"
+      }
+     ]
+    },
+    {
+     "id": "e86",
+     "title": "Price the longer voyage",
+     "icon": "ferry",
+     "hook": "During the winter of 2020-21, congestion at the Panama Canal prompted some LNG carriers to take longer routes. An LNG buyer now has a longer estimated voyage. What changes per delivered MMBtu?",
+     "outro": "You can convert a voyage delay into a delivered unit cost without confusing a ship-day with a cargo unit.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Start with costs affected by time",
+       "body": "Additional charter days can increase a time-charterer's cost. Fuel, canal fees, diversion costs and the charter's allocation of costs can also matter. A lump-sum voyage quote may allocate time exposure differently.",
+       "source": {
+        "label": "EIA, World Oil Transit Chokepoints, 2024, Panama Canal and LNG flows",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/wotc.pdf#page=21"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.freight",
+       "prompt": "Fictional charter. Three extra billable days at $60,000 per day create what extra hire?",
+       "options": [
+        "$20,000",
+        "$60,000",
+        "$180,000"
+       ],
+       "answer": 2,
+       "explain": "Multiply the day rate by three extra days.",
+       "questionId": "e86.q1"
+      },
+      {
+       "kind": "match",
+       "objectiveId": "energy.voyage.freight",
+       "prompt": "Give each route comparison the matching unit.",
+       "pairs": [
+        [
+         "Ship hire",
+         "Dollars per billable day"
+        ],
+        [
+         "Vessel time",
+         "Billable days"
+        ],
+        [
+         "Voyage cost divided by energy received",
+         "Dollars per delivered MMBtu"
+        ]
+       ],
+       "explain": "Days cancel in total cost; delivered energy converts dollars to a unit cost.",
+       "questionId": "e86.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Divide by what the buyer receives",
+       "body": "Fictional route. $180,000 extra hire spread over 900,000 delivered MMBtu adds $0.20 per MMBtu. If less energy arrives, the fixed-dollar hire burden is spread over fewer units.",
+       "source": {
+        "label": "EIA, canal delays and energy shipping costs in 2023",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=60842"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.freight",
+       "statement": "A longer route must always have a higher total cost even when it avoids a sufficiently large transit charge.",
+       "answer": false,
+       "explain": "Compare all incremental time, fuel, fees and quantity effects under the actual offers.",
+       "questionId": "e86.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.freight",
+       "prompt": "Fictional diversion. Extra hire and fuel are $220,000; waived route charges save $80,000. Other terms are equal. Net increase?",
+       "options": [
+        "$140,000",
+        "$300,000",
+        "$220,000"
+       ],
+       "answer": 0,
+       "explain": "Extra costs minus avoided charges equal $140,000.",
+       "questionId": "e86.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "Compare expected arrival, billable vessel days, fuel, fees and cargo energy at receipt. State whether the charter allocates each difference to buyer or seller.",
+       "source": {
+        "label": "EIA, World Oil Transit Chokepoints, 2024, Panama Canal and LNG flows",
+        "url": "https://www.eia.gov/international/content/analysis/special_topics/world_oil_transit_chokepoints/wotc.pdf#page=21"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.freight",
+       "prompt": "Fictional voyage. A $150,000 extra charge applies to 750,000 delivered MMBtu. Added unit cost?",
+       "options": [
+        "$0.50/MMBtu",
+        "$0.20/MMBtu",
+        "$5.00/MMBtu"
+       ],
+       "answer": 1,
+       "explain": "150,000 divided by 750,000 gives $0.20.",
+       "questionId": "e86.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.freight",
+       "statement": "If an all-in delivered seller bears vessel hire and makes no price adjustment, extra ship-days need not increase the buyer's contractual price directly.",
+       "answer": true,
+       "explain": "The buyer may still face timing exposure, but hire can remain the seller's cost.",
+       "questionId": "e86.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.freight",
+       "prompt": "A carrier quotes savings per loaded MMBtu and the buyer evaluates cost per delivered MMBtu. Which field closes the gap?",
+       "options": [
+        "The buyer's annual consumption in another region",
+        "The age of the vessel alone",
+        "Expected or measured delivered quantity at the agreed boundary"
+       ],
+       "answer": 2,
+       "explain": "The unit-cost denominator has to match the delivery obligation.",
+       "questionId": "e86.r3"
+      }
+     ]
+    },
+    {
+     "id": "e87",
+     "title": "Buy the delivery window",
+     "icon": "doc.text",
+     "hook": "Panama Canal delays in 2023 raised a procurement question. Would the cheaper cargo still win if the buyer had to cover a late arrival? Compare two fictional offers serving the same energy requirement.",
+     "outro": "The award threshold shows the maximum uncovered delay the cheaper offer can absorb.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Put the alternatives on one basis",
+       "body": "Fictional tender. Both offers deliver 1,000,000 MMBtu to the same gate. A costs $10.00/MMBtu; B costs $10.20/MMBtu and meets the required window in the scenario. For each day A is late, the buyer incurs $50,000 in incremental net cover costs after crediting any displaced supply. No other differences.",
+       "source": {
+        "label": "EIA, canal delays and energy shipping costs in 2023",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=60842"
+       }
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.award",
+       "prompt": "What fictional dollar cushion does A have before delay costs?",
+       "options": [
+        "$200,000",
+        "$20,000",
+        "$2 million"
+       ],
+       "answer": 0,
+       "explain": "The $0.20 price difference applies to one million MMBtu.",
+       "questionId": "e87.q1"
+      },
+      {
+       "kind": "order",
+       "objectiveId": "energy.voyage.award",
+       "prompt": "Find the break-even delay.",
+       "items": [
+        "Calculate the base dollar advantage at the common gate",
+        "Divide by incremental uncovered cost per day",
+        "Test both total costs at that number of days"
+       ],
+       "explain": "This converts an observed bid advantage into a delivery-risk threshold.",
+       "questionId": "e87.q2"
+      },
+      {
+       "kind": "concept",
+       "title": "Keep the recovery out until supportable",
+       "body": "Fictional terms. Four late days at $50,000 exhaust A's $200,000 advantage. A demurrage claim against the seller is a separate possible recovery, and may not compensate the buyer's cover purchase.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       }
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.award",
+       "statement": "At exactly four fictional late days, these two offers tie if all the stated assumptions hold.",
+       "answer": true,
+       "explain": "A costs $10 million plus $200,000. B costs $10.2 million.",
+       "questionId": "e87.q3"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.award",
+       "prompt": "At six fictional late days, with no recovery, which wins and by how much?",
+       "options": [
+        "A by $100,000",
+        "B by $300,000",
+        "B by $100,000"
+       ],
+       "answer": 2,
+       "explain": "A reaches $10.3 million versus B at $10.2 million.",
+       "questionId": "e87.q4"
+      },
+      {
+       "kind": "concept",
+       "title": "Field note",
+       "body": "State the break-even delay, the time-sensitive portion of the requirement and who pays for replacement. Keep delay claims, hire and cover distinct to prevent duplicate recovery.",
+       "source": {
+        "label": "Sabine Pass Liquefaction and GAIL, filed 2011 LNG sale and purchase agreement, sections 7.9 to 7.14",
+        "url": "https://www.sec.gov/Archives/edgar/data/1383650/000138365011000083/exhibit101gaillngsaleandpu.htm"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.award",
+       "prompt": "Fictional sensitivity. Incremental net cover cost falls to $25,000 per late day. At what delay does the $200,000 saving vanish?",
+       "options": [
+        "Four days",
+        "Eight days",
+        "Two days"
+       ],
+       "answer": 1,
+       "explain": "200,000 divided by 25,000 equals eight.",
+       "questionId": "e87.r1"
+      },
+      {
+       "kind": "tf",
+       "objectiveId": "energy.voyage.award",
+       "statement": "If an interim purchase displaces later purchases, its entire gross invoice automatically equals the buyer's incremental delay cost.",
+       "answer": false,
+       "explain": "Account for any value recovered, resale or displaced purchases when comparing equal demand.",
+       "questionId": "e87.r2"
+      },
+      {
+       "kind": "mcq",
+       "objectiveId": "energy.voyage.award",
+       "prompt": "Which new evidence most strongly favors A in the original fictional tender?",
+       "options": [
+        "A confirmed arrival inside the required window with the same delivered price and scope",
+        "A larger headline canal throughput with no vessel slot",
+        "A claim ceiling with no evidence of eligibility"
+       ],
+       "answer": 0,
+       "explain": "The confirmed arrival removes the modeled cover cost while preserving A's price advantage.",
+       "questionId": "e87.r3"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

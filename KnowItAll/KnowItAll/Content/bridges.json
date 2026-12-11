@@ -298,5 +298,15 @@
   "from": "h82",
   "to": "e12",
   "line": "A reopened canal can still have a queue. How does a delayed tanker change the amount left in a terminal's tanks?"
+ },
+ {
+  "from": "e83",
+  "to": "g35",
+  "line": "A notice carries a timestamp. Which event and evidence would a utility buyer require before accepting a performance claim?"
+ },
+ {
+  "from": "e86",
+  "to": "h16",
+  "line": "A longer voyage changes the economics of this cargo. How did an ancient loan allocate risk on a sea journey?"
  }
 ]
