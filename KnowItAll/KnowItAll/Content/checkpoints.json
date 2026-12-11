@@ -1346,14 +1346,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "The same ten accounts each lose power twice in this town. What does that add to SAIFI?",
+    "prompt": "A utility serves 100 accounts. Ten accounts each experience two sustained interruptions. What do these interruptions add to system SAIFI?",
     "options": [
      "0.10",
      "2.00",
      "0.20"
     ],
     "answer": 2,
-    "explain": "Twenty customer interruptions divided by 100 accounts gives 0.20 per account.",
+    "explain": "Count each customer interruption, including repeat interruptions, before choosing the denominator.",
     "objectiveId": "grid.reliability.indices",
     "questionId": "gc5.q2"
    },
@@ -1390,7 +1390,7 @@
      "They are equal"
     ],
     "answer": 0,
-    "explain": "The first has 10 minutes per account and the second has five.",
+    "explain": "Keep customer-minutes fixed and compare what happens when they are spread across different numbers of accounts.",
     "objectiveId": "grid.reliability.saidi",
     "questionId": "gc5.r1"
    },
