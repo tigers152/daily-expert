@@ -71,6 +71,10 @@ final class ProgressMergeTests: XCTestCase {
         for x in ["b1", "b2"] where Bool.random(using: &g) { s.seenBridges.insert(x) }
         for x in ["art1", "art2", "art3"] where Bool.random(using: &g) { s.artifacts[x] = date() }
         if Bool.random(using: &g) { s.featuredCampaignID = pick(["rulers", "cargo", "voice"]); s.featuredCampaignSince = day() }
+        s.ink = Int.random(in: 0...20, using: &g)
+        if Bool.random(using: &g) { s.inkDay = day(); s.inkSessionsToday = Int.random(in: 0...3, using: &g) }
+        if Bool.random(using: &g) { s.quest = DailyQuest(day: day(), kind: pick([.review, .newLesson]), done: Bool.random(using: &g)) }
+        for x in ["g9", "e4", "h7"] where Bool.random(using: &g) { s.previewedLessons.insert(x) }
         for x in ["rulers", "cargo", "calendar"] where Bool.random(using: &g) { s.archivedCampaigns.insert(x) }
         for x in ["grid.bronze", "grid.silver", "energy.bronze"] where Bool.random(using: &g) { s.tierAwards[x] = date() }
         for x in ["t1", "t2", "t3"] {

@@ -32,6 +32,12 @@ struct ProgressState: Codable {
     var checkpoints: [String: CheckpointRecord] = [:]
     var pendingBridge: String?
     var seenBridges: Set<String> = []
+    /// KIA-005 item 3: ink balance, how many reward-bearing sessions paid ink today, today's quest, and previewed regions.
+    var ink: Int = 0
+    var inkDay: String?
+    var inkSessionsToday: Int = 0
+    var quest: DailyQuest?
+    var previewedLessons: Set<String> = []
     /// Tier badges, keyed "grid.bronze". Kept once earned.
     var tierAwards: [String: Date] = [:]
     /// KIA-005: the story campaign featured on the path, the day it went up, and the ones already archived.
@@ -78,6 +84,11 @@ struct ProgressState: Codable {
         checkpoints = try c.decodeIfPresent([String: CheckpointRecord].self, forKey: .checkpoints) ?? [:]
         pendingBridge = try c.decodeIfPresent(String.self, forKey: .pendingBridge)
         seenBridges = try c.decodeIfPresent(Set<String>.self, forKey: .seenBridges) ?? []
+        ink = try c.decodeIfPresent(Int.self, forKey: .ink) ?? 0
+        inkDay = try c.decodeIfPresent(String.self, forKey: .inkDay)
+        inkSessionsToday = try c.decodeIfPresent(Int.self, forKey: .inkSessionsToday) ?? 0
+        quest = try c.decodeIfPresent(DailyQuest.self, forKey: .quest)
+        previewedLessons = try c.decodeIfPresent(Set<String>.self, forKey: .previewedLessons) ?? []
         tierAwards = try c.decodeIfPresent([String: Date].self, forKey: .tierAwards) ?? [:]
         featuredCampaignID = try c.decodeIfPresent(String.self, forKey: .featuredCampaignID)
         featuredCampaignSince = try c.decodeIfPresent(String.self, forKey: .featuredCampaignSince)
