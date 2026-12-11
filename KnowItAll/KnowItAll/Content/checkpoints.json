@@ -168,21 +168,25 @@
      "Power status unknown"
     ],
     "answer": 2,
-    "explain": "A communications problem can also stop a report. Silence alone leaves the power status open.",
+    "explain": "What did that address actually report? Consider whether a communication failure could produce the same observation.",
     "questionId": "gc2.q1"
    },
    {
     "kind": "match",
     "objectiveId": "grid.protection.sequence",
-    "prompt": "Two devices appear in the incident log. Match each one to its recorded action.",
+    "prompt": "The incident log includes three pieces of equipment on the feeder. Match each to the action recorded for it.",
     "pairs": [
      [
       "Protective relay",
-      "Detected fault current and issued a trip signal"
+      "Sent a trip command to a separate breaker"
      ],
      [
       "Circuit breaker",
-      "Opened its contacts to interrupt current"
+      "Opened its contacts in response to the relay command"
+     ],
+     [
+      "Line recloser",
+      "Tried closing its section again after a pause"
      ]
     ],
     "explain": "A trip signal and the opening of the circuit are separate events.",
@@ -207,7 +211,7 @@
      "Spare B"
     ],
     "answer": 1,
-    "explain": "A fails the output requirement. B fails the mounting requirement. Equal capacity settles neither issue.",
+    "explain": "Check each spare against every site requirement. Which checks can equal capacity settle?",
     "questionId": "gc2.q3"
    },
    {
@@ -225,14 +229,14 @@
    {
     "kind": "mcq",
     "objectiveId": "grid.meter.alert",
-    "prompt": "A crew confirms the lights are on at a shop whose meter has stopped reporting. What should the outage record say?",
+    "prompt": "During the reporting gap, a crew verifies utility power at the shop’s service entrance. What belongs in the incident record?",
     "options": [
      "Service present, meter report missing",
      "Service interrupted, repair complete",
      "Service unknown until the next bill"
     ],
     "answer": 0,
-    "explain": "The crew verified service. The missing meter report is a separate issue.",
+    "explain": "Record what the crew tested separately from what the meter transmitted.",
     "questionId": "gc2.r1"
    },
    {
@@ -244,20 +248,20 @@
      "The relay detects it and sends a trip signal",
      "The breaker opens the circuit"
     ],
-    "explain": "The protective relay signals the breaker to interrupt fault current.",
+    "explain": "Which event makes the next event possible? Start with what the protection equipment reacts to.",
     "questionId": "gc2.r2"
    },
    {
     "kind": "mcq",
     "objectiveId": "grid.transformer.fit",
-    "prompt": "Two sites need the same secondary voltage and mounting, but their feeder voltages differ. What else must a shared spare support?",
+    "prompt": "Two sites need the same secondary voltage, capacity and mounting. Their feeder voltages differ. Which evidence resolves the remaining voltage question for a shared spare?",
     "options": [
-     "The same serial number as each original",
-     "The primary voltage at each site",
-     "The same purchase year as both originals"
+     "Both sites use the same type of mounting bracket",
+     "The approved primary connections cover both feeder voltages",
+     "Both sites use the same household service voltage"
     ],
     "answer": 1,
-    "explain": "The primary winding must be suitable for the feeder where the spare will connect.",
+    "explain": "Compare the two site requirements. Which difference still needs evidence from the transformer specification?",
     "questionId": "gc2.r3"
    }
   ]
