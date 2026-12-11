@@ -42,6 +42,11 @@ struct ProfileView: View {
                     RankRow(territory: t)
                 }
 
+                if !model.state.expeditionStamps.isEmpty {
+                    SectionTitle("Expedition stamps  \(model.state.expeditionStamps.count)")
+                    ForEach(model.state.expeditionStamps.reversed(), id: \.start) { ExpeditionStampRow(stamp: $0) }
+                }
+
                 SectionTitle("Last 5 weeks")
                 ActivityGrid()
 
