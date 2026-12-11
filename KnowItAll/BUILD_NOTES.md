@@ -64,6 +64,7 @@ Assumed:
 - PR #18: merged Dec 10, 2026 (3bac2ff), all three checks green.
 - PR #19 (e24 follow-up, Discoveries, this log): merged 7975fcf. Validator, engine tests (46, 0 failures) and both builds green.
 - PR #20 (mini tooling and history): merged 1164895. Only the Build check applies to it, and it passed.
+- PR #21 (ID map, log): merged 0930a0c, build green.
 - Waiting on Buck: confirmation that the parts 2 and 3 notes relayed from another session are his. Nothing from them has been started.
 
 ## Phase 2 prep (Dec 10 to 11, 2026)
@@ -79,6 +80,26 @@ Assumed:
 
 ### 5. ID map
 `KnowItAll/ID_MAP.md` and `tools/id-map.json` hold the old to new map. Next free IDs: e68, g73, h66.
+
+## Phase 3: Xcode on the mini (Dec 10, 2026)
+
+Verified (commands run on the mini, output seen):
+- Xcode 27.2 (27B52) is installed at /Applications/Xcode.app and already selected. No xcodegen was needed: the committed KnowItAll.xcodeproj opens and lists the scheme.
+- `xcodebuild` macOS (unsigned): BUILD SUCCEEDED in 9 seconds. iOS Simulator: BUILD SUCCEEDED. No code warnings. The only message tagged warning is an Xcode tool notice (AppIntents metadata extraction skipped).
+- `swift test` with the real XCTest: 46 tests, 0 failures. This is the real engine suite, no stand-in.
+- iPhone 18 Pro simulator (iOS 27.2), launched with `-kiaSkipOnboarding -kiaScreen map`: the map shows Grid 72, History 65 and **Field Book Discoveries 0 of 48 charted** with its first unit flag. Energy was not scrolled to but is loaded from the same file set.
+- Local Xcode 27.2 is much newer than the cloud's 16.4, and both build cleanly.
+
+Seen on screen, not fixed: the first Discoveries unit flag label is cut off ("What actually rides t...") on a 6.3 inch iPhone. Cosmetic.
+
+Assumed or not done:
+- Signing: Xcode has no signed-in Apple ID, no Personal Team and no signing identity yet, and no physical iPhone is connected (devicectl lists only the simulator). The phone install needs Buck's Apple ID sign-in, which asks for his password, and the phone plugged in and trusted. Steps are on the Todoist card in Waiting on Buck.
+- The HANDOFF.md hand checks (sounds, haptics, motion, VoiceOver, silent switch, icon variants, Mac sheet, Mac window) are not done. They need a person and a device.
+
+### Housekeeping done
+- HANDOFF.md merge-order note fixed: #12 and #13 were both already merged, and nothing is open. The sandbox branch claude/laughing-cray-og5jv9 does not exist on GitHub, so nothing was deleted.
+- Todoist: KIA-002 and the card about linking the chat to the mini are closed. Waiting on Buck now has one card for the phone, plus the old curriculum-atlas skim (it says silence means go on).
+- ChatGPT was asked, by a Todoist card, to attach each envelope as a .json file on its Notion page. Importing the backlog waits on those files. The importer from the old mini folder (tools/import_batch.py) will be adapted to native-app numbering when the first files arrive.
 
 ## Phase 4: progress sync (Dec 10 to 11, 2026)
 

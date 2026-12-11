@@ -4,14 +4,7 @@ What happened while nobody had a Mac, what's proven, and what still needs a real
 
 ## Merge order
 
-#8, #9, #10 and #11 are merged. Still open:
-
-| PR | What |
-|---|---|
-| #13 | Polish: icon dark and tinted variants, keyboard shortcuts, fixes from the first screenshot review, this file |
-| #12 | Engine: content validator (other Claude; its own workflow, no overlap with #13) |
-
-Either order works.
+Nothing is waiting to merge. #8 to #13 are all merged, and #12 (the content validator) landed with the rest. Later work went in through #18 to #21 (see BUILD_NOTES.md). Every `native-app` PR is merged once its checks are green.
 
 ## Proven in the cloud (GitHub Actions, macOS 15, Xcode 16.4)
 
