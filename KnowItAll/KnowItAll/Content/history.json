@@ -1256,7 +1256,7 @@
       },
       {
        "kind": "mcq",
-       "prompt": "Which exhibit question takes a learner one step beyond “whose name is this”?",
+       "prompt": "An Athenian potsherd preserves a name scratched during an ostracism vote. Which follow-up question investigates what happened to the person named?",
        "options": [
         "Can I recognize the same letters in a second photograph?",
         "Can I make a more legible drawing of this name?",
@@ -5294,7 +5294,7 @@
        "questionId": "h44.r1",
        "objectiveId": "history.un.signature",
        "kind": "mcq",
-       "prompt": "Which caption suits a sheet of original signatures dated June 26?",
+       "prompt": "An exhibit displays the United Nations Charter signature sheets dated June 26, 1945. Which caption describes what happened that day?",
        "options": [
         "Delegates sign the founding treaty in San Francisco",
         "The Charter takes effect that day",
@@ -6364,9 +6364,9 @@
        "questionId": "h53.r3",
        "objectiveId": "history.hk.continuity",
        "kind": "tf",
-       "statement": "To establish the law governing a later case, a historian should check for changes after 1997.",
-       "answer": true,
-       "explain": "A continuity clause alone cannot show the law on every later date."
+       "statement": "A 1997 continuity clause is sufficient evidence of which law governed a Hong Kong case ten years later.",
+       "answer": false,
+       "explain": "Check the law in force on the date of the later case. An intervening amendment could matter."
       }
      ]
     },
@@ -6573,7 +6573,7 @@
        "questionId": "h55.r2",
        "objectiveId": "history.timor.transition",
        "kind": "mcq",
-       "prompt": "A 2000 document names a UN transitional administrator. Where does it fit?",
+       "prompt": "A 2000 document names a UN transitional administrator in East Timor. Where does it belong on the timeline from the 1999 autonomy vote to independence?",
        "options": [
         "After admission as an independent UN member",
         "Before the popular consultation",
@@ -6586,9 +6586,9 @@
        "questionId": "h55.r3",
        "objectiveId": "history.timor.ballot",
        "kind": "tf",
-       "statement": "A graphic can reproduce a correct percentage yet reverse its meaning by changing what voters rejected.",
-       "answer": true,
-       "explain": "The percentage has to remain attached to the actual ballot proposition."
+       "statement": "The East Timor ballot asked about special autonomy within Indonesia. A chart labels the 78.5% rejection vote as a vote against independence. That label preserves the voters’ choice.",
+       "answer": false,
+       "explain": "Read the proposition that voters rejected and trace what rejection set in motion."
       }
      ]
     }
@@ -6707,9 +6707,9 @@
        "questionId": "h56.r3",
        "objectiveId": "history.euro.cash",
        "kind": "tf",
-       "statement": "A central bank's announcement of the rollout and a shop's till record answer different questions about the same day.",
-       "answer": true,
-       "explain": "One documents the changeover policy, the other a local transaction."
+       "statement": "The central bank’s announcement of the euro cash rollout establishes which currency a customer handed over in one particular shop that morning.",
+       "answer": false,
+       "explain": "Distinguish evidence of the rollout policy from evidence of the individual transaction."
       }
      ]
     },
@@ -7044,9 +7044,9 @@
        "questionId": "h59.r3",
        "objectiveId": "history.tsunami.measures",
        "kind": "tf",
-       "statement": "Two coastal surveys can both use meters yet measure different properties.",
-       "answer": true,
-       "explain": "Meters can express distance inland or elevation above a reference level."
+       "statement": "One tsunami survey records how far inland water reached and another records its elevation. Because both use meters, their figures can be averaged as measurements of the same quantity.",
+       "answer": false,
+       "explain": "Check what each survey measured and the reference point it used before combining observations."
       }
      ]
     },
@@ -7710,7 +7710,7 @@
        "questionId": "h65.r2",
        "objectiveId": "history.ghana.certification",
        "kind": "mcq",
-       "prompt": "Which caption fits a report before all decisive returns were in?",
+       "prompt": "In Ghana’s 2008 presidential runoff, Tain had yet to vote. Which caption could an editor support from the returns counted at that point?",
        "options": [
         "Final winner declared by the press",
         "Leader in the counted returns, with Tain outstanding",
