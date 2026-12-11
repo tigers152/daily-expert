@@ -144,3 +144,24 @@ Assumed:
 - macOS Firewall is on. Apple signed Python is allowed by default, but a phone on the Wi-Fi has not connected yet. If the phone cannot reach it, check System Settings > Network > Firewall for a python3 prompt.
 - A real iPhone on the home Wi-Fi reaching `Mac-mini.local` (the simulator shares the Mac's network, so it proves the plain http rule, not Wi-Fi reachability or the Local Network permission prompt).
 - The agent runs the script from `~/Developer/KnowItAll`, so keep that clone on native-app or a branch that has `tools/sync-server`.
+
+## Requirements audit items 1 to 10 (Dec 11, 2026)
+
+What was asked, what is done, what was seen on screen and what is assumed.
+
+| # | Item | Status | Seen on screen | Assumed or not verified |
+|---|---|---|---|---|
+| 1 | Remove build files from PRs 22 and 24 | Done. Both branches were rebuilt from native-app with only their real files. native-app has no `.build` or `__pycache__` paths. A merge guard refuses any PR that contains them | n/a | A second cleanup of three more PRs had to replay diffs instead of copying files, after copied files reverted tier code. CI caught it before any merge |
+| 2 | Merge 22 to 25 | Done (22 to 25), plus 26 to 31 and 40 | | |
+| 3 | First-session audit edits, g1 to g6 | Done (PR 26), question ids unchanged | Not on screen | The g5 concept keeps the "about 50 million people" sentence the audit copy dropped. g1.r1 reorder not applied (an experiment, not in the list) |
+| 4 | Import the ChatGPT backlog | Not started. Blocked first on attachments (Notion signed links need a login), then on Buck's choice to copy through the connector, which is slow and needs a second fetch to compare | | The import tool and ID map are ready and tested |
+| 5 | Atlas `bridge_open` and `due_review_start`, 12 lines each | Done (PR 27) | Not reached on screen | Wired in the bridge card and the review intro |
+| 6 | Cut-off Discoveries label | Done (PR 27): long region labels wrap to two lines | Wrapped label seen on History's "Who got the barley?" | The Discoveries label itself was not captured |
+| 7 | Easy question after 2+ days away | Done (PR 30) | Seen: "Welcome back. A quick one you already know." | Falls back to a lesson finished at 80% or better when there is no mastery evidence, because per-question results are not stored |
+| 8 | Story campaign for 7 days, then archive | Done (PR 31) | Seen: "Story of the week", "7 days left" | The archive row and the weekly rollover were only unit tested |
+| 9 | Sync server as a launch agent | Done (PR 28), port 8791 because 8765 is taken | The real app reached it over plain http and got the expected 401 | A reboot, a real iPhone on the Wi-Fi, the Local Network prompt and any firewall prompt are untested |
+| 10 | Weekly re-sign | Script done (PR 29) | | Untested until a phone is connected. The Todoist project is at its task cap, so the reminder is a comment on the phone card |
+
+Also built after the audit: quick play (PR 40, seen on screen). Not started: the daily quest with the ink wallet and the weekly expedition (KIA-005 items 3 and 6).
+
+Lessons for this repo: never copy whole files from an old branch tip, replay the diff on current native-app; run `swift test` and an iOS build before pushing; keep the `~/Developer/KnowItAll` clone on native-app because the sync launch agent runs from it, and do branch work in worktrees.
