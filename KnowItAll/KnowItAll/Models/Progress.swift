@@ -34,6 +34,10 @@ struct ProgressState: Codable {
     var seenBridges: Set<String> = []
     /// Tier badges, keyed "grid.bronze". Kept once earned.
     var tierAwards: [String: Date] = [:]
+    /// KIA-005: the story campaign featured on the path, the day it went up, and the ones already archived.
+    var featuredCampaignID: String?
+    var featuredCampaignSince: String?
+    var archivedCampaigns: Set<String> = []
 
     /// KIA-005: two banked shields max. Users who already hold more keep them.
     static let maxShields = 2
@@ -75,6 +79,9 @@ struct ProgressState: Codable {
         pendingBridge = try c.decodeIfPresent(String.self, forKey: .pendingBridge)
         seenBridges = try c.decodeIfPresent(Set<String>.self, forKey: .seenBridges) ?? []
         tierAwards = try c.decodeIfPresent([String: Date].self, forKey: .tierAwards) ?? [:]
+        featuredCampaignID = try c.decodeIfPresent(String.self, forKey: .featuredCampaignID)
+        featuredCampaignSince = try c.decodeIfPresent(String.self, forKey: .featuredCampaignSince)
+        archivedCampaigns = try c.decodeIfPresent(Set<String>.self, forKey: .archivedCampaigns) ?? []
     }
 }
 
