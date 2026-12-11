@@ -200,6 +200,13 @@ final class AppModel {
 
     func lesson(id: String) -> Lesson? { allLessons.first { $0.id == id } }
 
+    /// The easy opener for a lesson started after two or more days away (KIA-005), or nil.
+    func warmUpCard(for lesson: Lesson) -> Card? {
+        guard WarmUp.isAway(since: state.lastAnswerAt) else { return nil }
+        var g = SystemRandomNumberGenerator()
+        return WarmUp.pick(state: state, lessons: allLessons, excluding: lesson.id, using: &g)
+    }
+
     /// Next playable stop: the first installed lesson in the campaign not yet completed.
     func nextStop(_ c: Campaign) -> Lesson? {
         c.lessons.compactMap(lesson(id:)).first { record($0) == nil }

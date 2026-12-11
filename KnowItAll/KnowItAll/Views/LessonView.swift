@@ -42,8 +42,9 @@ struct LessonView: View {
             guard session == nil else { return }
             if let checkpoint { startCheckpoint(checkpoint); return }
             let slots = review ? model.reviewSlots(for: reviewScope ?? [lesson]) : []
+            let warmUp = review ? nil : model.warmUpCard(for: lesson)
             let s = LessonSession(lesson: lesson, review: review, startingCombo: model.carriedCombo,
-                                  voice: model.voice, reviewSlots: slots) { correct, combo in
+                                  voice: model.voice, reviewSlots: slots, warmUp: warmUp) { correct, combo in
                 model.logAnswer(correct: correct, combo: combo)
             }
             s.onFirstReviewAnswer = { card, correct, role in
@@ -77,7 +78,15 @@ struct LessonView: View {
 
             if let current = session.current {
                 ScrollView {
-                    CardHost(presented: current, session: session)
+                    VStack(alignment: .leading, spacing: Space.m) {
+                        // KIA-005: the easy opener after a few days away gets a short label so it isn't a surprise.
+                        if let wid = session.warmUpQuestionID, current.card.questionId == wid, !current.isRetry {
+                            Label("Welcome back. A quick one you already know.", systemImage: "hand.wave.fill")
+                                .font(Typo.footnoteBold)
+                                .foregroundStyle(Theme.tealText)
+                        }
+                        CardHost(presented: current, session: session)
+                    }
                         .id(current.id)
                         .padding(.horizontal, Space.xl)
                         .padding(.top, Space.xl)
