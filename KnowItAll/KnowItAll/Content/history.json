@@ -8305,6 +8305,588 @@
      ]
     }
    ]
+  },
+  {
+   "id": "history-in-versions",
+   "title": "Which version are you holding?",
+   "blurb": "Compare a road designation, a landing image, a reconstructed temple, a national pledge and a revised peace accord.",
+   "lessons": [
+    {
+     "id": "h71",
+     "title": "Six countries nominate one road system",
+     "icon": "map",
+     "hook": "A World Heritage map from 2014 marks stretches of Inca road in six present-day countries. Between two marked stretches the line goes blank. Did the travelers have to turn around?",
+     "outro": "Draw the historical network in one color and the inscribed components in another. Their boundaries answer different questions.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Roads before today's borders",
+       "body": "The Qhapaq Ñan connected parts of the Andes with coasts, valleys and other regions. The Inca state expanded routes that in places drew on earlier infrastructure. The roads carried people, goods and messages.",
+       "source": {
+        "label": "UNESCO, Qhapaq Ñan Andean Road System",
+        "url": "https://whc.unesco.org/en/list/1459/"
+       }
+      },
+      {
+       "questionId": "h71.q1",
+       "objectiveId": "history.andean.network",
+       "kind": "match",
+       "prompt": "Connect each layer to its period.",
+       "pairs": [
+        [
+         "Earlier routes",
+         "Infrastructure available before Inca expansion"
+        ],
+        [
+         "Inca state network",
+         "Routes integrated across a large territory"
+        ],
+        [
+         "Modern borders",
+         "Jurisdictions of the nominating states"
+        ]
+       ],
+       "explain": "A modern map can overlay features created at very different times."
+      },
+      {
+       "questionId": "h71.q2",
+       "objectiveId": "history.andean.network",
+       "kind": "mcq",
+       "prompt": "Why look for evidence predating Inca rule along an Inca road?",
+       "options": [
+        "Some routes incorporated earlier infrastructure",
+        "Because all segments were built at one moment",
+        "To move all Inca road use to 2014"
+       ],
+       "answer": 0,
+       "explain": "Integration into a state network need not mark a route's beginning."
+      },
+      {
+       "kind": "concept",
+       "title": "A selection becomes a World Heritage property",
+       "body": "Argentina, Bolivia, Chile, Colombia, Ecuador and Peru jointly nominated selected stretches and associated sites. Their inscription in 2014 recognized parts of a much larger system. Modern national boundaries organize the nomination.",
+       "source": {
+        "label": "World Heritage Committee, 2014 inscription decision",
+        "url": "https://whc.unesco.org/en/decisions/6129/"
+       }
+      },
+      {
+       "questionId": "h71.q3",
+       "objectiveId": "history.andean.inscription",
+       "kind": "tf",
+       "statement": "A gap between two inscribed stretches proves there was no historical connection.",
+       "answer": false,
+       "explain": "A selected property boundary does not document every part of the historical network."
+      },
+      {
+       "questionId": "h71.q4",
+       "objectiveId": "history.andean.inscription",
+       "kind": "mcq",
+       "prompt": "Which document identifies exactly which components UNESCO recognized?",
+       "options": [
+        "The inscription decision and component maps",
+        "A modern highway toll schedule",
+        "A travel diary from the Inca period"
+       ],
+       "answer": 0,
+       "explain": "The designation has defined components and boundaries."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h71.r1",
+       "objectiveId": "history.andean.network",
+       "kind": "mcq",
+       "prompt": "Which evidence best tests whether a particular section connected distant communities before modern borders?",
+       "options": [
+        "The length of the 2014 committee meeting",
+        "Dated archaeological features along the route",
+        "A passport stamp at a modern crossing"
+       ],
+       "answer": 1,
+       "explain": "Material evidence can date use of a particular route."
+      },
+      {
+       "questionId": "h71.r2",
+       "objectiveId": "history.andean.inscription",
+       "kind": "mcq",
+       "prompt": "A wall label says six countries built the road together in 2014. Which verb fixes the central error?",
+       "options": [
+        "Paved",
+        "Nominated",
+        "Rediscovered"
+       ],
+       "answer": 1,
+       "explain": "The six modern states jointly proposed historic sites for inscription."
+      },
+      {
+       "questionId": "h71.r3",
+       "objectiveId": "history.andean.inscription",
+       "kind": "tf",
+       "statement": "A heritage designation can be recent even when the infrastructure it recognizes is centuries old.",
+       "answer": true,
+       "explain": "Recognition and construction are distinct events."
+      }
+     ]
+    },
+    {
+     "id": "h72",
+     "title": "Where did Philae come to rest?",
+     "icon": "location",
+     "hook": "In November 2014 mission control received news that Philae had touched a comet. In 2016 a camera on Rosetta finally located the little lander. What could the team confirm in 2014 while still searching for an exact spot?",
+     "outro": "Touchdown telemetry and a later locating image belong to the same landing story. Preserve the date and the question answered by each.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Separate carrier and lander",
+       "body": "Rosetta escorted comet 67P and released Philae on November 12, 2014. Philae transmitted from the comet during its landing mission. Rosetta remained nearby and carried instruments of its own.",
+       "source": {
+        "label": "European Space Agency, Philae touchdown",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Touchdown%21_Rosetta_s_Philae_probe_lands_on_comet"
+       }
+      },
+      {
+       "questionId": "h72.q1",
+       "objectiveId": "history.philae.roles",
+       "kind": "match",
+       "prompt": "Put the instrument on the right craft.",
+       "pairs": [
+        [
+         "Communicated after reaching the surface",
+         "Philae"
+        ],
+        [
+         "Photographed the lander from nearby in space",
+         "Rosetta"
+        ]
+       ],
+       "explain": "A mission name can encompass two spacecraft with different vantage points."
+      },
+      {
+       "questionId": "h72.q2",
+       "objectiveId": "history.philae.roles",
+       "kind": "tf",
+       "statement": "A 2016 Rosetta image can be a picture of Philae without being a picture taken by Philae.",
+       "answer": true,
+       "explain": "The image source and the object it depicts are different."
+      },
+      {
+       "kind": "concept",
+       "title": "A landing with more than one contact",
+       "body": "Philae bounced before it settled. Signals helped the team reconstruct what happened, but the final resting place was difficult to pinpoint. Rosetta camera images obtained in September 2016 identified the lander in its resting place.",
+       "source": {
+        "label": "European Space Agency, Philae found",
+        "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Philae_found"
+       }
+      },
+      {
+       "questionId": "h72.q3",
+       "objectiveId": "history.philae.location",
+       "kind": "order",
+       "prompt": "Reconstruct the chain of evidence.",
+       "items": [
+        "Philae makes its first surface contact",
+        "It bounces and comes to rest",
+        "Rosetta images reveal its final location"
+       ],
+       "explain": "The locating images came nearly two years after the landing."
+      },
+      {
+       "questionId": "h72.q4",
+       "objectiveId": "history.philae.location",
+       "kind": "mcq",
+       "prompt": "What needs revision on a map that labels the first touchdown point as the final resting place?",
+       "options": [
+        "The date Rosetta left Earth",
+        "The comet's identity",
+        "The assumption that Philae stayed at its first contact"
+       ],
+       "answer": 2,
+       "explain": "The lander moved after its initial contact."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h72.r1",
+       "objectiveId": "history.philae.roles",
+       "kind": "mcq",
+       "prompt": "A catalog entry says 'camera on the lander located it from above.' What would correct it?",
+       "options": [
+        "The camera was on Rosetta",
+        "The images came from the lunar module Columbia",
+        "The photographed object was the orbiter"
+       ],
+       "answer": 0,
+       "explain": "Rosetta obtained the images of Philae."
+      },
+      {
+       "questionId": "h72.r2",
+       "objectiveId": "history.philae.location",
+       "kind": "mcq",
+       "prompt": "Which evidence directly supports identifying the final place where Philae rested?",
+       "options": [
+        "The locating camera images interpreted with terrain features",
+        "A drawing made before release",
+        "A planned landing ellipse alone"
+       ],
+       "answer": 0,
+       "explain": "The images record the physical lander in context."
+      },
+      {
+       "questionId": "h72.r3",
+       "objectiveId": "history.philae.location",
+       "kind": "tf",
+       "statement": "Uncertainty about an exact location is compatible with earlier evidence that a landing occurred.",
+       "answer": true,
+       "explain": "Occurrence and precise position are separate claims."
+      }
+     ]
+    },
+    {
+     "id": "h73",
+     "title": "The temple in the before photograph",
+     "icon": "building.columns",
+     "hook": "After Nepal's 2015 earthquakes, conservation teams compared damaged buildings with earlier records. A photograph shows a temple's roofline intact. What else must be known before treating it as a reconstruction guide?",
+     "outro": "A pre-earthquake image, a damage survey and a restoration record document three versions of a place. Put a date and a location on each.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Seven areas, many structures",
+       "body": "Kathmandu Valley's World Heritage property includes seven monument zones. The 2015 earthquakes damaged all seven. Damage varied across individual buildings, so evidence from one square cannot stand for every structure.",
+       "source": {
+        "label": "World Heritage Committee, Kathmandu Valley conservation decision",
+        "url": "https://whc.unesco.org/en/decisions/6706"
+       }
+      },
+      {
+       "questionId": "h73.q1",
+       "objectiveId": "history.kathmandu.site",
+       "kind": "mcq",
+       "prompt": "A photograph shows a collapsed building in one monument zone. What is the strongest claim it supports by itself?",
+       "options": [
+        "The seven zones were affected identically",
+        "Every structure in the property collapsed",
+        "This identified building showed the photographed damage"
+       ],
+       "answer": 2,
+       "explain": "Geographic scope matters even during a widespread disaster."
+      },
+      {
+       "questionId": "h73.q2",
+       "objectiveId": "history.kathmandu.site",
+       "kind": "tf",
+       "statement": "Saying all seven zones suffered damage means every building sustained the same damage.",
+       "answer": false,
+       "explain": "Area-level reporting permits variation among buildings."
+      },
+      {
+       "kind": "concept",
+       "title": "Recovering or replacing material",
+       "body": "UNESCO called for analysis of what was damaged but recoverable and what had been lost. Earlier images can guide work, but location, camera angle, date and surviving fabric matter. A repair record identifies what was reused or newly made.",
+       "source": {
+        "label": "World Heritage Committee, Kathmandu Valley conservation decision",
+        "url": "https://whc.unesco.org/en/decisions/6706"
+       }
+      },
+      {
+       "questionId": "h73.q3",
+       "objectiveId": "history.kathmandu.fabric",
+       "kind": "match",
+       "prompt": "Choose the record suited to each task.",
+       "pairs": [
+        [
+         "Identify the former roofline",
+         "Dated pre-earthquake image of that building"
+        ],
+        [
+         "Locate recoverable original parts",
+         "Post-earthquake survey"
+        ],
+        [
+         "Identify newly made pieces",
+         "Restoration documentation"
+        ]
+       ],
+       "explain": "Different records describe different moments in the fabric's history."
+      },
+      {
+       "questionId": "h73.q4",
+       "objectiveId": "history.kathmandu.fabric",
+       "kind": "mcq",
+       "prompt": "Two old photographs appear to show different ornament on the same façade. What is particularly useful before choosing between them?",
+       "options": [
+        "The seller's asking price",
+        "Their dates, positions and building identification",
+        "Which print is larger"
+       ],
+       "answer": 1,
+       "explain": "The building may have changed, or the views may show different features."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h73.r1",
+       "objectiveId": "history.kathmandu.site",
+       "kind": "mcq",
+       "prompt": "Which display would best let a visitor test a valley-wide claim about damage?",
+       "options": [
+        "Five reproductions of one damaged tower",
+        "One aerial image with no locations indicated",
+        "Location-linked surveys from each monument zone"
+       ],
+       "answer": 2,
+       "explain": "Multiple identified sites support a wider comparison."
+      },
+      {
+       "questionId": "h73.r2",
+       "objectiveId": "history.kathmandu.fabric",
+       "kind": "mcq",
+       "prompt": "A restored beam matches the photo exactly. Which evidence could still distinguish reused timber from a replacement?",
+       "options": [
+        "An undated tourist postcard",
+        "Its silhouette alone",
+        "The conservation record and examination of the material"
+       ],
+       "answer": 2,
+       "explain": "Visual similarity alone does not establish material continuity."
+      },
+      {
+       "questionId": "h73.r3",
+       "objectiveId": "history.kathmandu.fabric",
+       "kind": "tf",
+       "statement": "An accurate reconstruction can include newly made material whose addition should be documented.",
+       "answer": true,
+       "explain": "Appearance and the history of the physical material are separate matters."
+      }
+     ]
+    },
+    {
+     "id": "h74",
+     "title": "The pledge and the emissions ledger",
+     "icon": "doc.on.doc",
+     "hook": "A paper filed under the 2015 Paris Agreement describes what a country intends to do. A second document reports past emissions. If a museum labels both 'achievements,' which file has it misread?",
+     "outro": "Put the pledge's date and scope beside the inventory. A target can be read immediately, while an outcome takes evidence from the period it covers.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Adoption and entry into force",
+       "body": "Governments adopted the Paris Agreement on December 12, 2015. It entered into force on November 4, 2016 once the required participation and emissions thresholds had been met. A country's own ratification date is a separate fact.",
+       "source": {
+        "label": "UNFCCC, Paris Agreement ratification status and dates",
+        "url": "https://unfccc.int/process/the-paris-agreement/status-of-ratification"
+       }
+      },
+      {
+       "questionId": "h74.q1",
+       "objectiveId": "history.paris.milestones",
+       "kind": "order",
+       "prompt": "Put the treaty milestones in order.",
+       "items": [
+        "Parties adopt the text in Paris",
+        "Conditions for entry into force are met",
+        "The agreement enters into force in November 2016"
+       ],
+       "explain": "Adoption, fulfillment of thresholds and legal effect are distinct."
+      },
+      {
+       "questionId": "h74.q2",
+       "objectiveId": "history.paris.milestones",
+       "kind": "tf",
+       "statement": "November 4, 2016 is necessarily the date every individual country ratified the agreement.",
+       "answer": false,
+       "explain": "Global entry into force and individual acts of ratification need separate records."
+      },
+      {
+       "kind": "concept",
+       "title": "Countries state their contributions",
+       "body": "Under Paris, parties prepare and communicate successive nationally determined contributions, called NDCs. These describe national climate efforts. Assessing progress requires the applicable version, target period, scope and relevant outcome data.",
+       "source": {
+        "label": "UNFCCC, nationally determined contributions",
+        "url": "https://unfccc.int/process-and-meetings/the-paris-agreement/nationally-determined-contributions-ndcs"
+       }
+      },
+      {
+       "questionId": "h74.q3",
+       "objectiveId": "history.paris.pledge",
+       "kind": "match",
+       "prompt": "Pair the question with the record.",
+       "pairs": [
+        [
+         "What intention did the country submit?",
+         "Dated NDC"
+        ],
+        [
+         "What emissions were reported afterward?",
+         "Appropriate inventory for the period"
+        ]
+       ],
+       "explain": "The commitment and the historical outcomes are different evidence."
+      },
+      {
+       "questionId": "h74.q4",
+       "objectiveId": "history.paris.pledge",
+       "kind": "mcq",
+       "prompt": "A country changes its target. To describe what officials promised in 2015, which document belongs in the exhibit?",
+       "options": [
+        "The version submitted or announced for the period in question",
+        "Only an unrelated global average",
+        "Only the latest statement, without a date"
+       ],
+       "answer": 0,
+       "explain": "The version available at that historical moment fixes the contemporary claim."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h74.r1",
+       "objectiveId": "history.paris.milestones",
+       "kind": "mcq",
+       "prompt": "A historian wants to date one state's ratification. Which source is best?",
+       "options": [
+        "A later aggregate emissions chart",
+        "The depositary's country-specific record",
+        "The date printed on every conference poster"
+       ],
+       "answer": 1,
+       "explain": "The depositary records individual treaty actions."
+      },
+      {
+       "questionId": "h74.r2",
+       "objectiveId": "history.paris.pledge",
+       "kind": "mcq",
+       "prompt": "Two targets both say 'reduce emissions' but one covers only certain sectors. What must a comparison include?",
+       "options": [
+        "A shared font and document length",
+        "Sector coverage, baselines and target periods",
+        "Only the year the files were downloaded"
+       ],
+       "answer": 1,
+       "explain": "Similar wording can hide different quantities and scopes."
+      },
+      {
+       "questionId": "h74.r3",
+       "objectiveId": "history.paris.pledge",
+       "kind": "tf",
+       "statement": "A country's later inventory can help assess a pledge only after checking that the measures and periods correspond.",
+       "answer": true,
+       "explain": "Comparability is necessary for an outcome claim."
+      }
+     ]
+    },
+    {
+     "id": "h75",
+     "title": "Which Colombian agreement went to voters?",
+     "icon": "doc.text.magnifyingglass",
+     "hook": "An October 2016 ballot result in Colombia says no. A report from November says Congress approved a peace agreement. File them under the same headline and you can lose both the change of text and the change of decision-maker.",
+     "outro": "Write the version and the deciding body on each record. A later agreement can be authorized through a different process.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Two texts, two decisions",
+       "body": "Voters narrowly rejected the first peace accord between Colombia's government and the FARC in the October 2 plebiscite. After revisions, the parties signed a new text on November 24. Congress endorsed the revised agreement later that month.",
+       "source": {
+        "label": "Congressional Research Service, Colombia adopts revised peace accord",
+        "url": "https://www.everycrsreport.com/reports/IN10591.html"
+       }
+      },
+      {
+       "questionId": "h75.q1",
+       "objectiveId": "history.colombia.versions",
+       "kind": "order",
+       "prompt": "Arrange the 2016 records.",
+       "items": [
+        "Plebiscite rejects first accord",
+        "Parties sign revised accord",
+        "Congress endorses revised text"
+       ],
+       "explain": "The latter decisions concerned a revised document and involved different actors."
+      },
+      {
+       "questionId": "h75.q2",
+       "objectiveId": "history.colombia.versions",
+       "kind": "mcq",
+       "prompt": "Which exhibit label avoids attaching the October vote to the wrong text?",
+       "options": [
+        "Congress cast the October popular vote",
+        "Voters rejected the November revision",
+        "Voters rejected the agreement put to them on October 2"
+       ],
+       "answer": 2,
+       "explain": "Identify the text and the decision-maker at each stage."
+      },
+      {
+       "kind": "concept",
+       "title": "From approval to implementation",
+       "body": "The revised accord set out commitments, and implementation continued afterward. The agreement identifies obligations. Dated monitoring reports can assess how particular steps progressed. An endorsement vote alone cannot establish all of those outcomes.",
+       "source": {
+        "label": "United Nations, 2016 report on Colombia and the revised agreement",
+        "url": "https://digitallibrary.un.org/record/852151/files/S_2016_1063-EN.pdf"
+       }
+      },
+      {
+       "questionId": "h75.q3",
+       "objectiveId": "history.colombia.implementation",
+       "kind": "tf",
+       "statement": "A signature under a commitment proves its implementation had already finished on the signing day.",
+       "answer": false,
+       "explain": "Implementation needs evidence of later action."
+      },
+      {
+       "questionId": "h75.q4",
+       "objectiveId": "history.colombia.implementation",
+       "kind": "match",
+       "prompt": "Match the question to a source.",
+       "pairs": [
+        [
+         "What did the parties undertake?",
+         "Text of the revised accord"
+        ],
+        [
+         "How far had a named step progressed?",
+         "Dated implementation or verification report"
+        ]
+       ],
+       "explain": "An obligation and evidence of fulfillment belong in different records."
+      }
+     ],
+     "review": [
+      {
+       "questionId": "h75.r1",
+       "objectiveId": "history.colombia.versions",
+       "kind": "mcq",
+       "prompt": "What would best show exactly which words changed between the two decisions?",
+       "options": [
+        "Authenticated copies of both versions compared clause by clause",
+        "Only the October vote margin",
+        "A photograph of Congress in November"
+       ],
+       "answer": 0,
+       "explain": "Version comparison requires the texts themselves."
+      },
+      {
+       "questionId": "h75.r2",
+       "objectiveId": "history.colombia.implementation",
+       "kind": "mcq",
+       "prompt": "A report documents progress on one commitment. How should its conclusion be labeled?",
+       "options": [
+        "Progress on the specified commitment as of the report date",
+        "Evidence of the October voters' private motives",
+        "All commitments fulfilled"
+       ],
+       "answer": 0,
+       "explain": "The finding has both a defined subject and a date."
+      },
+      {
+       "questionId": "h75.r3",
+       "objectiveId": "history.colombia.versions",
+       "kind": "tf",
+       "statement": "A popular rejection in October and congressional approval in November can both be recorded accurately.",
+       "answer": true,
+       "explain": "The votes concerned different versions and took place in different institutions."
+      }
+     ]
+    }
+   ]
   }
  ],
  "campaigns": [
