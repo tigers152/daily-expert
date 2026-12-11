@@ -2655,14 +2655,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "The event runs 5 to 7 p.m. Which change directly reduces load during it?",
+    "prompt": "Each proposed change moves a 15-minute process with constant demand. The event runs 5 to 7 p.m. Which change lowers average load during the event?",
     "options": [
      "Delay a 6 p.m. process until 8 p.m.",
      "Move a 9 p.m. process to 10 p.m.",
      "Move a noon process to 5:30 p.m."
     ],
     "answer": 0,
-    "explain": "Only the first change moves demand from inside to outside the event window.",
+    "explain": "Compare the original and revised run times against both ends of the event window.",
     "objectiveId": "grid.demand.window",
     "questionId": "gc9.q1"
    },
@@ -2684,7 +2684,7 @@
      "3 MW"
     ],
     "answer": 2,
-    "explain": "Baseline less measured average load gives three MW for that hour.",
+    "explain": "Compare the average power expected without the event with the average power actually measured during it.",
     "objectiveId": "grid.demand.baseline",
     "questionId": "gc9.q2"
    },
@@ -2722,7 +2722,7 @@
     "explain": "Both times fall inside the stated window.",
     "objectiveId": "grid.demand.window",
     "questionId": "gc9.r1",
-    "statement": "Delaying a load from 5:15 to 6:15 entirely removes it from a 5 to 7 p.m. event window."
+    "statement": "Moving an entire 15-minute run from 5:15 p.m. to 6:15 p.m. removes its demand from a 5 to 7 p.m. event window."
    },
    {
     "kind": "mcq",
