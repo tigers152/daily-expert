@@ -11,7 +11,7 @@ struct SyncSettingsView: View {
             Label("Sync with the Mac mini", systemImage: "arrow.triangle.2.circlepath")
                 .font(Typo.headline)
                 .foregroundStyle(Theme.ink)
-            TextField("Server address, like http://mini.local:8765", text: $address)
+            TextField("Server address, like http://mini.local:8791", text: $address)
                 .textFieldStyle(.roundedBorder)
                 .autocorrectionDisabled()
                 #if os(iOS)

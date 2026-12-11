@@ -92,7 +92,7 @@ Assumed or not done:
 - No phone or second device has synced yet. The server is not installed as a LaunchAgent and is not running: starting a listener on the home network is left until the phone is ready (see the Todoist card).
 - Date precision: the wire format uses ISO 8601 to the second, so sub-second differences in `lastReviewed` can round. Harmless for the merge rules.
 - The event log is not built (see SYNC_SPEC.md, Decisions). Totals use max.
-- iOS exempts `.local` names and IP addresses from App Transport Security, so `http://mini.local:8765` should work. A Tailscale name or other address may need `https` or an exception, which is not added. The app now declares a Local Network usage description (`NSLocalNetworkUsageDescription`) so iOS can show its permission prompt. Both are untested on a device.
+- iOS exempts `.local` names and IP addresses from App Transport Security, so `http://mini.local:8791` should work. A Tailscale name or other address may need `https` or an exception, which is not added. The app now declares a Local Network usage description (`NSLocalNetworkUsageDescription`) so iOS can show its permission prompt. Both are untested on a device.
 
 To start syncing, on the mini: `cd KnowItAll && swift build -c release --product kia-merge -Xswiftc -enable-testing`, then `python3 tools/sync-server/server.py init-token` and `python3 tools/sync-server/server.py serve`. Enter the address and token in the app's settings.
 
@@ -107,3 +107,19 @@ Buck's idea: course style tiers per learning territory, bronze, silver, gold and
 
 Verified: 8 new tests (61 total, 0 failures, real XCTest), merge laws still hold with the new field, macOS and iOS Simulator builds succeed, validator 0 errors. Seen in the simulator with a seeded save (`-kiaSeed 150`): bronze and silver earned and gold and platinum locked on the map and Field Book, one line caption, and the badge row in the Results sequence.
 Assumed: the thresholds feel right for Buck. The current content gives 72, 67 and 65 lessons, so gold is reachable and platinum is far off (it needs every lesson and skill mastery). Platinum was not seen on screen, only unit tested. VoiceOver labels are written, not heard.
+
+## Sync server on the mini, as a launch agent (Dec 11, 2026)
+
+Done by `sh tools/sync-server/install.sh` (undo with `uninstall.sh`). It builds kia-merge, creates the token if there is none (never printed: open `~/Library/Application Support/KnowItAll-sync/token`), writes `~/Library/LaunchAgents/local.buck.kia-sync.plist` (RunAtLoad and KeepAlive) and checks /health.
+
+Verified (output seen):
+- Running under launchd on port 8791, address `http://Mac-mini.local:8791`. Port 8765 was already taken by another Python service on this Mac (not touched), so the sync server uses 8791.
+- No token or a wrong token gives 401. The right token merged a test envelope and returned it. The test learner folder was deleted afterwards. No real progress is stored yet.
+- Killed the process: launchd started a new one within seconds and /health answered.
+- The real app in the iPhone 18 Pro simulator, with only the address set, reached the server over plain http and showed "Not synced. The Mac mini answered with status 401." That is the expected answer without a token and shows App Transport Security does not block `.local` http.
+
+Assumed:
+- Starting after a reboot: the agent loads at login (RunAtLoad). Not tested with a reboot, and it needs the mini to log in automatically or someone to log in.
+- macOS Firewall is on. Apple signed Python is allowed by default, but a phone on the Wi-Fi has not connected yet. If the phone cannot reach it, check System Settings > Network > Firewall for a python3 prompt.
+- A real iPhone on the home Wi-Fi reaching `Mac-mini.local` (the simulator shares the Mac's network, so it proves the plain http rule, not Wi-Fi reachability or the Local Network permission prompt).
+- The agent runs the script from `~/Developer/KnowItAll`, so keep that clone on native-app or a branch that has `tools/sync-server`.

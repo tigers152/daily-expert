@@ -8,7 +8,7 @@ The merge itself is done by kia-merge, built from the app's own ProgressMerge, s
 phone run the same rules. This script only moves bytes, checks the token and keeps snapshots.
 
   python3 tools/sync-server/server.py init-token      create the shared token (prints it once)
-  python3 tools/sync-server/server.py serve           run on 0.0.0.0:8765 (use --host 127.0.0.1 to test)
+  python3 tools/sync-server/server.py serve           run on 0.0.0.0:8791 (use --host 127.0.0.1 to test)
 
 Endpoints: GET /progress?learner=default, POST /progress (body: device envelope), GET /health.
 Every request except /health needs the header X-KIA-Token. Run `serve` only on a network you trust.
@@ -117,7 +117,7 @@ def main():
     ap.add_argument("--data", type=pathlib.Path, default=DEFAULT_DATA)
     ap.add_argument("--merge", type=pathlib.Path, default=DEFAULT_MERGE)
     ap.add_argument("--host", default="0.0.0.0")
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=8791)
     ap.add_argument("--no-auth", action="store_true", help="testing only")
     a = ap.parse_args()
     tok_file = a.data / "token"
