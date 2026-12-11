@@ -1232,14 +1232,14 @@
    },
    {
     "kind": "mcq",
-    "prompt": "Both offers use PJM real-time prices. One settles at a hub and one at the site node. What still differs?",
+    "prompt": "Both offers bill the same real-time load in PJM. One uses the hub price and the other the site-node price. Which quote field must the analyst keep distinct?",
     "options": [
-     "The point whose price sets the invoice",
-     "The number of hours in a day",
-     "The service voltage required by the plant"
+     "Settlement location",
+     "Settlement interval",
+     "Contracted quantity"
     ],
     "answer": 0,
-    "explain": "A hub and a site node can have different prices in the same interval.",
+    "explain": "Compare the pricing references while holding the load and time period fixed.",
     "objectiveId": "grid.market.location",
     "questionId": "gc4.q2"
    },
@@ -1291,7 +1291,7 @@
    {
     "kind": "tf",
     "answer": false,
-    "explain": "A queue number alone establishes neither commissioning nor a firm delivery date.",
+    "explain": "Which milestone does the document record? Compare that milestone with the one the buyer needs by the delivery date.",
     "objectiveId": "grid.queue.milestones",
     "questionId": "gc4.r3",
     "statement": "A proposed supplier shows a queue number as proof that its plant will operate by the buyer’s first delivery date. Is that sufficient?"
