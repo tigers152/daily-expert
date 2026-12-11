@@ -1576,7 +1576,7 @@
      "6 MW and 30 usable MWh"
     ],
     "answer": 2,
-    "explain": "Five hours at 6 MW requires 30 MWh and the full 6 MW output rating.",
+    "explain": "Check the output rating first. Then calculate how much usable energy the buyer needs over the full dispatch.",
     "objectiveId": "grid.storage.duration",
     "questionId": "gc7.q1"
    },
@@ -1598,7 +1598,7 @@
      "80 MWh"
     ],
     "answer": 1,
-    "explain": "Forty MWh divided by 0.80 gives 50 MWh of charging energy.",
+    "explain": "Write the relationship between charging energy, efficiency and energy returned. Which quantity is unknown?",
     "objectiveId": "grid.storage.cycle",
     "questionId": "gc7.q2"
    },
@@ -1635,7 +1635,7 @@
      "27 hours"
     ],
     "answer": 0,
-    "explain": "Dividing usable MWh by the sustained MW gives three hours.",
+    "explain": "Which operation on usable energy and sustained output leaves a result in hours?",
     "objectiveId": "grid.storage.duration",
     "questionId": "gc7.r1"
    },
