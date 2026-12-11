@@ -463,14 +463,14 @@
    {
     "kind": "mcq",
     "objectiveId": "energy.inventory.stockflow",
-    "prompt": "How many barrels belong on the receipt for this transfer?",
+    "prompt": "A tank already held 70 barrels. It then received 30 barrels per hour for four hours. How many barrels belong on the receipt for this transfer?",
     "options": [
      "120",
      "190",
      "30"
     ],
     "answer": 0,
-    "explain": "30 barrels per hour for four hours gives 120 barrels received. The 70 already in storage came from an earlier delivery.",
+    "explain": "A receipt covers oil crossing the gate during this delivery. Which figures describe that flow?",
     "questionId": "ec1.q3"
    },
    {
@@ -590,14 +590,14 @@
    {
     "kind": "mcq",
     "objectiveId": "energy.supply.bottleneck",
-    "prompt": "The buyer needs 70 units on Monday. Which single change would make that possible on the stated figures?",
+    "prompt": "Wells can supply 90 units per day, processing can handle 60, and the pipeline can take 75, all on the same delivered-gas basis. With no storage or alternate route, which single change lets the buyer receive 70 units on Monday?",
     "options": [
      "Raise processing capacity from 60 to 70",
      "Raise production from 90 to 100",
      "Raise pipeline capacity from 75 to 85"
     ],
     "answer": 0,
-    "explain": "Processing is the only link below 70. Both the wells and pipeline can already handle the order.",
+    "explain": "Check the requested quantity against every link after applying each proposed change.",
     "questionId": "ec2.q3"
    },
    {
@@ -701,14 +701,14 @@
    {
     "kind": "mcq",
     "objectiveId": "energy.inventory.stockflow",
-    "prompt": "What inventory should the operator hand over to the next shift?",
+    "prompt": "The shift starts with 70 units in the tank, receives 25 and loads 40 onto a ship. With no other movements, what is closing inventory?",
     "options": [
      "95 units",
      "55 units",
      "30 units"
     ],
     "answer": 1,
-    "explain": "Start at 70, add 25 received and subtract 40 loaded. The tank ends at 55.",
+    "explain": "Start with opening stock and decide which movement adds to the tank and which takes stock out.",
     "questionId": "ec3.q2"
    },
    {
@@ -1765,7 +1765,7 @@
      "9,000 barrels"
     ],
     "answer": 2,
-    "explain": "A 6,000-barrel build from 15,000 of receipts implies 9,000 barrels of withdrawals.",
+    "explain": "Write closing stock minus opening stock as receipts minus withdrawals. Which term are you solving for?",
     "objectiveId": "energy.inventory.stockflow",
     "questionId": "ec4.r2"
    },
@@ -1978,7 +1978,7 @@
      "B by $18/t"
     ],
     "answer": 0,
-    "explain": "A totals $598/t delivered and B totals $595/t.",
+    "explain": "Put both quotes on the same delivered-per-tonne basis before comparing them.",
     "objectiveId": "energy.quotes.delivery",
     "questionId": "ec6.q3"
    },
