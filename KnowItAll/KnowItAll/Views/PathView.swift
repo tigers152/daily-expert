@@ -308,6 +308,9 @@ struct BridgeCard: View {
     var toTerritory: Territory?
     var onOpen: () -> Void
     var onDismiss: () -> Void
+    @Environment(AppModel.self) private var model
+    /// One Atlas opener, picked when the card first appears (KIA-053).
+    @State private var opener: AtlasLine?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.m) {
@@ -316,6 +319,12 @@ struct BridgeCard: View {
                 Spacer()
                 BridgeRoute(fromIcon: fromTerritory?.icon ?? "mappin", toIcon: toTerritory?.icon ?? target.icon)
                     .frame(width: 150)
+            }
+            if let opener {
+                Text(opener.text)
+                    .font(Typo.footnote)
+                    .foregroundStyle(Theme.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             AtlasBubble(line: AtlasLine(text: bridge.line, mood: .teasing), size: 44)
             AdaptiveStack(spacing: Space.s) {
@@ -331,6 +340,7 @@ struct BridgeCard: View {
         }
         .padding(Space.l)
         .cardSurface(radius: Radius.panel, border: Theme.sky.opacity(0.5), lineWidth: Stroke.regular)
+        .onAppear { if opener == nil { opener = model.voice.line(.bridgeOpen) } }
     }
 }
 

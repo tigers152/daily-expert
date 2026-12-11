@@ -1856,6 +1856,112 @@
      "text": "Another tier done. The next one is on the map."
     }
    ]
+  },
+  "bridge_open": {
+   "trigger": "A cross-territory bridge card opens on the path",
+   "lines": [
+    {
+     "id": "bridge_open_01",
+     "text": "Look across the map. Two territories rhyme here."
+    },
+    {
+     "id": "bridge_open_02",
+     "text": "This one connects to a different corner of the map."
+    },
+    {
+     "id": "bridge_open_03",
+     "text": "A path runs between these two territories."
+    },
+    {
+     "id": "bridge_open_04",
+     "text": "Same idea, different ground. Take a look."
+    },
+    {
+     "id": "bridge_open_05",
+     "text": "The map has a shortcut here."
+    },
+    {
+     "id": "bridge_open_06",
+     "text": "Something you just learned has a twin elsewhere."
+    },
+    {
+     "id": "bridge_open_07",
+     "text": "Here is a bridge. It is optional but worth crossing."
+    },
+    {
+     "id": "bridge_open_08",
+     "text": "Two territories, one habit of mind."
+    },
+    {
+     "id": "bridge_open_09",
+     "text": "Atlas spotted a link. Cross it if you like."
+    },
+    {
+     "id": "bridge_open_10",
+     "text": "Another territory asks the same kind of question."
+    },
+    {
+     "id": "bridge_open_11",
+     "text": "The fog thins between these two regions."
+    },
+    {
+     "id": "bridge_open_12",
+     "text": "This lesson has a cousin on the other side of the map."
+    }
+   ]
+  },
+  "due_review_start": {
+   "trigger": "A review of fading or due skills is about to start",
+   "lines": [
+    {
+     "id": "due_review_start_01",
+     "text": "These skills were fading. Let's relight them."
+    },
+    {
+     "id": "due_review_start_02",
+     "text": "Three quick questions. Due skills come first."
+    },
+    {
+     "id": "due_review_start_03",
+     "text": "A short review keeps the map lit."
+    },
+    {
+     "id": "due_review_start_04",
+     "text": "Time to warm these up again."
+    },
+    {
+     "id": "due_review_start_05",
+     "text": "Nothing new here. Just keeping hold of what you charted."
+    },
+    {
+     "id": "due_review_start_06",
+     "text": "A little practice now saves a lot of relearning."
+    },
+    {
+     "id": "due_review_start_07",
+     "text": "Quick round. The fading ones go first."
+    },
+    {
+     "id": "due_review_start_08",
+     "text": "These have been waiting. Let's get them back."
+    },
+    {
+     "id": "due_review_start_09",
+     "text": "Short and steady. That is how skills stay."
+    },
+    {
+     "id": "due_review_start_10",
+     "text": "Fresh order, same ideas. See what stuck."
+    },
+    {
+     "id": "due_review_start_11",
+     "text": "A fast pass over what is getting faint."
+    },
+    {
+     "id": "due_review_start_12",
+     "text": "Let's see what you still hold."
+    }
+   ]
   }
  },
  "discoveryTopics": [

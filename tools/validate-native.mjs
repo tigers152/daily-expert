@@ -212,7 +212,7 @@ const SITUATIONS = [
   "miss_close", "miss_units", "miss_sequence", "miss_scope", "miss_again",
   "repaired", "comeback", "shield_used", "daily_goal", "heavy_preview", "heavy_earned",
   "rank_up", "tier_up", "artifact_found", "morning", "midday", "evening",
-  "region_relit", "boss_arrival", "boss_clear", "content_end", "checkpoint_retry",
+  "bridge_open", "due_review_start", "region_relit", "boss_arrival", "boss_clear", "content_end", "checkpoint_retry",
 ];
 const voice = load("atlas_voice.json");
 if (voice) {

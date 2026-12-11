@@ -442,15 +442,18 @@ struct RegionLabel: View {
             Text(lesson.title).foregroundStyle(Theme.ink)
         }
         .font(Typo.micro)
-        .lineLimit(1)
-        .minimumScaleFactor(0.7)
+        .multilineTextAlignment(.center)
+        // Long lesson titles wrap to two lines instead of ending in an ellipsis on a small phone.
+        .lineLimit(2)
+        .minimumScaleFactor(0.85)
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, Space.s)
         .padding(.vertical, Space.xxs)
         .background(
-            Capsule().fill(Theme.surfaceRaised.opacity(0.94))
-                .overlay(Capsule().strokeBorder(border, lineWidth: 1))
+            RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surfaceRaised.opacity(0.94))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(border, lineWidth: 1))
         )
-        .frame(maxWidth: 128)
+        .frame(maxWidth: 140)
         .floatShadow()
     }
 
