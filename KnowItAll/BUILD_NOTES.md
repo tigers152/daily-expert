@@ -62,5 +62,20 @@ Assumed:
 ## Status
 
 - PR #18: merged Dec 10, 2026 (3bac2ff), all three checks green.
-- Phase 1 PR (e24 follow-up, Discoveries, this log): see its own checks. Its CI result goes in the next log update.
+- PR #19 (e24 follow-up, Discoveries, this log): merged 7975fcf. Validator, engine tests (46, 0 failures) and both builds green.
+- PR #20 (mini tooling and history): merged 1164895. Only the Build check applies to it, and it passed.
 - Waiting on Buck: confirmation that the parts 2 and 3 notes relayed from another session are his. Nothing from them has been started.
+
+## Phase 2 prep (Dec 10 to 11, 2026)
+
+### 4. Mini and GitHub in one place
+Verified:
+- `~/Developer/KnowItAll` was renamed to `~/Developer/KnowItAll-local-0.32` (kept, nothing deleted). `~/Developer/KnowItAll` is now a clone of native-app.
+- `build-cli.sh`, `VERSION`, `tools/content-check` and the old notes (`BUILD_NOTES_mini-history.md`) are in the repo. The CLI build of native-app compiles with Command Line Tools and content-check passes (252 lessons, 23 checkpoints, 42 bridges).
+- Runner: LaunchAgent `local.buck.claude-runner` is loaded. Its `task.sh` built the old folder, so it now builds `~/Developer/KnowItAll/KnowItAll` (old copy saved as `~/Developer/.claude-runner/task.sh.before-clone`). It runs only when a `request` file appears. There are no scheduled tasks or cron jobs in the app.
+- The old app build (pid 42830) is still running from the old folder. Left alone.
+Assumed:
+- The runner has not been triggered since the repoint, so the new `task.sh` path is untested end to end. Pushes from the clone use a GitHub CLI copy in a temporary folder, which may vanish after a restart.
+
+### 5. ID map
+`KnowItAll/ID_MAP.md` and `tools/id-map.json` hold the old to new map. Next free IDs: e68, g73, h66.
