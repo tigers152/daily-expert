@@ -11777,6 +11777,653 @@
      ]
     }
    ]
+  },
+  {
+   "id": "meter-bill",
+   "title": "Reconcile a transformer-rated meter bill",
+   "blurb": "Trace a commercial account from a scaled reading to billed energy, including a meter exchange and an independent reconciliation.",
+   "lessons": [
+    {
+     "id": "g93",
+     "title": "Why does this meter bill have a multiplier?",
+     "icon": "scalemass",
+     "hook": "Banning, California, shows customers why a commercial meter can display a small number while the corresponding billed usage is much larger. Before you challenge the bill, read the scale on the account.",
+     "outro": "An instrument transformer supplies a proportional measurement. The meter and billing configuration determine how to translate that reading.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Read a current ratio",
+       "body": "A current transformer, or CT, supplies a smaller current in proportion to the service current. Divide the stated primary rating by the secondary rating to obtain the nominal ratio.",
+       "source": {
+        "label": "City of Banning, meter multiplier explained",
+        "url": "https://www.banningca.gov/1007/Meter-Multiplier-Explained"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g93.q1",
+       "objectiveId": "grid.meter.ctRatio",
+       "explain": "Divide 300 by 5. The factor is dimensionless.",
+       "prompt": "Fictional nameplate: 300 A primary and 5 A secondary. What is the nominal primary-to-secondary ratio?",
+       "options": [
+        "5 to 300",
+        "305 to 1",
+        "60 to 1"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g93.q2",
+       "objectiveId": "grid.meter.ctRatio",
+       "explain": "The ratio compares two currents. It does not specify the actual load or its power.",
+       "statement": "A 60-to-1 current ratio means the customer's demand is always exactly 60 kW.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Which scale did the reader see?",
+       "body": "The instrument ratio is one input. The applicable multiplier also depends on the meter's registration and any voltage transformation. The billing record identifies how to convert the stated register to primary energy.",
+       "source": {
+        "label": "NB Power, understanding the billing multiplier",
+        "url": "https://www.nbpower.ca/en/products-services/business/demand-and-energy/how-to-understand-the-multiplier/"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g93.q3",
+       "objectiveId": "grid.meter.scale",
+       "explain": "The entire measurement chain determines how to interpret the reported value.",
+       "prompt": "Match the evidence to its question.",
+       "pairs": [
+        [
+         "CT nameplate",
+         "What nominal current ratio is installed?"
+        ],
+        [
+         "Register configuration",
+         "What scale does the reported reading use?"
+        ],
+        [
+         "Billing setup",
+         "What remaining multiplier does billing apply?"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g93.q4",
+       "objectiveId": "grid.meter.scale",
+       "explain": "The CT ratio alone does not identify the scale of the billed record.",
+       "prompt": "A vendor gives only the CT ratio. What else is needed before billing the register difference?",
+       "options": [
+        "The number of printed digits on the bill alone",
+        "The transformer shipping distance",
+        "The register basis, any voltage ratio and the applicable remaining multiplier"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "For meter procurement, require the approved configuration and an end-to-end test that starts at the named register and ends at billed kWh.",
+       "source": {
+        "label": "NB Power, understanding the billing multiplier",
+        "url": "https://www.nbpower.ca/en/products-services/business/demand-and-energy/how-to-understand-the-multiplier/"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g93.r1",
+       "objectiveId": "grid.meter.ctRatio",
+       "explain": "Multiply the secondary value by 40.",
+       "prompt": "Fictional device: the nominal current ratio is 40 to 1. A secondary current of 2 A represents what primary current under that ideal ratio?",
+       "options": [
+        "80 A",
+        "20 A",
+        "42 A"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g93.r2",
+       "objectiveId": "grid.meter.scale",
+       "explain": "The scale is part of each channel's meaning.",
+       "prompt": "Two reporting channels from the same installation display different-scaled values. What makes both interpretable?",
+       "options": [
+        "The salesperson's preferred reporting display",
+        "Assuming the smaller value is always wrong",
+        "Documentation of what each channel has already applied"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g93.r3",
+       "objectiveId": "grid.meter.ctRatio",
+       "explain": "Both divisions give 80. Other device characteristics may still differ.",
+       "statement": "Fictional practice: 400 divided by 5 and 800 divided by 10 give the same nominal ratio.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g94",
+     "title": "Apply the ratios exactly once",
+     "icon": "number",
+     "hook": "NB Power explains that both internal and external factors can enter a billing multiplier. In a fictional acceptance test, one feed contains raw secondary energy and another already contains primary kWh. Which one still needs scaling?",
+     "outro": "Follow the transformation from the specific input field. Applying a valid factor twice gives the wrong result.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Combine current and voltage factors",
+       "body": "If the data are unscaled secondary energy, the register factor is one and both instrument reductions apply, the external factor is the CT ratio times the voltage-transformer ratio. The following cases use those stated assumptions.",
+       "source": {
+        "label": "NB Power, understanding the billing multiplier",
+        "url": "https://www.nbpower.ca/en/products-services/business/demand-and-energy/how-to-understand-the-multiplier/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g94.q1",
+       "objectiveId": "grid.meter.factor",
+       "explain": "Energy depends on both current and voltage. Multiply the two ratios.",
+       "prompt": "Fictional unscaled case: current ratio 20 and voltage ratio 4. What combined external factor applies?",
+       "options": [
+        "80",
+        "24",
+        "5"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "match",
+       "questionId": "g94.q2",
+       "objectiveId": "grid.meter.factor",
+       "explain": "Each factor is the product of the specified ratios.",
+       "prompt": "Match the fictional assumptions to the external factor when no scaling was already applied.",
+       "pairs": [
+        [
+         "CT ratio 10, voltage ratio 1",
+         "10"
+        ],
+        [
+         "CT ratio 20, voltage ratio 2",
+         "40"
+        ],
+        [
+         "CT ratio 5, voltage ratio 3",
+         "15"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Check the receiving field",
+       "body": "A data interface can carry a converted value rather than the original register advance. If a field is documented and verified as primary kWh, derive and apply only any remaining required conversion. In this example none remains.",
+       "source": {
+        "label": "NB Power, understanding the billing multiplier",
+        "url": "https://www.nbpower.ca/en/products-services/business/demand-and-energy/how-to-understand-the-multiplier/"
+       }
+      },
+      {
+       "kind": "tf",
+       "questionId": "g94.q3",
+       "objectiveId": "grid.meter.scale",
+       "explain": "The field already includes the conversion. Repeating it overstates usage.",
+       "statement": "A billing system should multiply a verified primary-kWh field by the full instrument ratio again simply because the installation uses instrument transformers.",
+       "answer": false
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g94.q4",
+       "objectiveId": "grid.meter.scale",
+       "explain": "The raw path yields 3 times 80, while the converted path already shows 240.",
+       "prompt": "Fictional pair: raw advance 3 secondary kWh, external factor 80, converted feed 240 primary kWh. Which quantity goes into a billing field expecting primary kWh?",
+       "options": [
+        "240 kWh",
+        "19,200 kWh",
+        "3 kWh"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Put the expected unit and scale beside every interface field in the test script. Reconcile raw, converted and billed values using one known example.",
+       "source": {
+        "label": "NB Power, understanding the billing multiplier",
+        "url": "https://www.nbpower.ca/en/products-services/business/demand-and-energy/how-to-understand-the-multiplier/"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g94.r1",
+       "objectiveId": "grid.meter.factor",
+       "explain": "Multiply 4 by 30 by 2.",
+       "prompt": "Fictional case: current factor 30, voltage factor 2, unscaled advance 4 kWh and register factor one. What primary energy results?",
+       "options": [
+        "128 kWh",
+        "240 kWh",
+        "60 kWh"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g94.r2",
+       "objectiveId": "grid.meter.scale",
+       "explain": "The definition change can reveal duplicated conversion.",
+       "prompt": "A feed changed from raw to verified primary kWh, but billing retained the former scaling step. What evidence would identify the cause?",
+       "options": [
+        "Before-and-after field definitions and traced sample values",
+        "The monthly wholesale electricity price",
+        "The delivery note for the meter enclosure"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g94.r3",
+       "objectiveId": "grid.meter.factor",
+       "explain": "Multiplication by one preserves the other factor.",
+       "statement": "Fictional practice: a unity voltage factor leaves the numeric CT ratio unchanged when forming the product.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g95",
+     "title": "Subtract the readings before pricing the energy",
+     "icon": "clock",
+     "hook": "NB Power tells customers to begin with the difference between their current and previous meter readings. A fictional analyst takes the entire closing register value as this month's consumption. Which months just reappeared?",
+     "outro": "A cumulative reading is a running total. The difference over the billing window is the period's advance.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Use the same register twice",
+       "body": "For a continuous cumulative import-energy register, use the closing reading less the opening reading, accounting for any documented rollover. Make sure the two readings come from the same register and unit.",
+       "source": {
+        "label": "NB Power, understanding the billing multiplier",
+        "url": "https://www.nbpower.ca/en/products-services/business/demand-and-energy/how-to-understand-the-multiplier/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g95.q1",
+       "objectiveId": "grid.meter.advance",
+       "explain": "Subtract the opening cumulative reading from the closing reading.",
+       "prompt": "Fictional continuous register: opening 1,240, closing 1,255, no rollover. What advance belongs to this period?",
+       "options": [
+        "1,255 register units",
+        "15 register units",
+        "2,495 register units"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g95.q2",
+       "objectiveId": "grid.meter.advance",
+       "explain": "It includes prior periods, so the starting value or equivalent interval evidence is needed.",
+       "statement": "A closing cumulative reading by itself normally establishes the period's consumption without a starting value or equivalent record.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "What if the counter wraps?",
+       "body": "A documented register rollover requires the register's modulus, the value at which it returns to zero. A lower ending value could also reflect a meter change or a data error. Verify the cause before choosing a calculation.",
+       "source": {
+        "label": "California Permanent Standards Working Group, Appendix C-VEE, sum check",
+        "url": "https://files.cpuc.ca.gov/wkgrp/wk-group/opmanual/pdf00014.pdf#page=7"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g95.q3",
+       "objectiveId": "grid.meter.rollover",
+       "explain": "There are 10 units from 9,990 to the wrap and 12 after it.",
+       "prompt": "Fictional four-digit register: it cycles from 9,999 to 0, exactly once, between readings 9,990 and 12. What is the advance?",
+       "options": [
+        "22 units",
+        "21 units",
+        "9,978 units"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "match",
+       "questionId": "g95.q4",
+       "objectiveId": "grid.meter.rollover",
+       "explain": "A lower value alone does not identify its cause.",
+       "prompt": "Match each observation to the evidence needed.",
+       "pairs": [
+        [
+         "Same counter wraps",
+         "Digit range and number of wraps"
+        ],
+        [
+         "Meter changed",
+         "Exchange record and separate register readings"
+        ],
+        [
+         "Omitted endpoint",
+         "Validated endpoint or approved data treatment"
+        ]
+       ]
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Record register identities and read times, and confirm any wrap or exchange before applying a multiplier. Keep cumulative and interval fields distinguishable.",
+       "source": {
+        "label": "California Permanent Standards Working Group, Appendix C-VEE, sum check",
+        "url": "https://files.cpuc.ca.gov/wkgrp/wk-group/opmanual/pdf00014.pdf#page=7"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g95.r1",
+       "objectiveId": "grid.meter.advance",
+       "explain": "The advance is 12 units. Scale by 30 once.",
+       "prompt": "Fictional case: unscaled opening 610, closing 622, remaining billing multiplier 30. What billed energy follows if each advance unit is one secondary kWh?",
+       "options": [
+        "18,660 kWh",
+        "12 kWh",
+        "360 kWh"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g95.r2",
+       "objectiveId": "grid.meter.rollover",
+       "explain": "1,000 minus 995 plus 5 equals 10.",
+       "prompt": "Fictional modulus 1,000, verified single wrap, opening 995 and closing 5. What is the advance?",
+       "options": [
+        "9 units",
+        "10 units",
+        "990 units"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g95.r3",
+       "objectiveId": "grid.meter.advance",
+       "explain": "A valid advance compares the same register over the same window.",
+       "statement": "Subtracting a reading from a different account can produce a plausible-looking number without establishing either account's period energy.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g96",
+     "title": "Two meters, one billing period",
+     "icon": "doc.on.doc",
+     "hook": "California's meter-data working group tells reviewers to check for a meter exchange when readings fail to reconcile. In a fictional exchange, the old meter leaves with a large cumulative number. The new one arrives with a small number.",
+     "outro": "Close each meter's interval separately, apply its own scale and then combine the period energy.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Split at the exchange",
+       "body": "The old meter has an opening and a removal reading. The new meter has an installation and a closing reading. Device identifiers and exchange times define which segment each record covers.",
+       "source": {
+        "label": "California Permanent Standards Working Group, Appendix C-VEE, sum check",
+        "url": "https://files.cpuc.ca.gov/wkgrp/wk-group/opmanual/pdf00014.pdf#page=7"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g96.q1",
+       "objectiveId": "grid.meter.exchange",
+       "explain": "Two distinct registers need two advances.",
+       "prompt": "Match each record to its job at a fictional exchange.",
+       "pairs": [
+        [
+         "Old meter removal reading",
+         "Closes the old segment"
+        ],
+        [
+         "New meter installation reading",
+         "Opens the new segment"
+        ],
+        [
+         "Exchange time and device IDs",
+         "Identify the handoff boundary"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g96.q2",
+       "objectiveId": "grid.meter.exchange",
+       "explain": "The registers have separate origins. Within-device differences establish the quantities.",
+       "prompt": "Which operation correctly begins an exchange-period calculation?",
+       "options": [
+        "Subtract the opening from closing reading within each device's segment",
+        "Subtract the old meter's first reading from the new meter's final reading",
+        "Assume the replacement's installation reading was zero"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Scale the segments separately",
+       "body": "Each segment uses its applicable multiplier. Add the resulting primary kWh only after both are on the same basis. A multiplier or register configuration change can make a whole-period shortcut wrong.",
+       "source": {
+        "label": "NB Power, understanding the billing multiplier",
+        "url": "https://www.nbpower.ca/en/products-services/business/demand-and-energy/how-to-understand-the-multiplier/"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g96.q3",
+       "objectiveId": "grid.meter.segment",
+       "explain": "The old segment contributes 100 kWh and the new segment 120 kWh.",
+       "prompt": "Fictional example: old meter advances 5 units at 20 kWh/unit. New meter advances 4 units at 30 kWh/unit. What is period energy?",
+       "options": [
+        "225 kWh",
+        "220 kWh",
+        "270 kWh"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "tf",
+       "questionId": "g96.q4",
+       "objectiveId": "grid.meter.segment",
+       "explain": "Each factor belongs to its own segment and advance.",
+       "statement": "A simple unweighted mean of two multipliers always gives the correct total when the metered advances differ.",
+       "answer": false
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Ask for both serials, both exchange readings, the timestamp and the effective multiplier for each segment. Check for gaps or overlapping intervals.",
+       "source": {
+        "label": "California Permanent Standards Working Group, Appendix C-VEE, sum check",
+        "url": "https://files.cpuc.ca.gov/wkgrp/wk-group/opmanual/pdf00014.pdf#page=7"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g96.r1",
+       "objectiveId": "grid.meter.exchange",
+       "explain": "A recorded starting value avoids billing energy already on the counter.",
+       "prompt": "A replacement meter begins service showing 8 rather than zero. Which number starts its segment?",
+       "options": [
+        "The recorded installation reading of 8 in this fictional example",
+        "Zero because the unit is new to the account",
+        "The previous meter's last reading"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g96.r2",
+       "objectiveId": "grid.meter.segment",
+       "explain": "The segments yield 60 kWh and 40 kWh.",
+       "prompt": "Fictional exchange: 6 units at 10 kWh/unit, then 8 units at 5 kWh/unit. What total should the invoice show for these segments?",
+       "options": [
+        "140 kWh",
+        "105 kWh",
+        "100 kWh"
+       ],
+       "answer": 2
+      },
+      {
+       "kind": "tf",
+       "questionId": "g96.r3",
+       "objectiveId": "grid.meter.exchange",
+       "explain": "The dated exchange ties each device's coverage to the same service account.",
+       "statement": "Both device segments can belong to one customer's billing period even though the readings come from different serial numbers.",
+       "answer": true
+      }
+     ]
+    },
+    {
+     "id": "g97",
+     "title": "Does the interval file agree with the bill?",
+     "icon": "list.clipboard",
+     "hook": "A California validation procedure asks reviewers to compare interval energy with a register advance for the same time period. A fictional utility has a signed meter acceptance record and a file that still fails that comparison.",
+     "outro": "Align the window, unit, scale and meter identity before deciding what the difference means.",
+     "cards": [
+      {
+       "kind": "concept",
+       "title": "Build a sum check",
+       "body": "Sum interval energy across the register's start and stop times. Compare that total with the independently calculated register advance on the same scale. The acceptance tolerance belongs to the procedure or contract.",
+       "source": {
+        "label": "California Permanent Standards Working Group, Appendix C-VEE, sum check",
+        "url": "https://files.cpuc.ca.gov/wkgrp/wk-group/opmanual/pdf00014.pdf#page=7"
+       }
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g97.q1",
+       "objectiveId": "grid.meter.sumcheck",
+       "explain": "The interval sum is 60 kWh, so the absolute difference from 62 is 2 kWh.",
+       "prompt": "Fictional file: three complete intervals contain 20, 25 and 15 primary kWh. The aligned register advance is 62 primary kWh. What is the absolute difference?",
+       "options": [
+        "2 kWh",
+        "60 kWh",
+        "122 kWh"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g97.q2",
+       "objectiveId": "grid.meter.sumcheck",
+       "explain": "Offsetting errors can cancel in a total.",
+       "statement": "A zero difference establishes the two totals agree for the specified scope, but may not prove every individual interval is correct.",
+       "answer": true
+      },
+      {
+       "kind": "concept",
+       "title": "Trace a difference before pricing it",
+       "body": "A missing interval, inconsistent units, misaligned endpoints, a multiplier error or a meter change can affect comparison. A mismatch indicates an investigation is needed. It does not by itself identify the failing component.",
+       "source": {
+        "label": "California Permanent Standards Working Group, Appendix C-VEE, sum check",
+        "url": "https://files.cpuc.ca.gov/wkgrp/wk-group/opmanual/pdf00014.pdf#page=7"
+       }
+      },
+      {
+       "kind": "match",
+       "questionId": "g97.q3",
+       "objectiveId": "grid.meter.reconcile",
+       "explain": "Each clue suggests a test rather than a conclusion.",
+       "prompt": "Match the discrepancy to a check.",
+       "pairs": [
+        [
+         "Offset read windows",
+         "Align start and end times"
+        ],
+        [
+         "Difference resembles a scale factor",
+         "Inspect channel units and multipliers"
+        ],
+        [
+         "Change of serial number",
+         "Check exchange and segment boundaries"
+        ]
+       ]
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g97.q4",
+       "objectiveId": "grid.meter.reconcile",
+       "explain": "The first comparison mixes different coverage periods.",
+       "prompt": "Fictional file: the register interval ends at midnight, but the export ends an hour earlier. What should happen before judging meter accuracy?",
+       "options": [
+        "Compare matched windows or handle the missing hour under the agreed procedure",
+        "Force the last hour to zero and pass the test",
+        "Reprice all electricity at a new tariff"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "concept",
+       "title": "Procurement field note",
+       "body": "Require a reproducible acceptance file with interval totals, register advance, identities, scale, window and declared tolerance. Retain the reason and disposition for each exception.",
+       "source": {
+        "label": "California Permanent Standards Working Group, Appendix C-VEE, sum check",
+        "url": "https://files.cpuc.ca.gov/wkgrp/wk-group/opmanual/pdf00014.pdf#page=7"
+       },
+       "tag": "field"
+      }
+     ],
+     "review": [
+      {
+       "kind": "mcq",
+       "questionId": "g97.r1",
+       "objectiveId": "grid.meter.sumcheck",
+       "explain": "The absolute difference is exactly 3 kWh, which the fictional inclusive criterion permits.",
+       "prompt": "Fictional inclusive tolerance: absolute difference up to 3 kWh passes. Aligned totals are 200 and 203 kWh. What is the result?",
+       "options": [
+        "Fail because the readings differ at all",
+        "Pass at the stated boundary",
+        "Pass only if the total is below 100 kWh"
+       ],
+       "answer": 1
+      },
+      {
+       "kind": "mcq",
+       "questionId": "g97.r2",
+       "objectiveId": "grid.meter.reconcile",
+       "explain": "The remaining evidence can distinguish data handling from a measurement issue.",
+       "prompt": "An unexplained difference survives checks of time, units and device identity. What is a defensible next step?",
+       "options": [
+        "Review missing or estimated intervals and original measurement records",
+        "Declare the vendor liable from the difference alone",
+        "Discard whichever total is larger"
+       ],
+       "answer": 0
+      },
+      {
+       "kind": "tf",
+       "questionId": "g97.r3",
+       "objectiveId": "grid.meter.sumcheck",
+       "explain": "Convert to a common unit first. One MWh plus 500 kWh equals 1,500 kWh.",
+       "statement": "Fictional reconciliation: adding 1 MWh directly to 500 kWh as if both numbers used kWh gives the wrong total.",
+       "answer": true
+      }
+     ]
+    }
+   ]
   }
  ]
 }
